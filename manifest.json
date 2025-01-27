@@ -1,0 +1,22 @@
+{
+  "name": "YouTube Karaoke",
+  "description": "Run karaoke night via YouTube",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "main.html",
+    "default_icon": "images/icon.png"
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "js": ["scripts/youtube.js"],
+      "matches": ["https://*.youtube.com/*"]
+    }
+  ]
+}

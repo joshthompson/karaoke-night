@@ -1,0 +1,36 @@
+body {
+  width: 300px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  background: #EEE;
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+
+  &:hover {
+    background: #E3E3E3;
+  }
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+footer {
+  font-size: 0.75rem;
+  margin-top: 1rem;
+}
