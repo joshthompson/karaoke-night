@@ -7,6 +7,9 @@
     "default_popup": "main.html",
     "default_icon": "images/icon.png"
   },
+  "permissions": [
+    "storage"
+  ],
   "icons": {
     "16": "images/icon-16.png",
     "32": "images/icon-32.png",
@@ -15,7 +18,17 @@
   },
   "content_scripts": [
     {
-      "js": ["scripts/youtube.js"],
+      "js": ["scripts/init.js"],
+      "css": ["styles/variables.css", "styles/youtube.css", "styles/up-next.css"],
+      "matches": ["https://*.youtube.com/*"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "images/icon.png",
+        "scripts/*.mjs"
+      ],
       "matches": ["https://*.youtube.com/*"]
     }
   ]

@@ -1,0 +1,31 @@
+body {
+  --ytkn-white: #FFFFFF;
+  --ytkn-grey-100: #F2F2F2;
+  --ytkn-grey-200: #E5E5E5;
+  --ytkn-grey-300: #CECECE;
+  --ytkn-grey-600: #878787;
+  --ytkn-black: #000000;
+  --ytkn-red-500: #e62117;
+  --ytkn-red-600: #B2071D;
+  --ytkn-red-700: #830516;
+  
+  --ytkn-red-500-50: #e6211788;
+  --ytkn-red-500-25: #e6211744;
+
+  --ytkn-shadow: 2px 2px 8px rgb(0 0 0 / 0.3);
+
+  --ytkn-duration-fast: 0.05s;
+  --ytkn-duration-medium: 0.15s;
+  
+  --ytkn-border-radius-small: 12px;
+  --ytkn-border-radius: 16px;
+  --ytkn-border-radius-large: 32px;
+
+  --ytkn-spacing-small: 10px;
+  --ytkn-spacing: 16px;
+  --ytkn-spacing-large: 32px;
+
+  --ytkn-text-1: 20px;
+  --ytkn-text-2: 16px;
+  --ytkn-text-3: 14px;
+}

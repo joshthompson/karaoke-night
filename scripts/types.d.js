@@ -1,0 +1,31 @@
+/**
+ * The queue and data about it
+ * @typedef {Object} YTKNQueue
+ * @property {Array.<YTKNQueueItem>} items - List of items in the queue.
+ * @property {number} updatedAt - When the list was last updated.
+ */
+
+/**
+ * An item from the queue
+ * @typedef {Object} YTKNQueueItem
+ * @property {string} name - Name of singer.
+ * @property {number} speed - Playback speed.
+ * @property {YTKNVideo} video - YouTube video data.
+ * @property {boolean} active - Is the item the current active song.
+ */
+
+/**
+ * Video data
+ * @typedef {Object} YTKNVideo
+ * @property {string} id - The YouTube video ID.
+ * @property {string} title - The title of the video.
+ * @property {string} url - The YouTube video URL.
+ * @property {string} image - The YouTube video's image URL.
+ * @property {number} duration - The duration in seconds.
+ */
+
+/**
+ * The callback for when an item is added
+ * @callback YTKNQueueItemCallback
+ * @param {YTKNQueueItem} item
+ */

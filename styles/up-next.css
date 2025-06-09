@@ -1,0 +1,29 @@
+.ytkn-up-next {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 24;
+
+  display: flex;
+  gap: var(--ytkn-spacing-large);
+  justify-content: center;
+  
+  font-size: 1.5vw;
+  text-shadow: 0 0 2px var(--ytkn-black);
+  pointer-events: none;
+  background: rgba(0 0 0 / 0.5);
+  padding: var(--ytkn-spacing) var(--ytkn-spacing-small);
+
+  .ytkn-up-next-item {
+    color: var(--ytkn-white);
+
+    .ytkn-up-next-name {
+      text-transform: capitalize;
+    }
+
+    .ytkn-up-next-time {
+      color: var(--ytkn-grey-600);
+    }
+  }
+}
