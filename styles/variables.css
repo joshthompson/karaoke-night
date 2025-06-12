@@ -4,10 +4,23 @@ body {
   --ytkn-grey-200: #E5E5E5;
   --ytkn-grey-300: #CECECE;
   --ytkn-grey-600: #878787;
+  --ytkn-grey-700: #525252;
+  --ytkn-grey-800: #403F3F;
+  --ytkn-grey-900: #272727;
   --ytkn-black: #000000;
   --ytkn-red-500: #e62117;
   --ytkn-red-600: #B2071D;
   --ytkn-red-700: #830516;
+
+  --ytkn-darker-5: rgb(0 0 0 / 0.05);
+  --ytkn-darker-10: rgb(0 0 0 / 0.1);
+  --ytkn-darker-15: rgb(0 0 0 / 0.15);
+  --ytkn-lighter-5: rgb(255 255 255 / 0.05);
+  --ytkn-lighter-10: rgb(255 255 255 / 0.1);
+  --ytkn-lighter-15: rgb(255 255 255 / 0.15);
+  --ytkn-lighter-20: rgb(255 255 255 / 0.2);
+  --ytkn-lighter-25: rgb(255 255 255 / 0.25);
+  --ytkn-lighter-30: rgb(255 255 255 / 0.3);
   
   --ytkn-red-500-50: #e6211788;
   --ytkn-red-500-25: #e6211744;
@@ -21,6 +34,7 @@ body {
   --ytkn-border-radius: 16px;
   --ytkn-border-radius-large: 32px;
 
+  --ytkn-spacing-xsmall: 5px;
   --ytkn-spacing-small: 10px;
   --ytkn-spacing: 16px;
   --ytkn-spacing-large: 32px;
@@ -28,4 +42,5 @@ body {
   --ytkn-text-1: 20px;
   --ytkn-text-2: 16px;
   --ytkn-text-3: 14px;
+  --ytkn-text-4: 12px;
 }

@@ -1,0 +1,40 @@
+.ytkn-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  font-size: var(--ytkn-text-2);
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--ytkn-duration-fast) linear;
+  outline: none;
+
+  --ytkn-btn-bg: var(--ytkn-darker-5);
+  --ytkn-btn-bg-hover: var(--ytkn-darker-10);
+  --ytkn-btn-bg-active: var(--ytkn-darker-15);
+  --ytkn-btn-color: var(--ytkn-black);
+  --ytkn-btn-text: var(--ytkn-text-3);
+  
+  &:hover {
+    background-color: var(--ytkn-btn-bg-hover);
+  }
+
+  &:active {
+    background-color: var(--ytkn-btn-bg-active);
+  }
+
+  &.ytkn-btn-primary {
+    --ytkn-btn-bg: var(--ytkn-red-500);
+    --ytkn-btn-bg-hover: var(--ytkn-red-600);
+    --ytkn-btn-bg-active: var(--ytkn-red-700);
+    --ytkn-btn-color: var(--ytkn-white);
+  }
+
+  &.ytkn-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

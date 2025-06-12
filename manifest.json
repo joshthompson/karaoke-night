@@ -19,15 +19,26 @@
   "content_scripts": [
     {
       "js": ["scripts/init.js"],
-      "css": ["styles/variables.css", "styles/youtube.css", "styles/up-next.css"],
+      "css": [
+        "styles/variables.css",
+        "styles/youtube.css",
+        "styles/up-next.css",
+        "styles/features/ytkn-btn.css",
+        "styles/features/ytkn-field.css",
+        "styles/features/ytkn-icon-btn.css",
+        "styles/features/ytkn-modal.css",
+        "styles/features/ytkn-selector.css",
+        "styles/features/ytkn-page-header.css"
+      ],
       "matches": ["https://*.youtube.com/*"]
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
-        "images/icon.png",
-        "scripts/*.mjs"
+        "assets/*",
+        "scripts/*.mjs",
+        "styles/features/*.css"
       ],
       "matches": ["https://*.youtube.com/*"]
     }

@@ -1,0 +1,191 @@
+import { Assets } from './assets.mjs'
+import { Queue } from './queue.mjs'
+import { Utils } from './utils.mjs'
+import { State } from './state.mjs'
+
+export const Modal = {
+  /**
+   * @param {string} html
+   * @param {string=} className
+   * @returns {HTMLDialogElement}
+   */
+  create(html, className = undefined) {
+    const modalElement = document.createElement('dialog')
+    modalElement.setAttribute('ytkn', '')
+    modalElement.classList.add('ytkn-modal', className)
+    modalElement.innerHTML = html
+    modalElement.addEventListener('click', event => {
+      if (event.target === modalElement) {
+        modalElement.remove()
+      }
+    })
+    document.body.appendChild(modalElement)
+    modalElement.showModal()
+    return modalElement
+  },
+
+  /**
+   * @param {string} text
+   */
+  alert(text) {
+    const modal = Modal.create(`<div>${text}</div><button class="ytkn-btn">Okay</button>`, 'ytkn-modal-alert')
+    modal.querySelector('button').addEventListener('click', () => modal.remove())
+  },
+
+  /**
+   * @param {YTKNVideo} video 
+   * @param {YTKNQueueItemCallback=} success
+   * @returns {Promise<HTMLDialogElement>}
+   */
+  async createAddItem(video, success) {
+    const existingSingers = ['Josh', 'Alisa', 'Jamie', 'Remi', 'Linkor']
+    const modalElement = Modal.create(`
+      <img src="${video.image}" title="${video.title}" alt="${video.title}" />
+      <h2 class="ytkn-modal-title">${video.title}</h2>
+      <form onsubmit="return false" class="ytkn-modal-content">
+        <div class="ytkn-field">
+          <label>Singer(s)</label>
+          <input name="singer" autocomplete="off" />
+          <div class="ytkn-singer-list">
+            ${existingSingers.map(singer => `
+              <label class="ytkn-btn ytkn-btn-small" ytkn-action="add-singer" ytkn-action-value="${singer}">${singer}</label>
+            `).join(' ')}
+          </div>
+        </div>
+        <div class="ytkn-field">
+          <label>Playback speed (<output id="ytkn-speed-output">1.00</output>x)</label>
+          <input type="range" name="speed" value="1" min="0.25" max="2" step="0.05" />
+        </div>
+        <div class="ytkn-modal-actions">
+          <button class="ytkn-btn ytkn-modal-dismiss">Cancel</button>
+          <a href="${video.url}" class="ytkn-btn">►</a>
+          <button type="submit" class="ytkn-btn ytkn-btn-primary">Add to queue</button>
+        </div>
+      </form>
+    `)
+    
+    const singerInputElement = modalElement.querySelector('[name="singer"]')
+    singerInputElement.value = 'asdasd'
+    modalElement.querySelectorAll('[ytkn-action="add-singer"]').forEach(element => {
+      element.addEventListener('click', () => {
+        const singer = element.getAttribute('ytkn-action-value')
+        if (singerInputElement.value === '') {
+          singerInputElement.value = singer
+        } else {
+          singerInputElement.value = `${singerInputElement.value.trim()} + ${singer}`
+        }
+        element.remove()
+      })
+    })
+
+    modalElement.querySelector('[name=speed]').addEventListener('input', event => {
+      modalElement.querySelector('#ytkn-speed-output').innerHTML = parseFloat(event.target.value).toFixed(2)
+    })
+
+    const submit = () => {
+      const { singer, speed } = Object.fromEntries(new FormData(modalElement.querySelector('form')))
+      success?.({ name: singer, speed: parseFloat(speed), video, active: false })
+      modalElement.remove()
+    }
+
+    modalElement.querySelector('input').addEventListener('keydown', event => event.key === 'Enter' && submit())
+    modalElement.querySelector('button[type=submit]').addEventListener('click', () => submit())
+    modalElement.querySelector('.ytkn-modal-dismiss').addEventListener('click', () => modalElement.remove())
+    return modalElement
+  },
+
+  /**
+   * @param {YTKNVideo} video 
+   * @param {YTKNQueueItemCallback=} success
+   * @returns {Promise<HTMLDialogElement>}
+   */
+  async createQueueModal() {
+    const queue = await Queue.load()
+    let queueN = 1
+    const firstMovable = queue.items.findIndex(item => !item.active)
+    const lastMoveable = queue.items.length - 1
+    const modalElement = Modal.create(`
+      <h2>Queue</h2>
+      ${queue.items.length === 0 ? '<div>No songs queued</div>' : ''}
+      <div class="ytkn-queue-list">
+        ${queue.items.map((item, i) => `
+          <div class="ytkn-queue-list-item" draggable="true">
+            <div class="ytkn-queue-list-item-position">${item.active ? `<img src="${Assets.NOW_PLAYING}" />` : queueN++}</div>
+            <div class="ytkn-queue-list-item-singer">${Utils.safeText(item.name)}</div>
+            <div class="ytkn-queue-list-item-video">${Utils.safeText(item.video.title)}</div>
+            <div class="ytkn-queue-list-item-actions">
+              ${!item.active ? `<button class="ytkn-icon-btn ${i === firstMovable ? 'ytkn-disabled' : ''}" ytkn-up="${i}"><img src="${Assets.UP}" /></button>` : ''}
+              ${!item.active ? `<button class="ytkn-icon-btn ${i === lastMoveable ? 'ytkn-disabled' : ''}" ytkn-down="${i}"><img src="${Assets.DOWN}" /></button>` : ''}
+              ${!item.active ? `<button class="ytkn-icon-btn" ytkn-remove="${i}">×</button>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `, 'ytkn-queue-modal')
+
+    modalElement.querySelectorAll('[ytkn-remove]').forEach(
+      element => element.addEventListener('click', async () => {
+        await Queue.removeItem(parseInt(element.getAttribute('ytkn-remove')))
+        modalElement.remove()
+        Modal.createQueueModal(queue)
+      },
+    ))
+
+    modalElement.querySelectorAll('[ytkn-up], [ytkn-down]').forEach(
+      element => element.addEventListener('click', async () => {
+        const up = parseInt(element.getAttribute('ytkn-up'))
+        const down = parseInt(element.getAttribute('ytkn-down'))
+        const id = up || down
+        const direction = up ? -1 : 1
+        await Queue.moveItem(id, direction)
+        modalElement.remove()
+        Modal.createQueueModal(queue)
+      },
+    ))
+
+    return modalElement
+  },
+
+  /**
+   * @returns {Promise<HTMLDialogElement>}
+   */
+  async createStartModal() {
+    const modalElement = Modal.create(`
+      <img src="${Assets.CAT}" />
+      <div class="ytkn-modal-start">
+        <h2>Welcome to YouTube Karaoke Night!</h2>
+        <div>
+          <button class="ytkn-btn ytkn-action-cancel">Cancel</button>
+          <button class="ytkn-btn ytkn-btn-primary ytkn-action-start">Start!</button>
+        </div>
+      </div>
+    `, 'ytkn-start-modal')
+
+    modalElement.querySelector('.ytkn-action-start').addEventListener('click', () => {
+      State.update({ on: true })
+      modalElement.remove()
+    })
+
+    modalElement.querySelector('.ytkn-action-cancel').addEventListener('click', () => {
+      modalElement.remove()
+    })
+    return modalElement
+  },
+
+  async nothingQueuedModal() {
+    if (document.querySelector('.ytkn-nothing-queued-modal')) return
+    
+    const listener = Queue.addChangeListener((queue) => {
+      if (queue.items.length > 0) {
+        Queue.play()
+        Queue.removeChangeListener(listener)
+      }
+    })
+    Modal.create(`
+      <img src="${Assets.CAT}" />
+      <div class="ytkn-modal-start">
+        <h2>Nothing is queued! 😿</h2>
+      </div>
+    `, 'ytkn-nothing-queued-modal')
+  }
+}

@@ -1,0 +1,56 @@
+import { Config } from './config.mjs'
+
+export const State = {
+  /**
+   * @type {YTKNState}
+   */
+  Default: {
+    on: false,
+  },
+
+  /**
+   * @return {YTKNState}
+   */
+  async load() {
+    const storage = await chrome.storage.local.get()
+    try {
+      return JSON.parse(storage?.[Config.STATE_STORAGE_KEY])
+    } catch {
+      return State.Default
+    }
+  },
+
+  /**
+   * @param {YTKNState} state
+   */
+  async save(state) {
+    chrome.storage.local.set({
+      [Config.STATE_STORAGE_KEY]: JSON.stringify(state),
+    })
+  },
+
+  /**
+   * @param {Partial<YTKNState>} partialState
+   */
+  async update(partialState) {
+    const state = await State.load()
+    State.save({ ...state, ...partialState })
+  },
+
+  changeListeners: [],
+  addChangeListener(listener) {
+    return State.changeListeners.push(listener) - 1
+  },
+  removeChangeListener(index) {
+    State.changeListeners[index] = null
+  },
+}
+
+chrome.storage.onChanged.addListener((changes, namespace) => {
+  if (namespace === 'local' && changes[Config.STATE_STORAGE_KEY]) {
+    const newValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].newValue)
+    const oldValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].oldValue)
+    State.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))
+  }
+});
+

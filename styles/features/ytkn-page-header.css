@@ -1,0 +1,5 @@
+.ytkn-page-header {
+  display: flex;
+  gap: var(--ytkn-spacing-small);
+  margin: 0 var(--ytkn-spacing-small);
+}

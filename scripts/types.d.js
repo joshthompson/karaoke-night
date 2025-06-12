@@ -1,4 +1,10 @@
 /**
+ * The application state
+ * @typedef {Object} YTKNState
+ * @property {boolean} on - Is the karaoke mode active or not.
+ */
+
+/**
  * The queue and data about it
  * @typedef {Object} YTKNQueue
  * @property {Array.<YTKNQueueItem>} items - List of items in the queue.
@@ -28,4 +34,11 @@
  * The callback for when an item is added
  * @callback YTKNQueueItemCallback
  * @param {YTKNQueueItem} item
+ */
+
+/**
+ * @callback YTKNQueueListener
+ * @param {YTKNQueue} newQueue
+ * @param {YTKNQueue} oldQueue
+ * @return {void}
  */

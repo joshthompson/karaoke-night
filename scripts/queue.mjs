@@ -1,4 +1,5 @@
 import { Config } from './config.mjs'
+import { Utils } from './utils.mjs'
 
 export const Queue = {
   /**
@@ -6,7 +7,7 @@ export const Queue = {
    */
   async load() {
     const queueStringStorage = await chrome.storage.local.get()
-    const queueString = queueStringStorage?.[Config.STORAGE_KEY]
+    const queueString = queueStringStorage?.[Config.QUEUE_STORAGE_KEY]
     try {
       return JSON.parse(queueString)
     } catch {
@@ -29,9 +30,8 @@ export const Queue = {
    * @param {YTKNQueue} queue
    */
   async save(queue) {
-    console.log('Saved', queue)
     chrome.storage.local.set({
-      [Config.STORAGE_KEY]: JSON.stringify(queue),
+      [Config.QUEUE_STORAGE_KEY]: JSON.stringify(queue),
     })
   },
 
@@ -46,34 +46,92 @@ export const Queue = {
 
   async clear() {
     chrome.storage.local.set({
-      [Config.STORAGE_KEY]: undefined,
+      [Config.QUEUE_STORAGE_KEY]: undefined,
     })
   },
 
   async start() {
+    Queue.play()
+  },
+
+  async play() {
     const queue = await Queue.load()
-    const id = queue.items[0]?.video.id ?? 'frpfRwGv6KU'
-    window.location.href = `https://www.youtube.com/watch?v=${id}#${Config.PLAYER_HASH}`
+    if (queue.items.length === 0) {
+      await Queue.add({
+        name: 'Everyone',
+        speed: 1,
+        video: Config.DEFAULT_VIDEOS[Math.floor(Math.random() * Config.DEFAULT_VIDEOS.length)],
+      })
+      await Queue.play()
+    } else {
+      const id = queue.items[0]?.video.id
+      const url = `/watch?v=${id}#${Config.PLAYER_HASH}`
+      Utils.youtubeNavigate(url)
+    }
+  },
+
+  /**
+   * @param {number} index
+   * @param {boolean=} isActive
+   */
+  async setActive(index, isActive = true) {
+    const queue = await Queue.load()
+    queue.items[index].active = isActive
+    await Queue.save(queue)
+  },
+
+  async next() {
+    const queue = await Queue.load()
+    queue.items.shift()
+    Queue.save(queue)
+    Queue.play()
+  },
+
+  /**
+   * An array of callback functions that get called whenever the queue changes.
+   * 
+  * If they are removed, the index is replaced with null so other indexes are
+   * not affected.
+   * @type {Array.<YTKNQueueListener | null>}
+   */
+  changeListeners: [],
+
+  /**
+   * @param {YTKNQueueListener} listener 
+   * @returns {number} Index of the listener so it can be removed
+   */
+  addChangeListener(listener) {
+    return Queue.changeListeners.push(listener) - 1
   },
 
   /**
    * @param {number} index
    */
-  async setActive(index) {
-    const queue = await Queue.load()
-    queue.items[index].active = true
-    await Queue.save(queue)
+  removeChangeListener(index) {
+    Queue.changeListeners[index] = null
   },
 
-  changeListeners: [],
-  addChangeListener(listener) {
-    Queue.changeListeners.push(listener)
+  /**
+   * @param {number} index
+   * @param {number} shift
+   */
+  async moveItem(index, shift) {
+    const queue = await Queue.load()
+    const item = queue.items[index]
+    const temp = queue.items[index + shift]
+    console.log({ index, shift, items, item, temp })
+    if (item && temp) {
+      queue.items[index + shift] = item
+      queue.items[index] = temp
+    }
+    await Queue.save(queue)
   },
 }
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === 'local' && changes[Config.STORAGE_KEY]) {
-    const newValue = JSON.parse(changes[Config.STORAGE_KEY].newValue)
-    Queue.changeListeners.forEach(listener => listener(newValue))
+  if (namespace === 'local' && changes[Config.QUEUE_STORAGE_KEY]) {
+    const newValue = JSON.parse(changes[Config.QUEUE_STORAGE_KEY].newValue)
+    const oldValue = JSON.parse(changes[Config.QUEUE_STORAGE_KEY].oldValue)
+    Queue.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))
   }
 });

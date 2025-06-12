@@ -1,0 +1,32 @@
+.ytkn-field {
+  box-sizing: border-box;
+
+  label:not(.ytkn-checkbox-btn) {
+    display: block;
+    margin-bottom: var(--ytkn-spacing-small);
+    font-size: var(--ytkn-text-3);
+  }
+
+  input {
+    background: var(--ytkn-grey-100);
+    border-radius: var(--ytkn-border-radius-large);
+    border: none;
+    padding: var(--ytkn-spacing);
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: var(--ytkn-text-2);
+    transition: background var(--ytkn-duration-fast) linear;
+
+    &[type="range"] {
+      accent-color: var(--ytkn-red-500);
+      padding: 0;
+    }
+    
+    &:focus,
+    &:hover {
+      background: var(--ytkn-grey-200);
+    }
+  }
+}

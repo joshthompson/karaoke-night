@@ -1,45 +1,92 @@
 import { Queue } from './queue.mjs'
 import { Config } from './config.mjs'
 import { Utils } from './utils.mjs'
+import { Assets } from './assets.mjs'
+import { State } from './state.mjs'
+import { Modal } from './modal.mjs'
+import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
 
 async function init() {
-  const queue = await Queue.load()
-  console.log('Queue loaded', queue)
-
   Player.init()
 
-  setInterval(() => {
-    // Add track selectors
-    const tags = ['ytd-video-renderer', 'ytd-rich-grid-media', 'ytd-compact-video-renderer', 'ytd-playlist-video-renderer']
-    const selector = tags.map(tag => `${tag}:not(.${Config.PROCESSED})`).join(', ')
-    document.querySelectorAll(selector).forEach(trackSelectorElement => {
-      trackSelectorElement.classList.add(Config.PROCESSED, 'ytkn-selector')
+  setInterval(async () => {
+    const state = await State.load()
 
-      const hoverElement = stringToDOM(`
-        <div class="ytkn-selector-hover">
+    if (!state.on) {
+      document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+        headerEndElement.classList.add(Dom.classes.processed)
+        headerEndElement.prepend(Utils.stringToDOM(`<div ytkn class="ytkn-page-header ytkn-state-off">
+          <button class="ytkn-btn ytkn-btn-white ytkn-state-toggle">
+            <img src="${Assets.LOGO}" width="16" />
+            <span>Start</span>
+          </button>
+        </div>`))
+        headerEndElement.querySelector('.ytkn-state-toggle').addEventListener('click', () => {
+          Modal.createStartModal()
+        })
+      })
+      return
+    }
+
+    // Add track selectors
+    const trackTags = ['ytd-video-renderer', 'ytd-rich-grid-media', 'ytd-compact-video-renderer', 'ytd-playlist-video-renderer']
+    const trackSelector = trackTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
+    document.querySelectorAll(trackSelector).forEach(trackSelectorElement => {
+      trackSelectorElement.classList.add(Dom.classes.processed, 'ytkn-selector')
+
+      const hoverElement = Utils.stringToDOM(`
+        <div ytkn class="ytkn-selector-hover">
           <div class="ytkn-selector-hover-inner"></div>
-          <img src="${Config.LOGO}" />
+          <img src="${Assets.LOGO}" />
         </div>
       `)
       trackSelectorElement.appendChild(hoverElement)
       hoverElement.addEventListener('click', () => {
         const video = getVideoDetailsFromElement(trackSelectorElement)
-        Dialog.createAddItem(video, listItem => Queue.add(listItem))
+        Modal.createAddItem(video, listItem => Queue.add(listItem))
+      })
+    })
+
+    // Block playlists for being selected
+    const playlistTags = ['yt-lockup-view-model']
+    const playlistSelector = playlistTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
+    document.querySelectorAll(playlistSelector).forEach(playlistSelectorElement => {
+      playlistSelectorElement.classList.add(Dom.classes.processed, 'ytkn-block-selector')
+      const hoverElement = Utils.stringToDOM(`<div ytkn class="ytkn-block-selector-hover"></div>`)
+      playlistSelectorElement.appendChild(hoverElement)
+      hoverElement.addEventListener('click', () => {
+        Modal.alert('YouTube Karaoke Night does not support playlists')
       })
     })
 
     // Add Queue Button
-    document.querySelectorAll(`ytd-masthead #end:not(.${Config.PROCESSED})`).forEach(headerEndElement => {
-      headerEndElement.classList.add(Config.PROCESSED)
-      headerEndElement.prepend(stringToDOM(`<div class="ytkn-page-header">
-        <button class="ytkn-btn ytkn-launch-btn">Launch Karaoke</button>
-        <button class="ytkn-btn ytkn-queue-btn">Karaoke Queue</button>
+    document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+      headerEndElement.classList.add(Dom.classes.processed)
+      headerEndElement.querySelector('.ytkn-state-off')?.remove()
+      headerEndElement.prepend(Utils.stringToDOM(`<div ytkn class="ytkn-page-header">
+        <button class="ytkn-btn ytkn-launch-btn">
+          <img src="${Assets.LOGO}" width="16" />
+          <span>Player</span>
+        </button>
+        <button class="ytkn-btn ytkn-queue-btn">
+          <img src="${Assets.LOGO}" width="16" />
+          <span>Queue</span>
+        </button>
+        <button class="ytkn-btn ytkn-state-toggle">
+          <img src="${Assets.LOGO}" width="16" />
+          <span>End</span>
+        </button>
       </div>`))
       headerEndElement.querySelector('.ytkn-launch-btn').addEventListener('click', () => Queue.start())
-      headerEndElement.querySelector('.ytkn-queue-btn').addEventListener('click', () => Dialog.createQueueModal())
+      headerEndElement.querySelector('.ytkn-queue-btn').addEventListener('click', () => Modal.createQueueModal())
+      headerEndElement.querySelector('.ytkn-state-toggle').addEventListener('click', () => {
+        State.save({ ...state, on: false })
+        Dom.cleanup()
+        // window.location.reload()
+      })
     })
-    document.querySelectorAll('#buttons ytd-button-renderer').forEach(headerButton => headerButton.remove())
+    Dom.hideElement(document.querySelector('#buttons'))
   }, Config.INTERVAL)
 }
 
@@ -91,112 +138,12 @@ function getVideoDetailsFromElement(renderedElement) {
   }
 }
 
-/**
- * @param {string} html
- * @returns {HTMLElement}
- */
-function stringToDOM(html) {
-  const parent = document.createElement('div')
-  parent.innerHTML = html
-  return parent.children[0]
-}
-
-const Dialog = {
-  /**
-   * @param {string} html
-   * @param {string=} className
-   * @returns {HTMLDialogElement}
-   */
-  create(html, className = undefined) {
-    const dialogElement = document.createElement('dialog')
-    dialogElement.classList.add('ytkn-modal', className)
-    dialogElement.innerHTML = html
-    dialogElement.addEventListener('click', event => {
-      if (event.target === dialogElement) {
-        dialogElement.remove()
-      }
-    })
-    return dialogElement
-  },
-
-  /**
-   * @param {YTKNVideo} video 
-   * @param {YTKNQueueItemCallback=} success
-   * @returns {Promise<HTMLDialogElement>}
-   */
-  async createAddItem(video, success) {
-    const dialogElement = Dialog.create(`
-      <img src="${video.image}" title="${video.title}" alt="${video.title}" />
-      <h2 class="ytkn-modal-title">${video.title}</h2>
-      <form onsubmit="return false" class="ytkn-modal-content">
-        <div class="ytkn-field">
-          <label>Singer</label>
-          <input name="singer" autocomplete="off" />
-        </div>
-        <div class="ytkn-field">
-          <label>Playback speed (<output id="ytkn-speed-output">1.00</output>x)</label>
-          <input type="range" name="speed" value="1" min="0.25" max="2" step="0.05" />
-        </div>
-        <div class="ytkn-modal-actions">
-          <button class="ytkn-btn ytkn-modal-dismiss">Cancel</button>
-          <a href="${video.url}" class="ytkn-btn">►</a>
-          <button type="submit" class="ytkn-btn ytkn-btn-primary">Add to queue</button>
-        </div>
-      </form>
-    `)
-
-    dialogElement.querySelector('[name=speed]').addEventListener('input', event => {
-      dialogElement.querySelector('#ytkn-speed-output').innerHTML = parseFloat(event.target.value).toFixed(2)
-    })
-
-    const submit = () => {
-      const { singer, speed } = Object.fromEntries(new FormData(dialogElement.querySelector('form')))
-      success?.({ name: singer, speed: parseFloat(speed), video, active: false })
-      dialogElement.remove()
-    }
-
-    dialogElement.querySelector('input').addEventListener('keydown', event => event.key === 'Enter' && submit())
-    dialogElement.querySelector('button[type=submit]').addEventListener('click', () => submit())
-    dialogElement.querySelector('.ytkn-modal-dismiss').addEventListener('click', () => dialogElement.remove())
-
-    document.body.appendChild(dialogElement)
-    dialogElement.showModal()
-    return dialogElement
-  },
-
-  /**
-   * @param {YTKNVideo} video 
-   * @param {YTKNQueueItemCallback=} success
-   * @returns {Promise<HTMLDialogElement>}
-   */
-  async createQueueModal() {
-    const queue = await Queue.load()
-    const dialogElement = Dialog.create(`
-      <h2>Queue</h2>
-      ${queue.items.length === 0 ? '<div>No songs queued</div>' : ''}
-      <div class="ytkn-queue-list">
-        ${queue.items.map((item, i) => `
-          <div class="ytkn-queue-list-item">
-            <div>${i + 1}</div>
-            <div class="ytkn-queue-list-item-name">${item.name}</div>
-            <div>${item.video.title}</div>
-            <div><button class="ytkn-icon-btn" ytkn-remove="${i}">×</button></div>
-          </div>
-        `).join('')}
-      </div>
-    `, 'ytkn-queue-modal')
-    dialogElement.querySelectorAll('[ytkn-remove]').forEach(
-      element => element.addEventListener('click', async () => {
-        await Queue.removeItem(parseInt(element.getAttribute('ytkn-remove')))
-        dialogElement.remove()
-        Dialog.createQueueModal(queue)
-      },
-    ))
-    document.body.appendChild(dialogElement)
-    dialogElement.showModal()
-    return dialogElement
-  }
-}
-
 // Initalise extension
 init()
+
+
+State.addChangeListener((newState, oldState) => {
+  if (newState.on !== oldState.on) {
+    Dom.cleanup()
+  }
+})

@@ -1,0 +1,27 @@
+<svg height="24" width="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes eq {
+      0%, 100% { height: 6px; y: 9px }
+      50% { height: 20px; y: 2px }
+    }
+
+    rect {
+      --size: 24px;
+      --gap: 3px;
+      --width: 2px;
+      height: 10px;
+      width: var(--width);
+      animation: eq 0.8s ease-in-out infinite;
+      animation-delay: calc(-0.2s * var(--order));
+      y: 16px;
+      x: calc(
+        var(--width) * var(--n)
+        + var(--gap) * (var(--n) + 1)
+      );
+    }
+  </style>
+  <rect style="--n: 0; --order: 1;" />
+  <rect style="--n: 1; --order: 3" />
+  <rect style="--n: 2; --order: 2" />
+  <rect style="--n: 3; --order: 4" />
+</svg>
