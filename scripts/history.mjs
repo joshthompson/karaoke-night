@@ -1,11 +1,12 @@
 import { Config } from './config.mjs'
+import { Storage } from './storage.mjs'
 
 export const History = {
   /**
    * @returns {YTKNHistory} The history
    */
   async load() {
-    const historyStringStorage = await chrome.storage.local.get()
+    const historyStringStorage = await Storage.get()
     const historyString = historyStringStorage?.[Config.HISTORY_STORAGE_KEY]
     try {
       return JSON.parse(historyString)
@@ -31,13 +32,13 @@ export const History = {
    */
   async save(history) {
     history.updatedAt = Date.now
-    chrome.storage.local.set({
+    Storage.set({
       [Config.HISTORY_STORAGE_KEY]: JSON.stringify(history),
     })
   },
 
   async clear() {
-    chrome.storage.local.set({
+    Storage.set({
       [Config.HISTORY_STORAGE_KEY]: undefined,
     })
   },

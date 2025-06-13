@@ -4,7 +4,7 @@
 }
 
 body:has(.ytkn-selector-hover:hover) .ytkn-selector-hover:not(:hover) {
-  background: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.4);
 }
 
 .ytkn-selector-hover {

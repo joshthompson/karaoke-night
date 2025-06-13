@@ -1,13 +1,14 @@
 import { Config } from './config.mjs'
 import { Utils } from './utils.mjs'
 import { History } from './history.mjs'
+import { Storage, StorageMethod } from './storage.mjs'
 
 export const Queue = {
   /**
    * @returns {YTKNQueue} A current queue
    */
   async load() {
-    const queueStringStorage = await chrome.storage.local.get()
+    const queueStringStorage = await Storage.get()
     const queueString = queueStringStorage?.[Config.QUEUE_STORAGE_KEY]
     try {
       return JSON.parse(queueString)
@@ -38,7 +39,7 @@ export const Queue = {
    */
   async save(queue) {
     queue.updatedAt = Date.now()
-    chrome.storage.local.set({
+    Storage.set({
       [Config.QUEUE_STORAGE_KEY]: JSON.stringify(queue),
     })
   },
@@ -53,7 +54,7 @@ export const Queue = {
   },
 
   async clear() {
-    chrome.storage.local.set({
+    Storage.set({
       [Config.QUEUE_STORAGE_KEY]: undefined,
     })
   },
@@ -138,10 +139,43 @@ export const Queue = {
     }
     await Queue.save(queue)
   },
+
+  async redistribute() {
+    /**
+     * @type {{ id: string, items: YTKNQueueItem[] }[]}
+     */
+    const groups = []
+    /**
+     * @type {YTKNQueueItem[]}
+     */
+    const reorderedItems = []
+
+    const queue = await Queue.load()
+
+    queue.items.forEach(item => {
+      let group = groups.find(group => group.id === item.name)
+      if (group) {
+        group.items.push(item)
+      } else {
+        groups.push({ id: item.name, items: [item] })
+      }
+    })
+
+    let groupN = 0
+    while (groups.map(group => group.items.length).reduce((a, b) => a + b, 0) > 0) {
+      const item = groups[groupN]?.items.shift()
+      groupN = (groupN + 1) % groups.length
+      if (item) {
+        reorderedItems.push(item)
+      }
+    }
+
+    await Queue.save({ ...queue, items: reorderedItems })
+  },
 }
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === 'local' && changes[Config.QUEUE_STORAGE_KEY]) {
+  if (namespace === StorageMethod && changes[Config.QUEUE_STORAGE_KEY]) {
     const newValue = JSON.parse(changes[Config.QUEUE_STORAGE_KEY].newValue)
     const oldValue = JSON.parse(changes[Config.QUEUE_STORAGE_KEY].oldValue)
     Queue.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))

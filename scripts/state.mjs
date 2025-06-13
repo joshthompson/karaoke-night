@@ -1,4 +1,5 @@
 import { Config } from './config.mjs'
+import { Storage } from './storage.mjs'
 
 export const State = {
   /**
@@ -12,7 +13,7 @@ export const State = {
    * @return {YTKNState}
    */
   async load() {
-    const storage = await chrome.storage.local.get()
+    const storage = await Storage.get()
     try {
       return JSON.parse(storage?.[Config.STATE_STORAGE_KEY])
     } catch {
@@ -24,7 +25,7 @@ export const State = {
    * @param {YTKNState} state
    */
   async save(state) {
-    chrome.storage.local.set({
+    Storage.set({
       [Config.STATE_STORAGE_KEY]: JSON.stringify(state),
     })
   },

@@ -83,11 +83,12 @@ export const Utils = {
    * Speak
    * @param {string} text
    * @param {voice=} SpeechSynthesisVoice
+   * @return {SpeechSynthesisUtterance}
    */
   say(text, voice = undefined) {
-    console.log(text, voice)
     const utterance = new SpeechSynthesisUtterance(text)
     if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance);
+    window.speechSynthesis.speak(utterance)
+    return utterance
   },
 }

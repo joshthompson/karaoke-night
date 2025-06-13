@@ -22,6 +22,8 @@
   z-index: 1000001 !important;
   inset: 0;
   background: var(--ytkn-black);
+  background-image: url('chrome-extension://__MSG_@@extension_id__/assets/bg.png');
+  background-size: cover;
 }
 
 .ytkn-title-card-inner {
@@ -56,6 +58,16 @@
   .ytkn-title-card-presenting {
     color: var(--ytkn-yellow);
     text-shadow: 0 0 1vh var(--ytkn-orange);
+  }
+
+  .ytkn-title-card-countdown {
+    opacity: 0;
+    scale: 2;
+    transition: all 1s ease-in-out;
+    &.ytkn-title-card-countdown-active {
+      opacity: 1;
+      scale: 1;
+    }
   }
 
   .ytkn-title-card-presenting {
