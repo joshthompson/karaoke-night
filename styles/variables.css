@@ -25,6 +25,11 @@ body {
   --ytkn-red-500-50: #e6211788;
   --ytkn-red-500-25: #e6211744;
 
+  --ytkn-yellow: yellow;
+  --ytkn-orange: #ffcc00;
+  --ytkn-cyan: cyan;
+  --ytkn-magenta: magenta;
+
   --ytkn-shadow: 2px 2px 8px rgb(0 0 0 / 0.3);
 
   --ytkn-duration-fast: 0.05s;

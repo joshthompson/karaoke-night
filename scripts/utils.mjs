@@ -40,7 +40,9 @@ export const Utils = {
   stringToDOM(html) {
     const parent = document.createElement('div')
     parent.innerHTML = html
-    return parent.children[0]
+    const element = parent.children[0]
+    element.setAttribute('ytkn', '')
+    return element
   },
 
   /**
@@ -62,5 +64,30 @@ export const Utils = {
   youtubeNavigate(url) {
     history.pushState({}, '', url);
     window.dispatchEvent(new PopStateEvent('popstate'));
-  }
+  },
+
+  /**
+   * Select a voice
+   * @param {string=} langBias The target language voice if available
+   * @return {SpeechSynthesisVoice}
+   */
+  selectRandomVoice(langBias = 'en') {
+    const allVoices = window.speechSynthesis.getVoices()
+    const langVoices = allVoices.filter(voice => voice.lang.startsWith(langBias))
+    const voices = langVoices.length > 0 ? langVoices : allVoices
+    console.log({allVoices, a: window.speechSynthesis.getVoices()})
+    return voices[Math.floor(Math.random() * voices.length)]
+  },
+
+  /**
+   * Speak
+   * @param {string} text
+   * @param {voice=} SpeechSynthesisVoice
+   */
+  say(text, voice = undefined) {
+    console.log(text, voice)
+    const utterance = new SpeechSynthesisUtterance(text)
+    if (voice) utterance.voice = voice
+    window.speechSynthesis.speak(utterance);
+  },
 }

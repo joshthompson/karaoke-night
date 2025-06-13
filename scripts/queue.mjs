@@ -1,5 +1,6 @@
 import { Config } from './config.mjs'
 import { Utils } from './utils.mjs'
+import { History } from './history.mjs'
 
 export const Queue = {
   /**
@@ -13,16 +14,22 @@ export const Queue = {
     } catch {
       return {
         items: [],
+        updatedAt: Date.now(),
       }
     }
   },
 
   /**
-   * @param {YTKNQueueItem} item
+   * @param {Partial<YTKNQueueItem>} item
    */
   async add(item) {
     const queue = await Queue.load()
-    queue.items.push(item)
+    queue.items.push({
+      active: false,
+      position: 0,
+      name: 'Everybody',
+      ...item,
+    })
     Queue.save(queue)
   },
 
@@ -30,6 +37,7 @@ export const Queue = {
    * @param {YTKNQueue} queue
    */
   async save(queue) {
+    queue.updatedAt = Date.now()
     chrome.storage.local.set({
       [Config.QUEUE_STORAGE_KEY]: JSON.stringify(queue),
     })
@@ -77,6 +85,10 @@ export const Queue = {
   async setActive(index, isActive = true) {
     const queue = await Queue.load()
     queue.items[index].active = isActive
+    History.add({
+      item: queue.items[index],
+      when: Date.now(),
+    })
     await Queue.save(queue)
   },
 

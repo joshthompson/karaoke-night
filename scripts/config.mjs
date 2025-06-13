@@ -3,6 +3,7 @@ export const Config = {
   VIDEO_END_BUFFER: 5,
   STATE_STORAGE_KEY: 'ytkn-state',
   QUEUE_STORAGE_KEY: 'ytkn-queue',
+  HISTORY_STORAGE_KEY: 'ytkn-history',
   PLAYER_HASH: 'ytkn-play',
   DEFAULT_VIDEOS: [
     {

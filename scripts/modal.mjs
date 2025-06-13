@@ -10,10 +10,8 @@ export const Modal = {
    * @returns {HTMLDialogElement}
    */
   create(html, className = undefined) {
-    const modalElement = document.createElement('dialog')
-    modalElement.setAttribute('ytkn', '')
-    modalElement.classList.add('ytkn-modal', className)
-    modalElement.innerHTML = html
+    const modalElement = Utils.stringToDOM(`<dialog class="ytkn-modal">${html}</dialog>`)
+    if (className) modalElement.classList.add(className)
     modalElement.addEventListener('click', event => {
       if (event.target === modalElement) {
         modalElement.remove()
@@ -48,7 +46,7 @@ export const Modal = {
           <input name="singer" autocomplete="off" />
           <div class="ytkn-singer-list">
             ${existingSingers.map(singer => `
-              <label class="ytkn-btn ytkn-btn-small" ytkn-action="add-singer" ytkn-action-value="${singer}">${singer}</label>
+              <label class="ytkn-btn ytkn-btn-small" ytkn-action="add-singer" ytkn-action-value="${singer}">+ ${singer}</label>
             `).join(' ')}
           </div>
         </div>
@@ -65,7 +63,6 @@ export const Modal = {
     `)
     
     const singerInputElement = modalElement.querySelector('[name="singer"]')
-    singerInputElement.value = 'asdasd'
     modalElement.querySelectorAll('[ytkn-action="add-singer"]').forEach(element => {
       element.addEventListener('click', () => {
         const singer = element.getAttribute('ytkn-action-value')

@@ -5,4 +5,5 @@ export const Assets = {
   DOWN: chrome.runtime.getURL('./assets/down.svg'),
   DRAG: chrome.runtime.getURL('./assets/drag.svg'),
   CAT: chrome.runtime.getURL('./assets/cat.png'),
+  JINGLE: chrome.runtime.getURL('./assets/karaoke.mp3'),
 }

@@ -16,7 +16,7 @@ async function init() {
     if (!state.on) {
       document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
         headerEndElement.classList.add(Dom.classes.processed)
-        headerEndElement.prepend(Utils.stringToDOM(`<div ytkn class="ytkn-page-header ytkn-state-off">
+        headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
           <button class="ytkn-btn ytkn-btn-white ytkn-state-toggle">
             <img src="${Assets.LOGO}" width="16" />
             <span>Start</span>
@@ -36,7 +36,7 @@ async function init() {
       trackSelectorElement.classList.add(Dom.classes.processed, 'ytkn-selector')
 
       const hoverElement = Utils.stringToDOM(`
-        <div ytkn class="ytkn-selector-hover">
+        <div class="ytkn-selector-hover">
           <div class="ytkn-selector-hover-inner"></div>
           <img src="${Assets.LOGO}" />
         </div>
@@ -53,7 +53,7 @@ async function init() {
     const playlistSelector = playlistTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
     document.querySelectorAll(playlistSelector).forEach(playlistSelectorElement => {
       playlistSelectorElement.classList.add(Dom.classes.processed, 'ytkn-block-selector')
-      const hoverElement = Utils.stringToDOM(`<div ytkn class="ytkn-block-selector-hover"></div>`)
+      const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
       playlistSelectorElement.appendChild(hoverElement)
       hoverElement.addEventListener('click', () => {
         Modal.alert('YouTube Karaoke Night does not support playlists')
@@ -64,7 +64,7 @@ async function init() {
     document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
       headerEndElement.classList.add(Dom.classes.processed)
       headerEndElement.querySelector('.ytkn-state-off')?.remove()
-      headerEndElement.prepend(Utils.stringToDOM(`<div ytkn class="ytkn-page-header">
+      headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
         <button class="ytkn-btn ytkn-launch-btn">
           <img src="${Assets.LOGO}" width="16" />
           <span>Player</span>

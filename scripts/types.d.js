@@ -14,10 +14,26 @@
 /**
  * An item from the queue
  * @typedef {Object} YTKNQueueItem
+ * @property {string} id - Random ID for this queue item.
  * @property {string} name - Name of singer.
  * @property {number} speed - Playback speed.
  * @property {YTKNVideo} video - YouTube video data.
  * @property {boolean} active - Is the item the current active song.
+ * @property {number} position - The playback position of the song.
+ */
+
+/**
+ * The history
+ * @typedef {Object} YTKNHistory
+ * @property {Array.<YTKNHistoryItem>} items - List of items in the queue.
+ * @property {number} updatedAt - When the list was last updated.
+ */
+
+/**
+ * An item from the queue
+ * @typedef {Object} YTKNHistoryItem
+ * @property {YTKNQueueItem} queueItem - Original queue item.
+ * @property {number} when - When the item was sang.
  */
 
 /**

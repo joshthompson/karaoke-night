@@ -4,6 +4,7 @@ import { Utils } from './utils.mjs'
 import { Dom } from './dom.mjs'
 import { State } from './state.mjs'
 import { Modal } from './modal.mjs'
+import { Assets } from './assets.mjs'
 
 export const Player = {
   /**
@@ -61,6 +62,7 @@ export const Player = {
           Player.fsButtonElement = containerElement.querySelector('.ytp-fullscreen-button')
           Player.setSpeed(currentItem)
           Player.hijackButtons()
+          Player.startSong(currentItem)
           Player.addQueueBanner()
           Player.addEventListeners()
         }
@@ -68,10 +70,60 @@ export const Player = {
     }, Config.INTERVAL)
   },
 
+  /**
+   * @param {YTKNQueueItem} item 
+   */
+  async startSong(item) {
+    if (item.position === 0) {
+      Player.videoElement.pause()
+      // Show screen
+      const titleCardElement = Utils.stringToDOM(`
+        <div class="ytkn-title-card">
+          <div class="ytkn-title-card-inner">
+            <div class="ytkn-title-card-title">YouTube Karaoke Night</div>
+            <div class="ytkn-title-card-presenting">― Presenting ―</div>
+            <div class="ytkn-title-card-song">${item.video.title}</div>
+            <div class="ytkn-title-card-name"><small>by</small> ${item.name}</div>
+            <div class="ytkn-title-card-countdown">
+              Starting in <span class="ytkn-title-card-countdown-number">5</span>...
+            </div>
+          </div>
+        </div>
+      `)
+      document.body.append(titleCardElement)
+      const audioElement = Utils.stringToDOM(`<audio src="${Assets.JINGLE}" autoplay />`)
+      document.body.append(audioElement)
+
+      const counter = titleCardElement.querySelector('.ytkn-title-card-countdown-number')
+      setTimeout(() => {
+        counter.innerHTML = '4'
+        Utils.say('Next up we have ' + formatNameList(item.name))
+      }, 1000)
+      setTimeout(() => {
+        counter.innerHTML = '3'
+        Utils.say('3')
+      }, 2000)
+      setTimeout(() => {
+        counter.innerHTML = '2'
+        Utils.say('2')
+      }, 3000)
+      setTimeout(() => {
+        counter.innerHTML = '1'
+        Utils.say('1')
+      }, 4000)
+      setTimeout(() => {
+        titleCardElement.remove()
+        audioElement.remove()
+        Player.videoElement.currentTime = 0.01
+        Player.videoElement.play()
+      }, 5000)
+    }
+  },
+
   async addQueueBanner() {
-    const queue = await Queue.load()
-    Player.bannerElement = createQueueBanner(queue)
+    Player.bannerElement = Utils.stringToDOM('<div class="ytkn-up-next"></div>')
     Player.containerElement.append(Player.bannerElement)
+    updateQueueBanner()
   },
 
   setSpeed(item) {
@@ -142,18 +194,6 @@ export const Player = {
   },
 }
 
-/**
- * @param {YTKNQueue} queue
- * @returns {HTMLElement} The newly created queue banner element
- */
-function createQueueBanner() {
-  const bannerElement = document.createElement('div')
-  bannerElement.classList.add('ytkn-up-next')
-  updateQueueBanner()
-  return bannerElement
-}
-
-
 async function updateQueueBanner() {
   const queue = await Queue.load()
   const videoElement = document.querySelector('#ytd-player video')
@@ -183,5 +223,16 @@ async function updateQueueBanner() {
         <span class="ytkn-up-next-time">${time}</span>
       </div>`
     }).join('')
+  }
+}
+
+function formatNameList(nameString) {
+  const names = nameString.split(' + ')
+  if (names.length === 1) {
+    return names[0]
+  } else if (names.length === 2) {
+    return names.join(' and ')
+  } else {
+    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]
   }
 }
