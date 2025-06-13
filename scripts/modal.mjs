@@ -26,8 +26,8 @@ export const Modal = {
    * @param {string} text
    */
   alert(text) {
-    const modal = Modal.create(`<div>${text}</div><button class="ytkn-btn">Okay</button>`, 'ytkn-modal-alert')
-    modal.querySelector('button').addEventListener('click', () => modal.remove())
+    const modal = Modal.create(`<div>${text}</div><button class="ytkn-btn" ytkn-action="close">Okay</button>`, 'ytkn-modal-alert')
+    modal.querySelector('[ytkn-action=close]').addEventListener('click', () => modal.remove())
   },
 
   /**
@@ -55,9 +55,9 @@ export const Modal = {
           <input type="range" name="speed" value="1" min="0.25" max="2" step="0.05" />
         </div>
         <div class="ytkn-modal-actions">
-          <button class="ytkn-btn ytkn-modal-dismiss">Cancel</button>
+          <button class="ytkn-btn" ytkn-action="dismiss">Cancel</button>
           <a href="${video.url}" class="ytkn-btn">►</a>
-          <button type="submit" class="ytkn-btn ytkn-btn-primary">Add to queue</button>
+          <button class="ytkn-btn ytkn-btn-primary" ytkn-action="submit">Add to queue</button>
         </div>
       </form>
     `)
@@ -86,8 +86,8 @@ export const Modal = {
     }
 
     modalElement.querySelector('input').addEventListener('keydown', event => event.key === 'Enter' && submit())
-    modalElement.querySelector('button[type=submit]').addEventListener('click', () => submit())
-    modalElement.querySelector('.ytkn-modal-dismiss').addEventListener('click', () => modalElement.remove())
+    modalElement.querySelector('[ytkn-action=submit]').addEventListener('click', () => submit())
+    modalElement.querySelector('[ytkn-action=dismiss]').addEventListener('click', () => modalElement.remove())
     return modalElement
   },
 
@@ -97,50 +97,74 @@ export const Modal = {
    * @returns {Promise<HTMLDialogElement>}
    */
   async createQueueModal() {
-    const queue = await Queue.load()
-    let queueN = 1
-    const firstMovable = queue.items.findIndex(item => !item.active)
-    const lastMoveable = queue.items.length - 1
     const modalElement = Modal.create(`
       <h2>Queue</h2>
-      ${queue.items.length === 0 ? '<div>No songs queued</div>' : ''}
-      <div class="ytkn-queue-list">
-        ${queue.items.map((item, i) => `
-          <div class="ytkn-queue-list-item" draggable="true">
-            <div class="ytkn-queue-list-item-position">${item.active ? `<img src="${Assets.NOW_PLAYING}" />` : queueN++}</div>
-            <div class="ytkn-queue-list-item-singer">${Utils.safeText(item.name)}</div>
-            <div class="ytkn-queue-list-item-video">${Utils.safeText(item.video.title)}</div>
-            <div class="ytkn-queue-list-item-actions">
-              ${!item.active ? `<button class="ytkn-icon-btn ${i === firstMovable ? 'ytkn-disabled' : ''}" ytkn-up="${i}"><img src="${Assets.UP}" /></button>` : ''}
-              ${!item.active ? `<button class="ytkn-icon-btn ${i === lastMoveable ? 'ytkn-disabled' : ''}" ytkn-down="${i}"><img src="${Assets.DOWN}" /></button>` : ''}
-              ${!item.active ? `<button class="ytkn-icon-btn" ytkn-remove="${i}">×</button>` : ''}
-            </div>
-          </div>
-        `).join('')}
+      <div class="ytkn-queue-list"></div>
+      <div class="ytkn-queue-actions">
+        <button class="ytkn-btn" ytkn-action="close">Close</button>
+        <button class="ytkn-btn" ytkn-action="redistribute" title="Redistributes songs so the same singer doesn't sing so often">
+          <img src="${Assets.WAND}" style="width: 16px" />
+          Auto reorder
+        </button>
       </div>
     `, 'ytkn-queue-modal')
 
-    modalElement.querySelectorAll('[ytkn-remove]').forEach(
+    await Modal.createQueueModalQueue()
+
+    modalElement.querySelector('[ytkn-action=close]').addEventListener('click', () => {
+      modalElement.remove()
+    })
+
+    modalElement.querySelector('[ytkn-action=redistribute]').addEventListener('click', async() => {
+      await Queue.redistribute()
+      Modal.createQueueModalQueue()
+    })
+
+    return modalElement
+  },
+
+  async createQueueModalQueue() {
+    const queue = await Queue.load()
+    const queueElement = document.querySelector('.ytkn-queue-list')
+
+    if (queue.items.length === 0) {
+      queueElement.innerHTML = '<div>No songs queued</div>'
+    }
+
+    let queueN = 1
+    const firstMovable = queue.items.findIndex(item => !item.active)
+    const lastMoveable = queue.items.length - 1
+    queueElement.innerHTML = queue.items.map((item, i) => `
+      <div class="ytkn-queue-list-item" draggable="true">
+        <div class="ytkn-queue-list-item-position">${item.active ? `<img src="${Assets.NOW_PLAYING}" />` : queueN++}</div>
+        <div class="ytkn-queue-list-item-singer">${Utils.safeText(item.name) || '-'}</div>
+        <div class="ytkn-queue-list-item-video">${Utils.safeText(item.video.title)}</div>
+        <div class="ytkn-queue-list-item-actions">
+          ${!item.active ? `<button class="ytkn-icon-btn ${i === firstMovable ? 'ytkn-disabled' : ''}" ytkn-up="${i}"><img src="${Assets.UP}" /></button>` : ''}
+          ${!item.active ? `<button class="ytkn-icon-btn ${i === lastMoveable ? 'ytkn-disabled' : ''}" ytkn-down="${i}"><img src="${Assets.DOWN}" /></button>` : ''}
+          <button class="ytkn-icon-btn" ytkn-remove="${i}">×</button>
+        </div>
+      </div>
+    `).join('')
+
+
+    queueElement.querySelectorAll('[ytkn-remove]').forEach(
       element => element.addEventListener('click', async () => {
         await Queue.removeItem(parseInt(element.getAttribute('ytkn-remove')))
-        modalElement.remove()
-        Modal.createQueueModal(queue)
+        Modal.createQueueModalQueue()
       },
     ))
 
-    modalElement.querySelectorAll('[ytkn-up], [ytkn-down]').forEach(
+    queueElement.querySelectorAll('[ytkn-up], [ytkn-down]').forEach(
       element => element.addEventListener('click', async () => {
         const up = parseInt(element.getAttribute('ytkn-up'))
         const down = parseInt(element.getAttribute('ytkn-down'))
         const id = up || down
         const direction = up ? -1 : 1
         await Queue.moveItem(id, direction)
-        modalElement.remove()
-        Modal.createQueueModal(queue)
+        Modal.createQueueModalQueue()
       },
     ))
-
-    return modalElement
   },
 
   /**
@@ -152,18 +176,18 @@ export const Modal = {
       <div class="ytkn-modal-start">
         <h2>Welcome to YouTube Karaoke Night!</h2>
         <div>
-          <button class="ytkn-btn ytkn-action-cancel">Cancel</button>
-          <button class="ytkn-btn ytkn-btn-primary ytkn-action-start">Start!</button>
+          <button class="ytkn-btn" ytkn-action="cancel">Cancel</button>
+          <button class="ytkn-btn ytkn-btn-primary" ytkn-action="start">Start!</button>
         </div>
       </div>
     `, 'ytkn-start-modal')
 
-    modalElement.querySelector('.ytkn-action-start').addEventListener('click', () => {
+    modalElement.querySelector('[ytkn-action=start]').addEventListener('click', () => {
       State.update({ on: true })
       modalElement.remove()
     })
 
-    modalElement.querySelector('.ytkn-action-cancel').addEventListener('click', () => {
+    modalElement.querySelector('[ytkn-action=cancel]').addEventListener('click', () => {
       modalElement.remove()
     })
     return modalElement

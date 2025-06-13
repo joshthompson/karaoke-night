@@ -1,5 +1,5 @@
 export const Config = {
-  INTERVAL: 100,
+  ON_INTERVAL: 100,
   VIDEO_END_BUFFER: 5,
   STATE_STORAGE_KEY: 'ytkn-state',
   QUEUE_STORAGE_KEY: 'ytkn-queue',

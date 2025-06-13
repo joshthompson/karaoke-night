@@ -8,86 +8,100 @@ import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
 
 async function init() {
-  Player.init()
+  let interval = setInterval(async () => run(), Config.ON_INTERVAL)
+  State.addChangeListener((newState, oldState) => {
+    if (newState.on !== oldState.on) {
+      clearInterval(interval)
+      Dom.cleanup()
 
-  setInterval(async () => {
-    const state = await State.load()
-
-    if (!state.on) {
-      document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
-        headerEndElement.classList.add(Dom.classes.processed)
-        headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
-          <button class="ytkn-btn ytkn-btn-white ytkn-state-toggle">
-            <img src="${Assets.LOGO}" width="16" />
-            <span>Start</span>
-          </button>
-        </div>`))
-        headerEndElement.querySelector('.ytkn-state-toggle').addEventListener('click', () => {
-          Modal.createStartModal()
-        })
-      })
-      return
+      if (newState.on) {
+        interval = setInterval(async () => run(), Config.ON_INTERVAL)
+      } else {
+        run() // If it's not on, it just needs to run once
+      }
     }
+  })
+}
 
-    // Add track selectors
-    const trackTags = ['ytd-video-renderer', 'ytd-rich-grid-media', 'ytd-compact-video-renderer', 'ytd-playlist-video-renderer']
-    const trackSelector = trackTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
-    document.querySelectorAll(trackSelector).forEach(trackSelectorElement => {
-      trackSelectorElement.classList.add(Dom.classes.processed, 'ytkn-selector')
+async function run() {
+  Player.run()
 
-      const hoverElement = Utils.stringToDOM(`
-        <div class="ytkn-selector-hover">
-          <div class="ytkn-selector-hover-inner"></div>
-          <img src="${Assets.LOGO}" />
-        </div>
-      `)
-      trackSelectorElement.appendChild(hoverElement)
-      hoverElement.addEventListener('click', () => {
-        const video = getVideoDetailsFromElement(trackSelectorElement)
-        Modal.createAddItem(video, listItem => Queue.add(listItem))
-      })
-    })
+  const state = await State.load()
 
-    // Block playlists for being selected
-    const playlistTags = ['yt-lockup-view-model']
-    const playlistSelector = playlistTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
-    document.querySelectorAll(playlistSelector).forEach(playlistSelectorElement => {
-      playlistSelectorElement.classList.add(Dom.classes.processed, 'ytkn-block-selector')
-      const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
-      playlistSelectorElement.appendChild(hoverElement)
-      hoverElement.addEventListener('click', () => {
-        Modal.alert('YouTube Karaoke Night does not support playlists')
-      })
-    })
-
-    // Add Queue Button
+  if (!state.on) {
     document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
       headerEndElement.classList.add(Dom.classes.processed)
-      headerEndElement.querySelector('.ytkn-state-off')?.remove()
-      headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
-        <button class="ytkn-btn ytkn-launch-btn">
+      headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
+        <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session">
           <img src="${Assets.LOGO}" width="16" />
-          <span>Player</span>
-        </button>
-        <button class="ytkn-btn ytkn-queue-btn">
-          <img src="${Assets.LOGO}" width="16" />
-          <span>Queue</span>
-        </button>
-        <button class="ytkn-btn ytkn-state-toggle">
-          <img src="${Assets.LOGO}" width="16" />
-          <span>End</span>
+          <span>Karaoke</span>
         </button>
       </div>`))
-      headerEndElement.querySelector('.ytkn-launch-btn').addEventListener('click', () => Queue.start())
-      headerEndElement.querySelector('.ytkn-queue-btn').addEventListener('click', () => Modal.createQueueModal())
-      headerEndElement.querySelector('.ytkn-state-toggle').addEventListener('click', () => {
-        State.save({ ...state, on: false })
-        Dom.cleanup()
-        // window.location.reload()
+      headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => {
+        Modal.createStartModal()
       })
     })
-    Dom.hideElement(document.querySelector('#buttons'))
-  }, Config.INTERVAL)
+    return
+  }
+
+  // Add track selectors
+  const trackTags = ['ytd-video-renderer', 'ytd-rich-grid-media', 'ytd-compact-video-renderer', 'ytd-playlist-video-renderer']
+  const trackSelector = trackTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
+  document.querySelectorAll(trackSelector).forEach(trackSelectorElement => {
+    trackSelectorElement.classList.add(Dom.classes.processed, 'ytkn-selector')
+
+    const hoverElement = Utils.stringToDOM(`
+      <div class="ytkn-selector-hover">
+        <div class="ytkn-selector-hover-inner"></div>
+        <img src="${Assets.LOGO}" />
+      </div>
+    `)
+    trackSelectorElement.appendChild(hoverElement)
+    hoverElement.addEventListener('click', () => {
+      const video = getVideoDetailsFromElement(trackSelectorElement)
+      Modal.createAddItem(video, listItem => Queue.add(listItem))
+    })
+  })
+
+  // Block playlists for being selected
+  const playlistTags = ['yt-lockup-view-model']
+  const playlistSelector = playlistTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
+  document.querySelectorAll(playlistSelector).forEach(playlistSelectorElement => {
+    playlistSelectorElement.classList.add(Dom.classes.processed, 'ytkn-block-selector')
+    const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
+    playlistSelectorElement.appendChild(hoverElement)
+    hoverElement.addEventListener('click', () => {
+      Modal.alert('YouTube Karaoke Night does not support playlists')
+    })
+  })
+
+  // Add Queue Button
+  document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+    headerEndElement.classList.add(Dom.classes.processed)
+    headerEndElement.querySelector('.ytkn-state-off')?.remove()
+    headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
+      <button class="ytkn-btn"  ytkn-action="launch">
+        <img src="${Assets.LOGO}" width="16" />
+        <span>Player</span>
+      </button>
+      <button class="ytkn-btn" ytkn-action="queue">
+        <img src="${Assets.LOGO}" width="16" />
+        <span>Queue</span>
+      </button>
+      <button class="ytkn-btn" ytkn-action="end-session">
+        <img src="${Assets.LOGO}" width="16" />
+        <span>End</span>
+      </button>
+    </div>`))
+    headerEndElement.querySelector('[ytkn-action=launch]').addEventListener('click', () => Queue.start())
+    headerEndElement.querySelector('[ytkn-action=queue]').addEventListener('click', () => Modal.createQueueModal())
+    headerEndElement.querySelector('[ytkn-action=end-session]').addEventListener('click', () => {
+      State.save({ ...state, on: false })
+      Dom.cleanup()
+      // window.location.reload()
+    })
+  })
+  Dom.hideElement(document.querySelector('#buttons'))
 }
 
 /**
@@ -140,10 +154,3 @@ function getVideoDetailsFromElement(renderedElement) {
 
 // Initalise extension
 init()
-
-
-State.addChangeListener((newState, oldState) => {
-  if (newState.on !== oldState.on) {
-    Dom.cleanup()
-  }
-})

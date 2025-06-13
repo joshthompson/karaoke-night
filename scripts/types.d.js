@@ -47,6 +47,12 @@
  */
 
 /**
+ * @typedef {Object} chrome.storage.StorageArea
+ * @property {() => Promise<Object>} get - Get values from storage
+ * @property {(value: any) => Promise<void>} set - Set a value to storage
+ */
+
+/**
  * The callback for when an item is added
  * @callback YTKNQueueItemCallback
  * @param {YTKNQueueItem} item

@@ -1,4 +1,5 @@
 import { Config } from './config.mjs'
+import { Storage, StorageMethod } from './storage.mjs'
 
 export const State = {
   /**
@@ -12,7 +13,7 @@ export const State = {
    * @return {YTKNState}
    */
   async load() {
-    const storage = await chrome.storage.local.get()
+    const storage = await Storage.get()
     try {
       return JSON.parse(storage?.[Config.STATE_STORAGE_KEY])
     } catch {
@@ -24,7 +25,7 @@ export const State = {
    * @param {YTKNState} state
    */
   async save(state) {
-    chrome.storage.local.set({
+    Storage.set({
       [Config.STATE_STORAGE_KEY]: JSON.stringify(state),
     })
   },
@@ -47,7 +48,7 @@ export const State = {
 }
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === 'local' && changes[Config.STATE_STORAGE_KEY]) {
+  if (namespace === StorageMethod && changes[Config.STATE_STORAGE_KEY]) {
     const newValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].newValue)
     const oldValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].oldValue)
     State.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))
