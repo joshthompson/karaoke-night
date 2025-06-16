@@ -1,5 +1,5 @@
 import { Config } from './config.mjs'
-import { Storage } from './storage.mjs'
+import { Storage, StorageMethod } from './storage.mjs'
 
 export const State = {
   /**
@@ -48,7 +48,7 @@ export const State = {
 }
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === 'local' && changes[Config.STATE_STORAGE_KEY]) {
+  if (namespace === StorageMethod && changes[Config.STATE_STORAGE_KEY]) {
     const newValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].newValue)
     const oldValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].oldValue)
     State.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))

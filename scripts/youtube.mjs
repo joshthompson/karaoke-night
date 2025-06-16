@@ -34,7 +34,7 @@ async function run() {
       headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
         <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session">
           <img src="${Assets.LOGO}" width="16" />
-          <span>Start</span>
+          <span>Karaoke</span>
         </button>
       </div>`))
       headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => {
