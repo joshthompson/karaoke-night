@@ -3,8 +3,8 @@ import { Queue } from './queue.mjs'
 import { Utils } from './utils.mjs'
 import { Dom } from './dom.mjs'
 import { State } from './state.mjs'
-import { Modal } from './modal.mjs'
 import { Assets } from './assets.mjs'
+import { EmptyQueueModal } from './views/empty-queue-modal.mjs'
 
 export const Player = {
   /**
@@ -195,7 +195,7 @@ export const Player = {
         } else {
           Player.videoElement.pause()
           Queue.removeItem(0)
-          Modal.nothingQueuedModal()
+          EmptyQueueModal()
         }
       }
     })
@@ -231,7 +231,7 @@ async function updateQueueBanner(queue) {
       const time = Utils.timeRemainingString(totalDuration)
       totalDuration += (duration - Config.VIDEO_END_BUFFER) / speed
       return `<div class="ytkn-up-next-item">
-        <span class="ytkn-up-next-name">${Utils.safeText(name) ?? '-'}</span>
+        <span class="ytkn-up-next-name">${Utils.safeText(name) || 'Somebody'}</span>
         <span class="ytkn-up-next-time">${time}</span>
       </div>`
     }).join('')

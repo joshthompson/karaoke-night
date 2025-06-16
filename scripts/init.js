@@ -5,5 +5,9 @@
 (async () => {
   const src = chrome.runtime.getURL('scripts/youtube.mjs')
   const contentScript = await import(src)
-  contentScript.main()
+  try {
+    contentScript.main()
+  } catch (error) {
+    console.log('YTKN Error', error)
+  }
 })()

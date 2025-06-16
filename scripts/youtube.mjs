@@ -3,10 +3,13 @@ import { Config } from './config.mjs'
 import { Utils } from './utils.mjs'
 import { Assets } from './assets.mjs'
 import { State } from './state.mjs'
-import { Modal } from './modal.mjs'
+import { Alert } from './modal.mjs'
 import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
 import { LogoSvg } from './logo.svg.mjs'
+import { AddItemModal } from './views/add-item-modal.mjs'
+import { QueueModal } from './views/queue-modal.mjs'
+import { WelcomeModal } from './views/welcome-modal.mjs'
 
 async function init() {
   let interval = setInterval(async () => run(), Config.ON_INTERVAL)
@@ -39,7 +42,7 @@ async function run() {
         </button>
       </div>`))
       headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => {
-        Modal.createStartModal()
+        WelcomeModal()
       })
     })
     return
@@ -60,7 +63,7 @@ async function run() {
     trackSelectorElement.appendChild(hoverElement)
     hoverElement.addEventListener('click', () => {
       const video = getVideoDetailsFromElement(trackSelectorElement)
-      Modal.createAddItem(video, listItem => Queue.add(listItem))
+      AddItemModal(video, listItem => Queue.add(listItem))
     })
   })
 
@@ -72,7 +75,7 @@ async function run() {
     const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
     playlistSelectorElement.appendChild(hoverElement)
     hoverElement.addEventListener('click', () => {
-      Modal.alert('YouTube Karaoke Night does not support playlists')
+      Alert('YouTube Karaoke Night does not support playlists')
     })
   })
 
@@ -95,7 +98,7 @@ async function run() {
       </button>
     </div>`))
     headerEndElement.querySelector('[ytkn-action=launch]').addEventListener('click', () => Queue.start())
-    headerEndElement.querySelector('[ytkn-action=queue]').addEventListener('click', () => Modal.createQueueModal())
+    headerEndElement.querySelector('[ytkn-action=queue]').addEventListener('click', () => QueueModal())
     headerEndElement.querySelector('[ytkn-action=end-session]').addEventListener('click', () => {
       State.save({ ...state, on: false })
       Dom.cleanup()

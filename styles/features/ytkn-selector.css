@@ -35,15 +35,15 @@ body:has(.ytkn-selector-hover:hover) .ytkn-selector-hover:not(:hover) {
     right: 0;
     height: 32px;
     background: var(--ytkn-white);
-    border-radius: var(--ytkn-border-radius-small);
+    border-radius: 0 var(--ytkn-border-radius-small) 0 var(--ytkn-border-radius-small);
     padding: var(--ytkn-spacing-small);
-    aspect-ratio: 1;
   }
 
-  ytd-rich-grid-media > & img {
+  /* ytd-rich-grid-media > & img {
     top: initial;
     bottom: 0;
-  }
+    border-radius: var(--ytkn-border-radius-small);
+  } */
 }
 
 .ytkn-block-selector-hover {

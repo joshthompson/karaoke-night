@@ -10,14 +10,13 @@
   font-size: var(--ytkn-btn-font-size);
   background-color: var(--ytkn-btn-bg);
   padding: var(--ytkn-btn-padding-y) var(--ytkn-btn-padding-x);
-  height: calc(1em + var(--ytkn-btn-padding-y) * 2);
   border-radius: var(--ytkn-border-radius-large);
   transition: background var(--ytkn-duration-fast) linear;
   cursor: pointer;
   font-weight: normal;
   text-decoration: none;
   outline: none;
-  line-height: 1em;
+  line-height: var(--ytkn-btn-font-size);
 
   --ytkn-btn-bg: var(--ytkn-darker-5);
   --ytkn-btn-bg-hover: var(--ytkn-darker-10);
@@ -51,7 +50,7 @@
 
   svg {
     display: inline-block;
-    height: 1em;
+    height: var(--ytkn-btn-font-size);
     width: auto;
   }
 }

@@ -77,9 +77,11 @@
     grid-template-columns: max-content auto auto max-content;
     margin-bottom: var(--ytkn-spacing);
     border-top: var(--ytkn-list-bottom-border-width) solid var(--ytkn-grey-100);
+    overflow: hidden;
 
     .ytkn-queue-list-empty {
       grid-column: 1 / -1;
+      padding: var(--ytkn-spacing);
     }
 
     .ytkn-queue-list-item {
