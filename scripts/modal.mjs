@@ -2,6 +2,7 @@ import { Assets } from './assets.mjs'
 import { Queue } from './queue.mjs'
 import { Utils } from './utils.mjs'
 import { State } from './state.mjs'
+import { LogoSvg } from './logo.svg.mjs'
 
 export const Modal = {
   /**
@@ -14,11 +15,15 @@ export const Modal = {
     if (className) modalElement.classList.add(className)
     modalElement.addEventListener('click', event => {
       if (event.target === modalElement) {
-        modalElement.remove()
+        modalElement.closeModal()
       }
     })
     document.body.appendChild(modalElement)
     modalElement.showModal()
+    modalElement.closeModal = () => {
+      modalElement.dispatchEvent(new Event('ytkn-modal-close'))
+      modalElement.remove()
+    }
     return modalElement
   },
 
@@ -112,15 +117,43 @@ export const Modal = {
     await Modal.createQueueModalQueue()
 
     modalElement.querySelector('[ytkn-action=close]').addEventListener('click', () => {
-      modalElement.remove()
+      modalElement.closeModal()
     })
 
     modalElement.querySelector('[ytkn-action=redistribute]').addEventListener('click', async() => {
       await Queue.redistribute()
-      Modal.createQueueModalQueue()
+      Modal.animateRefreshQueue()
     })
 
+    const queueListener = Queue.addChangeListener(() => Modal.createQueueModalQueue())
+    modalElement.addEventListener('ytkn-modal-close', () => Queue.removeChangeListener(queueListener))
+
     return modalElement
+  },
+
+  async animateRefreshQueue() {
+    // Log positions of all queue items
+    const queuePositionMap = new Map([...document.querySelectorAll('.ytkn-queue-list-item')].map(row => [
+      row.getAttribute('ytkn-id'),
+      row.querySelector('.ytkn-queue-list-item-position').offsetTop,
+    ]))
+
+    // Rerender the queue
+    await Modal.createQueueModalQueue()
+
+    // Animate the movements
+    document.querySelectorAll('.ytkn-queue-list-item').forEach(rowElement => {
+      const id = rowElement.getAttribute('ytkn-id')
+      const offset = rowElement.querySelector('.ytkn-queue-list-item-position').offsetTop
+      const prevOffset = queuePositionMap.get(id)
+      const cells = [...rowElement.children]
+      cells.forEach(element => element.animate(
+        prevOffset === undefined
+          ? [ { opacity: 0 }, { opacity: 1 } ]
+          : [ { translate: `0 ${prevOffset - offset}px` }, { translate: '0 0' } ],
+        { duration: 300 },
+      ))
+    })
   },
 
   async createQueueModalQueue() {
@@ -128,16 +161,17 @@ export const Modal = {
     const queueElement = document.querySelector('.ytkn-queue-list')
 
     if (queue.items.length === 0) {
-      queueElement.innerHTML = '<div>No songs queued</div>'
+      queueElement.innerHTML = '<div class="ytkn-queue-list-empty">No songs queued</div>'
+      return
     }
 
     let queueN = 1
     const firstMovable = queue.items.findIndex(item => !item.active)
     const lastMoveable = queue.items.length - 1
     queueElement.innerHTML = queue.items.map((item, i) => `
-      <div class="ytkn-queue-list-item" draggable="true">
+      <div class="ytkn-queue-list-item" draggable="true" ytkn-id="${item.id}">
         <div class="ytkn-queue-list-item-position">${item.active ? `<img src="${Assets.NOW_PLAYING}" />` : queueN++}</div>
-        <div class="ytkn-queue-list-item-singer">${Utils.safeText(item.name) || '-'}</div>
+        <div class="ytkn-queue-list-item-singer">${Utils.safeText(item.name) || 'Someone'}</div>
         <div class="ytkn-queue-list-item-video">${Utils.safeText(item.video.title)}</div>
         <div class="ytkn-queue-list-item-actions">
           ${!item.active ? `<button class="ytkn-icon-btn ${i === firstMovable ? 'ytkn-disabled' : ''}" ytkn-up="${i}"><img src="${Assets.UP}" /></button>` : ''}
@@ -162,7 +196,7 @@ export const Modal = {
         const id = up || down
         const direction = up ? -1 : 1
         await Queue.moveItem(id, direction)
-        Modal.createQueueModalQueue()
+        Modal.animateRefreshQueue()
       },
     ))
   },
@@ -175,9 +209,12 @@ export const Modal = {
       <img src="${Assets.CAT}" />
       <div class="ytkn-modal-start">
         <h2>Welcome to YouTube Karaoke Night!</h2>
-        <div>
+        <div class="ytkn-modal-actions">
           <button class="ytkn-btn" ytkn-action="cancel">Cancel</button>
-          <button class="ytkn-btn ytkn-btn-primary" ytkn-action="start">Start!</button>
+          <button class="ytkn-btn ytkn-btn-primary" ytkn-action="start">
+            ${LogoSvg()}
+            Start!
+          </button>
         </div>
       </div>
     `, 'ytkn-start-modal')

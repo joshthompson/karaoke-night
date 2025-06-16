@@ -26,6 +26,7 @@ export const Queue = {
   async add(item) {
     const queue = await Queue.load()
     queue.items.push({
+      id: Utils.generateID(),
       active: false,
       position: 0,
       name: 'Everybody',
@@ -132,7 +133,6 @@ export const Queue = {
     const queue = await Queue.load()
     const item = queue.items[index]
     const temp = queue.items[index + shift]
-    console.log({ index, shift, items, item, temp })
     if (item && temp) {
       queue.items[index + shift] = item
       queue.items[index] = temp

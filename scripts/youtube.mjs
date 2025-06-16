@@ -6,6 +6,7 @@ import { State } from './state.mjs'
 import { Modal } from './modal.mjs'
 import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
+import { LogoSvg } from './logo.svg.mjs'
 
 async function init() {
   let interval = setInterval(async () => run(), Config.ON_INTERVAL)
@@ -33,7 +34,7 @@ async function run() {
       headerEndElement.classList.add(Dom.classes.processed)
       headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
         <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session">
-          <img src="${Assets.LOGO}" width="16" />
+          ${LogoSvg()}
           <span>Karaoke</span>
         </button>
       </div>`))
@@ -81,15 +82,15 @@ async function run() {
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
     headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
       <button class="ytkn-btn"  ytkn-action="launch">
-        <img src="${Assets.LOGO}" width="16" />
+          ${LogoSvg()}
         <span>Player</span>
       </button>
       <button class="ytkn-btn" ytkn-action="queue">
-        <img src="${Assets.LOGO}" width="16" />
+          ${LogoSvg()}
         <span>Queue</span>
       </button>
       <button class="ytkn-btn" ytkn-action="end-session">
-        <img src="${Assets.LOGO}" width="16" />
+          ${LogoSvg()}
         <span>End</span>
       </button>
     </div>`))

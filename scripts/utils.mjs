@@ -91,4 +91,8 @@ export const Utils = {
     window.speechSynthesis.speak(utterance)
     return utterance
   },
+
+  generateID() {
+    return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+  },
 }
