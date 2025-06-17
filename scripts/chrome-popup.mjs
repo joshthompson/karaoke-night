@@ -25,7 +25,6 @@ async function setupActionButtons() {
       ${!state.on ? `<button class="ytkn-btn" ytkn-action="start">Start</button>` : ''}
       ${state.on ? `<button class="ytkn-btn" ytkn-action="open-player">Player</button>` : ''}
       ${state.on ? `<button class="ytkn-btn" ytkn-action="open-search">Search</button>` : ''}
-      ${state.on ? `<button class="ytkn-btn" ytkn-action="open-queue">Queue</button>` : ''}
       ${state.on ? `<button class="ytkn-btn" ytkn-action="end">End</button>` : ''}
     </div>
     <div>
@@ -45,10 +44,6 @@ async function setupActionButtons() {
 
   actions.querySelector('[ytkn-action="open-search"]')?.addEventListener('click', () => {
     window.open('https://www.youtube.com/results?search_query=karaoke+version')
-  })
-
-  actions.querySelector('[ytkn-action="open-queue"]')?.addEventListener('click', () => {
-    window.open('https://www.youtube.com/_/ytkn/queue')
   })
 
   actions.querySelector('[ytkn-action="end"]')?.addEventListener('click', () => {
