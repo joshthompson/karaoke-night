@@ -61,7 +61,7 @@ export const Utils = {
    * Method for trying to trigger YouTube's SPA navigation :/
    * @param {string} url
    */
-  youtubeNavigate(url) {
+  youtubeNavigate(url, returnUrl = false) {
     history.pushState({}, '', url);
     window.dispatchEvent(new PopStateEvent('popstate'));
   },
@@ -92,7 +92,18 @@ export const Utils = {
     return utterance
   },
 
+  /**
+   * @return {string}
+   */
   generateID() {
     return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+  },
+ 
+  /**
+   * @param {string} string
+   * @return {string}
+   */
+  titleCase(string) {
+    return string.toLowerCase().replace(/(^\w|\s\w)/g, m => m.toUpperCase());
   },
 }

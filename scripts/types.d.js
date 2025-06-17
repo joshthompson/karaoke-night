@@ -2,6 +2,7 @@
  * The application state
  * @typedef {Object} YTKNState
  * @property {boolean} on - Is the karaoke mode active or not
+ * @property {Array.<string>} singers - List of singers that can be selected
  */
 
 /**

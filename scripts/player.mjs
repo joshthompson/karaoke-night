@@ -81,7 +81,7 @@ export const Player = {
             <div class="ytkn-title-card-title">YouTube Karaoke Night</div>
             <div class="ytkn-title-card-presenting">― Presenting ―</div>
             <div class="ytkn-title-card-song">${item.video.title}</div>
-            <div class="ytkn-title-card-name"><small>Performed by</small> ${item.name}</div>
+            <div class="ytkn-title-card-name"><small>Performed by</small> ${item.name || Config.DEFAULT_SINGER}</div>
             <div class="ytkn-title-card-countdown">
               In <span class="ytkn-title-card-countdown-number">5</span>...
             </div>
@@ -98,18 +98,20 @@ export const Player = {
       
       setTimeout(() => {
         counter.innerHTML = '4'
-        const intro = Utils.say('Next up we have ' + formatNameList(item.name))
+        const intro = Utils.say('Next up we have ' + (formatNameList(item.name) || Config.DEFAULT_SINGER))
 
         intro.addEventListener('end', () => {
           counterContainer.classList.add('ytkn-title-card-countdown-active')
           counter.innerHTML = '3'
           Utils.say('In 3')
           setTimeout(() => {
-            counter.innerHTML = '2'
+            counterContainer.innerHTML = '2'
+            counterContainer.animate([{ opacity: 0, scale: 3 }, { opacity: 1, scale: 1 }], { duration: 500 })
             Utils.say('2')
           }, 1000)
           setTimeout(() => {
-            counter.innerHTML = '1'
+            counterContainer.innerHTML = '1!'
+            counterContainer.animate([{ opacity: 0, scale: 5 }, { opacity: 1, scale: 1 }], { duration: 500 })
             Utils.say('1')
           }, 2000)
           setTimeout(() => {
@@ -231,7 +233,7 @@ async function updateQueueBanner(queue) {
       const time = Utils.timeRemainingString(totalDuration)
       totalDuration += (duration - Config.VIDEO_END_BUFFER) / speed
       return `<div class="ytkn-up-next-item">
-        <span class="ytkn-up-next-name">${Utils.safeText(name) || 'Somebody'}</span>
+        <span class="ytkn-up-next-name">${Utils.safeText(name) || Config.DEFAULT_SINGER}</span>
         <span class="ytkn-up-next-time">${time}</span>
       </div>`
     }).join('')
@@ -248,7 +250,7 @@ async function updateVideoPosition(queue) {
 }
 
 function formatNameList(nameString) {
-  const names = nameString.split(' + ')
+  const names = nameString.split(Config.SINGER_LIST_SPLIT)
   if (names.length === 1) {
     return names[0]
   } else if (names.length === 2) {

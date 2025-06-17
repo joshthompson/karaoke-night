@@ -6,30 +6,53 @@ import { State } from './state.mjs'
 import { Alert } from './modal.mjs'
 import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
-import { LogoSvg } from './logo.svg.mjs'
+import { LogoSvg, WarningSvg } from './svg.mjs'
 import { AddItemModal } from './views/add-item-modal.mjs'
 import { QueueModal } from './views/queue-modal.mjs'
 import { WelcomeModal } from './views/welcome-modal.mjs'
 
+let runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
+let disconnectInterval;
+
 async function init() {
-  let interval = setInterval(async () => run(), Config.ON_INTERVAL)
   State.addChangeListener((newState, oldState) => {
     if (newState.on !== oldState.on) {
-      clearInterval(interval)
+      clearInterval(runInterval)
       Dom.cleanup()
 
       if (newState.on) {
-        interval = setInterval(async () => run(), Config.ON_INTERVAL)
+        runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
       } else {
         run() // If it's not on, it just needs to run once
       }
     }
   })
+
+
+  disconnectInterval = setInterval(async () => {
+    if (await hasDisconnected()) runDisconnect()
+  }, Config.OFF_INTERVAL)
+}
+
+function runDisconnect() {
+  clearInterval(runInterval)
+  clearInterval(disconnectInterval)
+  Dom.cleanup()
+  document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+    headerEndElement.classList.add(Dom.classes.processed)
+    headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
+      <button class="ytkn-btn ytkn-btn-white" onclick="window.location.reload()">
+        ${WarningSvg()}
+        <span>Refresh</span>
+      </button>
+    </div>`))
+  })
 }
 
 async function run() {
-  Player.run()
+  if (await hasDisconnected()) return runDisconnect()
 
+  Player.run()
   const state = await State.load()
 
   if (!state.on) {
@@ -48,35 +71,26 @@ async function run() {
     return
   }
 
+  
   // Add track selectors
-  const trackTags = ['ytd-video-renderer', 'ytd-rich-grid-media', 'ytd-compact-video-renderer', 'ytd-playlist-video-renderer']
-  const trackSelector = trackTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
-  document.querySelectorAll(trackSelector).forEach(trackSelectorElement => {
-    trackSelectorElement.classList.add(Dom.classes.processed, 'ytkn-selector')
-
-    const hoverElement = Utils.stringToDOM(`
-      <div class="ytkn-selector-hover">
-        <div class="ytkn-selector-hover-inner"></div>
-        <img src="${Assets.LOGO}" />
-      </div>
-    `)
-    trackSelectorElement.appendChild(hoverElement)
-    hoverElement.addEventListener('click', () => {
-      const video = getVideoDetailsFromElement(trackSelectorElement)
-      AddItemModal(video, listItem => Queue.add(listItem))
-    })
-  })
-
-  // Block playlists for being selected
+  const videoTags = [
+    'ytd-video-renderer',
+    'ytd-rich-grid-media',
+    'ytd-compact-video-renderer',
+    'ytd-playlist-video-renderer',
+    'ytd-grid-video-renderer',
+  ]
+  const videoSelector = videoTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
   const playlistTags = ['yt-lockup-view-model']
   const playlistSelector = playlistTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
-  document.querySelectorAll(playlistSelector).forEach(playlistSelectorElement => {
-    playlistSelectorElement.classList.add(Dom.classes.processed, 'ytkn-block-selector')
-    const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
-    playlistSelectorElement.appendChild(hoverElement)
-    hoverElement.addEventListener('click', () => {
-      Alert('YouTube Karaoke Night does not support playlists')
-    })
+  
+  document.querySelectorAll(videoSelector).forEach(element => {
+    const isLive = !!element.querySelector('[aria-label="LIVE"], [is-live-video]')
+    if (isLive) addBlockHoverElement(element, 'YouTube Karaoke Night does not support live videos')
+    else addHoverElement(element)
+  })
+  document.querySelectorAll(playlistSelector).forEach(element => {
+    addBlockHoverElement(element, 'YouTube Karaoke Night does not support playlists')
   })
 
   // Add Queue Button
@@ -84,16 +98,16 @@ async function run() {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
     headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
-      <button class="ytkn-btn"  ytkn-action="launch">
-          ${LogoSvg()}
+      <button class="ytkn-btn" ytkn-action="launch">
+        ${LogoSvg()}
         <span>Player</span>
       </button>
       <button class="ytkn-btn" ytkn-action="queue">
-          ${LogoSvg()}
+        ${LogoSvg()}
         <span>Queue</span>
       </button>
       <button class="ytkn-btn" ytkn-action="end-session">
-          ${LogoSvg()}
+        ${LogoSvg()}
         <span>End</span>
       </button>
     </div>`))
@@ -130,7 +144,6 @@ function getVideoDetailsFromElement(renderedElement) {
       const id = Utils.urlToID(url)
       const image = renderedElement.querySelector('ytd-thumbnail yt-image img')?.src
       const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
-      console.log( { title, url, id, image, duration })
       return { title, url, id, image, duration }
     }
     case 'YTD-COMPACT-VIDEO-RENDERER': {
@@ -141,18 +154,61 @@ function getVideoDetailsFromElement(renderedElement) {
       const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
       return { title, url, id, image, duration }
     }
+    case 'YTD-GRID-VIDEO-RENDERER':
     case 'YTD-PLAYLIST-VIDEO-RENDERER': {
       const title = renderedElement.querySelector('#video-title')?.title
       const url = renderedElement.querySelector('#video-title').closest('a').getAttribute('href')
       const id = Utils.urlToID(url)
       const image = renderedElement.querySelector('ytd-thumbnail yt-image img')?.src
       const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
-      console.log({ title, url, id, image, duration })
       return { title, url, id, image, duration }
     }
     default: {
       console.log('Unsupported tag:', renderedElement.tagName)
     }
+  }
+}
+
+function addHoverElement(element) {
+  element.classList.add(Dom.classes.processed, 'ytkn-selector')
+  const hoverElement = Utils.stringToDOM(`
+    <div class="ytkn-selector-hover">
+      <div class="ytkn-selector-hover-inner"></div>
+      <img src="${Assets.LOGO}" />
+    </div>
+  `)
+  element.appendChild(hoverElement)
+  hoverElement.addEventListener('click', () => {
+    const video = getVideoDetailsFromElement(element)
+    AddItemModal(video, listItem => Queue.add(listItem))
+  })
+}
+
+function addBlockHoverElement(element, message) {
+  element.classList.add(Dom.classes.processed, 'ytkn-block-selector')
+  const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
+  element.appendChild(hoverElement)
+  hoverElement.addEventListener('click', () => {
+    Alert(message)
+  })
+}
+
+async function hasDisconnected() {
+  try {
+    return await new Promise((resolve) => {
+      chrome.runtime.sendMessage({ ping: true }, () => {
+        // We need to check lastError even though we're don't care about the value.
+        // This is so it doesn't throw an error
+        if (chrome.runtime.lastError) {
+          resolve(false)
+        } else {
+          resolve(false)
+        }
+      })
+    })
+  } catch (error) {
+    console.log(true, 2)
+    return true
   }
 }
 

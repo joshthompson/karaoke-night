@@ -1,10 +1,10 @@
 {
-  "name": "YouTube Karaoke",
+  "name": "YouTube Karaoke Night",
   "description": "Run karaoke night via YouTube",
   "version": "1.0",
   "manifest_version": 3,
   "action": {
-    "default_popup": "main.html",
+    "default_popup": "chrome-popup.html",
     "default_icon": "images/icon-128.png"
   },
   "permissions": [

@@ -7,6 +7,7 @@ export const State = {
    */
   Default: {
     on: false,
+    singers: ['Josh', 'Alisa', 'Jamie', 'Remi', 'Linkor'],
   },
 
   /**
@@ -15,7 +16,10 @@ export const State = {
   async load() {
     const storage = await Storage.get()
     try {
-      return JSON.parse(storage?.[Config.STATE_STORAGE_KEY])
+      return {
+        ...State.Default,
+        ...JSON.parse(storage?.[Config.STATE_STORAGE_KEY]),
+      }
     } catch {
       return State.Default
     }

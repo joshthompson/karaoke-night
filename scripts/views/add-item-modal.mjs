@@ -1,4 +1,6 @@
+import { Config } from '../config.mjs'
 import { Modal } from '../modal.mjs'
+import { State } from '../state.mjs'
 
 /**
  * @param {YTKNVideo} video 
@@ -6,7 +8,8 @@ import { Modal } from '../modal.mjs'
  * @returns {Promise<HTMLDialogElement>}
  */
 export async function AddItemModal(video, success) {
-  const existingSingers = ['Josh', 'Alisa', 'Jamie', 'Remi', 'Linkor']
+  const state = await State.load()
+  const existingSingers = state.singers ?? []
   const modalElement = Modal(`
     <img src="${video.image}" title="${video.title}" alt="${video.title}" />
     <h2 class="ytkn-modal-title">${video.title}</h2>
@@ -39,9 +42,22 @@ export async function AddItemModal(video, success) {
       if (singerInputElement.value === '') {
         singerInputElement.value = singer
       } else {
-        singerInputElement.value = `${singerInputElement.value.trim()} + ${singer}`
+        singerInputElement.value = `${singerInputElement.value.trim()}${Config.SINGER_LIST_SPLIT}${singer}`
       }
-      element.remove()
+      singerInputElement.dispatchEvent(new Event('input'))
+    })
+  })
+
+  singerInputElement.addEventListener('input', () => {
+    const value = singerInputElement.value
+    modalElement.querySelectorAll('[ytkn-action="add-singer"]').forEach(element => {
+      const singer = element.getAttribute('ytkn-action-value')
+      console.log({ value, singer })
+      if (value.toLowerCase().trim().includes(singer.toLowerCase().trim())) {
+        element.classList.add('ytkn-hidden')
+      } else {
+        element.classList.remove('ytkn-hidden')
+      }
     })
   })
 

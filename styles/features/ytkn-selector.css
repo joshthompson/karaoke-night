@@ -1,6 +1,11 @@
 .ytkn-selector,
 .ytkn-block-selector {
   position: relative !important;
+  transition: scale var(--ytkn-duration-fast) ease-in-out;
+
+  &:has(:hover) {
+    z-index: 1000000;
+  }
 }
 
 body:has(.ytkn-selector-hover:hover) .ytkn-selector-hover:not(:hover) {
@@ -33,17 +38,12 @@ body:has(.ytkn-selector-hover:hover) .ytkn-selector-hover:not(:hover) {
     position: absolute;
     top: 0;
     right: 0;
-    height: 32px;
+    max-width: 15%;
+    max-height: 32px;
     background: var(--ytkn-white);
     border-radius: 0 var(--ytkn-border-radius-small) 0 var(--ytkn-border-radius-small);
-    padding: var(--ytkn-spacing-small);
+    padding: 2%;
   }
-
-  /* ytd-rich-grid-media > & img {
-    top: initial;
-    bottom: 0;
-    border-radius: var(--ytkn-border-radius-small);
-  } */
 }
 
 .ytkn-block-selector-hover {

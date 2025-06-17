@@ -1,0 +1,32 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="./styles/chrome-popup.css" />
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/features/ytkn-btn.css" />
+    <script type="module" src="./scripts/chrome-popup.mjs" defer></script>
+  </head>
+  <body>
+    <header><img src="./assets/cat.png" alt="" /></header>
+    <main id="main">
+      <section>
+        <img src="./assets/logo-white-bg.svg" alt="Logo" height="48" />
+        <h1>
+          <span>YouTube Karaoke Night</span>
+        </h1>
+        <div id="actions"></div>
+      </section>
+      <footer>
+        <a ytkn-show="about"">About</a>
+      </footer>
+    </main>
+    <main id="about">
+      <img src="./assets/logo-white-bg.svg" alt="Logo" height="48" />
+      <h1>
+        <span>YouTube Karaoke Night</span>
+      </h1>
+      <p>YouTube Karaoke Night is an open source extension made by Josh Thompson and Alisa Vasileva</p>
+      <a href="https://github.com/joshthompson/yt-karaoke-night" target="_blank">View on GitHub</a>
+      <footer><a ytkn-show="main">Back</a></footer>
+    </main>
+  </body>
+</html>
