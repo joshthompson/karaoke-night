@@ -1,6 +1,7 @@
 import { Config } from './config.mjs'
 import { Utils } from './utils.mjs'
 import { History } from './history.mjs'
+import { State } from './state.mjs'
 import { Storage, StorageMethod } from './storage.mjs'
 
 export const Queue = {
@@ -32,7 +33,8 @@ export const Queue = {
       name: 'Everybody',
       ...item,
     })
-    Queue.save(queue)
+    await Queue.save(queue)
+    await Queue.updateSingers()
   },
 
   /**
@@ -55,16 +57,14 @@ export const Queue = {
   },
 
   async clear() {
-    Storage.set({
-      [Config.QUEUE_STORAGE_KEY]: undefined,
-    })
+    await Queue.save({ items: [] })
   },
 
   async start() {
     Queue.play()
   },
 
-  async play() {
+  async play(returnUrl = false) {
     const queue = await Queue.load()
     if (queue.items.length === 0) {
       await Queue.add({
@@ -76,6 +76,7 @@ export const Queue = {
     } else {
       const id = queue.items[0]?.video.id
       const url = `/watch?v=${id}#${Config.PLAYER_HASH}`
+      if (returnUrl) return url
       Utils.youtubeNavigate(url)
     }
   },
@@ -91,7 +92,35 @@ export const Queue = {
       item: queue.items[index],
       when: Date.now(),
     })
+    await Queue.updateSingers()
     await Queue.save(queue)
+  },
+  
+  async updateSingers() {
+    const history = await History.load()
+    const queue = await Queue.load()
+    /**
+     * @type {Set<string>}
+     */
+    const singersSet = new Set()
+    /**
+     * @type {string[]}
+     */
+    const allSingers = [
+      ...queue.items.map(item => item.name),
+      ...history.items.sort((a, b) => b.when - a.when).map(historyItem => historyItem.item.name),
+    ]
+
+    allSingers.forEach(singer => {
+      singer.split(Config.SINGER_LIST_SPLIT).forEach(split => {
+        if (split.trim() !== '') {
+          singersSet.add(Utils.titleCase(split.trim()))
+        }
+      })
+    })
+
+    const singers = [...singersSet].splice(0, 5)
+    await State.update({ singers })
   },
 
   async next() {

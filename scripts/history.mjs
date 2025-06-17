@@ -38,8 +38,6 @@ export const History = {
   },
 
   async clear() {
-    Storage.set({
-      [Config.HISTORY_STORAGE_KEY]: undefined,
-    })
+    await History.save({ items: [] })
   },
 }

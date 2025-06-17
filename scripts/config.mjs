@@ -1,10 +1,13 @@
 export const Config = {
   ON_INTERVAL: 100,
+  OFF_INTERVAL: 5000,
   VIDEO_END_BUFFER: 5,
   STATE_STORAGE_KEY: 'ytkn-state',
   QUEUE_STORAGE_KEY: 'ytkn-queue',
   HISTORY_STORAGE_KEY: 'ytkn-history',
   PLAYER_HASH: 'ytkn-play',
+  SINGER_LIST_SPLIT: ' + ',
+  DEFAULT_SINGER: 'Somebody',
   DEFAULT_VIDEOS: [
     {
       id: 'frpfRwGv6KU',

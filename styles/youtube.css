@@ -5,7 +5,8 @@
   z-index: 1000000 !important;
 }
 
-.ytkn-dom-remove {
+.ytkn-dom-remove,
+.ytkn-hidden {
   display: none !important;
 }
 

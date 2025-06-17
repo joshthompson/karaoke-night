@@ -1,7 +1,7 @@
 import { Assets } from '../assets.mjs'
 import { Modal } from '../modal.mjs'
 import { State } from '../state.mjs'
-import { LogoSvg } from '../logo.svg.mjs'
+import { LogoSvg } from '../svg.mjs'
 
 /**
  * @returns {Promise<HTMLDialogElement>}

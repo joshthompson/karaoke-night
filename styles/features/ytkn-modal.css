@@ -26,7 +26,7 @@
 
   .ytkn-modal-title {
     display: none;
-    padding-top: var(--ytkn-spacing);
+    padding: var(--ytkn-spacing) var(--ytkn-spacing-small) 0;
     font-size: var(--ytkn-text-1);
   }
 
