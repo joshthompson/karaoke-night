@@ -11,6 +11,28 @@ export const Utils = {
   },
 
   /**
+   * @returns {YTKNVideo}
+   */
+  currentVideo() {
+    const id = Utils.urlToID()
+    return {
+      id,
+      title: document.querySelector('ytd-watch-metadata h1').textContent.trim(),
+      url: `${window.location.pathname}${window.location.search}`,
+      image: Utils.videoImage(id),
+      duration: document.querySelector('video').duration,
+    }
+  },
+
+  /**
+   * @param {string} id The ID of the video
+   * @returns {string} The image URL
+   */
+  videoImage(id) {
+    return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+  },
+
+  /**
    * @param {string} durationString
    * @returns {number}
    */
@@ -61,7 +83,7 @@ export const Utils = {
    * Method for trying to trigger YouTube's SPA navigation :/
    * @param {string} url
    */
-  youtubeNavigate(url, returnUrl = false) {
+  youtubeNavigate(url) {
     history.pushState({}, '', url);
     window.dispatchEvent(new PopStateEvent('popstate'));
   },
@@ -75,7 +97,6 @@ export const Utils = {
     const allVoices = window.speechSynthesis.getVoices()
     const langVoices = allVoices.filter(voice => voice.lang.startsWith(langBias))
     const voices = langVoices.length > 0 ? langVoices : allVoices
-    console.log({allVoices, a: window.speechSynthesis.getVoices()})
     return voices[Math.floor(Math.random() * voices.length)]
   },
 

@@ -4,7 +4,8 @@ import { Modal } from '../modal.mjs'
 
 export async function EmptyQueueModal() {
   if (document.querySelector('.ytkn-nothing-queued-modal')) return
-    
+  
+  await Queue.load() // Need time for queue to have saved before we listen
   const listener = Queue.addChangeListener((queue) => {
     if (queue.items.length > 0) {
       Queue.play()

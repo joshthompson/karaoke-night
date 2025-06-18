@@ -52,8 +52,8 @@ function runDisconnect() {
 async function run() {
   if (await hasDisconnected()) return runDisconnect()
 
-  Player.run()
   const state = await State.load()
+  Player.run()
 
   if (!state.on) {
     document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
@@ -186,7 +186,7 @@ function addHoverElement(element) {
 
 function addBlockHoverElement(element, message) {
   element.classList.add(Dom.classes.processed, 'ytkn-block-selector')
-  const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover"></div>`)
+  const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover">${WarningSvg()}</div>`)
   element.appendChild(hoverElement)
   hoverElement.addEventListener('click', () => {
     Alert(message)
@@ -207,7 +207,6 @@ async function hasDisconnected() {
       })
     })
   } catch (error) {
-    console.log(true, 2)
     return true
   }
 }

@@ -13,6 +13,11 @@ export const Player = {
   active: false,
 
   /**
+   * @type {boolean}
+   */
+  ended: false,
+
+  /**
    * @type {HTMLElement}
    */
   containerElement: null,
@@ -44,11 +49,20 @@ export const Player = {
     if (!state.on) return
 
     if (!Player.active) {
-      const queue = await Queue.load()
+      let queue = await Queue.load()
       const containerElement = document.querySelector(`#player-container:has(#ytd-player):not(.${Dom.classes.proccessed})`)
       const isPlayer = window.location.hash === `#${Config.PLAYER_HASH}`
-      const currentItem = queue.items[0]
       const currentId = Utils.urlToID()
+
+      if (isPlayer && queue.items.length === 0) {
+        Player.active = true
+        queue = await Queue.add({
+          name: 'Everyone',
+          speed: 1,
+          video: Utils.currentVideo(),
+        })
+      }
+      const currentItem = queue.items[0]
 
       if (containerElement && isPlayer && currentItem?.video.id === currentId) {
         console.log('YTKN Player Initiated')
@@ -72,6 +86,7 @@ export const Player = {
    * @param {YTKNQueueItem} item 
    */
   async startSong(item) {
+    Player.ended = false
     if (item.position < 2) {
       Player.videoElement.pause()
       // Show screen
@@ -192,17 +207,28 @@ export const Player = {
       // If song is "over" skip to next song to stop YouTube autoplaying triggering
 
       if (Player.videoElement.currentTime > Player.videoElement.duration - Config.VIDEO_END_BUFFER) {
-        if (queue.items.length > 1) {
-          Queue.next()
-        } else {
-          Player.videoElement.pause()
-          Queue.removeItem(0)
-          EmptyQueueModal()
-        }
+        songEnded()
       }
     })
-    Player.videoElement.addEventListener('ended', () => Queue.next())
+    Player.videoElement.addEventListener('ended', () => {
+      songEnded()
+    })
   },
+}
+
+async function songEnded() {
+  Player.videoElement.pause()
+  if (!Player.ended) {
+    Player.ended = true
+    const queue = await Queue.load()
+
+    if (queue.items.length > 1) {
+      await Queue.next()
+    } else {
+      await Queue.removeItem(0)
+      await EmptyQueueModal()
+    }
+  }
 }
 
 /**

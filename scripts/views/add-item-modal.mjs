@@ -52,7 +52,6 @@ export async function AddItemModal(video, success) {
     const value = singerInputElement.value
     modalElement.querySelectorAll('[ytkn-action="add-singer"]').forEach(element => {
       const singer = element.getAttribute('ytkn-action-value')
-      console.log({ value, singer })
       if (value.toLowerCase().trim().includes(singer.toLowerCase().trim())) {
         element.classList.add('ytkn-hidden')
       } else {
