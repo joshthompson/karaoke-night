@@ -23,6 +23,7 @@ export const Queue = {
 
   /**
    * @param {Partial<YTKNQueueItem>} item
+   * @return {YTKNQueue} The queue
    */
   async add(item) {
     const queue = await Queue.load()
@@ -30,11 +31,12 @@ export const Queue = {
       id: Utils.generateID(),
       active: false,
       position: 0,
-      name: 'Everybody',
+      name: 'Everyone',
       ...item,
     })
     await Queue.save(queue)
     await Queue.updateSingers()
+    return queue
   },
 
   /**
@@ -65,6 +67,7 @@ export const Queue = {
   },
 
   async play(returnUrl = false) {
+    console.trace('Queue.play()')
     const queue = await Queue.load()
     if (queue.items.length === 0) {
       await Queue.add({

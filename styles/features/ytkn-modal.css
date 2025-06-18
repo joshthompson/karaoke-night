@@ -30,15 +30,6 @@
     font-size: var(--ytkn-text-1);
   }
 
-  @media screen and (max-height: 510px) {
-    img {
-      display: none;
-    }
-    .ytkn-modal-title {
-      display: block;
-    }
-  }
-
   .ytkn-modal-content {
     display: flex;
     flex-direction: column;
@@ -146,5 +137,16 @@
     display: flex;
     gap: var(--ytkn-spacing-small);
     justify-content: center;
+  }
+}
+
+.ytkn-modal-add-item {
+  @media screen and (max-height: 510px) {
+    img {
+      display: none;
+    }
+    .ytkn-modal-title {
+      display: block;
+    }
   }
 }

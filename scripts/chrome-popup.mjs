@@ -35,7 +35,18 @@ async function setupActionButtons() {
 
   actions.querySelector('[ytkn-action="start"]')?.addEventListener('click', async () => {
     await State.update({ on: true })
-    window.open('https://www.youtube.com')
+    const tabs = await chrome.tabs.query({ url: 'https://www.youtube.com/*' })
+    const selectedTab = tabs.find(tab => tab.active) ?? tabs.find(tab => !tab.url.includes('/watch'))
+    if (selectedTab) {
+      console.log({ selectedTab })
+      chrome.tabs.highlight({
+        windowId: selectedTab.windowId,
+        tabs: selectedTab.index,
+      })
+      await chrome.windows.update(selectedTab.windowId, { focused: true });
+    } else {
+      window.open('https://www.youtube.com')
+    }
   })
 
   actions.querySelector('[ytkn-action="open-player"]')?.addEventListener('click', async () => {

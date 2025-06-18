@@ -6,6 +6,7 @@ export const Assets = {
   DRAG: chrome.runtime.getURL('./assets/drag.svg'),
   WAND: chrome.runtime.getURL('./assets/wand.svg'),
   CAT: chrome.runtime.getURL('./assets/cat.png'),
+  CAT_2: chrome.runtime.getURL('./assets/cat2.png'),
   JINGLE: chrome.runtime.getURL('./assets/karaoke.mp3'),
   BG: chrome.runtime.getURL('./assets/bg.png'),
 }

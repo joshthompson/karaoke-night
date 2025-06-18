@@ -30,11 +30,14 @@ body:has(.ytkn-selector-hover:hover) .ytkn-selector-hover:not(:hover) {
 
   &:hover .ytkn-selector-hover-inner {
     box-shadow:
-      0 0 0 4px var(--ytkn-white),
-      0 0 0 6px var(--ytkn-red-500);
+      0 0 0 3px var(--ytkn-white),
+      0 0 0 5px var(--ytkn-red-500);
   }
+}
 
-  img {
+.ytkn-selector-hover,
+.ytkn-block-selector-hover {
+  img, svg {
     position: absolute;
     top: 0;
     right: 0;
@@ -50,7 +53,15 @@ body:has(.ytkn-selector-hover:hover) .ytkn-selector-hover:not(:hover) {
   position: absolute;
   inset: calc(-1 * var(--ytkn-spacing-small)) -2px;
   border-radius: var(--ytkn-spacing-small);
-  background: rgb(0 0 0 / 0.4);
   z-index: 300;
   cursor: pointer;
+
+  backdrop-filter: blur(2px);
+  background: rgb(0 0 0 / 0.4);
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.2);
+
+  img, svg {
+    background: none;
+    color: var(--ytkn-white);
+  }
 }
