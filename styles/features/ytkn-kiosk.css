@@ -15,9 +15,14 @@
   --c-text: #f1f1f1;
   --c-muted: #aaaaaa;
   --c-dim: #717171;
-  --c-accent: #ff0033;
-  --c-accent-soft: rgb(255 0 51 / 0.15);
-  --c-accent-border: rgb(255 0 51 / 0.3);
+  /* The logo's purple, light enough to read on the dark panels */
+  --c-accent: #9455ff;
+  --c-accent-soft: rgb(148 85 255 / 0.16);
+  --c-accent-border: rgb(148 85 255 / 0.35);
+  /* For things that can't be undone */
+  --c-danger: #dc2b36;
+  --c-danger-soft: rgb(220 43 54 / 0.14);
+  --c-danger-border: rgb(220 43 54 / 0.4);
   --c-strong-hover: #ffffff;
   --c-invert: 1;
   --c-radius: 16px;
@@ -33,9 +38,12 @@
     --c-text: #0f0f0f;
     --c-muted: #606060;
     --c-dim: #909090;
-    --c-accent: #e6002e;
-    --c-accent-soft: rgb(230 0 46 / 0.08);
-    --c-accent-border: rgb(230 0 46 / 0.25);
+    --c-accent: #7a2fe0;
+    --c-accent-soft: rgb(122 47 224 / 0.08);
+    --c-accent-border: rgb(122 47 224 / 0.25);
+    --c-danger: #d1242f;
+    --c-danger-soft: rgb(209 36 47 / 0.07);
+    --c-danger-border: rgb(209 36 47 / 0.3);
     --c-strong-hover: #272727;
     --c-invert: 0;
     color-scheme: light;
@@ -711,9 +719,9 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   gap: 6px;
   margin: 12px 8px;
   padding: 14px 16px;
-  border: 1px solid var(--c-accent-border);
+  border: 1px solid var(--c-danger-border);
   border-radius: 12px;
-  background: var(--c-accent-soft);
+  background: var(--c-danger-soft);
 
   strong {
     font-weight: 500;
@@ -738,7 +746,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   padding: 0 14px;
   border: none;
   border-radius: 16px;
-  background: var(--c-accent);
+  background: var(--c-danger);
   color: #fff !important;
   font-size: 13px !important;
   font-weight: 500;

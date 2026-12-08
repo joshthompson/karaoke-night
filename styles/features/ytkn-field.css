@@ -20,7 +20,7 @@
     transition: background var(--ytkn-duration-fast) linear;
 
     &[type="range"] {
-      accent-color: var(--ytkn-red-500);
+      accent-color: var(--ytkn-purple-500);
       padding: 0;
     }
     

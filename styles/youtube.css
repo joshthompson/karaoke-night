@@ -35,9 +35,9 @@ html.ytkn-player-stage {
   position: absolute;
   inset: 0;
   pointer-events: auto;
-  background: var(--ytkn-black);
-  background-image: url('chrome-extension://__MSG_@@extension_id__/assets/bg.png');
-  background-size: cover;
+  /* An old-school karaoke video, from tools/make-title-art.mjs */
+  background: var(--ytkn-black) url('chrome-extension://__MSG_@@extension_id__/assets/title-card.png') center / cover;
+  image-rendering: pixelated;
 }
 
 .ytkn-title-card-inner {
@@ -47,6 +47,8 @@ html.ytkn-player-stage {
   padding: 2cqh;
   border: 1cqh solid var(--ytkn-magenta);
   box-shadow: 0 0 3cqh var(--ytkn-magenta), inset 0 0 3cqh var(--ytkn-magenta);
+  /* Dims the art behind the words, so they're easy to read */
+  background: rgb(10 3 24 / 0.6);
 
   display: flex;
   flex-direction: column;

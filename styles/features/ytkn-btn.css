@@ -36,9 +36,9 @@
   }
 
   &.ytkn-btn-primary {
-    --ytkn-btn-bg: var(--ytkn-red-500);
-    --ytkn-btn-bg-hover: var(--ytkn-red-600);
-    --ytkn-btn-bg-active: var(--ytkn-red-700);
+    --ytkn-btn-bg: var(--ytkn-purple-500);
+    --ytkn-btn-bg-hover: var(--ytkn-purple-600);
+    --ytkn-btn-bg-active: var(--ytkn-purple-700);
     --ytkn-btn-color: var(--ytkn-white);
   }
 
@@ -68,9 +68,9 @@ ytd-masthead[dark] .ytkn-btn {
   }
 
   &:has(:checked) {
-    --ytkn-btn-bg: var(--ytkn-red-500);
-    --ytkn-btn-bg-hover: var(--ytkn-red-600);
-    --ytkn-btn-bg-active: var(--ytkn-red-700);
+    --ytkn-btn-bg: var(--ytkn-purple-500);
+    --ytkn-btn-bg-hover: var(--ytkn-purple-600);
+    --ytkn-btn-bg-active: var(--ytkn-purple-700);
     --ytkn-btn-color: var(--ytkn-white);
   }
 }

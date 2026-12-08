@@ -112,7 +112,7 @@ export const VideoCards = {
    * @returns {string | null} A reason the card can't be queued, or null if it can
    */
   blockReason(card) {
-    if (isLive(card)) return 'YouTube Karaoke Night does not support live videos'
+    if (isLive(card)) return 'Karaoke Night does not support live videos'
     return null
   },
 

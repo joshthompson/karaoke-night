@@ -1,11 +1,20 @@
 {
-  "name": "YouTube Karaoke Night",
-  "description": "Run karaoke night via YouTube",
-  "version": "1.0",
+  "name": "Karaoke Night (for YouTube)",
+  "short_name": "Karaoke Night",
+  "description": "Host karaoke at home with YouTube: line up songs and singers on one screen while everyone sings along on the big screen.",
+  "version": "1.0.0",
   "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "homepage_url": "https://joshthompson.github.io/karaoke-night/",
   "action": {
+    "default_title": "Karaoke Night",
     "default_popup": "chrome-popup.html",
-    "default_icon": "images/icon-128.png"
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
+    }
   },
   "permissions": [
     "storage"

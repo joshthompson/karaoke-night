@@ -1,0 +1,51 @@
+name: Pages
+
+# Publishes the project's web page to GitHub Pages, at
+# https://joshthompson.github.io/karaoke-night/. It's the Chrome Web
+# Store listing's homepage, support page and privacy policy. Runs when the
+# page or the pictures it uses change, or by hand.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - assets/**
+      - images/**
+      - store/**
+      - tools/build-site.sh
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A newer one waits rather than cancelling one
+# that's already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # No build tools: the page is plain HTML and CSS, with pictures copied in
+      - run: sh tools/build-site.sh
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

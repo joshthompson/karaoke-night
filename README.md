@@ -1,10 +1,10 @@
-# YouTube Karaoke Night 🎤
+# Karaoke Night (for YouTube) 🎤
 
 Turn YouTube into a karaoke machine for your living room.
 
 ![Pixel animals having karaoke night: a cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the sofa](assets/setup/room.png)
 
-YouTube Karaoke Night is a Chrome extension for hosting karaoke at home. One screen is for whoever's running the night: search for songs, line them up and decide who's singing. The other screen (a projector, a TV or a second monitor) shows each song full screen for everyone to sing along to, and moves on to the next one by itself.
+Karaoke Night (for YouTube) is a Chrome extension for hosting karaoke at home ([website](https://joshthompson.github.io/karaoke-night/)). One screen is for whoever's running the night: search for songs, line them up and decide who's singing. The other screen (a projector, a TV or a second monitor) shows each song full screen for everyone to sing along to, and moves on to the next one by itself.
 
 ## What it does
 
@@ -24,7 +24,7 @@ The extension isn't on the Chrome Web Store yet, so you load it straight from th
 2. In Chrome, go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the project folder (the one with `manifest.json` in it).
-5. Pin the extension: click the puzzle piece in Chrome's toolbar, then the pin next to **YouTube Karaoke Night**.
+5. Pin the extension: click the puzzle piece in Chrome's toolbar, then the pin next to **Karaoke Night (for YouTube)**.
 
 To update it later, get the new files and click the reload button on the extension's card in `chrome://extensions`. Then refresh any YouTube tabs you have open.
 
@@ -76,8 +76,9 @@ There's no build step: the extension runs straight from these files.
 - `scripts/init.js` loads `scripts/youtube.mjs` on youtube.com, which sets up everything else.
 - `scripts/views/kiosk.mjs`: Karaoke Controls (called the kiosk in the code). `scripts/player.mjs`: the Player.
 - Karaoke Controls and the Player talk through `chrome.storage.local` (`scripts/queue.mjs`, `scripts/state.mjs`, `scripts/history.mjs`, `scripts/player-link.mjs`).
-- `scripts/pitch.mjs` changes the key with Web Audio, using the SoundTouch audio worklet in `scripts/vendor/`.
+- `scripts/pitch.mjs` changes the key with Web Audio, using the SoundTouch audio worklet in `scripts/vendor/`. `scripts/jingle.mjs` plays the title card's fanfare, also made with Web Audio.
 - `scripts/pixel-animals.mjs` draws the animals from a number (the seed), so the same seed always draws the same animal.
+- `scripts/svg.mjs` has the logo, a pixel-art mic, as a grid of pixels. The icons are drawn from the same grid.
 - `chrome-popup.html`: the extension's popup. `setup.html`: the setup guide.
 
 The pixel art is drawn by code. To redraw it after a change, run these with Node:
@@ -86,8 +87,20 @@ The pixel art is drawn by code. To redraw it after a change, run these with Node
 node tools/make-stage-art.mjs        # assets/singing-animals.png
 node tools/make-empty-stage-art.mjs  # assets/empty-stage.png
 node tools/make-setup-art.mjs        # assets/setup/*.png
+node tools/make-title-art.mjs        # assets/title-card.png
+node tools/make-icons.mjs            # images/icon-*.png and assets/logo.png
 ```
+
+The website (https://joshthompson.github.io/karaoke-night/) is plain HTML in `site/`. `tools/build-site.sh` puts it together with the pictures it shares with the extension, and `.github/workflows/pages.yml` publishes it to GitHub Pages when it changes. `tools/package.sh` makes the zip for the Chrome Web Store, and `store/` has the store's screenshots and promo tile.
 
 ## Credits
 
 Made by Josh Thompson and Alisa Vasileva. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0).
+
+Having fun? [Buy me a coffee](https://buymeacoffee.com/joshandalisa) to say thanks!
+
+## For home use
+
+Karaoke Night is made for parties at home with friends and family. Karaoke in a bar, at a venue or at a paid event needs licences to play music in public, and YouTube's terms only allow personal use.
+
+Karaoke Night (for YouTube) is an independent project. It isn't made or endorsed by YouTube or Google.

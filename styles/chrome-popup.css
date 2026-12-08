@@ -44,6 +44,7 @@ body {
   bottom: -18px;
   height: 44px;
   translate: -50% 0;
+  image-rendering: pixelated;
   filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.2));
 }
 
@@ -147,7 +148,7 @@ footer {
   cursor: pointer;
 
   &:hover {
-    color: var(--ytkn-red-500);
+    color: var(--ytkn-purple-500);
     text-decoration: underline;
   }
 }
@@ -158,5 +159,24 @@ footer {
 }
 
 a {
-  color: var(--ytkn-red-500);
+  color: var(--ytkn-purple-500);
+}
+
+.coffee {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 8px;
+  transition: translate 0.2s, box-shadow 0.2s;
+
+  img {
+    display: block;
+    width: 171px;
+    height: auto;
+  }
+
+  &:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 16px -8px rgb(0 0 0 / 0.5);
+  }
 }

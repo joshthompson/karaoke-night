@@ -118,7 +118,7 @@ function build() {
   const element = Utils.stringToDOM(`
     <div class="ytkn-kiosk" ytkn-view="${ui.view}">
       <nav class="ytkn-kiosk-rail">
-        <div class="ytkn-kiosk-logo" title="YouTube Karaoke Night">${LogoSvg('#fff')}</div>
+        <div class="ytkn-kiosk-logo" title="Karaoke Night (for YouTube)">${LogoSvg('#fff')}</div>
         <!-- Only on narrow screens, which show one panel at a time -->
         <div class="ytkn-kiosk-views" role="tablist">
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="search">${Icon('search')}<span>Search</span></button>

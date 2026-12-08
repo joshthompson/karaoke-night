@@ -8,9 +8,10 @@ body {
   --ytkn-grey-800: #403F3F;
   --ytkn-grey-900: #272727;
   --ytkn-black: #000000;
-  --ytkn-red-500: #e62117;
-  --ytkn-red-600: #B2071D;
-  --ytkn-red-700: #830516;
+  /* The accent: the purple of the logo */
+  --ytkn-purple-500: #7a2fe0;
+  --ytkn-purple-600: #6524c0;
+  --ytkn-purple-700: #4e1a99;
 
   --ytkn-darker-5: rgb(0 0 0 / 0.05);
   --ytkn-darker-10: rgb(0 0 0 / 0.1);
@@ -22,8 +23,6 @@ body {
   --ytkn-lighter-25: rgb(255 255 255 / 0.25);
   --ytkn-lighter-30: rgb(255 255 255 / 0.3);
   
-  --ytkn-red-500-50: #e6211788;
-  --ytkn-red-500-25: #e6211744;
 
   --ytkn-yellow: yellow;
   --ytkn-orange: #ffcc00;

@@ -8,6 +8,7 @@ import { PlayerLink } from './player-link.mjs'
 import { Pitch } from './pitch.mjs'
 import { Icon } from './svg.mjs'
 import { Singers } from './singers.mjs'
+import { Jingle } from './jingle.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -285,7 +286,7 @@ async function startSong(item, video, state) {
   const position = await PlayerLink.loadPosition(item.id)
   if (Player.item?.id !== item.id) return
   if (state.titleCards && position < 2) {
-    showTitleCard(item)
+    showTitleCard(item, state)
   } else {
     video.currentTime = position >= 2 ? position : 0.01
     video.play()
@@ -551,8 +552,9 @@ function updateKeyPrompt(show) {
 
 /**
  * @param {YTKNQueueItem} item
+ * @param {YTKNState} state
  */
-function showTitleCard(item) {
+function showTitleCard(item, state) {
   Player.titleCardActive = true
   Player.videoElement?.pause()
   publishStatus(true)
@@ -560,7 +562,7 @@ function showTitleCard(item) {
   const titleCardElement = Utils.stringToDOM(`
     <div class="ytkn-title-card">
       <div class="ytkn-title-card-inner">
-        <div class="ytkn-title-card-title">YouTube Karaoke Night</div>
+        <div class="ytkn-title-card-title">Karaoke Night</div>
         <div class="ytkn-title-card-presenting">― Presenting ―</div>
         <div class="ytkn-title-card-song">${Utils.safeText(item.video.title)}</div>
         <div class="ytkn-title-card-name"><small>Performed by</small> ${Utils.safeText(item.name || Config.DEFAULT_SINGER)}</div>
@@ -568,10 +570,10 @@ function showTitleCard(item) {
           In <span class="ytkn-title-card-countdown-number">5</span>...
         </div>
       </div>
-      <audio src="${Assets.JINGLE}" autoplay></audio>
     </div>
   `)
   Player.overlayElement.append(titleCardElement)
+  Jingle.play(state.volume ?? 1)
 
   const counterContainer = titleCardElement.querySelector('.ytkn-title-card-countdown')
   const counter = titleCardElement.querySelector('.ytkn-title-card-countdown-number')

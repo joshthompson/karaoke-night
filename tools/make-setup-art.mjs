@@ -240,7 +240,7 @@ function room() {
   canvas.rect(18, 55, 24, 15, '#2a2a34')
   canvas.rect(19, 56, 22, 13, '#0f0f0f')
   canvas.rect(19, 56, 2, 13, '#0b0b0b')
-  canvas.set(19, 57, '#ff0033')
+  canvas.set(19, 57, '#9455ff')
   for (let y = 58; y < 68; y += 3) {
     canvas.rect(22, y, 3, 2, '#3a3a3a')
     canvas.rect(26, y, 4, 1, '#8a8a8a')
@@ -248,7 +248,7 @@ function room() {
   canvas.rect(31, 57, 5, 2, '#5a1020')
   for (let y = 60; y < 68; y += 3) canvas.rect(31, y, 3, 2, ['#e0607a', '#7ad7ff', '#ffb347'][(y - 60) / 3])
   canvas.rect(37, 57, 4, 3, '#7a2a86')
-  canvas.rect(37, 61, 4, 1, '#ff0033')
+  canvas.rect(37, 61, 4, 1, '#9455ff')
   canvas.rect(37, 63, 4, 2, '#f1f1f1')
   canvas.rect(16, 69, 28, 1, '#b8b8c8')
   // The cable from the laptop, along the floor to the projector
@@ -311,7 +311,7 @@ function kioskLaptop() {
   canvas.set(47, 3, '#555566')
 
   // Rail: the logo, then buttons at the bottom
-  canvas.rect(sx + 1, sy + 1, 3, 3, '#ff0033')
+  canvas.rect(sx + 1, sy + 1, 3, 3, '#9455ff')
   canvas.set(sx + 2, sy + 2, '#ffffff')
   for (const y of [36, 40, 44]) canvas.rect(sx + 1, sy + y, 3, 2, '#3a3a3a')
 
@@ -350,13 +350,13 @@ function kioskLaptop() {
   musicVideo(canvas, sx + 52, sy + 2, 20, 12, { words: null })
   canvas.rect(sx + 52, sy + 16, 14, 1, '#f1f1f1')
   canvas.rect(sx + 52, sy + 18, 20, 1, '#3a3a3a')
-  canvas.rect(sx + 52, sy + 18, 8, 1, '#ff0033')
+  canvas.rect(sx + 52, sy + 18, 8, 1, '#9455ff')
   for (let i = 0; i < 4; i++) canvas.rect(sx + 52 + i * 5, sy + 21, 4, 4, i === 1 ? '#f1f1f1' : '#272727')
   for (let i = 0; i < 3; i++) {
     const y = sy + 28 + i * 5
     canvas.rect(sx + 52, y, 20, 4, '#272727')
     canvas.rect(sx + 53, y + 1, 6, 1, '#aaaaaa')
-    canvas.rect(sx + 67, y + 1, 4, 2, i === 2 ? '#3a3a3a' : '#ff0033')
+    canvas.rect(sx + 67, y + 1, 4, 2, i === 2 ? '#3a3a3a' : '#9455ff')
   }
 
   // A shine across the glass

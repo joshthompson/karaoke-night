@@ -13,7 +13,7 @@
   --pink: #ff5c86;
   --yellow: #ffe066;
   --blue: #7ad7ff;
-  --red: #ff0033;
+  --purple: #9455ff;
   color-scheme: dark;
 }
 
@@ -31,7 +31,8 @@ body {
 }
 
 img[src*="assets/setup/"],
-img[src*="singing-animals"] {
+img[src*="singing-animals"],
+img[src*="assets/logo"] {
   image-rendering: pixelated;
 }
 
@@ -330,7 +331,7 @@ main {
   padding: 0 36px;
   border: none;
   border-radius: 28px;
-  background: var(--red);
+  background: var(--purple);
   color: #fff;
   font: inherit;
   font-size: 19px;
@@ -344,5 +345,23 @@ main {
   &:focus-visible {
     outline: 3px solid var(--yellow);
     outline-offset: 3px;
+  }
+}
+
+.small-print {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+
+  p {
+    max-width: 68ch;
+    margin: 0 0 8px;
+  }
+
+  strong {
+    color: var(--text);
   }
 }
