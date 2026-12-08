@@ -1,11 +1,8 @@
 export const Assets = {
   LOGO: chrome.runtime.getURL('./assets/icon.png'),
-  NOW_PLAYING: chrome.runtime.getURL('./assets/now-playing.svg'),
-  UP: chrome.runtime.getURL('./assets/up.svg'),
-  DOWN: chrome.runtime.getURL('./assets/down.svg'),
   DRAG: chrome.runtime.getURL('./assets/drag.svg'),
   WAND: chrome.runtime.getURL('./assets/wand.svg'),
-  CAT: chrome.runtime.getURL('./assets/cat.png'),
+  EMPTY_STAGE: chrome.runtime.getURL('./assets/empty-stage.png'),
   JINGLE: chrome.runtime.getURL('./assets/karaoke.mp3'),
   BG: chrome.runtime.getURL('./assets/bg.png'),
 }

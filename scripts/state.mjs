@@ -8,6 +8,12 @@ export const State = {
   Default: {
     on: false,
     singers: ['Josh', 'Alisa', 'Jamie', 'Remi', 'Linkor'],
+    titleCards: true,
+    upNextBanner: true,
+    volume: 1,
+    theme: 'system',
+    avatars: {},
+    sungResets: {},
   },
 
   /**
@@ -29,7 +35,7 @@ export const State = {
    * @param {YTKNState} state
    */
   async save(state) {
-    Storage.set({
+    await Storage.set({
       [Config.STATE_STORAGE_KEY]: JSON.stringify(state),
     })
   },
@@ -39,7 +45,7 @@ export const State = {
    */
   async update(partialState) {
     const state = await State.load()
-    State.save({ ...state, ...partialState })
+    await State.save({ ...state, ...partialState })
   },
 
   changeListeners: [],
@@ -53,8 +59,11 @@ export const State = {
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace === StorageMethod && changes[Config.STATE_STORAGE_KEY]) {
-    const newValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].newValue)
-    const oldValue = JSON.parse(changes[Config.STATE_STORAGE_KEY].oldValue)
+    const parse = value => {
+      try { return JSON.parse(value) } catch { return {} }
+    }
+    const newValue = parse(changes[Config.STATE_STORAGE_KEY].newValue)
+    const oldValue = parse(changes[Config.STATE_STORAGE_KEY].oldValue)
     State.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))
   }
 });

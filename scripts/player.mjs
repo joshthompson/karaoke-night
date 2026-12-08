@@ -1,281 +1,632 @@
 import { Config } from './config.mjs'
 import { Queue } from './queue.mjs'
 import { Utils } from './utils.mjs'
-import { Dom } from './dom.mjs'
 import { State } from './state.mjs'
 import { Assets } from './assets.mjs'
-import { EmptyQueueModal } from './views/empty-queue-modal.mjs'
+import { ViewMode } from './view-mode.mjs'
+import { PlayerLink } from './player-link.mjs'
+import { Pitch } from './pitch.mjs'
+import { Icon } from './svg.mjs'
+import { Singers } from './singers.mjs'
 
+/**
+ * Drives YouTube's own player for karaoke, full screen, in the player tab
+ * (opened with #ytkn-play, usually from the Kiosk). Nothing here runs in
+ * the Kiosk tab, so the Kiosk never makes a sound: it sends commands
+ * through PlayerLink and changes the queue, and the player follows.
+ *
+ * The queue is the source of truth: whatever is first in the queue is what
+ * should be playing. Skipping or finishing a song just removes it from the
+ * queue, and the player follows.
+ */
 export const Player = {
-  /**
-   * @type {boolean}
-   */
-  active: false,
+  /** @type {YTKNQueueItem | null} The song currently loaded */
+  item: null,
 
-  /**
-   * @type {boolean}
-   */
-  ended: false,
-
-  /**
-   * @type {HTMLElement}
-   */
-  containerElement: null,
-  /**
-   * @type {HTMLVideoElement}
-   */
+  /** @type {HTMLVideoElement | null} */
   videoElement: null,
 
-  /**
-   * @type {HTMLDivElement}
-   */
-  bannerElement: null,
+  /** @type {HTMLElement | null} YouTube's ytd-player element */
+  containerElement: null,
+
+  /** @type {HTMLElement | null} Our overlay above the player (title card, up next, toolbar) */
+  overlayElement: null,
+
+  /** Has the current song finished */
+  ended: false,
+
+  /** Is the intro title card showing */
+  titleCardActive: false,
+
+  /** Has a song been started since this page loaded */
+  startedOnce: false,
+
+  /** Avoid overlapping runs of the async run loop */
+  busy: false,
+
+  /** Something changed during a run: run again as soon as it finishes */
+  runAgain: false,
+
+  /** @type {{ id: string, at: number } | null} Last song we navigated to */
+  navigating: null,
 
   /**
-   * @type {HTMLAnchorElement}
+   * @param {boolean=} soon Something changed: if a run is under way, run again
+   * straight after it rather than waiting for the next tick
    */
-  nextButtonElement: null,
-
-  /**
-   * @type {HTMLAnchorElement}
-   */
-  fsButtonElement: null,
-
-  /**
-   * If player mode is starting, initiates the player experience
-   */
-  async run() {
-    const state = await State.load()
-    if (!state.on) return
-
-    if (!Player.active) {
-      let queue = await Queue.load()
-      const containerElement = document.querySelector(`#player-container:has(#ytd-player):not(.${Dom.classes.proccessed})`)
-      const isPlayer = window.location.hash === `#${Config.PLAYER_HASH}`
-      const currentId = Utils.urlToID()
-
-      if (isPlayer && queue.items.length === 0) {
-        Player.active = true
-        queue = await Queue.add({
-          name: 'Everyone',
-          speed: 1,
-          video: Utils.currentVideo(),
-        })
-      }
-      const currentItem = queue.items[0]
-
-      if (containerElement && isPlayer && currentItem?.video.id === currentId) {
-        console.log('YTKN Player Initiated')
-        containerElement.classList.add(Dom.classes.proccessed, 'ytkn-player-container')
-        Queue.setActive(0)
-        Player.active = true
-        Player.containerElement = containerElement
-        Player.videoElement = containerElement.querySelector('video')
-        Player.nextButtonElement = containerElement.querySelector('.ytp-next-button')
-        Player.fsButtonElement = containerElement.querySelector('.ytp-fullscreen-button')
-        Player.setSpeed(currentItem)
-        Player.hijackButtons()
-        Player.startSong(currentItem)
-        Player.addQueueBanner()
-        Player.addEventListeners()
-      }
+  async run(soon = false) {
+    if (Player.busy) {
+      if (soon) Player.runAgain = true
+      return
+    }
+    Player.busy = true
+    try {
+      do {
+        Player.runAgain = false
+        await tick()
+      } while (Player.runAgain)
+    } catch (error) {
+      console.log('YTKN Player error', error)
+    } finally {
+      Player.busy = false
     }
   },
 
-  /**
-   * @param {YTKNQueueItem} item 
-   */
-  async startSong(item) {
-    Player.ended = false
-    if (item.position < 2) {
-      Player.videoElement.pause()
-      // Show screen
-      const titleCardElement = Utils.stringToDOM(`
-        <div class="ytkn-title-card">
-          <div class="ytkn-title-card-inner">
-            <div class="ytkn-title-card-title">YouTube Karaoke Night</div>
-            <div class="ytkn-title-card-presenting">― Presenting ―</div>
-            <div class="ytkn-title-card-song">${item.video.title}</div>
-            <div class="ytkn-title-card-name"><small>Performed by</small> ${item.name || Config.DEFAULT_SINGER}</div>
-            <div class="ytkn-title-card-countdown">
-              In <span class="ytkn-title-card-countdown-number">5</span>...
-            </div>
-          </div>
-        </div>
-      `)
-      document.body.append(titleCardElement)
-      const audioElement = Utils.stringToDOM(`<audio src="${Assets.JINGLE}" autoplay />`)
-      document.body.append(audioElement)
-
-      const counterContainer = titleCardElement.querySelector('.ytkn-title-card-countdown')
-      const counter = titleCardElement.querySelector('.ytkn-title-card-countdown-number')
-
-      
-      setTimeout(() => {
-        counter.innerHTML = '4'
-        const intro = Utils.say('Next up we have ' + (formatNameList(item.name) || Config.DEFAULT_SINGER))
-
-        intro.addEventListener('end', () => {
-          counterContainer.classList.add('ytkn-title-card-countdown-active')
-          counter.innerHTML = '3'
-          Utils.say('In 3')
-          setTimeout(() => {
-            counterContainer.innerHTML = '2'
-            counterContainer.animate([{ opacity: 0, scale: 3 }, { opacity: 1, scale: 1 }], { duration: 500 })
-            Utils.say('2')
-          }, 1000)
-          setTimeout(() => {
-            counterContainer.innerHTML = '1!'
-            counterContainer.animate([{ opacity: 0, scale: 5 }, { opacity: 1, scale: 1 }], { duration: 500 })
-            Utils.say('1')
-          }, 2000)
-          setTimeout(() => {
-            titleCardElement.remove()
-            audioElement.remove()
-            Player.videoElement.currentTime = 0.01
-            Player.videoElement.play()
-          }, 3000)
-        })
-      }, 1000)
-    } else {
-      // Resume song
-      Player.videoElement.currentTime = item.position
-      Player.videoElement.play()
+  /** Skip the current song */
+  async skip() {
+    const queue = await Queue.load()
+    if (!queue.items.length) return
+    if (Player.item) {
+      Player.ended = true
+      Player.videoElement?.pause()
     }
+    await Queue.removeItem(0)
   },
 
-  async addQueueBanner() {
-    Player.bannerElement = Utils.stringToDOM('<div class="ytkn-up-next"></div>')
-    Player.containerElement.append(Player.bannerElement)
-    updateQueueBanner()
+  togglePlay() {
+    const video = Player.videoElement
+    if (!video || Player.titleCardActive) return
+    if (video.paused) video.play()
+    else video.pause()
   },
 
-  setSpeed(item) {
-    Player.videoElement.playbackRate = parseFloat(item.speed) || 1
+  restart() {
+    if (!Player.videoElement || Player.titleCardActive) return
+    Player.videoElement.currentTime = 0.01
+    Player.videoElement.play()
   },
 
-  hijackButtons() {
-    const clonedNextButtonElement = Player.nextButtonElement.cloneNode(true)
-    Player.nextButtonElement.parentNode.replaceChild(clonedNextButtonElement, Player.nextButtonElement)
-    Player.nextButtonElement = clonedNextButtonElement
-    Player.nextButtonElement.removeAttribute('href')
-
-    Player.nextButtonElement.addEventListener('click', async (event) => {
-      event.stopPropagation()
-      event.preventDefault()
-      Queue.next()
-    })
-
-    const clonedFsButtonElement = Player.fsButtonElement.cloneNode(true)
-    Player.fsButtonElement.parentNode.replaceChild(clonedFsButtonElement, Player.fsButtonElement)
-    Player.fsButtonElement = clonedFsButtonElement
-    Player.fsButtonElement.removeAttribute('href')
-    const offset = 12
-    const size = 36
-    Player.fsButtonElement.title = 'Close Karaoke Player'
-    Player.fsButtonElement.querySelector('svg').innerHTML = `
-      <path
-        d="M${offset} ${offset}L${size - offset} ${size - offset}M${offset} ${size - offset}L${size - offset} ${offset}"
-        stroke="rgb(255, 255, 255)" stroke-width="2"
-      />
-    `
-
-    Player.fsButtonElement.addEventListener('click', async (event) => {
-      event.stopPropagation()
-      event.preventDefault()
-      Queue.setActive(0, false)
-      Utils.youtubeNavigate('/')
-    })
-
-    Dom.hideElement(
-      Player.containerElement.querySelector('.ytp-autonav-toggle'),
-      Player.containerElement.querySelector('.ytp-subtitles-button'),
-      Player.containerElement.querySelector('.ytp-settings-button'),
-      Player.containerElement.querySelector('.ytp-miniplayer-button'),
-      Player.containerElement.querySelector('.ytp-pip-button'),
-      Player.containerElement.querySelector('.ytp-size-button'),
-      Player.containerElement.querySelector('.ytp-remote-button'),
-    )
+  /**
+   * @param {number} time Seconds
+   */
+  seek(time) {
+    if (!Player.videoElement || isAdShowing()) return
+    Player.videoElement.currentTime = time
   },
 
-  addEventListeners() {
-    Queue.addChangeListener(() => updateQueueBanner())
-    Player.videoElement.addEventListener('timeupdate', async () => {
-      const queue = await Queue.load()
-      updateQueueBanner(queue)
-      updateVideoPosition(queue)
-      // If song is "over" skip to next song to stop YouTube autoplaying triggering
+  /** Is a song loaded and playing right now */
+  isPlaying() {
+    return !!Player.item && !!Player.videoElement && !Player.videoElement.paused && !isAdShowing()
+  },
 
-      if (Player.videoElement.currentTime > Player.videoElement.duration - Config.VIDEO_END_BUFFER) {
-        songEnded()
-      }
-    })
-    Player.videoElement.addEventListener('ended', () => {
+  isAdShowing() {
+    return isAdShowing()
+  },
+
+  toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    else document.documentElement.requestFullscreen?.().catch(() => {})
+  },
+
+  /** Leave the Player and go back to YouTube */
+  exit() {
+    ViewMode.setPlayer(false)
+    stopSong()
+    syncPitch(null)
+    Player.videoElement?.pause()
+    removeLayout()
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    Utils.youtubeNavigate('/')
+  },
+}
+
+// Follow the Kiosk's changes (queue, speed, key, volume) straight away
+// rather than on the next tick, which a background tab only gets once a second
+Queue.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
+State.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
+
+PlayerLink.onCommand(({ action, value }) => {
+  if (!ViewMode.isPlayer()) return
+  if (action === 'toggle-play') Player.togglePlay()
+  if (action === 'restart') Player.restart()
+  if (action === 'seek') Player.seek(value)
+})
+
+async function tick() {
+  const state = await State.load()
+  const container = document.querySelector('ytd-watch-flexy ytd-player#ytd-player')
+  const watchId = window.location.pathname === '/watch' ? Utils.urlToID() : null
+
+  if (!state.on || !ViewMode.isPlayer()) {
+    if (Player.item) {
+      stopSong()
+      Player.videoElement?.pause()
+    }
+    // Back to normal YouTube: original key
+    syncPitch(null)
+    removeLayout()
+    return
+  }
+
+  let queue = await Queue.load()
+
+  // Opened on a video with an empty queue: queue that video
+  if (!Player.startedOnce && watchId && queue.items.length === 0) {
+    queue = await Queue.add({ name: 'Everyone', speed: 1, video: Utils.currentVideo() })
+  }
+
+  const current = queue.items[0] ?? null
+
+  // The loaded song is no longer first in the queue (skipped, removed or finished)
+  if (Player.item && Player.item.id !== current?.id) {
+    stopSong()
+    if (!current) {
+      Player.videoElement?.pause()
+    }
+  }
+
+  // Follow the queue: go to the song that should be playing
+  if (current && watchId !== current.video.id) {
+    navigateTo(current)
+  }
+
+  // Show the player while on a karaoke song's page. In between (loading the
+  // next song, or waiting for one to be queued, including when the queue runs
+  // out) the empty stage covers everything.
+  const onQueuedSong = !!container && !!watchId && !!current && watchId === (Player.item ?? current).video.id
+  applyLayout(onQueuedSong ? container : null, state)
+
+  // Nothing to sing: keep the last song's page quiet behind the stage
+  if (!current && Player.videoElement && !Player.videoElement.paused && !isAdShowing()) {
+    Player.videoElement.pause()
+  }
+
+  const video = container?.querySelector('video')
+  if (onQueuedSong && video) {
+    // Start the song once YouTube has loaded it and any ads have finished
+    const loadedId = document.querySelector('ytd-watch-flexy')?.getAttribute('video-id')
+    if (current && !Player.item && loadedId === current.video.id && !isAdShowing() && video.readyState >= 1) {
+      startSong(current, video, state)
+    }
+  }
+
+  // Speed, key and volume are set from the Kiosk
+  if (Player.item && Player.videoElement && current?.id === Player.item.id && !isAdShowing()) {
+    const rate = parseFloat(current.speed) || 1
+    if (Player.videoElement.playbackRate !== rate) Player.videoElement.playbackRate = rate
+    Player.item.speed = current.speed
+    Player.item.pitch = current.pitch
+    const volume = state.volume ?? 1
+    if (Math.abs(Player.videoElement.volume - volume) > 0.001) Player.videoElement.volume = volume
+  }
+  syncPitch(current)
+
+  updateOverlay(queue, state, onQueuedSong)
+  publishStatus()
+}
+
+let lastPublished = 0
+
+/**
+ * Tell the Kiosk what's playing
+ * @param {boolean=} now Something changed, so don't wait for the next regular update
+ */
+function publishStatus(now = false) {
+  if (!now && Date.now() - lastPublished < 500) return
+  lastPublished = Date.now()
+  const video = Player.videoElement
+  const loaded = !!Player.item && !!video
+  PlayerLink.publish({
+    itemId: Player.item?.id ?? null,
+    time: loaded ? video.currentTime : 0,
+    duration: loaded && Number.isFinite(video.duration) ? video.duration : 0,
+    paused: loaded ? video.paused : true,
+    buffering: loaded && !video.paused && (video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA),
+    rate: loaded ? video.playbackRate : 1,
+    titleCard: Player.titleCardActive,
+    ad: isAdShowing(),
+    keyProblem: Player.item?.pitch ? Pitch.problem : null,
+  })
+}
+
+/**
+ * The song's key change, set from the Kiosk. Adverts and anything else
+ * that isn't the loaded song play in their original key.
+ * @param {YTKNQueueItem | null} current First in the queue
+ */
+function syncPitch(current) {
+  const video = Player.videoElement
+  if (!video) return
+  const onSong = !!Player.item && current?.id === Player.item.id && !isAdShowing()
+  Pitch.apply(video, onSong ? current.pitch : 0, video.playbackRate)
+  updateKeyPrompt(onSong && !!current.pitch && Pitch.problem === 'needs-click')
+}
+
+/**
+ * @param {YTKNQueueItem} item
+ */
+function navigateTo(item) {
+  const now = Date.now()
+  // Don't navigate repeatedly while YouTube is loading the page
+  if (Player.navigating?.id === item.id && now - Player.navigating.at < 5000) return
+  Player.navigating = { id: item.id, at: now }
+  Utils.youtubeNavigate(`/watch?v=${item.video.id}#${Config.PLAYER_HASH}`)
+}
+
+/**
+ * @param {YTKNQueueItem} item
+ * @param {HTMLVideoElement} video
+ * @param {YTKNState} state
+ */
+async function startSong(item, video, state) {
+  console.log('YTKN Starting song', item.video.title)
+  Player.item = item
+  Player.ended = false
+  Player.startedOnce = true
+  Player.navigating = null
+  attachVideo(video)
+  Queue.setActive(0)
+
+  video.playbackRate = parseFloat(item.speed) || 1
+  video.volume = state.volume ?? 1
+  syncPitch(item)
+
+  // Carry on from where a reload left off
+  const position = await PlayerLink.loadPosition(item.id)
+  if (Player.item?.id !== item.id) return
+  if (state.titleCards && position < 2) {
+    showTitleCard(item)
+  } else {
+    video.currentTime = position >= 2 ? position : 0.01
+    video.play()
+  }
+}
+
+function stopSong() {
+  Player.item = null
+  Player.ended = false
+  hideTitleCard()
+}
+
+/**
+ * Listens to the video element. YouTube reuses the same element for every
+ * video (and for ads), so every handler checks what's actually playing.
+ * @param {HTMLVideoElement} video
+ */
+function attachVideo(video) {
+  if (Player.videoElement === video) return
+  Player.videoElement = video
+
+  let lastSaved = 0
+  video.addEventListener('timeupdate', async () => {
+    if (!Player.item || Player.ended || Player.titleCardActive || isAdShowing()) return
+
+    if (video.currentTime > video.duration - Config.VIDEO_END_BUFFER) {
       songEnded()
-    })
-  },
+      return
+    }
+
+    // Save the position now and again so a reload can resume the song. This
+    // is kept out of the queue, which the Kiosk is editing at the same time.
+    if (Date.now() - lastSaved > 2000) {
+      lastSaved = Date.now()
+      PlayerLink.savePosition(Player.item.id, video.currentTime)
+
+      // Fill in the duration (once) if it couldn't be read when the song was queued
+      if (!Player.item.video.duration && Number.isFinite(video.duration)) {
+        Player.item.video.duration = video.duration
+        const queue = await Queue.load()
+        const first = queue.items[0]
+        if (first?.id === Player.item?.id && !first.video.duration) {
+          first.video.duration = video.duration
+          await Queue.save(queue)
+        }
+      }
+    }
+  })
+
+  video.addEventListener('ended', () => {
+    if (Player.item && !Player.ended && !isAdShowing()) songEnded()
+  })
+
+  // YouTube autoplays; keep the video paused behind the title card
+  video.addEventListener('play', () => {
+    if (Player.titleCardActive && !isAdShowing()) video.pause()
+  })
+
+  // So the Kiosk's controls respond straight away
+  for (const type of ['play', 'pause', 'seeking', 'seeked', 'ratechange', 'waiting', 'playing', 'canplay']) {
+    video.addEventListener(type, () => publishStatus(true))
+  }
 }
 
 async function songEnded() {
-  Player.videoElement.pause()
-  if (!Player.ended) {
-    Player.ended = true
-    const queue = await Queue.load()
-
-    if (queue.items.length > 1) {
-      await Queue.next()
-    } else {
-      await Queue.removeItem(0)
-      await EmptyQueueModal()
-    }
-  }
+  if (Player.ended) return
+  Player.ended = true
+  Player.videoElement?.pause()
+  const queue = await Queue.load()
+  if (queue.items[0]?.id === Player.item?.id) await Queue.removeItem(0)
 }
 
-/**
- * @param {YTKNQueue=} queue 
- */
-async function updateQueueBanner(queue) {
-  queue = queue ?? await Queue.load()
-  const videoElement = document.querySelector('#ytd-player video')
-  const remainingTime = videoElement
-    ? videoElement.duration - videoElement.currentTime - Config.VIDEO_END_BUFFER
-    : 60 // Estimate a minute if no video
-  const currentPlaybackRate = videoElement ? videoElement.playbackRate : 1
-  let totalDuration = remainingTime / currentPlaybackRate
-  const upNextItems = queue.items.slice(1, 1 + 5)
+function isAdShowing() {
+  return !!document.querySelector('#movie_player.ad-showing, #movie_player.ad-interrupting')
+}
 
-  if (upNextItems.length === 0) {
-    const time = Utils.timeRemainingString(totalDuration)
-    Player.bannerElement.innerHTML = `
-      <div class="ytkn-up-next-item ytkn-up-next-empty">
-        <span class="ytkn-up-next-name">Nothing queued!</span>
-        <span class="ytkn-up-next-time">${time}</span>
+/* Layout */
+
+let lastRect = ''
+
+/**
+ * Full screen black stage, with YouTube's player pinned over it while a song
+ * is on screen
+ * @param {HTMLElement | null} container The player, or null to show just the stage
+ * @param {YTKNState} state
+ */
+function applyLayout(container, state) {
+  if (Player.containerElement && Player.containerElement !== container) {
+    Player.containerElement.classList.remove('ytkn-player-container')
+    Player.containerElement = null
+  }
+
+  const root = document.documentElement
+  root.classList.add('ytkn-player-stage')
+  root.classList.toggle('ytkn-player-active', !!container)
+  if (container) {
+    Player.containerElement = container
+    container.classList.add('ytkn-player-container')
+  }
+
+  const rectKey = `${window.innerWidth},${window.innerHeight},${!!container}`
+  if (rectKey !== lastRect) {
+    lastRect = rectKey
+    root.style.setProperty('--ytkn-player-top', '0px')
+    root.style.setProperty('--ytkn-player-left', '0px')
+    root.style.setProperty('--ytkn-player-width', `${window.innerWidth}px`)
+    root.style.setProperty('--ytkn-player-height', `${window.innerHeight}px`)
+    // YouTube sizes the video when the window resizes
+    window.dispatchEvent(new Event('resize'))
+  }
+
+  if (!Player.overlayElement?.isConnected) createOverlay()
+  // Not on the empty stage between songs: it says what's happening itself
+  Player.overlayElement.querySelector('.ytkn-up-next')
+    .classList.toggle('ytkn-hidden', !state.upNextBanner || !container)
+}
+
+function removeLayout() {
+  if (!Player.containerElement && !Player.overlayElement) return
+  const root = document.documentElement
+  root.classList.remove('ytkn-player-active', 'ytkn-player-stage')
+  Player.containerElement?.classList.remove('ytkn-player-container')
+  Player.containerElement = null
+  Player.overlayElement?.remove()
+  Player.overlayElement = null
+  Player.titleCardActive = false
+  lastRect = ''
+  window.dispatchEvent(new Event('resize'))
+}
+
+function createOverlay() {
+  const overlay = Utils.stringToDOM(`
+    <div class="ytkn-player-overlay">
+      <div class="ytkn-stage-waiting ytkn-hidden">
+        <div class="ytkn-stage-scene">
+          <img src="${Assets.EMPTY_STAGE}" alt="" />
+          <span class="ytkn-stage-waiting-text">Waiting for a song to be queued</span>
+        </div>
       </div>
-    `
-  }
+      <div class="ytkn-stage-loading ytkn-hidden">
+        <img class="ytkn-stage-loading-bg" alt="" />
+        <div class="ytkn-stage-loading-card">
+          <span class="ytkn-stage-spinner"></span>
+          <span class="ytkn-stage-loading-label">Next up</span>
+          <span class="ytkn-stage-loading-title"></span>
+          <span class="ytkn-stage-loading-singer"><img alt="" /><span></span></span>
+        </div>
+      </div>
+      <div class="ytkn-up-next"></div>
+      <div class="ytkn-stage-key-prompt ytkn-hidden">Click anywhere to change the key</div>
+      <div class="ytkn-stage-toolbar">
+        <button class="ytkn-stage-btn" ytkn-action="play" title="Play / pause">${Icon('pause')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="next" title="Next song">${Icon('next')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="fullscreen" title="Full screen">${Icon('fullscreen')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="exit" title="Close the Player">${Icon('close')}</button>
+      </div>
+    </div>
+  `)
+  document.body.append(overlay)
+  Player.overlayElement = overlay
 
-  else {
-    Player.bannerElement.innerHTML = upNextItems.map(({ name, video: { duration }, speed }) => {
-      const time = Utils.timeRemainingString(totalDuration)
-      totalDuration += (duration - Config.VIDEO_END_BUFFER) / speed
-      return `<div class="ytkn-up-next-item">
-        <span class="ytkn-up-next-name">${Utils.safeText(name) || Config.DEFAULT_SINGER}</span>
-        <span class="ytkn-up-next-time">${time}</span>
-      </div>`
-    }).join('')
+  overlay.querySelector('[ytkn-action=play]').addEventListener('click', () => Player.togglePlay())
+  overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => Player.skip())
+  overlay.querySelector('[ytkn-action=fullscreen]').addEventListener('click', () => Player.toggleFullscreen())
+  overlay.querySelector('[ytkn-action=exit]').addEventListener('click', () => Player.exit())
+
+  // Show the toolbar and cursor only while the mouse moves
+  let idleTimer
+  const wake = () => {
+    overlay.classList.add('ytkn-awake')
+    clearTimeout(idleTimer)
+    idleTimer = setTimeout(() => overlay.classList.remove('ytkn-awake'), 2500)
   }
+  document.addEventListener('mousemove', () => {
+    if (overlay.isConnected) wake()
+  })
+}
+
+let lastOverlayUpdate = 0
+
+/** How many singers the up next bar names */
+const UP_NEXT_SHOWN = 4
+
+/**
+ * @param {YTKNQueue} queue
+ * @param {YTKNState} state
+ * @param {boolean} onSong Is a song's video on screen
+ */
+function updateOverlay(queue, state, onSong) {
+  if (!Player.overlayElement) return
+  updateStage(queue, state, onSong)
+  if (Date.now() - lastOverlayUpdate < 500) return
+  lastOverlayUpdate = Date.now()
+
+  const playButton = Player.overlayElement.querySelector('[ytkn-action=play]')
+  const icon = Player.videoElement?.paused ? Icon('play') : Icon('pause')
+  if (playButton.innerHTML !== icon) playButton.innerHTML = icon
+
+  if (!state.upNextBanner) return
+  const banner = Player.overlayElement.querySelector('.ytkn-up-next')
+  const video = Player.videoElement
+  const remaining = video && Player.item
+    ? (video.duration - video.currentTime - Config.VIDEO_END_BUFFER) / (video.playbackRate || 1)
+    : undefined
+  const waits = Queue.waitTimes(queue, remaining)
+  const upNext = queue.items.slice(1, 1 + UP_NEXT_SHOWN)
+  const more = queue.items.length - 1 - upNext.length
+  const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(name => !Singers.isEveryone(name))]
+  const avatars = state.avatars ?? {}
+  // Everyone's avatar is a crowd; a duet shows both singers' animals
+  const faces = name => {
+    const names = Singers.isEveryone(name) ? [name] : Singers.split(name).slice(0, 2)
+    return `<span class="ytkn-up-next-faces">${names.map(singer =>
+      `<img src="${Singers.avatarURL(singer, avatars, roster)}" alt="" />`).join('')}</span>`
+  }
+  const html = `<span class="ytkn-up-next-label">Up next</span>` + (upNext.length === 0
+    ? '<span class="ytkn-up-next-empty">Nothing queued yet</span>'
+    : upNext.map((item, i) => `
+        <span class="ytkn-up-next-item">
+          ${faces(item.name || Config.DEFAULT_SINGER)}
+          <span class="ytkn-up-next-name">${Utils.safeText(item.name || Config.DEFAULT_SINGER)}</span>
+          <span class="ytkn-up-next-time">${i === 0 && waits[1] < 60 ? 'Next' : Utils.minutesString(waits[i + 1])}</span>
+        </span>
+      `).join('') + (more > 0 ? `<span class="ytkn-up-next-more">+${more} more</span>` : ''))
+  if (banner.innerHTML !== html) banner.innerHTML = html
 }
 
 /**
- * @param {YTKNQueue} queue 
+ * What's on screen when a song's video isn't: the next song while it loads,
+ * or the empty stage when nothing is queued. Runs every tick, so it never
+ * shows the wrong one, even for a moment.
+ * @param {YTKNQueue} queue
+ * @param {YTKNState} state
+ * @param {boolean} onSong Is a song's video on screen
  */
-async function updateVideoPosition(queue) {
-  if (! queue.items[0]) return
-  queue.items[0].position = Player.videoElement.currentTime
-  await Queue.save(queue)
+function updateStage(queue, state, onSong) {
+  const current = queue.items[0]
+  Player.overlayElement.querySelector('.ytkn-stage-waiting').classList.toggle('ytkn-hidden', onSong || !!current)
+  const loading = Player.overlayElement.querySelector('.ytkn-stage-loading')
+  loading.classList.toggle('ytkn-hidden', onSong || !current)
+  if (!current) return
+
+  const key = `${current.id}|${current.name}`
+  if (loading.getAttribute('ytkn-item') === key) return
+  loading.setAttribute('ytkn-item', key)
+  const name = current.name || Config.DEFAULT_SINGER
+  const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(singer => !Singers.isEveryone(singer))]
+  loading.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id)
+  loading.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
+  loading.querySelector('.ytkn-stage-loading-singer img').src = Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
+  loading.querySelector('.ytkn-stage-loading-singer span').textContent = name
 }
 
-function formatNameList(nameString) {
+/**
+ * The browser won't change the key until this tab has been clicked
+ * @param {boolean} show
+ */
+function updateKeyPrompt(show) {
+  Player.overlayElement?.querySelector('.ytkn-stage-key-prompt')?.classList.toggle('ytkn-hidden', !show)
+}
+
+/* Title card */
+
+/**
+ * @param {YTKNQueueItem} item
+ */
+function showTitleCard(item) {
+  Player.titleCardActive = true
+  Player.videoElement?.pause()
+  publishStatus(true)
+
+  const titleCardElement = Utils.stringToDOM(`
+    <div class="ytkn-title-card">
+      <div class="ytkn-title-card-inner">
+        <div class="ytkn-title-card-title">YouTube Karaoke Night</div>
+        <div class="ytkn-title-card-presenting">― Presenting ―</div>
+        <div class="ytkn-title-card-song">${Utils.safeText(item.video.title)}</div>
+        <div class="ytkn-title-card-name"><small>Performed by</small> ${Utils.safeText(item.name || Config.DEFAULT_SINGER)}</div>
+        <div class="ytkn-title-card-countdown">
+          In <span class="ytkn-title-card-countdown-number">5</span>...
+        </div>
+      </div>
+      <audio src="${Assets.JINGLE}" autoplay></audio>
+    </div>
+  `)
+  Player.overlayElement.append(titleCardElement)
+
+  const counterContainer = titleCardElement.querySelector('.ytkn-title-card-countdown')
+  const counter = titleCardElement.querySelector('.ytkn-title-card-countdown-number')
+  // Stop if the song changes (e.g. skipped) while the card is up
+  const stillCurrent = () => Player.item?.id === item.id && titleCardElement.isConnected
+
+  setTimeout(() => {
+    if (!stillCurrent()) return
+    counter.innerHTML = '4'
+    const intro = Utils.say('Next up we have ' + (formatNameList(item.name) || Config.DEFAULT_SINGER))
+
+    let counted = false
+    const countdown = () => {
+      if (counted || !stillCurrent()) return
+      counted = true
+      counterContainer.classList.add('ytkn-title-card-countdown-active')
+      counter.innerHTML = '3'
+      Utils.say('3')
+      setTimeout(() => {
+        if (!stillCurrent()) return
+        counterContainer.innerHTML = '2'
+        counterContainer.animate([{ opacity: 0, scale: 3 }, { opacity: 1, scale: 1 }], { duration: 500 })
+        Utils.say('2')
+      }, 1000)
+      setTimeout(() => {
+        if (!stillCurrent()) return
+        counterContainer.innerHTML = '1!'
+        counterContainer.animate([{ opacity: 0, scale: 5 }, { opacity: 1, scale: 1 }], { duration: 500 })
+        Utils.say('1')
+      }, 2000)
+      setTimeout(() => {
+        if (!stillCurrent()) return
+        hideTitleCard()
+        Player.videoElement.currentTime = 0.01
+        Player.videoElement.play()
+      }, 3000)
+    }
+    intro.addEventListener('end', countdown)
+    // In case speech isn't available
+    setTimeout(countdown, 8000)
+  }, 1000)
+}
+
+function hideTitleCard() {
+  if (!Player.titleCardActive) return
+  Player.titleCardActive = false
+  Player.overlayElement?.querySelector('.ytkn-title-card')?.remove()
+  publishStatus(true)
+}
+
+/**
+ * @param {string} nameString
+ * @returns {string}
+ */
+function formatNameList(nameString = '') {
   const names = nameString.split(Config.SINGER_LIST_SPLIT)
   if (names.length === 1) {
     return names[0]

@@ -1,0 +1,1769 @@
+/*
+ * The karaoke Kiosk: a three panel host view, in dark or light.
+ */
+
+/* Theme, shared with the preview layer that floats above the Kiosk, and
+   anything else that follows the Kiosk's light / dark (see theme.mjs) */
+.ytkn-kiosk,
+.ytkn-kiosk-preview-layer,
+.ytkn-themed {
+  --c-bg: #0f0f0f;
+  --c-panel: #1a1a1a;
+  --c-raised: #272727;
+  --c-hover: #303030;
+  --c-border: rgb(255 255 255 / 0.08);
+  --c-text: #f1f1f1;
+  --c-muted: #aaaaaa;
+  --c-dim: #717171;
+  --c-accent: #ff0033;
+  --c-accent-soft: rgb(255 0 51 / 0.15);
+  --c-accent-border: rgb(255 0 51 / 0.3);
+  --c-strong-hover: #ffffff;
+  --c-invert: 1;
+  --c-radius: 16px;
+  --c-gap: 8px;
+  color-scheme: dark;
+
+  &[ytkn-theme="light"] {
+    --c-bg: #f2f2f2;
+    --c-panel: #ffffff;
+    --c-raised: #f2f2f2;
+    --c-hover: #e5e5e5;
+    --c-border: rgb(0 0 0 / 0.1);
+    --c-text: #0f0f0f;
+    --c-muted: #606060;
+    --c-dim: #909090;
+    --c-accent: #e6002e;
+    --c-accent-soft: rgb(230 0 46 / 0.08);
+    --c-accent-border: rgb(230 0 46 / 0.25);
+    --c-strong-hover: #272727;
+    --c-invert: 0;
+    color-scheme: light;
+  }
+}
+
+html.ytkn-kiosk-open,
+html.ytkn-kiosk-open body {
+  overflow: hidden !important;
+}
+
+/*
+ * The tab behind Karaoke Controls moves between song pages (for the preview,
+ * see kiosk-preview.mjs). None of YouTube's page may show while it does:
+ * - it's hidden, apart from the preview's player (.ytkn-preview-player, which
+ *   sets itself visible again)
+ * - YouTube's page transitions are off. They draw above everything on the
+ *   page, Karaoke Controls included.
+ */
+html.ytkn-kiosk-open ytd-app {
+  visibility: hidden !important;
+}
+
+html.ytkn-kiosk-open,
+html.ytkn-kiosk-open * {
+  view-transition-name: none !important;
+}
+
+html.ytkn-kiosk-open::view-transition-group(*),
+html.ytkn-kiosk-open::view-transition-old(*),
+html.ytkn-kiosk-open::view-transition-new(*) {
+  animation: none !important;
+}
+
+.ytkn-kiosk {
+  position: fixed;
+  inset: 0;
+  z-index: calc(2147483000 - 1);
+  display: grid;
+  grid-template-columns: 64px minmax(300px, 1fr) minmax(340px, 1.15fr) minmax(360px, 1.15fr);
+  gap: var(--c-gap);
+  padding: var(--c-gap);
+  box-sizing: border-box;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: "YouTube Sans", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color-scheme: dark;
+
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  .ytkn-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+/*
+ * Smaller screens. Search and the queue matter most, so they keep the space.
+ *
+ * Two columns: search down the left; the queue on the right, with a smaller
+ * player under it (the preview beside the controls).
+ */
+@media (max-width: 1100px) {
+  .ytkn-kiosk {
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-rail { grid-column: 1; grid-row: 1 / 3; }
+  .ytkn-kiosk .ytkn-kiosk-search { grid-column: 2; grid-row: 1 / 3; }
+  .ytkn-kiosk .ytkn-kiosk-queue { grid-column: 3; grid-row: 1; }
+
+  .ytkn-kiosk .ytkn-kiosk-player {
+    grid-column: 3;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "preview now"
+      "preview progress"
+      "preview controls"
+      "settings settings";
+    /* The preview and controls stay put; only the settings scroll */
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 10px;
+    overflow: hidden;
+    font-size: 13px;
+
+    .ytkn-kiosk-preview { grid-area: preview; align-self: start; border-radius: 10px; }
+    .ytkn-kiosk-now { grid-area: now; gap: 0; }
+    .ytkn-kiosk-now-title { font-size: 14px; }
+    .ytkn-kiosk-now-singer { min-height: 18px; font-size: 12px; }
+    .ytkn-kiosk-now-singer .ytkn-icon { width: 14px; height: 14px; }
+    .ytkn-kiosk-progress { grid-area: progress; gap: 6px; }
+    .ytkn-kiosk-time { min-width: 30px; font-size: 11px; }
+    .ytkn-kiosk-progress input::-webkit-slider-thumb { width: 10px; height: 10px; }
+
+    /* Small buttons: none of these need to be big when the preview's this size */
+    .ytkn-kiosk-controls { grid-area: controls; gap: 6px; }
+    .ytkn-kiosk-control { height: 36px; border-radius: 10px; }
+    .ytkn-kiosk-control .ytkn-icon { width: 20px; height: 20px; }
+    .ytkn-kiosk-control.ytkn-kiosk-control-main .ytkn-icon { width: 22px; height: 22px; }
+
+    .ytkn-kiosk-settings {
+      grid-area: settings;
+      align-self: stretch;
+      align-content: start;
+      gap: 6px;
+      min-height: 0;
+      margin-top: 4px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .ytkn-kiosk-setting {
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 6px 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .ytkn-kiosk-setting:has(input[type="range"]),
+    .ytkn-kiosk-setting:has(.ytkn-kiosk-switch) {
+      padding-right: 12px;
+    }
+
+    .ytkn-kiosk-stepper {
+      gap: 0;
+
+      button { width: 26px; height: 26px; }
+      .ytkn-icon { width: 16px; height: 16px; }
+      output { min-width: 40px; }
+    }
+
+    .ytkn-kiosk-switch {
+      width: 36px;
+      height: 20px;
+      border-radius: 10px;
+
+      &::after { top: 3px; left: 3px; width: 14px; height: 14px; }
+      &:checked::after { translate: 16px 0; }
+    }
+  }
+}
+
+/*
+ * One column: one panel at a time, picked from tabs in a bar along the
+ * bottom (the rail, turned on its side)
+ */
+@media (max-width: 720px) {
+  .ytkn-kiosk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-bottom: 0;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-panel { grid-column: 1; grid-row: 1; }
+
+  .ytkn-kiosk:not([ytkn-view="search"]) .ytkn-kiosk-search,
+  .ytkn-kiosk:not([ytkn-view="queue"]) .ytkn-kiosk-queue,
+  .ytkn-kiosk:not([ytkn-view="player"]) .ytkn-kiosk-player {
+    display: none;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-player {
+    display: flex;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-rail {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    gap: 0;
+    padding: 2px 0 calc(2px + env(safe-area-inset-bottom));
+  }
+
+  .ytkn-kiosk-logo,
+  .ytkn-kiosk-rail-spacer {
+    display: none;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-views {
+    display: flex;
+    flex: 3;
+    margin-right: 4px;
+    padding-right: 4px;
+    border-right: 1px solid var(--c-border);
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-rail-btn {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding: 6px 0;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-views .ytkn-kiosk-rail-btn[aria-selected="true"] {
+    color: var(--c-accent) !important;
+  }
+}
+
+/* Left rail */
+
+.ytkn-kiosk-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.ytkn-kiosk-logo {
+  width: 40px;
+  color: var(--c-accent);
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.ytkn-kiosk-rail-spacer {
+  flex: 1;
+}
+
+/* Tabs for the panels: only on narrow screens (see below) */
+.ytkn-kiosk-views {
+  display: none;
+}
+
+.ytkn-kiosk-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 56px;
+  padding: 8px 0;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--c-muted) !important;
+  font-size: 10px !important;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--c-raised);
+    color: var(--c-text) !important;
+  }
+}
+
+/* Panels */
+
+.ytkn-kiosk-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--c-panel);
+  border-radius: var(--c-radius);
+  overflow: hidden;
+}
+
+.ytkn-kiosk-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-hover) transparent;
+}
+
+.ytkn-kiosk-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 8px 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ytkn-kiosk-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--c-raised);
+  font-size: 12px;
+  color: var(--c-muted);
+}
+
+.ytkn-kiosk-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--c-muted);
+
+  strong {
+    color: var(--c-text);
+    font-weight: 500;
+    font-size: 16px;
+  }
+}
+
+/* Search */
+
+.ytkn-kiosk-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px;
+  padding: 0 6px 0 14px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  color: var(--c-muted);
+
+  &:focus-within {
+    border-color: #3ea6ff;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--c-text);
+    font: inherit;
+    font-size: 16px;
+
+    &::placeholder {
+      color: var(--c-dim);
+    }
+
+    &::-webkit-search-cancel-button {
+      filter: invert(var(--c-invert)) opacity(0.5);
+    }
+  }
+}
+
+.ytkn-kiosk-chip {
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 17px;
+  background: var(--c-raised);
+  color: var(--c-muted) !important;
+  font-size: 13px !important;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &[aria-pressed="true"] {
+    background: var(--c-text);
+    color: var(--c-bg) !important;
+  }
+}
+
+/* Rows (search results, queue, history) */
+
+.ytkn-kiosk-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+
+  &:hover {
+    background: var(--c-raised);
+  }
+
+  &.ytkn-kiosk-row-now {
+    margin: 8px 0 4px;
+    padding: 10px 8px;
+    background: var(--c-accent-soft);
+    border: 1px solid var(--c-accent-border);
+  }
+
+  &.ytkn-kiosk-dragging {
+    opacity: 0.4;
+  }
+
+  &.ytkn-kiosk-drop-before {
+    box-shadow: inset 0 2px 0 var(--c-accent);
+  }
+
+  &.ytkn-kiosk-drop-after {
+    box-shadow: inset 0 -2px 0 var(--c-accent);
+  }
+}
+
+.ytkn-kiosk-result {
+  cursor: pointer;
+
+  &:hover .ytkn-kiosk-row-add {
+    background: var(--c-text);
+    color: var(--c-bg);
+  }
+
+  &.ytkn-kiosk-added .ytkn-kiosk-row-add {
+    background: #2ba640;
+    color: var(--c-text);
+  }
+}
+
+.ytkn-kiosk-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--c-raised);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.ytkn-kiosk-thumb-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ytkn-kiosk-thumb-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ytkn-kiosk-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ytkn-kiosk-row-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ytkn-kiosk-row-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--c-muted);
+
+  .ytkn-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ytkn-kiosk-singer {
+    color: var(--c-text);
+    text-transform: capitalize;
+  }
+}
+
+.ytkn-kiosk-row-add {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--c-raised);
+  transition: background 0.15s;
+}
+
+.ytkn-kiosk-row-meta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 64px;
+}
+
+.ytkn-kiosk-wait {
+  font-size: 12px;
+  color: var(--c-muted);
+  white-space: nowrap;
+
+  &.ytkn-kiosk-wait-now {
+    color: var(--c-accent);
+    font-weight: 500;
+  }
+}
+
+.ytkn-kiosk-row-actions {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: 2px;
+  padding-left: 8px;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--c-raised);
+
+  &.ytkn-kiosk-row-actions-visible {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    background: none;
+  }
+}
+
+.ytkn-kiosk-row:hover .ytkn-kiosk-row-actions,
+.ytkn-kiosk-row:focus-within .ytkn-kiosk-row-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ytkn-kiosk-row-now .ytkn-kiosk-row-actions {
+  background: none;
+}
+
+.ytkn-kiosk-row-now:hover .ytkn-kiosk-wait {
+  visibility: hidden;
+}
+
+.ytkn-kiosk-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-muted) !important;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--c-hover);
+    color: var(--c-text) !important;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.ytkn-kiosk-drag {
+  display: grid;
+  margin: 0 -8px 0 -4px;
+  color: var(--c-dim);
+  cursor: grab;
+}
+
+/* Queue / history tabs */
+
+.ytkn-kiosk-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 16px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.ytkn-kiosk-tab {
+  height: 56px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--c-muted) !important;
+  font-size: 16px !important;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--c-text) !important;
+  }
+
+  &[aria-selected="true"] {
+    color: var(--c-text) !important;
+    border-bottom-color: var(--c-text);
+  }
+}
+
+.ytkn-kiosk-list-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .ytkn-kiosk-heading {
+    flex: 1;
+  }
+}
+
+.ytkn-kiosk-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  color: var(--c-muted) !important;
+  font-size: 13px !important;
+  cursor: pointer;
+  white-space: nowrap;
+
+  img {
+    width: 16px;
+    filter: invert(var(--c-invert)) opacity(0.7);
+  }
+
+  &:hover {
+    background: var(--c-raised);
+    color: var(--c-text) !important;
+  }
+
+  &[ytkn-confirm] {
+    background: var(--c-accent);
+    color: #fff !important;
+  }
+}
+
+/* History: asking before clearing it all */
+.ytkn-kiosk-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--c-accent-border);
+  border-radius: 12px;
+  background: var(--c-accent-soft);
+
+  strong {
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  > span:not(.ytkn-kiosk-confirm-actions) {
+    color: var(--c-muted);
+    font-size: 13px;
+  }
+}
+
+.ytkn-kiosk-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ytkn-kiosk-danger-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 16px;
+  background: var(--c-accent);
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-text);
+    outline-offset: 2px;
+  }
+}
+
+/* Player panel */
+
+.ytkn-kiosk-player {
+  gap: 12px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.ytkn-kiosk-preview {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.ytkn-kiosk-preview-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ytkn-kiosk-preview-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(12px) brightness(0.45);
+  transform: scale(1.1);
+}
+
+.ytkn-kiosk-preview-message {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  max-width: 80%;
+  text-align: center;
+  color: rgb(255 255 255 / 0.8); /* always over a dark image */
+  font-size: 15px;
+
+  svg:not(.ytkn-icon) {
+    width: 64px;
+    color: var(--c-dim);
+  }
+}
+
+.ytkn-kiosk-start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px 0 18px;
+  border: none;
+  border-radius: 24px;
+  background: var(--c-accent);
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.ytkn-kiosk-now {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.ytkn-kiosk-now-title {
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ytkn-kiosk-now-singer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+  color: var(--c-muted);
+  text-transform: capitalize;
+
+  .ytkn-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.ytkn-kiosk-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+
+  input {
+    --ytkn-progress: 0%;
+    flex: 1;
+    min-width: 0;
+    height: 4px;
+    margin: 0;
+    appearance: none;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--c-accent) var(--ytkn-progress), var(--c-hover) var(--ytkn-progress));
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--c-accent);
+    }
+
+    &:disabled {
+      cursor: default;
+
+      &::-webkit-slider-thumb {
+        background: transparent;
+      }
+    }
+  }
+}
+
+.ytkn-kiosk-time {
+  min-width: 40px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-muted);
+
+  &:last-child {
+    text-align: right;
+  }
+}
+
+.ytkn-kiosk-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr 1fr;
+  gap: var(--c-gap);
+}
+
+.ytkn-kiosk-control {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border: none;
+  border-radius: 12px;
+  background: var(--c-raised);
+  cursor: pointer;
+
+  .ytkn-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--c-hover);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  &.ytkn-kiosk-control-main {
+    background: var(--c-text);
+    color: var(--c-bg) !important;
+
+    &:hover:not(:disabled) {
+      background: var(--c-strong-hover);
+    }
+
+    .ytkn-icon {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+.ytkn-kiosk-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--c-gap);
+}
+
+.ytkn-kiosk-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--c-raised);
+  font-size: 15px;
+  cursor: default;
+
+  &:has(input[type="range"]) {
+    grid-column: 1 / -1;
+
+    span {
+      flex-shrink: 0;
+    }
+
+    .ytkn-icon {
+      color: var(--c-muted);
+    }
+
+    input {
+      flex: 1;
+      accent-color: var(--c-text);
+    }
+  }
+
+  &:has(.ytkn-kiosk-switch) {
+    grid-column: 1 / -1;
+    cursor: pointer;
+  }
+}
+
+.ytkn-kiosk-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 20px;
+  background: var(--c-bg);
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--c-muted) !important;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--c-hover);
+      color: var(--c-text) !important;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .ytkn-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  output {
+    min-width: 48px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ytkn-kiosk-switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--c-hover);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--c-muted);
+    transition: translate 0.15s, background 0.15s;
+  }
+
+  &:checked {
+    background: var(--c-accent);
+
+    &::after {
+      translate: 20px 0;
+      background: #fff;
+    }
+  }
+}
+
+/* Mix up singers, under the queue */
+
+.ytkn-kiosk-list-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 16px 8px 4px;
+  border-top: 1px solid var(--c-border);
+  text-align: center;
+}
+
+.ytkn-kiosk-mix-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 20px;
+  background: var(--c-raised);
+  color: var(--c-text) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+
+  img {
+    width: 18px;
+    filter: invert(var(--c-invert));
+  }
+
+  .ytkn-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--c-hover);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.ytkn-kiosk-hint {
+  max-width: 320px;
+  font-size: 12px;
+  color: var(--c-muted);
+}
+
+/* Singers */
+
+.ytkn-kiosk-singer-add {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+
+  .ytkn-kiosk-input {
+    flex: 1;
+  }
+}
+
+.ytkn-kiosk-input {
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  outline: none;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 14px;
+
+  &::placeholder {
+    color: var(--c-dim);
+  }
+
+  &:focus {
+    border-color: #3ea6ff;
+  }
+}
+
+.ytkn-kiosk-singer-row {
+  min-height: 56px;
+
+  .ytkn-kiosk-input {
+    flex: 1;
+  }
+}
+
+.ytkn-kiosk-avatar {
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+
+/* Click someone's animal for a new one */
+.ytkn-kiosk-avatar-btn {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+
+  &:hover {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+}
+
+.ytkn-kiosk-singer-now {
+  color: var(--c-accent);
+  font-weight: 500;
+}
+
+/*
+ * Muted preview of the Player: this tab's own YouTube player, pinned
+ * over the preview slot (see kiosk-preview.mjs), with the messages layer
+ * above it
+ */
+
+.ytkn-kiosk-preview-slot {
+  position: absolute;
+  inset: 0;
+}
+
+.ytkn-kiosk-preview-layer {
+  position: fixed;
+  /* Cut off where it's scrolled out of the player panel (kiosk-preview.mjs) */
+  clip-path: var(--ytkn-preview-clip, none);
+  top: var(--ytkn-preview-top, 0);
+  left: var(--ytkn-preview-left, 0);
+  width: var(--ytkn-preview-width, 0);
+  height: var(--ytkn-preview-height, 0);
+  z-index: calc(2147483000 + 1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: var(--c-text);
+  font-family: "YouTube Sans", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+
+  button {
+    font: inherit;
+  }
+
+  .ytkn-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+/* Lift the pinned player out of YouTube's layout */
+html.ytkn-kiosk-previewing {
+  :has(.ytkn-preview-player) {
+    view-transition-name: none !important;
+    transform: none !important;
+    filter: none !important;
+    contain: none !important;
+    will-change: auto !important;
+    isolation: auto !important;
+  }
+
+  .ytkn-preview-player {
+    /* Shows through the hidden page (see html.ytkn-kiosk-open ytd-app) */
+    visibility: visible !important;
+    position: fixed !important;
+    top: var(--ytkn-preview-top) !important;
+    left: var(--ytkn-preview-left) !important;
+    width: var(--ytkn-preview-width) !important;
+    height: var(--ytkn-preview-height) !important;
+    z-index: 2147483000 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    pointer-events: none;
+    clip-path: var(--ytkn-preview-clip, none);
+
+    #container,
+    #movie_player,
+    .html5-video-container {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+    }
+
+    video.html5-main-video {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+    }
+
+    .ytp-chrome-top,
+    .ytp-chrome-bottom,
+    .ytp-gradient-top,
+    .ytp-gradient-bottom,
+    .ytp-caption-window-container,
+    .ytp-ce-element,
+    .ytp-endscreen-content,
+    .ytp-pause-overlay,
+    .ytp-paid-content-overlay,
+    .ytp-spinner,
+    .ytp-cued-thumbnail-overlay,
+    .ytp-iv-video-content,
+    .ytp-overlay-bottom-right,
+    .ytp-suggested-action,
+    .annotation,
+    .iv-branding {
+      display: none !important;
+    }
+  }
+}
+
+.ytkn-kiosk-preview-placeholder.ytkn-kiosk-preview-over-video {
+  background: rgb(0 0 0 / 0.55);
+}
+
+/* A small label in the corner, so the video stays visible */
+.ytkn-kiosk-preview-placeholder:has(.ytkn-kiosk-preview-pill) {
+  place-items: end start;
+  padding: 12px;
+  pointer-events: none;
+}
+
+.ytkn-kiosk-preview-message.ytkn-kiosk-preview-pill {
+  flex-direction: row;
+  gap: 6px;
+  max-width: none;
+  padding: 4px 10px 4px 8px;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.7);
+  font-size: 13px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ytkn-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* With no Player open, pressing the preview opens one */
+.ytkn-kiosk-preview-placeholder.ytkn-kiosk-preview-opens-player {
+  cursor: pointer;
+}
+
+/* Tapping the preview plays or pauses the Player */
+.ytkn-kiosk-preview-tap {
+  appearance: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* The play / pause icon that pops up over the preview when it's tapped */
+.ytkn-kiosk-preview-flash {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.6);
+    color: #fff;
+    opacity: 0;
+  }
+
+  .ytkn-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Loading spinner, while the Player is loading the song */
+.ytkn-kiosk-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgb(255 255 255 / 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ytkn-kiosk-spin 0.9s linear infinite;
+}
+
+@keyframes ytkn-kiosk-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Over the video: just the spinner and a light shade */
+.ytkn-kiosk-preview-placeholder.ytkn-kiosk-preview-loading {
+  background: rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+
+/* A small preview (the two column layout): smaller messages, on one line */
+.ytkn-kiosk-preview-placeholder {
+  container-type: size;
+}
+
+@container (max-width: 400px) {
+  .ytkn-kiosk-preview-message {
+    gap: 8px;
+    padding: 8px;
+    font-size: 13px;
+
+    svg:not(.ytkn-icon) {
+      width: 40px;
+    }
+  }
+
+  .ytkn-kiosk-start {
+    height: 34px;
+    gap: 6px;
+    padding: 0 14px 0 10px;
+    font-size: 13px !important;
+    white-space: nowrap;
+
+    .ytkn-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+/* Smaller still: about the size of a thumbnail */
+@container (max-width: 280px) {
+  .ytkn-kiosk-preview-message {
+    gap: 6px;
+    padding: 6px;
+    max-width: 92%;
+    font-size: 11px;
+
+    svg:not(.ytkn-icon) {
+      width: 28px;
+    }
+  }
+
+  .ytkn-kiosk-start {
+    height: 28px;
+    gap: 4px;
+    padding: 0 10px 0 8px;
+    font-size: 12px !important;
+
+    .ytkn-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+/*
+ * Stats (middle panel tab, kiosk-stats.mjs). One series per chart, so one
+ * colour: the accent. Values are labelled in the text colours, and every bar
+ * has a tooltip.
+ */
+
+.ytkn-kiosk-list {
+  position: relative;
+}
+
+.ytkn-stats {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  container: ytkn-stats / inline-size;
+
+  .ytkn-kiosk-heading {
+    margin: 20px 8px 10px;
+  }
+}
+
+/* This session / all time */
+.ytkn-stats-scope {
+  display: flex;
+  align-self: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--c-raised);
+
+  button {
+    height: 30px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 15px;
+    background: none;
+    color: var(--c-muted) !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--c-text) !important;
+    }
+
+    &[aria-selected="true"] {
+      background: var(--c-panel);
+      color: var(--c-text) !important;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    }
+  }
+}
+
+.ytkn-stats-intro {
+  margin: 12px 8px 12px;
+  color: var(--c-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Big numbers */
+.ytkn-stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--c-gap);
+  padding: 0 4px;
+}
+
+/* Two by two in a narrow panel */
+@container ytkn-stats (max-width: 440px) {
+  .ytkn-stats-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ytkn-stats-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--c-raised);
+}
+
+.ytkn-stats-tile-value {
+  font-size: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ytkn-stats-tile-label {
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+/* Who sang most: horizontal bars */
+.ytkn-stats-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ytkn-stats-bar-row {
+  display: grid;
+  grid-template-columns: 28px minmax(48px, 7em) minmax(0, 1fr) 3ch;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--c-raised);
+  }
+}
+
+.ytkn-stats-avatar {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.ytkn-stats-avatar-more {
+  display: grid;
+  place-items: center;
+  background: var(--c-raised);
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ytkn-stats-bar-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ytkn-stats-bar-track {
+  display: flex;
+  height: 10px;
+}
+
+.ytkn-stats-bar {
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--c-accent);
+}
+
+.ytkn-stats-bar-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Column charts */
+.ytkn-stats-chart {
+  padding: 0 8px;
+}
+
+.ytkn-stats-columns,
+.ytkn-stats-axis {
+  display: grid;
+  gap: 2px;
+}
+
+.ytkn-stats-columns {
+  height: 120px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--c-border);
+
+  /* Hovering one bar fades the rest */
+  &:hover .ytkn-stats-col:not(:hover) .ytkn-stats-col-bar {
+    opacity: 0.4;
+  }
+}
+
+.ytkn-stats-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Slim bars, however few there are */
+.ytkn-stats-col-bar {
+  position: relative;
+  display: block;
+  width: min(100%, 24px);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--c-accent);
+  transition: opacity 0.15s;
+}
+
+/* The tallest bar's value, above it */
+.ytkn-stats-col-value {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--c-text);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ytkn-stats-axis {
+  margin-top: 4px;
+
+  span {
+    min-width: 0;
+    overflow: visible;
+    color: var(--c-dim);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+/* Most sung songs */
+.ytkn-stats-song {
+  .ytkn-kiosk-thumb {
+    width: 72px;
+  }
+}
+
+.ytkn-stats-rank {
+  width: 14px;
+  flex-shrink: 0;
+  color: var(--c-dim);
+  font-weight: 500;
+  text-align: center;
+}
+
+.ytkn-stats-times {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--c-raised);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fun facts */
+.ytkn-stats-awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--c-gap);
+  padding: 0 4px;
+}
+
+.ytkn-stats-award {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--c-raised);
+}
+
+.ytkn-stats-award-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  .ytkn-kiosk & .ytkn-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.ytkn-stats-award-value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ytkn-stats-award-detail {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--c-muted);
+  font-size: 12px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Tooltip for any bar */
+.ytkn-stats-tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 260px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.1s;
+
+  &.ytkn-stats-tip-on {
+    opacity: 1;
+  }
+}

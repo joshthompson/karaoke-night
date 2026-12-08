@@ -1,8 +1,21 @@
-.ytkn-player-container {
-  position: fixed !important;
-  inset: 0 !important;
-  background-color: var(--ytkn-black);
-  z-index: 1000000 !important;
+/*
+ * Player: nothing but the video and our overlay. The rest of YouTube is
+ * made invisible rather than removed so its layout code keeps working.
+ * Visibility is inherited, so the player opts back in.
+ */
+html.ytkn-player-stage {
+  body {
+    overflow: hidden !important;
+    background: var(--ytkn-black) !important;
+  }
+
+  ytd-app {
+    visibility: hidden !important;
+  }
+
+  .ytkn-player-container {
+    visibility: visible !important;
+  }
 }
 
 .ytkn-dom-remove,
@@ -19,9 +32,9 @@
 }
 
 .ytkn-title-card {
-  position: fixed;
-  z-index: 1000001 !important;
+  position: absolute;
   inset: 0;
+  pointer-events: auto;
   background: var(--ytkn-black);
   background-image: url('chrome-extension://__MSG_@@extension_id__/assets/bg.png');
   background-size: cover;
@@ -29,20 +42,20 @@
 
 .ytkn-title-card-inner {
   position: absolute;
-  inset: 10vh;
-  border-radius: 10vh;
-  padding: 2vh;
-  border: 1vh solid var(--ytkn-magenta);
-  box-shadow: 0 0 3vh var(--ytkn-magenta), inset 0 0 3vh var(--ytkn-magenta);
+  inset: 10cqh;
+  border-radius: 10cqh;
+  padding: 2cqh;
+  border: 1cqh solid var(--ytkn-magenta);
+  box-shadow: 0 0 3cqh var(--ytkn-magenta), inset 0 0 3cqh var(--ytkn-magenta);
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5vh;
+  gap: 5cqh;
 
   color: var(--ytkn-white);
-  font-size: 5vh;
+  font-size: 5cqh;
   text-transform: uppercase;
   text-align: center;
 
@@ -52,13 +65,13 @@
 
   .ytkn-title-card-title {
     color: var(--ytkn-magenta);
-    text-shadow: 0 0 1vh var(--ytkn-magenta);
+    text-shadow: 0 0 1cqh var(--ytkn-magenta);
   }
 
   .ytkn-title-card-countdown,
   .ytkn-title-card-presenting {
     color: var(--ytkn-yellow);
-    text-shadow: 0 0 1vh var(--ytkn-orange);
+    text-shadow: 0 0 1cqh var(--ytkn-orange);
   }
 
   .ytkn-title-card-countdown {
@@ -78,7 +91,7 @@
   .ytkn-title-card-song {
     font-size: 1.2em;
     color: var(--ytkn-black);
-    text-shadow: 0 0 0.5vh var(--ytkn-orange);
+    text-shadow: 0 0 0.5cqh var(--ytkn-orange);
 
     --border-width: 0.03em;
     text-shadow:
@@ -90,6 +103,40 @@
 
   .ytkn-title-card-name {
     color: var(--ytkn-cyan);
-    text-shadow: 0 0 1vh var(--ytkn-cyan);
+    text-shadow: 0 0 1cqh var(--ytkn-cyan);
+  }
+}
+
+/* Our item in YouTube's ⋮ menus, where a copy of theirs won't do (see
+   video-menu.mjs). Matches their menu items. */
+.ytkn-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 36px;
+  padding: 0 36px 0 16px;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 1.4rem;
+  line-height: 2rem;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--yt-spec-10-percent-layer, rgb(0 0 0 / 0.1));
+  }
+
+  [ytkn-menu-icon] {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .ytkn-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
   }
 }

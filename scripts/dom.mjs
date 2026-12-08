@@ -2,7 +2,6 @@ export const Dom = {
   classes: {
     hidden: 'ytkn-dom-remove',
     processed: 'ytkn-processed',
-    extra: ['ytkn-selector'],
   },
 
   /**
@@ -28,10 +27,5 @@ export const Dom = {
     document.querySelectorAll('[ytkn]').forEach(
       element => element.remove(),
     )
-    Dom.classes.extra.forEach(extraClass => {
-      document.querySelectorAll(`.${extraClass}`).forEach(
-        element => element.classList.remove(extraClass),
-      )
-    })
   },
 }

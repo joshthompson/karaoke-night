@@ -1,32 +1,42 @@
+<!DOCTYPE html>
 <html>
   <head>
-    <link rel="stylesheet" href="./styles/chrome-popup.css" />
+    <meta charset="utf-8" />
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/features/ytkn-btn.css" />
-    <script type="module" src="./scripts/chrome-popup.mjs" defer></script>
+    <link rel="stylesheet" href="./styles/chrome-popup.css" />
+    <script type="module" src="./scripts/chrome-popup.mjs"></script>
   </head>
   <body>
-    <header><img src="./assets/cat.png" alt="" /></header>
+    <header class="hero">
+      <img class="hero-image" src="./assets/singing-animals.png" alt="" />
+      <img class="hero-logo" src="./assets/logo-white-bg.svg" alt="" />
+    </header>
+
     <main id="main">
-      <section>
-        <img src="./assets/logo-white-bg.svg" alt="Logo" height="48" />
-        <h1>
-          <span>YouTube Karaoke Night</span>
-        </h1>
-        <div id="actions"></div>
-      </section>
+      <h1>YouTube Karaoke Night</h1>
+      <p class="status" id="status"></p>
+
+      <div class="actions" id="actions"></div>
+
+      <button class="setup-card" type="button" ytkn-action="setup">
+        <img src="./assets/setup/room.png" alt="" />
+        <span>
+          <strong>How to set up</strong>
+          <small>One screen to control, one for everyone to sing along to</small>
+        </span>
+      </button>
+
       <footer>
-        <a ytkn-show="about"">About</a>
+        <button class="link" ytkn-show="about">About</button>
       </footer>
     </main>
-    <main id="about">
-      <img src="./assets/logo-white-bg.svg" alt="Logo" height="48" />
-      <h1>
-        <span>YouTube Karaoke Night</span>
-      </h1>
-      <p>YouTube Karaoke Night is an open source extension made by Josh Thompson and Alisa Vasileva</p>
-      <a href="https://github.com/joshthompson/yt-karaoke-night" target="_blank">View on GitHub</a>
-      <footer><a ytkn-show="main">Back</a></footer>
+
+    <main id="about" hidden>
+      <h1>YouTube Karaoke Night</h1>
+      <p>YouTube Karaoke Night is an open source extension made by Josh Thompson.</p>
+      <p><a href="https://github.com/joshthompson/yt-karaoke-night" target="_blank">View on GitHub</a></p>
+      <footer><button class="link" ytkn-show="main">Back</button></footer>
     </main>
   </body>
 </html>

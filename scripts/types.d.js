@@ -3,6 +3,12 @@
  * @typedef {Object} YTKNState
  * @property {boolean} on - Is the karaoke mode active or not
  * @property {Array.<string>} singers - List of singers that can be selected
+ * @property {boolean} titleCards - Show the intro title card before each song
+ * @property {boolean} upNextBanner - Show who's up next on the stage
+ * @property {number} volume - Player volume, 0 to 1
+ * @property {'system' | 'light' | 'dark'} theme - The Kiosk's colour scheme
+ * @property {Record<string, number>} avatars - Each singer's pixel animal (see pixel-animals.mjs), by lower case name
+ * @property {Record<string, number>} sungResets - When each singer's "sung" count was last cleared, by lower case name
  */
 
 /**
@@ -18,6 +24,7 @@
  * @property {string} id - Unique ID for this item
  * @property {string} name - Name of singer
  * @property {number} speed - Playback speed
+ * @property {number=} pitch - Key change in semitones (0 or missing for the original key)
  * @property {YTKNVideo} video - YouTube video data
  * @property {boolean} active - Is the item the current active song
  * @property {number} position - The playback position of the song
@@ -33,7 +40,7 @@
 /**
  * An item from the queue
  * @typedef {Object} YTKNHistoryItem
- * @property {YTKNQueueItem} queueItem - Original queue item
+ * @property {YTKNQueueItem} item - Original queue item
  * @property {number} when - When the item was sang
  */
 
@@ -44,7 +51,8 @@
  * @property {string} title - The title of the video
  * @property {string} url - The YouTube video URL
  * @property {string} image - The YouTube video's image URL
- * @property {number} duration - The duration in seconds
+ * @property {number | null} duration - The duration in seconds, if known
+ * @property {string=} channel - The channel that uploaded the video
  */
 
 /**

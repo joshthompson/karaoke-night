@@ -3,6 +3,7 @@ import { Utils } from './utils.mjs'
 import { History } from './history.mjs'
 import { State } from './state.mjs'
 import { Storage, StorageMethod } from './storage.mjs'
+import { Singers } from './singers.mjs'
 
 export const Queue = {
   /**
@@ -35,7 +36,7 @@ export const Queue = {
       ...item,
     })
     await Queue.save(queue)
-    await Queue.updateSingers()
+    await Queue.updateSingers(item.name)
     return queue
   },
 
@@ -44,7 +45,7 @@ export const Queue = {
    */
   async save(queue) {
     queue.updatedAt = Date.now()
-    Storage.set({
+    await Storage.set({
       [Config.QUEUE_STORAGE_KEY]: JSON.stringify(queue),
     })
   },
@@ -62,28 +63,6 @@ export const Queue = {
     await Queue.save({ items: [] })
   },
 
-  async start() {
-    Queue.play()
-  },
-
-  async play(returnUrl = false) {
-    console.trace('Queue.play()')
-    const queue = await Queue.load()
-    if (queue.items.length === 0) {
-      await Queue.add({
-        name: 'Everyone',
-        speed: 1,
-        video: Config.DEFAULT_VIDEOS[Math.floor(Math.random() * Config.DEFAULT_VIDEOS.length)],
-      })
-      await Queue.play()
-    } else {
-      const id = queue.items[0]?.video.id
-      const url = `/watch?v=${id}#${Config.PLAYER_HASH}`
-      if (returnUrl) return url
-      Utils.youtubeNavigate(url)
-    }
-  },
-
   /**
    * @param {number} index
    * @param {boolean=} isActive
@@ -95,42 +74,15 @@ export const Queue = {
       item: queue.items[index],
       when: Date.now(),
     })
-    await Queue.updateSingers()
     await Queue.save(queue)
   },
   
-  async updateSingers() {
-    const history = await History.load()
-    const queue = await Queue.load()
-    /**
-     * @type {Set<string>}
-     */
-    const singersSet = new Set()
-    /**
-     * @type {string[]}
-     */
-    const allSingers = [
-      ...queue.items.map(item => item.name),
-      ...history.items.sort((a, b) => b.when - a.when).map(historyItem => historyItem.item.name),
-    ]
-
-    allSingers.forEach(singer => {
-      singer.split(Config.SINGER_LIST_SPLIT).forEach(split => {
-        if (split.trim() !== '') {
-          singersSet.add(Utils.titleCase(split.trim()))
-        }
-      })
-    })
-
-    const singers = [...singersSet].splice(0, 5)
-    await State.update({ singers })
-  },
-
-  async next() {
-    const queue = await Queue.load()
-    queue.items.shift()
-    Queue.save(queue)
-    Queue.play()
+  /**
+   * Puts a newly queued item's singers on the roster
+   * @param {string=} nameString
+   */
+  async updateSingers(nameString) {
+    if (nameString) await Singers.add(nameString)
   },
 
   /**
@@ -161,6 +113,32 @@ export const Queue = {
    * @param {number} index
    * @param {number} shift
    */
+  async moveTo(from, to) {
+    const queue = await Queue.load()
+    const [item] = queue.items.splice(from, 1)
+    if (!item) return
+    queue.items.splice(to, 0, item)
+    await Queue.save(queue)
+  },
+
+  /**
+   * Estimated seconds until each item in the queue starts
+   * @param {YTKNQueue} queue
+   * @param {number=} currentRemaining Seconds left of the song that's playing
+   * @returns {number[]}
+   */
+  waitTimes(queue, currentRemaining) {
+    let total = 0
+    return queue.items.map((item, i) => {
+      const wait = total
+      const duration = (item.video.duration || Config.DEFAULT_DURATION) - Config.VIDEO_END_BUFFER
+      total += i === 0 && currentRemaining !== undefined
+        ? currentRemaining
+        : duration / (item.speed || 1)
+      return wait
+    })
+  },
+
   async moveItem(index, shift) {
     const queue = await Queue.load()
     const item = queue.items[index]
@@ -172,44 +150,60 @@ export const Queue = {
     await Queue.save(queue)
   },
 
-  async redistribute() {
-    /**
-     * @type {{ id: string, items: YTKNQueueItem[] }[]}
-     */
+  /**
+   * Reorders the songs after the first one so singers take turns, without
+   * moving the song that's on now (or up first)
+   * @param {YTKNQueueItem[]} items
+   * @returns {YTKNQueueItem[]}
+   */
+  mixedItems(items) {
+    const [first, ...rest] = items
+    if (!first || rest.length < 2) return items
+
+    const key = item => (item.name || '').trim().toLowerCase()
+    /** @type {{ id: string, items: YTKNQueueItem[] }[]} */
     const groups = []
-    /**
-     * @type {YTKNQueueItem[]}
-     */
-    const reorderedItems = []
-
-    const queue = await Queue.load()
-
-    queue.items.forEach(item => {
-      let group = groups.find(group => group.id === item.name)
-      if (group) {
-        group.items.push(item)
-      } else {
-        groups.push({ id: item.name, items: [item] })
-      }
+    rest.forEach(item => {
+      const group = groups.find(group => group.id === key(item))
+      if (group) group.items.push(item)
+      else groups.push({ id: key(item), items: [item] })
     })
+    // Whoever is singing now shouldn't go straight again
+    const firstGroup = groups.findIndex(group => group.id === key(first))
+    if (firstGroup === 0 && groups.length > 1) groups.push(groups.shift())
 
-    let groupN = 0
-    while (groups.map(group => group.items.length).reduce((a, b) => a + b, 0) > 0) {
-      const item = groups[groupN]?.items.shift()
-      groupN = (groupN + 1) % groups.length
-      if (item) {
-        reorderedItems.push(item)
-      }
+    const mixed = [first]
+    while (groups.some(group => group.items.length)) {
+      groups.forEach(group => {
+        const item = group.items.shift()
+        if (item) mixed.push(item)
+      })
     }
+    return mixed
+  },
 
-    await Queue.save({ ...queue, items: reorderedItems })
+  /**
+   * Would mixing up the singers change the order?
+   * @param {YTKNQueueItem[]} items
+   * @returns {boolean}
+   */
+  canMix(items) {
+    return Queue.mixedItems(items).some((item, i) => item.id !== items[i].id)
+  },
+
+  async redistribute() {
+    const queue = await Queue.load()
+    await Queue.save({ ...queue, items: Queue.mixedItems(queue.items) })
   },
 }
 
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace === StorageMethod && changes[Config.QUEUE_STORAGE_KEY]) {
-    const newValue = JSON.parse(changes[Config.QUEUE_STORAGE_KEY].newValue)
-    const oldValue = JSON.parse(changes[Config.QUEUE_STORAGE_KEY].oldValue)
+    const parse = value => {
+      try { return JSON.parse(value) } catch { return {} }
+    }
+    const newValue = parse(changes[Config.QUEUE_STORAGE_KEY].newValue)
+    const oldValue = parse(changes[Config.QUEUE_STORAGE_KEY].oldValue)
     Queue.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))
   }
 });

@@ -1,61 +1,89 @@
 import { State } from './state.mjs'
-import { History } from './history.mjs'
 import { Queue } from './queue.mjs'
+import { Config } from './config.mjs'
+import { Storage } from './storage.mjs'
+
+const KIOSK_URL = `https://www.youtube.com/#${Config.KIOSK_HASH}`
 
 async function init() {
-  setupActionButtons()
-  State.addChangeListener(() => setupActionButtons())
-  Queue.addChangeListener(() => setupActionButtons())
+  render()
+  State.addChangeListener(() => render())
+  Queue.addChangeListener(() => render())
 
   document.querySelectorAll('[ytkn-show]').forEach(element =>
     element.addEventListener('click', () => {
-        document.querySelectorAll('main').forEach(main => main.style.display = 'none')
-        document.getElementById(element.getAttribute('ytkn-show')).style.display = 'block'
-    })
+      document.querySelectorAll('main').forEach(main => main.hidden = true)
+      document.getElementById(element.getAttribute('ytkn-show')).hidden = false
+    }),
   )
+
+  document.querySelector('[ytkn-action=setup]').addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('setup.html') })
+    window.close()
+  })
+
 }
 
-async function setupActionButtons() {
-  const state = await State.load()
+async function render() {
+  const [state, queue] = await Promise.all([State.load(), Queue.load()])
+  const songs = queue.items.length
+
+  const status = document.getElementById('status')
+  status.classList.toggle('status-on', state.on)
+  status.textContent = state.on
+    ? `Session running · ${songs === 1 ? '1 song' : `${songs} songs`} queued`
+    : 'No karaoke session running'
 
   const actions = document.getElementById('actions')
+  actions.innerHTML = state.on
+    ? `
+      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">Open Karaoke Controls</button>
+      <button class="ytkn-btn" ytkn-action="end">End session</button>`
+    : `
+      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">Start karaoke</button>`
 
-  actions.innerHTML = `
-    <div>
-      ${!state.on ? `<button class="ytkn-btn" ytkn-action="start">Start</button>` : ''}
-      ${state.on ? `<button class="ytkn-btn" ytkn-action="open-player">Player</button>` : ''}
-      ${state.on ? `<button class="ytkn-btn" ytkn-action="open-search">Search</button>` : ''}
-      ${state.on ? `<button class="ytkn-btn" ytkn-action="end">End</button>` : ''}
-    </div>
-    <div>
-      <button class="ytkn-btn" ytkn-action="clear-queue">Clear Queue</button>
-      <button class="ytkn-btn" ytkn-action="clear-history">Clear History</button>
-    </div>
-  `
+  actions.querySelector('[ytkn-action=open-kiosk]')?.addEventListener('click', () => openKiosk())
 
-  actions.querySelector('[ytkn-action="start"]')?.addEventListener('click', async () => {
-    await State.update({ on: true })
-    window.open('https://www.youtube.com')
-  })
-
-  actions.querySelector('[ytkn-action="open-player"]')?.addEventListener('click', async () => {
-    window.open(await Queue.playNext(true))
-  })
-
-  actions.querySelector('[ytkn-action="open-search"]')?.addEventListener('click', () => {
-    window.open('https://www.youtube.com/results?search_query=karaoke+version')
-  })
-
-  actions.querySelector('[ytkn-action="end"]')?.addEventListener('click', () => {
+  actions.querySelector('[ytkn-action=end]')?.addEventListener('click', () => {
     State.update({ on: false })
   })
+}
 
-  actions.querySelector('[ytkn-action="clear-queue"]')?.addEventListener('click', () => {
-    Queue.clear()
-  })
+/**
+ * Starts the session and switches to the Kiosk, opening it if it isn't
+ * open in any tab yet
+ */
+async function openKiosk() {
+  await State.update({ on: true })
+  const tab = await findKioskTab()
+  if (tab?.id !== undefined) {
+    await chrome.tabs.update(tab.id, { active: true })
+    await chrome.windows.update(tab.windowId, { focused: true })
+  } else {
+    await chrome.tabs.create({ url: KIOSK_URL })
+  }
+  window.close()
+}
 
-  actions.querySelector('[ytkn-action="clear-history"]')?.addEventListener('click', () => {
-    History.clear()
+/**
+ * Asks any open Kiosk to say where it is (it answers with a message, which
+ * tells us its tab)
+ * @returns {Promise<chrome.tabs.Tab | null>}
+ */
+function findKioskTab() {
+  return new Promise(resolve => {
+    const listener = (message, sender) => {
+      if (message?.type !== 'ytkn-kiosk-here' || !sender.tab) return
+      done(sender.tab)
+    }
+    const timer = setTimeout(() => done(null), 400)
+    const done = tab => {
+      clearTimeout(timer)
+      chrome.runtime.onMessage.removeListener(listener)
+      resolve(tab)
+    }
+    chrome.runtime.onMessage.addListener(listener)
+    Storage.set({ [Config.KIOSK_PING_STORAGE_KEY]: Date.now() })
   })
 }
 

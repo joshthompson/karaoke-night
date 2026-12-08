@@ -1,42 +1,93 @@
-## About
+# YouTube Karaoke Night 🎤
 
-Chrome extension for adding karaoke features to YouTube
+Turn YouTube into a karaoke machine for your living room.
 
-## Ideas
+![Pixel animals having karaoke night: a cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the sofa](assets/setup/room.png)
 
-- Extension Bubble
+YouTube Karaoke Night is a Chrome extension for hosting karaoke at home. One screen is for whoever's running the night: search for songs, line them up and decide who's singing. The other screen (a projector, a TV or a second monitor) shows each song full screen for everyone to sing along to, and moves on to the next one by itself.
 
-    (IF KARAOKE MODE ≠ ON)
-    - Start session 
-        - Starts new karaoke session
-        - Clears history
-        - Sets karaoke mode to ON
-    - Restore session (IF HISTORY HAS UNPLAYED SONGS)
-        - Restores previous karaoke session
-        - Sets karaoke mode to ON
+## What it does
 
-    (IF KARAOKE MODE = ON)
-    - Open Main
-      - Opens the youtube video player for the current song
-    - Play
-    - Pause
-    - Queue
-      - Delete
-      - Move
-    - End session
+- **A queue for the whole night.** Add songs, pick who's singing each one, drag them into order, and use **Mix up singers** so everyone gets a turn.
+- **Singers with their own pixel animals.** Everyone you add gets a little singing animal. **Everyone** is always there for songs the whole room sings together, and duets work too.
+- **Change the key and speed.** Song too high? Drop it a couple of semitones. Too fast? Slow it down. Do it when you add the song, or while it's playing.
+- **A Player for the big screen.** Each song plays full screen with nothing in the way of the words. An intro card shows who's up, and a bar along the top shows who's next. Between songs, there's a little pixel-art stage.
+- **Karaoke Controls to run it all.** Search, the queue, controls, volume, a small preview of the big screen, and light and dark themes. They work on a big screen, a laptop or a phone-sized window.
+- **Stats.** Who's sung most, the busiest moments of the night, the most sung songs and a few awards, for this session and all time.
+- **Add songs from anywhere on YouTube.** Choose **Add to karaoke** from any video's **⋮** menu.
 
-- Video Player (IF KARAOKE MODE = ON)
-  - When video finishes
-    - Mark song as played
-    - Redirect to next song
-      - If not next song, display message saying "No karaoke songs queued"
+## Installing
 
+The extension isn't on the Chrome Web Store yet, so you load it straight from this folder:
 
-- Search Page (IF KARAOKE MODE = ON)
-  - When video is clicked
-    - Open popup that has options
-      - Person: string
-      - Speed: 1x
-      - Buttons
-        - Add to Queue
-        - Play next
+1. Download this project (**Code › Download ZIP** on GitHub, then unzip it), or clone it.
+2. In Chrome, go to `chrome://extensions`.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the project folder (the one with `manifest.json` in it).
+5. Pin the extension: click the puzzle piece in Chrome's toolbar, then the pin next to **YouTube Karaoke Night**.
+
+To update it later, get the new files and click the reload button on the extension's card in `chrome://extensions`. Then refresh any YouTube tabs you have open.
+
+## Setting up for a karaoke night
+
+The extension has a friendly, illustrated guide: click the extension's icon and choose **How to set up**. Here's the short version.
+
+| | Screen 1: control | Screen 2: display |
+|---|---|---|
+| **What** | Karaoke Controls | The Player |
+| **Where** | Your laptop or computer | A projector, TV or second monitor |
+| **For** | Searching, queueing, play, pause, skip, key and speed | Showing the song and playing the music |
+
+1. **Plug in the big screen** and set it to *extend* your desktop, not mirror it. On a Mac, use System Settings › Displays. On Windows, press `Windows` + `P` and choose **Extend**.
+2. **Open Karaoke Controls.** Click the extension's icon and choose **Start karaoke**, or click the **Karaoke** button at the top of YouTube.
+3. **Open the Player.** Press **Open Player** in Karaoke Controls. Drag the new window onto the big screen, then press its **full screen** button (move the mouse to see it). Click it once, so the browser lets it play sound and change keys.
+4. **Add your singers** in the **Singers** tab of Karaoke Controls.
+5. **Queue songs and sing!** Search on the left; the **Karaoke** button finds karaoke versions.
+
+Both screens need to be on the same computer: they talk to each other inside Chrome. Karaoke Controls are silent; all the sound comes from the Player, so plug the speakers into whatever plays it.
+
+## Using Karaoke Controls
+
+- **Search** (left): type a song or artist, or paste a YouTube link. Click a result to add it, then pick who's singing and set the speed and key. Before you search, there are songs you've sung before and popular karaoke tracks.
+- **Queue** (middle): the song that's on, then everything after it. Drag to reorder, or use the buttons on each row to move a song up, play it next or remove it. Each song shows roughly how long until it's on.
+- **History**: everything that's been sung. Queue a song again, or remove it.
+- **Singers**: add, rename and remove singers, and click someone's animal to give them a new one. It also shows how many songs each person has queued and sung.
+- **Stats**: this session and all time, with charts.
+- **Now playing** (right): a muted preview of the big screen, play and pause (or tap the preview), restart, skip, the song's speed and key, the volume, and settings for the intro card and the up next bar.
+
+On a smaller window Karaoke Controls pack into two columns, and in a narrow one the panels become tabs along the bottom.
+
+## Adverts and YouTube Premium
+
+Without YouTube Premium, YouTube may play adverts on the Player, usually as each song starts. Karaoke Night waits for the advert to finish before starting the song, but someone has to press **Skip** on the big screen itself. Karaoke Controls can't skip adverts, and the queue's wait times don't know about them. For a smooth night with no interruptions, we suggest YouTube Premium.
+
+## Troubleshooting
+
+- **The key won't change, or there's no sound.** Click once anywhere on the Player. Browsers can hold back sound and audio effects until a page has been clicked.
+- **A Refresh button appears at the top of YouTube.** The extension was reloaded or updated. Refresh the tab.
+- **The Player got closed.** Press **Open Player** in Karaoke Controls again. It carries on with the queue.
+- **The preview in Karaoke Controls shows something different from the big screen.** Give it a moment: it catches up by itself (adverts can put it out for a few seconds).
+
+## For developers
+
+There's no build step: the extension runs straight from these files.
+
+- `manifest.json`: the extension (Manifest V3).
+- `scripts/init.js` loads `scripts/youtube.mjs` on youtube.com, which sets up everything else.
+- `scripts/views/kiosk.mjs`: Karaoke Controls (called the kiosk in the code). `scripts/player.mjs`: the Player.
+- Karaoke Controls and the Player talk through `chrome.storage.local` (`scripts/queue.mjs`, `scripts/state.mjs`, `scripts/history.mjs`, `scripts/player-link.mjs`).
+- `scripts/pitch.mjs` changes the key with Web Audio, using the SoundTouch audio worklet in `scripts/vendor/`.
+- `scripts/pixel-animals.mjs` draws the animals from a number (the seed), so the same seed always draws the same animal.
+- `chrome-popup.html`: the extension's popup. `setup.html`: the setup guide.
+
+The pixel art is drawn by code. To redraw it after a change, run these with Node:
+
+```sh
+node tools/make-stage-art.mjs        # assets/singing-animals.png
+node tools/make-empty-stage-art.mjs  # assets/empty-stage.png
+node tools/make-setup-art.mjs        # assets/setup/*.png
+```
+
+## Credits
+
+Made by Josh Thompson and Alisa Vasileva. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0).

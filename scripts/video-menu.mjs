@@ -1,0 +1,308 @@
+import { Icon } from './svg.mjs'
+import { VideoCards } from './video-cards.mjs'
+import { ViewMode } from './view-mode.mjs'
+
+/**
+ * Adds an item to the top of YouTube's ⋮ menu on videos: "Add to karaoke"
+ * during a session, or "Start a karaoke session" otherwise.
+ *
+ * YouTube builds its menus on the fly, in one shared popup, and has two kinds:
+ * ytd-menu-popup-renderer (older cards) and yt-list-view-model (newer ones).
+ * So this watches for clicks on buttons in video cards, and if a menu opens
+ * just after, puts an item of ours at the top.
+ *
+ * In yt-list-view-model menus that's a copy of the first item, relabelled, so
+ * it looks just like YouTube's own. The older ytd-menu-* items (the ⋮ menu
+ * under a video on its own page) are Polymer elements, which draw themselves
+ * again from their data when copied, so a copy comes out blank. Those get a
+ * plain item, styled to match (.ytkn-menu-item in youtube.css), as does any
+ * copy that loses its label.
+ */
+
+/** How long after a click to look for the menu it opened */
+const MENU_WAIT = 1500
+
+/** Open menus: the popup's list, and the items in it */
+const MENUS = [
+  { list: 'ytd-menu-popup-renderer #items', item: 'ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer' },
+  { list: 'yt-list-view-model', item: 'yt-list-item-view-model' },
+]
+
+/**
+ * @typedef {Object} YTKNVideoMenuOptions
+ * @property {() => Promise<boolean>} isSessionOn
+ * @property {(source: { card: HTMLElement | null, watchPage: boolean }) => void} onAdd
+ * @property {() => void} onStart
+ */
+
+/** @type {YTKNVideoMenuOptions | null} */
+let options = null
+
+export const VideoMenu = {
+  /**
+   * @param {YTKNVideoMenuOptions} menuOptions
+   */
+  init(menuOptions) {
+    if (options) return
+    options = menuOptions
+    document.addEventListener('click', onClick, true)
+  },
+}
+
+/**
+ * Remembers which video a menu button belongs to, then waits for its menu
+ * @param {MouseEvent} event
+ */
+function onClick(event) {
+  if (ViewMode.isPlayer() || ViewMode.isKiosk()) return
+  const target = /** @type {Element} */ (event.target)
+  if (!(target instanceof Element) || target.closest('[ytkn]')) return
+  const button = target.closest('button, yt-icon-button, [role="button"]')
+  if (!button || button.closest('ytd-popup-container')) return
+
+  // The ⋮ menu under the video on a watch page
+  const watchPage = window.location.pathname === '/watch' && !!button.closest('ytd-watch-metadata')
+  const card = watchPage ? null : VideoCards.cardFor(button)
+  if (!card && !watchPage) return
+
+  watchForMenu({ card, watchPage })
+}
+
+/** Where YouTube puts its popups */
+const POPUP_SELECTOR = 'ytd-popup-container, tp-yt-iron-dropdown, yt-sheet-view-model'
+
+/**
+ * @returns {HTMLElement[]} The lists of the menus that are open
+ */
+function getOpenMenuLists() {
+  return MENUS.flatMap(({ list }) => [...document.querySelectorAll(list)])
+    .filter(list => list.closest(POPUP_SELECTOR) && isVisible(list))
+}
+
+/**
+ * Clicking outside a menu closes it, so a menu that's open soon after the
+ * click is the one the click opened
+ * @param {{ card: HTMLElement | null, watchPage: boolean }} source
+ */
+function watchForMenu(source) {
+  const until = Date.now() + MENU_WAIT
+  let sessionOn = null
+  options.isSessionOn().then(on => sessionOn = on)
+
+  const check = () => {
+    if (Date.now() > until) return
+    requestAnimationFrame(check)
+    if (sessionOn === null) return
+    const list = getOpenMenuLists()[0]
+    if (list) addItem(list, source, sessionOn)
+  }
+  check()
+}
+
+/**
+ * Puts our item at the top of a menu, if it isn't there already. Keeps being
+ * called while the menu opens, as YouTube may re-render its items.
+ * @param {HTMLElement} list
+ * @param {{ card: HTMLElement | null, watchPage: boolean }} source
+ * @param {boolean} sessionOn
+ */
+function addItem(list, source, sessionOn) {
+  const itemSelector = MENUS.find(menu => list.matches(menu.list))?.item
+  const items = [...list.querySelectorAll(`:scope > ${itemSelector}, :scope > * > ${itemSelector}`)]
+    .filter(item => !item.hasAttribute('ytkn-menu-item'))
+  const first = items[0]
+  if (!first) return
+
+  const label = sessionOn ? 'Add to karaoke' : 'Start a karaoke session'
+  const existing = list.querySelector('[ytkn-menu-item]')
+  if (existing && existing.nextElementSibling === first && existing.ytknSource === source) return
+  existing?.remove()
+
+  const onChoose = () => {
+    closeMenu(list)
+    if (sessionOn) options.onAdd(source)
+    else options.onStart()
+  }
+
+  // Polymer items can't be copied (see above)
+  const polymer = first.localName.startsWith('ytd-')
+  const item = polymer ? plainItem(label) : copiedItem(first, label)
+  setUp(item, source, onChoose)
+  first.before(item)
+
+  requestAnimationFrame(() => {
+    if (!item.isConnected) return
+    // A copy that drew itself again without our label or icon: swap in a plain item
+    if (!polymer && (!item.textContent.includes(label) || !hasIcon(item))) {
+      const plain = plainItem(label)
+      setUp(plain, source, onChoose)
+      item.replaceWith(plain)
+      makeRoom(list, plain)
+    } else {
+      makeRoom(list, item)
+    }
+  })
+}
+
+/**
+ * @param {HTMLElement} item
+ * @returns {boolean} Whether our microphone is showing
+ */
+function hasIcon(item) {
+  const icon = item.querySelector('[ytkn-menu-icon] svg')
+  return !!icon && icon.getBoundingClientRect().width > 0
+}
+
+/**
+ * YouTube sizes its popup for the items it had, before ours went in: widen
+ * it (and anything inside it holding it in) so our label fits, growing to
+ * the left if there's no room on the right
+ * @param {HTMLElement} list
+ * @param {HTMLElement} item
+ */
+function makeRoom(list, item) {
+  const extra = item.scrollWidth - item.clientWidth
+  if (extra <= 0) return
+  const popup = list.closest('tp-yt-iron-dropdown') ?? list.closest(POPUP_SELECTOR)
+  /** @type {HTMLElement[]} */
+  const boxes = []
+  for (let box = list; box; box = box.parentElement) {
+    boxes.push(box)
+    if (box === popup) break
+  }
+  for (const box of boxes) {
+    const width = box.getBoundingClientRect().width
+    box.style.setProperty('min-width', `${Math.ceil(width + extra)}px`, 'important')
+    box.style.setProperty('max-width', 'none', 'important')
+  }
+  if (!popup) return
+  const rect = popup.getBoundingClientRect()
+  const overflow = rect.right - (document.documentElement.clientWidth - 8)
+  if (overflow > 0) popup.style.setProperty('left', `${Math.max(8, rect.left - overflow)}px`, 'important')
+}
+
+/**
+ * @param {HTMLElement} first YouTube's first item
+ * @param {string} label
+ * @returns {HTMLElement}
+ */
+function copiedItem(first, label) {
+  const item = /** @type {HTMLElement} */ (first.cloneNode(true))
+  item.removeAttribute('id')
+  item.removeAttribute('focused')
+  item.removeAttribute('aria-selected')
+  item.classList.remove('iron-selected')
+  setLabel(item, label)
+  setIcon(item, first)
+  return item
+}
+
+/**
+ * @param {string} label
+ * @returns {HTMLElement}
+ */
+function plainItem(label) {
+  const item = document.createElement('div')
+  item.className = 'ytkn-menu-item'
+  item.setAttribute('role', 'menuitem')
+  item.tabIndex = 0
+  item.innerHTML = `<span ytkn-menu-icon>${Icon('mic')}</span><span class="ytkn-menu-item-label"></span>`
+  item.querySelector('.ytkn-menu-item-label').textContent = label
+  return item
+}
+
+/**
+ * Marks the item as ours and makes it work
+ * @param {HTMLElement & { ytknSource?: object }} item
+ * @param {object} source
+ * @param {() => void} onChoose
+ */
+function setUp(item, source, onChoose) {
+  item.setAttribute('ytkn', '')
+  item.setAttribute('ytkn-menu-item', '')
+  item.ytknSource = source
+
+  // Keep the click away from YouTube's menu, which doesn't know this item
+  for (const type of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend']) {
+    item.addEventListener(type, event => event.stopPropagation())
+  }
+  item.addEventListener('keydown', event => {
+    event.stopPropagation()
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      onChoose()
+    }
+  })
+  item.addEventListener('click', event => {
+    event.preventDefault()
+    event.stopPropagation()
+    onChoose()
+  })
+}
+
+/**
+ * Replaces the first piece of text in the item, and empties any others
+ * @param {HTMLElement} item
+ * @param {string} label
+ */
+function setLabel(item, label) {
+  const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT)
+  let done = false
+  while (walker.nextNode()) {
+    const node = walker.currentNode
+    if (!node.textContent.trim()) continue
+    node.textContent = done ? '' : label
+    done = true
+  }
+  item.querySelectorAll('[aria-label]').forEach(element => element.setAttribute('aria-label', label))
+}
+
+/** YouTube's icon elements, outermost first */
+const ICON_SELECTOR = 'yt-icon, .yt-icon-shape, svg'
+
+/**
+ * Puts our microphone where the copy's icon is. YouTube's icon element is
+ * swapped out whole: copied, it draws itself again (empty), and its picture
+ * may be in a shadow root, which isn't copied at all.
+ * @param {HTMLElement} item The copy
+ * @param {HTMLElement} first The item it's a copy of, for the icon's size
+ */
+function setIcon(item, first) {
+  const host = item.querySelector(ICON_SELECTOR)
+  if (!host) return
+  const size = first.querySelector(ICON_SELECTOR)?.getBoundingClientRect()
+  const icon = document.createElement('span')
+  icon.setAttribute('ytkn-menu-icon', '')
+  // Keep its place in the layout (margins and so on come from its classes)
+  if (host.getAttribute('class')) icon.setAttribute('class', host.getAttribute('class'))
+  icon.style.cssText = `display: inline-flex; flex-shrink: 0; width: ${size?.width || 24}px; height: ${size?.height || 24}px`
+  icon.innerHTML = Icon('mic')
+  const svg = icon.firstElementChild
+  svg.setAttribute('width', '100%')
+  svg.setAttribute('height', '100%')
+  svg.style.display = 'block'
+  host.replaceWith(icon)
+}
+
+/**
+ * YouTube's popups close on Escape, or on a click outside them
+ * @param {HTMLElement} list
+ */
+function closeMenu(list) {
+  const init = { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true, composed: true }
+  list.dispatchEvent(new KeyboardEvent('keydown', init))
+  document.dispatchEvent(new KeyboardEvent('keydown', init))
+  setTimeout(() => {
+    if (isVisible(list)) document.body.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }))
+  }, 100)
+}
+
+/**
+ * @param {Element} element
+ * @returns {boolean}
+ */
+function isVisible(element) {
+  if (!element.isConnected) return false
+  const rect = element.getBoundingClientRect()
+  return rect.width > 0 && rect.height > 0 && !element.closest('[aria-hidden="true"]')
+}

@@ -1,0 +1,274 @@
+/*
+ * Adding a song to the queue (add-item-modal.mjs), in the Kiosk's light or
+ * dark colours (the --c-* variables, from ytkn-themed).
+ */
+
+.ytkn-modal.ytkn-add-modal {
+  width: 520px;
+  background: var(--c-panel);
+  color: var(--c-text);
+  text-align: left;
+  font-family: "YouTube Sans", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  button,
+  input,
+  output {
+    font: inherit;
+    color: inherit;
+  }
+
+  .ytkn-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+.ytkn-add {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* The song */
+.ytkn-add-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ytkn-modal.ytkn-add-modal .ytkn-add-thumb {
+  display: block;
+  flex-shrink: 0;
+  width: 128px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--c-raised);
+}
+
+.ytkn-add-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ytkn-add-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ytkn-add-meta {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+.ytkn-add-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ytkn-add-label {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Singers to pick */
+.ytkn-add-singers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.ytkn-add-singer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 4px;
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  background: var(--c-raised);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  .ytkn-modal & img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    image-rendering: pixelated;
+  }
+
+  &:hover {
+    background: var(--c-hover);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--c-accent);
+    background: var(--c-accent-soft);
+    color: var(--c-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+}
+
+.ytkn-add-input {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  background: var(--c-bg);
+  outline: none;
+
+  &::placeholder {
+    color: var(--c-dim);
+  }
+
+  &:focus {
+    border-color: var(--c-accent-border);
+  }
+}
+
+/* Speed and key */
+.ytkn-add-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ytkn-add-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 14px;
+  background: var(--c-raised);
+}
+
+.ytkn-add-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  output {
+    min-width: 48px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--c-muted);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--c-hover);
+      color: var(--c-text);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .ytkn-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+/* Buttons */
+.ytkn-add-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ytkn-add-spacer {
+  flex: 1;
+}
+
+.ytkn-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 20px;
+  background: var(--c-raised);
+  color: var(--c-text) !important;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--c-hover);
+  }
+
+  .ytkn-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ytkn-add-btn-quiet {
+  padding: 0 14px 0 10px;
+  background: none;
+  color: var(--c-muted) !important;
+}
+
+.ytkn-add-btn-primary {
+  background: var(--c-accent);
+  color: #fff !important;
+
+  &:hover {
+    background: var(--c-accent);
+    filter: brightness(1.1);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .ytkn-add-settings {
+    grid-template-columns: 1fr;
+  }
+
+  .ytkn-modal.ytkn-add-modal .ytkn-add-thumb {
+    width: 96px;
+  }
+}

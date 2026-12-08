@@ -1,15 +1,16 @@
 import { Queue } from './queue.mjs'
 import { Config } from './config.mjs'
 import { Utils } from './utils.mjs'
-import { Assets } from './assets.mjs'
 import { State } from './state.mjs'
+import { isExtensionAlive } from './storage.mjs'
 import { Alert } from './modal.mjs'
 import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
 import { LogoSvg, WarningSvg } from './svg.mjs'
 import { AddItemModal } from './views/add-item-modal.mjs'
-import { QueueModal } from './views/queue-modal.mjs'
-import { WelcomeModal } from './views/welcome-modal.mjs'
+import { VideoCards } from './video-cards.mjs'
+import { Kiosk } from './views/kiosk.mjs'
+import { VideoMenu } from './video-menu.mjs'
 
 let runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
 let disconnectInterval;
@@ -32,6 +33,33 @@ async function init() {
   disconnectInterval = setInterval(async () => {
     if (await hasDisconnected()) runDisconnect()
   }, Config.OFF_INTERVAL)
+
+  // "Add to karaoke" / "Start a karaoke session" in YouTube's ⋮ menus
+  VideoMenu.init({
+    isSessionOn: async () => (await State.load()).on,
+    onAdd: ({ card, watchPage }) => addVideoFromMenu(card, watchPage),
+    onStart: () => startSession(),
+  })
+}
+
+/** Starts a karaoke session in the Kiosk's own tab, from the header button or a video's menu */
+async function startSession() {
+  Kiosk.openInTab()
+  await State.update({ on: true })
+}
+
+/**
+ * @param {HTMLElement | null} card
+ * @param {boolean} watchPage The menu under the video on a watch page
+ */
+async function addVideoFromMenu(card, watchPage) {
+  if (watchPage) return AddItemModal(Utils.currentVideo(), listItem => Queue.add(listItem))
+  if (!card?.isConnected) return Alert('Could not read this video, sorry!')
+  const blockReason = VideoCards.blockReason(card)
+  if (blockReason) return Alert(blockReason)
+  const video = await VideoCards.details(card)
+  if (!video) return Alert('Could not read this video, sorry!')
+  AddItemModal(video, listItem => Queue.add(listItem))
 }
 
 function runDisconnect() {
@@ -41,11 +69,12 @@ function runDisconnect() {
   document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
-      <button class="ytkn-btn ytkn-btn-white" onclick="window.location.reload()">
+      <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload">
         ${WarningSvg()}
         <span>Refresh</span>
       </button>
     </div>`))
+    headerEndElement.querySelector('[ytkn-action=reload]').addEventListener('click', () => window.location.reload())
   })
 }
 
@@ -54,6 +83,7 @@ async function run() {
 
   const state = await State.load()
   Player.run()
+  Kiosk.run(state)
 
   if (!state.on) {
     document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
@@ -64,151 +94,31 @@ async function run() {
           <span>Karaoke</span>
         </button>
       </div>`))
-      headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => {
-        WelcomeModal()
-      })
+      headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => startSession())
     })
     return
   }
 
-  
-  // Add track selectors
-  const videoTags = [
-    'ytd-video-renderer',
-    'ytd-rich-grid-media',
-    'ytd-compact-video-renderer',
-    'ytd-playlist-video-renderer',
-    'ytd-grid-video-renderer',
-  ]
-  const videoSelector = videoTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
-  const playlistTags = ['yt-lockup-view-model']
-  const playlistSelector = playlistTags.map(tag => `${tag}:not(.${Dom.classes.processed})`).join(', ')
-  
-  document.querySelectorAll(videoSelector).forEach(element => {
-    const isLive = !!element.querySelector('[aria-label="LIVE"], [is-live-video]')
-    if (isLive) addBlockHoverElement(element, 'YouTube Karaoke Night does not support live videos')
-    else addHoverElement(element)
-  })
-  document.querySelectorAll(playlistSelector).forEach(element => {
-    addBlockHoverElement(element, 'YouTube Karaoke Night does not support playlists')
-  })
-
-  // Add Queue Button
+  // YouTube stays as it is, apart from a button for the Kiosk
   document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
     headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
-      <button class="ytkn-btn" ytkn-action="launch">
+      <button class="ytkn-btn ytkn-btn-white" ytkn-action="open-kiosk" title="Open Karaoke Controls">
         ${LogoSvg()}
-        <span>Player</span>
-      </button>
-      <button class="ytkn-btn" ytkn-action="queue">
-        ${LogoSvg()}
-        <span>Queue</span>
-      </button>
-      <button class="ytkn-btn" ytkn-action="end-session">
-        ${LogoSvg()}
-        <span>End</span>
+        <span>Karaoke</span>
       </button>
     </div>`))
-    headerEndElement.querySelector('[ytkn-action=launch]').addEventListener('click', () => Queue.start())
-    headerEndElement.querySelector('[ytkn-action=queue]').addEventListener('click', () => QueueModal())
-    headerEndElement.querySelector('[ytkn-action=end-session]').addEventListener('click', () => {
-      State.save({ ...state, on: false })
-      Dom.cleanup()
-      // window.location.reload()
-    })
+    headerEndElement.querySelector('[ytkn-action=open-kiosk]').addEventListener('click', () => Kiosk.openInTab())
   })
-  Dom.hideElement(document.querySelector('#buttons'))
 }
 
 /**
- * @param renderedElement {HTMLElement} 
- * @returns {YTKNVideo}
+ * True once the extension has been reloaded/updated and this content script
+ * has been orphaned (see isExtensionAlive)
  */
-function getVideoDetailsFromElement(renderedElement) {
-  if (!renderedElement) return null
-
-  switch (renderedElement.tagName) {
-    case 'YTD-VIDEO-RENDERER': {
-      const title = renderedElement.querySelector('#video-title yt-formatted-string')?.textContent
-      const url = renderedElement.querySelector('a#video-title').getAttribute('href')
-      const id = Utils.urlToID(url)
-      const image = renderedElement.querySelector('ytd-thumbnail yt-image img')?.src
-      const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
-      return { title, url, id, image, duration }
-    }
-    case 'YTD-RICH-GRID-MEDIA': {
-      const title = renderedElement.querySelector('#video-title-link yt-formatted-string')?.textContent
-      const url = renderedElement.querySelector('a#video-title-link').getAttribute('href')
-      const id = Utils.urlToID(url)
-      const image = renderedElement.querySelector('ytd-thumbnail yt-image img')?.src
-      const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
-      return { title, url, id, image, duration }
-    }
-    case 'YTD-COMPACT-VIDEO-RENDERER': {
-      const title = renderedElement.querySelector('#video-title').getAttribute('title')
-      const url = renderedElement.querySelector('#video-title').closest('a').getAttribute('href')
-      const id = Utils.urlToID(url)
-      const image = renderedElement.querySelector('ytd-thumbnail yt-image img')?.src
-      const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
-      return { title, url, id, image, duration }
-    }
-    case 'YTD-GRID-VIDEO-RENDERER':
-    case 'YTD-PLAYLIST-VIDEO-RENDERER': {
-      const title = renderedElement.querySelector('#video-title')?.title
-      const url = renderedElement.querySelector('#video-title').closest('a').getAttribute('href')
-      const id = Utils.urlToID(url)
-      const image = renderedElement.querySelector('ytd-thumbnail yt-image img')?.src
-      const duration = Utils.durationStringToInt(renderedElement.querySelector('.ytd-thumbnail-overlay-time-status-renderer badge-shape').textContent.trim())
-      return { title, url, id, image, duration }
-    }
-    default: {
-      console.log('Unsupported tag:', renderedElement.tagName)
-    }
-  }
-}
-
-function addHoverElement(element) {
-  element.classList.add(Dom.classes.processed, 'ytkn-selector')
-  const hoverElement = Utils.stringToDOM(`
-    <div class="ytkn-selector-hover">
-      <div class="ytkn-selector-hover-inner"></div>
-      <img src="${Assets.LOGO}" />
-    </div>
-  `)
-  element.appendChild(hoverElement)
-  hoverElement.addEventListener('click', () => {
-    const video = getVideoDetailsFromElement(element)
-    AddItemModal(video, listItem => Queue.add(listItem))
-  })
-}
-
-function addBlockHoverElement(element, message) {
-  element.classList.add(Dom.classes.processed, 'ytkn-block-selector')
-  const hoverElement = Utils.stringToDOM(`<div class="ytkn-block-selector-hover">${WarningSvg()}</div>`)
-  element.appendChild(hoverElement)
-  hoverElement.addEventListener('click', () => {
-    Alert(message)
-  })
-}
-
 async function hasDisconnected() {
-  try {
-    return await new Promise((resolve) => {
-      chrome.runtime.sendMessage({ ping: true }, () => {
-        // We need to check lastError even though we're don't care about the value.
-        // This is so it doesn't throw an error
-        if (chrome.runtime.lastError) {
-          resolve(false)
-        } else {
-          resolve(false)
-        }
-      })
-    })
-  } catch (error) {
-    return true
-  }
+  return !isExtensionAlive()
 }
 
 // Initalise extension

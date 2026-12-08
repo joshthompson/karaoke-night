@@ -1,76 +1,162 @@
 body {
-  width: 400px;
-  text-align: center;
+  width: 340px;
   margin: 0;
-  font-size: var(--ytkn-text-2);
+  overflow-x: hidden;
+  font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+  font-size: var(--ytkn-text-3);
+  color: var(--ytkn-black);
+  background: var(--ytkn-white);
+  text-align: center;
 }
 
-header {
-  --ytkn-shadow-amount: 20px;
+[hidden] {
+  display: none !important;
+}
 
+/* Picture, fading into the page at the very bottom, with the logo over the edge */
+.hero {
   position: relative;
-  img {
-    width: 100%;
-    margin-bottom: 0;
-  }
+  height: 179px;
+  margin-bottom: 18px;
 
   &::after {
     content: '';
     position: absolute;
-    inset:
-      calc(-4 * var(--ytkn-shadow-amount))
-      calc(-4 * var(--ytkn-shadow-amount))
-      calc(-1 * var(--ytkn-shadow-amount))
-      calc(-4 * var(--ytkn-shadow-amount));
-    box-shadow: inset 0 0 var(--ytkn-shadow-amount) calc(var(--ytkn-shadow-amount) * 3) var(--ytkn-white);
-    
+    inset: auto 0 0 0;
+    height: 28%;
+    background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0.85) 70%, var(--ytkn-white));
   }
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  image-rendering: pixelated;
+}
+
+.hero-logo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -18px;
+  height: 44px;
+  translate: -50% 0;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.2));
 }
 
 main {
-  --ytkn-shadow-amount: 20px;
-  position: relative;
-  margin-top: calc(var(--ytkn-shadow-amount) * -3);
-  padding: 0 var(--ytkn-spacing) var(--ytkn-spacing);
-
-  section {
-    margin-top: calc(-1 * var(--ytkn-shadow-amount));
-  }
-}
-
-#actions {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--ytkn-spacing-small);
-
-  & > div {
-    display: flex;
-    gap: var(--ytkn-spacing-xsmall);
-    justify-content: center;
-  }
-}
-
-#about {
-  display: none;
+  gap: var(--ytkn-spacing);
+  padding: var(--ytkn-spacing-small) var(--ytkn-spacing) var(--ytkn-spacing-small);
 }
 
 h1 {
-  font-size: 1.5rem;
-  font-weight: normal;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.status {
+  margin: calc(-1 * var(--ytkn-spacing-small)) 0 0;
+  color: var(--ytkn-grey-700);
+
+  &.status-on::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #2ba640;
+    vertical-align: 1px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ytkn-spacing-xsmall);
+
+  .ytkn-btn {
+    width: 100%;
+    --ytkn-btn-padding-y: 11px;
+    --ytkn-btn-font-size: var(--ytkn-text-2);
+  }
+
+}
+
+/* Opens the setup guide (setup.html) */
+.setup-card {
+  display: flex;
+  align-items: center;
+  gap: var(--ytkn-spacing-small);
+  padding: 6px var(--ytkn-spacing) 6px 6px;
+  border: none;
+  border-radius: var(--ytkn-border-radius-small);
+  background: #21133b;
+  color: #c3b6dd;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: #2c1a4d;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: 88px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  strong {
+    display: block;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--ytkn-text-4);
+  }
 }
 
 footer {
-  font-size: var(--ytkn-text-3);
-  padding: var(--ytkn-spacing);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: var(--ytkn-grey-600);
+  font-size: var(--ytkn-text-4);
 }
 
-a {
-  text-decoration: underline;
+.link {
+  padding: 2px;
+  border: none;
+  background: none;
+  color: var(--ytkn-grey-700);
+  font: inherit;
   cursor: pointer;
-  color: var(--ytkn-black);
 
   &:hover {
     color: var(--ytkn-red-500);
+    text-decoration: underline;
   }
+}
+
+#about p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--ytkn-red-500);
 }

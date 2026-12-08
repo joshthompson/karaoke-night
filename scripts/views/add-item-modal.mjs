@@ -1,77 +1,169 @@
 import { Config } from '../config.mjs'
 import { Modal } from '../modal.mjs'
+import { MAX_PITCH } from '../pitch.mjs'
+import { Singers } from '../singers.mjs'
 import { State } from '../state.mjs'
+import { Icon } from '../svg.mjs'
+import { Theme } from '../theme.mjs'
+import { Utils } from '../utils.mjs'
+
+const SPEED_STEP = 0.05
 
 /**
- * @param {YTKNVideo} video 
+ * Adding a song to the queue: who's singing it, and its speed and key.
+ * In the Kiosk's light or dark colours, wherever it's opened.
+ *
+ * Singers are picked by tapping them (several for a duet). Everyone is a
+ * group of its own, so picking it clears the others and the other way round.
+ * Someone new can be typed in, and joins the roster when the song is queued.
+ *
+ * @param {YTKNVideo} video
  * @param {YTKNQueueItemCallback=} success
  * @returns {Promise<HTMLDialogElement>}
  */
 export async function AddItemModal(video, success) {
-  const state = await State.load()
-  const existingSingers = state.singers ?? []
+  const [state, roster, avatars] = await Promise.all([State.load(), Singers.list(), Singers.avatars()])
+
+  /** Names on offer, in order: the roster, then anyone typed in */
+  const names = [...roster]
+  /** @type {string[]} Who's singing, in the order they were picked */
+  let picked = []
+  let speed = 1
+  let pitch = 0
+
+  const meta = [video.channel, video.duration ? Utils.clockString(video.duration) : '']
+    .filter(Boolean).map(text => Utils.safeText(text)).join(' · ')
+
   const modalElement = Modal(`
-    <img src="${video.image}" title="${video.title}" alt="${video.title}" />
-    <h2 class="ytkn-modal-title">${video.title}</h2>
-    <form onsubmit="return false" class="ytkn-modal-content">
-      <div class="ytkn-field">
-        <label>Singer(s)</label>
-        <input name="singer" autocomplete="off" />
-        <div class="ytkn-singer-list">
-          ${existingSingers.map(singer => `
-            <label class="ytkn-btn ytkn-btn-small" ytkn-action="add-singer" ytkn-action-value="${singer}">+ ${singer}</label>
-          `).join(' ')}
+    <form class="ytkn-add">
+      <header class="ytkn-add-header">
+        <img class="ytkn-add-thumb" src="${Utils.videoImage(video.id, 'mqdefault')}" alt="" />
+        <div class="ytkn-add-heading">
+          <h2 class="ytkn-add-title">${Utils.safeText(video.title)}</h2>
+          ${meta ? `<span class="ytkn-add-meta">${meta}</span>` : ''}
         </div>
-      </div>
-      <div class="ytkn-field">
-        <label>Playback speed (<output id="ytkn-speed-output">1.00</output>x)</label>
-        <input type="range" name="speed" value="1" min="0.25" max="2" step="0.05" />
-      </div>
-      <div class="ytkn-modal-actions">
-        <button class="ytkn-btn" ytkn-action="dismiss">Cancel</button>
-        <a href="${video.url}" class="ytkn-btn">►</a>
-        <button class="ytkn-btn ytkn-btn-primary" ytkn-action="submit">Add to queue</button>
-      </div>
+      </header>
+
+      <section class="ytkn-add-section">
+        <h3 class="ytkn-add-label">Who's singing?</h3>
+        <div class="ytkn-add-singers"></div>
+        <input class="ytkn-add-input" name="new-singer" placeholder="Someone else? Type their name and press Enter" autocomplete="off" />
+      </section>
+
+      <section class="ytkn-add-settings">
+        <div class="ytkn-add-setting">
+          <span class="ytkn-add-label">Speed</span>
+          <div class="ytkn-add-stepper">
+            <button type="button" ytkn-action="slower" title="Slower">${Icon('remove')}</button>
+            <output ytkn-speed></output>
+            <button type="button" ytkn-action="faster" title="Faster">${Icon('add')}</button>
+          </div>
+        </div>
+        <div class="ytkn-add-setting">
+          <span class="ytkn-add-label">Key</span>
+          <div class="ytkn-add-stepper">
+            <button type="button" ytkn-action="key-down" title="Lower key">${Icon('remove')}</button>
+            <output ytkn-key></output>
+            <button type="button" ytkn-action="key-up" title="Higher key">${Icon('add')}</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ytkn-add-actions">
+        <a class="ytkn-add-btn ytkn-add-btn-quiet" href="${Utils.safeText(video.url)}" target="_blank" rel="noopener" title="Watch on YouTube, in a new tab">
+          ${Icon('play')} Preview
+        </a>
+        <span class="ytkn-add-spacer"></span>
+        <button type="button" class="ytkn-add-btn" ytkn-action="dismiss">Cancel</button>
+        <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">Add to queue</button>
+      </footer>
     </form>
-  `)
-  
-  const singerInputElement = modalElement.querySelector('[name="singer"]')
-  modalElement.querySelectorAll('[ytkn-action="add-singer"]').forEach(element => {
-    element.addEventListener('click', () => {
-      const singer = element.getAttribute('ytkn-action-value')
-      if (singerInputElement.value === '') {
-        singerInputElement.value = singer
-      } else {
-        singerInputElement.value = `${singerInputElement.value.trim()}${Config.SINGER_LIST_SPLIT}${singer}`
-      }
-      singerInputElement.dispatchEvent(new Event('input'))
-    })
-  })
+  `, 'ytkn-add-modal')
+  modalElement.classList.add('ytkn-themed')
+  modalElement.setAttribute('ytkn-theme', Theme.resolve(state))
 
-  singerInputElement.addEventListener('input', () => {
-    const value = singerInputElement.value
-    modalElement.querySelectorAll('[ytkn-action="add-singer"]').forEach(element => {
-      const singer = element.getAttribute('ytkn-action-value')
-      if (value.toLowerCase().trim().includes(singer.toLowerCase().trim())) {
-        element.classList.add('ytkn-hidden')
-      } else {
-        element.classList.remove('ytkn-hidden')
-      }
-    })
-  })
+  const singersElement = modalElement.querySelector('.ytkn-add-singers')
+  const input = /** @type {HTMLInputElement} */ (modalElement.querySelector('.ytkn-add-input'))
+  const isPicked = name => picked.some(other => other.toLowerCase() === name.toLowerCase())
 
-  modalElement.querySelector('[name=speed]').addEventListener('input', event => {
-    modalElement.querySelector('#ytkn-speed-output').innerHTML = parseFloat(event.target.value).toFixed(2)
-  })
-
-  const submit = () => {
-    const { singer, speed } = Object.fromEntries(new FormData(modalElement.querySelector('form')))
-    success?.({ name: singer, speed: parseFloat(speed), video, active: false })
-    modalElement.remove()
+  const renderSingers = () => {
+    singersElement.innerHTML = names.map((name, i) => `
+      <button type="button" class="ytkn-add-singer" ytkn-index="${i}" aria-pressed="${isPicked(name)}">
+        <img src="${Singers.avatarURL(name, avatars, roster)}" alt="" />
+        <span>${Utils.safeText(name)}</span>
+      </button>
+    `).join('')
   }
 
-  modalElement.querySelector('input').addEventListener('keydown', event => event.key === 'Enter' && submit())
-  modalElement.querySelector('[ytkn-action=submit]').addEventListener('click', () => submit())
+  const renderSettings = () => {
+    modalElement.querySelector('[ytkn-speed]').textContent = `${speed.toFixed(2)}×`
+    modalElement.querySelector('[ytkn-key]').textContent = Utils.keyString(pitch)
+    modalElement.querySelector('[ytkn-action=slower]').disabled = speed <= Config.MIN_SPEED
+    modalElement.querySelector('[ytkn-action=faster]').disabled = speed >= Config.MAX_SPEED
+    modalElement.querySelector('[ytkn-action=key-down]').disabled = pitch <= -MAX_PITCH
+    modalElement.querySelector('[ytkn-action=key-up]').disabled = pitch >= MAX_PITCH
+  }
+
+  /**
+   * @param {string} name
+   */
+  const toggle = name => {
+    if (isPicked(name)) {
+      picked = picked.filter(other => other.toLowerCase() !== name.toLowerCase())
+    } else if (Singers.isEveryone(name)) {
+      picked = [name]
+    } else {
+      picked = [...picked.filter(other => !Singers.isEveryone(other)), name]
+    }
+    renderSingers()
+  }
+
+  /**
+   * Adds whoever's typed in, picked
+   * @returns {boolean} Whether there was anyone
+   */
+  const addTyped = () => {
+    const name = Singers.normalise(input.value)
+    input.value = ''
+    if (!name) return false
+    const known = names.find(other => other.toLowerCase() === name.toLowerCase())
+    if (!known) names.push(name)
+    if (!isPicked(known ?? name)) toggle(known ?? name)
+    return true
+  }
+
+  singersElement.addEventListener('click', event => {
+    const button = event.target.closest('[ytkn-index]')
+    if (button) toggle(names[Number(button.getAttribute('ytkn-index'))])
+  })
+
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return
+    // Enter adds the name; with nothing typed, it adds the song
+    if (addTyped()) event.preventDefault()
+  })
+
+  const step = (action, change) => modalElement.querySelector(`[ytkn-action=${action}]`).addEventListener('click', () => {
+    change()
+    renderSettings()
+  })
+  step('slower', () => speed = Math.max(Config.MIN_SPEED, Math.round((speed - SPEED_STEP) * 100) / 100))
+  step('faster', () => speed = Math.min(Config.MAX_SPEED, Math.round((speed + SPEED_STEP) * 100) / 100))
+  step('key-down', () => pitch = Math.max(-MAX_PITCH, pitch - 1))
+  step('key-up', () => pitch = Math.min(MAX_PITCH, pitch + 1))
+
+  // (YouTube's content security policy blocks inline handlers like onsubmit)
+  modalElement.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault()
+    addTyped()
+    const name = picked.join(Config.SINGER_LIST_SPLIT) || Singers.EVERYONE
+    success?.({ name, speed, pitch, video, active: false })
+    modalElement.remove()
+  })
   modalElement.querySelector('[ytkn-action=dismiss]').addEventListener('click', () => modalElement.remove())
+
+  renderSingers()
+  renderSettings()
+  input.focus()
   return modalElement
 }

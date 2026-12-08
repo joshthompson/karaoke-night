@@ -1,0 +1,386 @@
+/*
+ * The Player: YouTube's own player pinned to the whole window, on a
+ * black stage. Player.applyLayout sets the --ytkn-player-* variables.
+ * ytkn-player-stage: this tab is the Player
+ * ytkn-player-active: a song's video is on screen
+ */
+
+html.ytkn-player-stage {
+  --ytkn-player-z: 2147483000;
+}
+
+html.ytkn-player-active .ytkn-player-container,
+.ytkn-player-overlay {
+  position: fixed !important;
+  top: var(--ytkn-player-top) !important;
+  left: var(--ytkn-player-left) !important;
+  width: var(--ytkn-player-width) !important;
+  height: var(--ytkn-player-height) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.ytkn-player-active .ytkn-player-container {
+  z-index: var(--ytkn-player-z) !important;
+  background: var(--ytkn-black);
+  overflow: hidden;
+}
+
+/* Anything like this on an element around the player would trap it in a
+   stacking context below the Kiosk (YouTube sets view-transition-name on
+   #player-container) */
+html.ytkn-player-active :has(> .ytkn-player-container),
+html.ytkn-player-active :has(.ytkn-player-container) {
+  view-transition-name: none !important;
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  will-change: auto !important;
+  isolation: auto !important;
+  z-index: auto !important;
+}
+
+html.ytkn-player-stage {
+  overflow: hidden !important;
+}
+
+/* Fill the space, whatever size YouTube thinks the player should be */
+html.ytkn-player-active .ytkn-player-container {
+  #container,
+  #movie_player,
+  .html5-video-container {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+  }
+
+  video.html5-main-video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+  }
+
+  /* Remove YouTube's UI so nothing covers the lyrics. Ad UI (e.g. the skip
+     button) is left alone. */
+  .ytp-chrome-top,
+  .ytp-chrome-bottom,
+  .ytp-gradient-top,
+  .ytp-gradient-bottom,
+  .ytp-caption-window-container,
+  .ytp-ce-element,
+  .ytp-pause-overlay,
+  .ytp-pause-overlay-container,
+  .ytp-paid-content-overlay,
+  .ytp-suggested-action,
+  .ytp-cards-teaser,
+  .ytp-cards-button,
+  .ytp-featured-product,
+  .ytp-iv-player-content,
+  .ytp-watermark,
+  .iv-branding,
+  .annotation,
+  .branding-img-container,
+  .html5-endscreen,
+  .ytp-endscreen-content,
+  .ytp-autonav-endscreen,
+  .ytp-autonav-endscreen-countdown-overlay,
+  .ytp-overlay-top-left,
+  .ytp-overlay-top-right,
+  .ytp-overlay-bottom-left,
+  .ytp-overlay-bottom-right,
+  .ytp-tooltip,
+  .ytp-bezel,
+  .ytp-bezel-text-wrapper,
+  .ytp-doubletap-ui-legacy,
+  .ytp-contextmenu,
+  .ytp-popup,
+  .ytp-miniplayer-ui,
+  .ytp-info-panel-preview,
+  .ytp-fullerscreen-edu-button,
+  .ytp-fullerscreen-edu-panel {
+    display: none !important;
+  }
+}
+
+/* Our layer on top of the player */
+.ytkn-player-overlay {
+  z-index: calc(var(--ytkn-player-z) + 1);
+  pointer-events: none;
+  container-type: size;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+html:not(.ytkn-player-stage) .ytkn-player-overlay {
+  display: none;
+}
+
+/* Between songs: an empty stage (assets/empty-stage.png, drawn by
+   tools/make-empty-stage-art.mjs) over everything, so none of YouTube's page
+   or its previews show. It takes the mouse too, so hovering can't start a
+   preview playing behind it. */
+.ytkn-stage-waiting {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0612;
+  pointer-events: auto;
+}
+
+/* The picture, filling the screen at 16:9, cropped if the screen isn't */
+.ytkn-stage-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  container-type: size;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+}
+
+/* On the front of the stage: art rows 51 to 55 of 72 */
+.ytkn-stage-waiting-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(51 / 72 * 100%);
+  height: calc(5 / 72 * 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffe9a8;
+  font-size: 3.4cqh;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 0.5em rgb(255 190 80 / 0.7);
+}
+
+html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
+  cursor: none;
+}
+
+/* While the next song loads: its thumbnail, blurred, behind who's up */
+.ytkn-stage-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  pointer-events: auto;
+}
+
+.ytkn-stage-loading-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(40px) brightness(0.45) saturate(1.2);
+  transform: scale(1.15);
+}
+
+.ytkn-stage-loading-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6cqh;
+  max-width: 70cqw;
+  color: var(--ytkn-white);
+  text-align: center;
+  font-size: clamp(16px, 3cqh, 40px);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.5);
+}
+
+.ytkn-stage-spinner {
+  width: 5cqh;
+  height: 5cqh;
+  margin-bottom: 1cqh;
+  border: 0.5cqh solid rgb(255 255 255 / 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ytkn-stage-spin 0.9s linear infinite;
+}
+
+@keyframes ytkn-stage-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ytkn-stage-loading-label {
+  color: #ff5c86;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ytkn-stage-loading-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.3em;
+  font-weight: 500;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ytkn-stage-loading-singer {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: rgb(255 255 255 / 0.85);
+
+  img {
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 0.35em;
+    image-rendering: pixelated;
+  }
+}
+
+/* Who's up next: a pill along the top, clear of the lyrics at the bottom */
+.ytkn-up-next {
+  position: absolute;
+  top: 2.2cqh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  max-width: calc(100cqw - 32px);
+  padding: 0.35em 1em 0.35em 1.1em;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(12 8 22 / 0.72);
+  box-shadow: 0 0.4em 1.6em rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(12px);
+  color: var(--ytkn-white);
+  font-size: clamp(13px, 2cqh, 26px);
+  white-space: nowrap;
+  overflow: hidden;
+
+  .ytkn-up-next-label {
+    color: #ff5c86;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ytkn-up-next-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-width: 0;
+    color: rgb(255 255 255 / 0.75);
+
+    /* The very next singer stands out */
+    &:first-of-type {
+      color: var(--ytkn-white);
+      font-weight: 500;
+    }
+  }
+
+  .ytkn-up-next-faces {
+    display: flex;
+    flex-shrink: 0;
+
+    img {
+      display: block;
+      width: 1.7em;
+      height: 1.7em;
+      border-radius: 0.4em;
+      box-shadow: 0 0 0 2px rgb(12 8 22);
+      image-rendering: pixelated;
+
+      & + img {
+        margin-left: -0.6em;
+      }
+    }
+  }
+
+  .ytkn-up-next-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ytkn-up-next-time {
+    padding: 0.1em 0.5em;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: rgb(255 255 255 / 0.65);
+    font-size: 0.72em;
+    font-weight: 400;
+  }
+
+  .ytkn-up-next-more,
+  .ytkn-up-next-empty {
+    color: rgb(255 255 255 / 0.55);
+    font-size: 0.85em;
+  }
+}
+
+/* Shown until the tab is clicked, which the browser needs before the key can change */
+.ytkn-stage-key-prompt {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--ytkn-white);
+  font-size: clamp(13px, 1.8cqh, 22px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Stage controls: appear while the mouse moves */
+.ytkn-stage-toolbar {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ytkn-player-overlay.ytkn-awake .ytkn-stage-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ytkn-stage-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--ytkn-white);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+
+  &:hover {
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  .ytkn-icon {
+    width: 24px;
+    height: 24px;
+  }
+}

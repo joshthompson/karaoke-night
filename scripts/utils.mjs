@@ -1,3 +1,6 @@
+/** @type {{ url: string, at: number } | null} See Utils.youtubeNavigate */
+let lastNavigation = null
+
 export const Utils = {
   /**
    * @param {string} url
@@ -20,16 +23,19 @@ export const Utils = {
       title: document.querySelector('ytd-watch-metadata h1').textContent.trim(),
       url: `${window.location.pathname}${window.location.search}`,
       image: Utils.videoImage(id),
-      duration: document.querySelector('video').duration,
+      duration: Number.isFinite(document.querySelector('#movie_player video')?.duration)
+        ? document.querySelector('#movie_player video').duration
+        : null,
     }
   },
 
   /**
    * @param {string} id The ID of the video
+   * @param {string=} size hqdefault (4:3) or mqdefault (16:9, smaller)
    * @returns {string} The image URL
    */
-  videoImage(id) {
-    return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+  videoImage(id, size = 'hqdefault') {
+    return `https://i.ytimg.com/vi/${id}/${size}.jpg`
   },
 
   /**
@@ -40,6 +46,40 @@ export const Utils = {
     const durationSplit = durationString.split(':').map(Number)
     if (durationSplit.length === 3) return durationSplit[0] * 60 * 60 + durationSplit[1] * 60 + durationSplit[2]
     return durationSplit[0] * 60 + durationSplit[1]
+  },
+
+  /**
+   * @param {number} seconds
+   * @return {string} e.g. 3:05
+   */
+  clockString(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) seconds = 0
+    const h = Math.floor(seconds / 3600)
+    const m = Math.floor(seconds / 60) % 60
+    const s = String(Math.floor(seconds) % 60).padStart(2, '0')
+    return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+  },
+
+  /**
+   * @param {number} seconds
+   * @return {string} e.g. "4 min"
+   */
+  minutesString(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 60) return '<1 min'
+    return `${Math.round(seconds / 60)} min`
+  },
+
+  /**
+   * @param {number} timestamp
+   * @return {string} e.g. "12 min ago"
+   */
+  timeAgoString(timestamp) {
+    const minutes = Math.floor((Date.now() - timestamp) / 60000)
+    if (minutes < 1) return 'Just now'
+    if (minutes < 60) return `${minutes} min ago`
+    const hours = Math.floor(minutes / 60)
+    if (hours < 24) return `${hours} h ago`
+    return new Date(timestamp).toLocaleDateString()
   },
 
   /**
@@ -76,16 +116,41 @@ export const Utils = {
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   },
 
   /**
-   * Method for trying to trigger YouTube's SPA navigation :/
-   * @param {string} url
+   * Goes to another YouTube page without reloading this one, the way
+   * YouTube's own links do: with its yt-navigate event. (A pushState and a
+   * made-up popstate makes YouTube reload the whole page, which flashes the
+   * page under Karaoke Controls and resets them.)
+   *
+   * If that doesn't work (YouTube may change it), asking for the same page
+   * again soon after loads it the ordinary way.
+   * @param {string} url e.g. /watch?v=..., or /
    */
   youtubeNavigate(url) {
-    history.pushState({}, '', url);
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    const now = Date.now()
+    const app = document.querySelector('ytd-app')
+    const again = lastNavigation?.url === url && now - lastNavigation.at < 15000
+    lastNavigation = { url, at: now }
+    if (!app || again) {
+      window.location.assign(url)
+      return
+    }
+    const { pathname, searchParams } = new URL(url, window.location.origin)
+    const videoId = pathname === '/watch' ? searchParams.get('v') : null
+    const endpoint = videoId
+      ? {
+          commandMetadata: { webCommandMetadata: { url, webPageType: 'WEB_PAGE_TYPE_WATCH', rootVe: 3832 } },
+          watchEndpoint: { videoId },
+        }
+      : {
+          commandMetadata: { webCommandMetadata: { url, webPageType: 'WEB_PAGE_TYPE_BROWSE', rootVe: 3854 } },
+          browseEndpoint: { browseId: 'FEwhat_to_watch' },
+        }
+    app.dispatchEvent(new CustomEvent('yt-navigate', { bubbles: true, detail: { endpoint } }))
   },
 
   /**
@@ -126,5 +191,17 @@ export const Utils = {
    */
   titleCase(string) {
     return string.toLowerCase().replace(/(^\w|\s\w)/g, m => m.toUpperCase());
+  },
+
+  /**
+   * A key change, for showing to people
+   * @param {number=} semitones
+   * @return {string} e.g. "+2", "−1" or "0"
+   */
+  keyString(semitones) {
+    const pitch = Math.round(Number(semitones) || 0)
+    if (pitch > 0) return `+${pitch}`
+    if (pitch < 0) return `−${-pitch}`
+    return '0'
   },
 }
