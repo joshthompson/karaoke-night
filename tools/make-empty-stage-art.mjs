@@ -1,5 +1,5 @@
 /**
- * Draws assets/empty-stage.png, the Player while it waits for a song:
+ * Draws extension/assets/empty-stage.png, the Player while it waits for a song:
  * an empty karaoke stage, a microphone in the spotlight, and a few animals in
  * the audience, seen from behind, waiting for someone to get up and sing.
  *
@@ -10,7 +10,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
-import { PixelAnimals } from '../scripts/pixel-animals.mjs'
+import { PixelAnimals } from '../extension/scripts/pixel-animals.mjs'
 
 const WIDTH = 128
 const HEIGHT = 72
@@ -294,6 +294,6 @@ microphone()
 audience()
 
 const file = png()
-const path = new URL('../assets/empty-stage.png', import.meta.url)
+const path = new URL('../extension/assets/empty-stage.png', import.meta.url)
 writeFileSync(path, file)
 console.log(`Wrote ${path.pathname} (${(file.length / 1024).toFixed(1)} KB)`)

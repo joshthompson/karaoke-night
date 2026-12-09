@@ -4,7 +4,7 @@ name: Store
 # It goes live once Google approves it, as when submitting from the dashboard.
 # Run it from the Actions tab ("Run workflow"), or push to the release branch.
 #
-# Raise "version" in manifest.json first: the store won't take the same
+# Raise "version" in extension/manifest.json first: the store won't take the same
 # version twice, so this stops early if that version already has a tag. The
 # secrets it needs are described at the top of tools/store.mjs.
 
@@ -37,10 +37,10 @@ jobs:
 
       - name: Check the version is new
         run: |
-          version=$(node -p "require('./manifest.json').version")
+          version=$(node -p "require('./extension/manifest.json').version")
           echo "VERSION=$version" >> "$GITHUB_ENV"
           if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
-            echo "::error::Version $version is already in the store (tag v$version). Raise the version in manifest.json."
+            echo "::error::Version $version is already in the store (tag v$version). Raise the version in extension/manifest.json."
             exit 1
           fi
 

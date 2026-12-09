@@ -16,9 +16,9 @@ mkdir -p "$out/images"
 
 cp site/*.html site/*.css "$out/"
 cp site/images/* "$out/images/"
-cp assets/logo.png assets/singing-animals.png assets/bmc-button.svg "$out/images/"
-cp assets/setup/room.png assets/setup/kiosk.png assets/setup/display.png assets/setup/advert.png "$out/images/"
-cp images/icon-32.png "$out/images/"
+cp extension/assets/logo.png extension/assets/singing-animals.png extension/assets/bmc-button.svg "$out/images/"
+cp extension/assets/setup/room.png extension/assets/setup/kiosk.png extension/assets/setup/display.png extension/assets/setup/advert.png "$out/images/"
+cp extension/icons/icon-32.png "$out/images/"
 # The store's first screenshot is the picture for links shared on social media
 cp store/screenshot-1.png "$out/images/"
 

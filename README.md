@@ -2,7 +2,7 @@
 
 Turn YouTube into a karaoke machine for your living room.
 
-![Pixel animals having karaoke night: a cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the sofa](assets/setup/room.png)
+![Pixel animals having karaoke night: a cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the sofa](extension/assets/setup/room.png)
 
 Karaoke Night (for YouTube) is a Chrome extension for hosting karaoke at home ([website](https://joshthompson.github.io/karaoke-night/)). One screen is for whoever's running the night: search for songs, line them up and decide who's singing. The other screen (a projector, a TV or a second monitor) shows each song full screen for everyone to sing along to, and moves on to the next one by itself.
 
@@ -25,7 +25,7 @@ Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/
 1. Download this project (**Code › Download ZIP** on GitHub, then unzip it), or clone it.
 2. In Chrome, go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the project folder (the one with `manifest.json` in it).
+4. Click **Load unpacked** and choose the project's `extension` folder (the one with `manifest.json` in it).
 5. Pin the extension: click the puzzle piece in Chrome's toolbar, then the pin next to **Karaoke Night (for YouTube)**.
 
 To update it later, get the new files and click the reload button on the extension's card in `chrome://extensions`. Then refresh any YouTube tabs you have open.
@@ -72,28 +72,45 @@ Without YouTube Premium, YouTube may play adverts on the Player, usually as each
 
 ## For developers
 
-There's no build step: the extension runs straight from these files.
+There's no build step: the extension runs straight from the files in `extension/`.
 
-- `manifest.json`: the extension (Manifest V3).
-- `scripts/init.js` loads `scripts/youtube.mjs` on youtube.com, which sets up everything else.
-- `scripts/views/kiosk.mjs`: Karaoke Controls (called the kiosk in the code). `scripts/player.mjs`: the Player.
-- Karaoke Controls and the Player talk through `chrome.storage.local` (`scripts/queue.mjs`, `scripts/state.mjs`, `scripts/history.mjs`, `scripts/player-link.mjs`).
-- `scripts/pitch.mjs` changes the key with Web Audio, using the SoundTouch audio worklet in `scripts/vendor/`. `scripts/jingle.mjs` plays the title card's fanfare, also made with Web Audio.
-- `scripts/pixel-animals.mjs` draws the animals from a number (the seed), so the same seed always draws the same animal.
-- `scripts/svg.mjs` has the logo, a pixel-art mic, as a grid of pixels. The icons are drawn from the same grid.
-- `chrome-popup.html`: the extension's popup. `setup.html`: the setup guide.
+```
+extension/      The extension (Manifest V3): load this folder unpacked
+  manifest.json
+  _locales/     Its text in each language (messages.json)
+  locales/      Languages Chrome doesn't support for extensions (Welsh)
+  scripts/      JavaScript modules (views/ for Karaoke Controls' parts)
+  styles/       CSS
+  assets/       Pictures the extension shows
+  icons/        The extension's icons
+  popup.html    The toolbar popup
+  setup.html    The setup guide
+site/           The website (GitHub Pages)
+store/          Chrome Web Store screenshots and promo tile
+tools/          Build, publishing and art scripts (not part of the extension)
+```
+
+In `extension/scripts/`:
+
+- `init.js` loads `youtube.mjs` on youtube.com, which sets up everything else.
+- `views/kiosk.mjs`: Karaoke Controls (called the kiosk in the code). `player.mjs`: the Player.
+- Karaoke Controls and the Player talk through `chrome.storage.local` (`queue.mjs`, `state.mjs`, `history.mjs`, `player-link.mjs`).
+- `pitch.mjs` changes the key with Web Audio, using the SoundTouch audio worklet in `vendor/`. `jingle.mjs` plays the title card's fanfare, also made with Web Audio.
+- `pixel-animals.mjs` draws the animals from a number (the seed), so the same seed always draws the same animal.
+- `svg.mjs` has the logo, a pixel-art mic, as a grid of pixels. The icons are drawn from the same grid.
+- `i18n.mjs` gets the text in the browser's language from `_locales/` (Chrome's own extension localisation), or in the language picked from the popup's language menu (bottom left). The menu lists the languages in `languages.mjs`, including those in `locales/` that Chrome can't use itself. `pnpm check:locales` checks every language has all of English's messages and is in that list, and the build runs it too.
 
 The pixel art is drawn by code. To redraw it after a change, run these with Node:
 
 ```sh
-node tools/make-stage-art.mjs        # assets/singing-animals.png
-node tools/make-empty-stage-art.mjs  # assets/empty-stage.png
-node tools/make-setup-art.mjs        # assets/setup/*.png
-node tools/make-title-art.mjs        # assets/title-card.png
-node tools/make-icons.mjs            # images/icon-*.png and assets/logo.png
+node tools/make-stage-art.mjs        # extension/assets/singing-animals.png
+node tools/make-empty-stage-art.mjs  # extension/assets/empty-stage.png
+node tools/make-setup-art.mjs        # extension/assets/setup/*.png
+node tools/make-title-art.mjs        # extension/assets/title-card.png
+node tools/make-icons.mjs            # extension/icons/icon-*.png and extension/assets/logo.png
 ```
 
-The website (https://joshthompson.github.io/karaoke-night/) is plain HTML in `site/`. `tools/build-site.sh` puts it together with the pictures it shares with the extension, and `.github/workflows/pages.yml` publishes it to GitHub Pages when it changes. `tools/package.sh` makes the zip for the Chrome Web Store, and `store/` has the store's screenshots and promo tile.
+The website (https://joshthompson.github.io/karaoke-night/) is plain HTML in `site/`. `tools/build-site.sh` puts it together with the pictures it shares with the extension, and `.github/workflows/pages.yml` publishes it to GitHub Pages when it changes. `tools/package.sh` zips `extension/` for the Chrome Web Store, and `store/` has the store's screenshots and promo tile.
 
 Both builds have pnpm (or npm) scripts, which need nothing installed:
 
@@ -103,7 +120,7 @@ pnpm build:site    # the website, in dist/site
 pnpm preview:site  # builds the website and serves it at http://localhost:8000
 ```
 
-Raise `version` in `manifest.json` before building a zip for a store update: the store won't take the same version twice.
+Raise `version` in `extension/manifest.json` before building a zip for a store update: the store won't take the same version twice.
 
 ## Credits
 

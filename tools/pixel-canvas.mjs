@@ -4,7 +4,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
-import { PixelAnimals } from '../scripts/pixel-animals.mjs'
+import { PixelAnimals } from '../extension/scripts/pixel-animals.mjs'
 
 export const INK = '#1c1628'
 

@@ -10,8 +10,8 @@ on:
     branches: [main]
     paths:
       - site/**
-      - assets/**
-      - images/**
+      - extension/assets/**
+      - extension/icons/**
       - store/**
       - tools/build-site.sh
       - .github/workflows/pages.yml

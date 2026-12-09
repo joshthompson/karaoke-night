@@ -1,5 +1,5 @@
 /**
- * Draws assets/singing-animals.png, the picture in the popup and the welcome
+ * Draws extension/assets/singing-animals.png, the picture in the popup and the welcome
  * and empty queue modals: a band of pixel animals singing on a lit stage.
  *
  * It's tiny (one pixel per art pixel): show it with image-rendering: pixelated.
@@ -8,7 +8,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
-import { PixelAnimals } from '../scripts/pixel-animals.mjs'
+import { PixelAnimals } from '../extension/scripts/pixel-animals.mjs'
 
 const WIDTH = 76
 const HEIGHT = 40
@@ -139,6 +139,6 @@ discoBall()
 band()
 
 const file = png()
-const path = new URL('../assets/singing-animals.png', import.meta.url)
+const path = new URL('../extension/assets/singing-animals.png', import.meta.url)
 writeFileSync(path, file)
 console.log(`Wrote ${path.pathname} (${(file.length / 1024).toFixed(1)} KB)`)

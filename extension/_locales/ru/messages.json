@@ -1,0 +1,2108 @@
+{
+  "locale": {
+    "message": "ru",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (для YouTube)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "Караоке дома с YouTube: выстраивайте песни и певцов на одном экране, а все поют вместе, глядя на большой экран.",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "Пульт караоке",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "Начать караоке",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "Открыть Пульт караоке",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "Открыть Плеер",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "Открыть Плеер",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "Открыть Плеер для зрителей",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "Все",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "Кто-то",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "Ок",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "Отмена",
+    "description": "Button"
+  },
+  "save": {
+    "message": "Сохранить",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "Удалить",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "Пропустить",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "Играть / пауза",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "Следующая песня",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "restartSong": {
+    "message": "Начать песню заново",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "Во весь экран",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "Закрыть Плеер",
+    "description": "Tooltip of the Player's close button"
+  },
+  "seek": {
+    "message": "Перемотка",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "Скорость",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "Медленнее",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "Быстрее",
+    "description": "Tooltip"
+  },
+  "key": {
+    "message": "Тональность",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "Понизить тональность",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "Повысить тональность",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyChange": {
+    "message": "Тональность $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "volume": {
+    "message": "Громкость",
+    "description": "Label"
+  },
+  "addToQueue": {
+    "message": "Добавить в очередь",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "Далее",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "Очередь пуста",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "В очереди пока ничего нет",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "Неизвестное видео",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 мин",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "Только что",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_one": {
+    "message": "$COUNT$ песня",
+    "description": "A number of songs (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_few": {
+    "message": "$COUNT$ песни",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_many": {
+    "message": "$COUNT$ песен",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_other": {
+    "message": "$COUNT$ песни",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_one": {
+    "message": "+$COUNT$ ещё",
+    "description": "More items not shown, e.g. singers in a list (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_few": {
+    "message": "+$COUNT$ ещё",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_many": {
+    "message": "+$COUNT$ ещё",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ ещё",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "Караоке",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "headerRefresh": {
+    "message": "Обновить",
+    "description": "Button in YouTube's header after the extension was updated. Keep it short."
+  },
+  "headerRefreshTitle": {
+    "message": "Обновите страницу, чтобы использовать Karaoke Night",
+    "description": "Tooltip of headerRefresh"
+  },
+  "menuAddToKaraoke": {
+    "message": "Добавить в караоке",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "Начать сеанс караоке",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "Не удалось прочитать это видео, простите!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night не поддерживает прямые трансляции",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "Кто поёт?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "Кто-то ещё? Введите имя и нажмите Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "Предпросмотр",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "Смотреть на YouTube в новой вкладке",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "Поиск",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "Очередь",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "Играет",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "Завершить",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "Завершить сеанс караоке",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "Назад на YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "themeLight": {
+    "message": "Светлая",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "Тёмная",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "Включить светлую тему",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "Включить тёмную тему",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "Ищите песни, исполнителей или вставьте ссылку на YouTube",
+    "description": "Placeholder of the search box"
+  },
+  "kioskKaraokeOnly": {
+    "message": "Караоке",
+    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+  },
+  "kioskKaraokeOnlyTitle": {
+    "message": "Искать только караоке-версии",
+    "description": "Tooltip of kioskKaraokeOnly"
+  },
+  "kioskTabQueue": {
+    "message": "Очередь",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "История",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "Певцы",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "Статистика",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "Поиск не удался. Проверьте подключение и повторите попытку.",
+    "description": "Error message"
+  },
+  "searching": {
+    "message": "Ищем…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "Спеть ещё раз",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "Популярное караоке",
+    "description": "Heading over suggested songs"
+  },
+  "searchResults": {
+    "message": "Результаты",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "Песни не найдены",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "Очередь пуста",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "Найдите песню слева, чтобы начать вечеринку",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "Очистить",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "Очистить всё?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "Больше ничего в очереди",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "Сейчас",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "Первая",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_one": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has in the queue (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_few": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_many": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_other": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "Играть следующей",
+    "description": "Tooltip"
+  },
+  "moveUp": {
+    "message": "Выше",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "Ниже",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "Перетащите, чтобы изменить порядок",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "Перемешать певцов",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "Меняет порядок очереди, чтобы все спели по разу, прежде чем кто-то споёт снова",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "Добавьте ещё несколько песен, чтобы перемешать очередь",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "Все уже поют по очереди",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "Здесь появятся спетые песни",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "Спето",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "Очистить историю",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "Очистить всю историю?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "Все спетые песни будут удалены. Статистика начнётся с нуля, а счётчик спетых песен у каждого обнулится. Это нельзя отменить.",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "В очередь снова",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "Удалить из истории",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "Добавить певца…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "Имя нового певца",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "Добавить",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "Певцы вечера",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "Пока нет певцов. Добавьте всех, кто сегодня поёт.",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "Ещё в очереди",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "Певцы появляются как быстрый выбор при добавлении песни. Если переименовать человека, его песни в очереди тоже обновятся.",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "Поёт сейчас",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_one": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has queued (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_few": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_many": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_other": {
+    "message": "В очереди: $COUNT$",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_one": {
+    "message": "Спето: $COUNT$",
+    "description": "How many songs a singer has sung (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_few": {
+    "message": "Спето: $COUNT$",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_many": {
+    "message": "Спето: $COUNT$",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "Спето: $COUNT$",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "Обнулить счётчик спетых песен: $NAME$",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "Имя певца",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "Новое животное: $NAME$",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "Переименовать",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "Убрать из певцов (их песни останутся в очереди)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "Добавить в певцы",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "Показывать на экране, кто поёт следующим",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingIntro": {
+    "message": "Заставка перед каждой песней",
+    "description": "Setting"
+  },
+  "introOff": {
+    "message": "Выкл.",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "Сразу начинать каждую песню",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "Карточка",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "Показывать титульную карточку с обратным отсчётом перед каждой песней",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "Карточка + голос",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "Показывать титульную карточку и объявлять вслух, кто поёт",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "Голос",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "Автоматически",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "Автоматически: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "Тест",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "Послушать объявление этим голосом",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "Готово, когда вы готовы",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "Добавьте песни в очередь и откройте Плеер для зрителей",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "Очередь пуста. Добавьте ещё песен, чтобы продолжить.",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "В Плеере идёт реклама…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "Загрузка: $TITLE$…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewIntro": {
+    "message": "В Плеере идёт заставка",
+    "description": "Over the preview"
+  },
+  "previewPaused": {
+    "message": "Пауза",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "Загрузка в Плеере",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "Играет в Плеере",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "Нажмите на Плеер, чтобы услышать новую тональность",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "В этом плеере нельзя изменить тональность",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "Этот сеанс",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "За всё время",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "В этом сеансе пока нет песен",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "Статистика появится здесь, когда начнётся первая песня",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "Пока ничего не спето",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "Каждая спетая песня пополняет здесь статистику",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "Начало: $TIME$ · караоке идёт уже $DURATION$",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "С $DATE$",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "Песни",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "На сцене",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "Певцы",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "Песен в час",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "Дуэты",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "Вечера",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "Кто пел больше всех",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "Песни в течение вечера",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "Спеты больше одного раза",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "Самые популярные песни",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "Когда оживает микрофон",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "Самые яркие вечера",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "Награды",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "На сцене: $DURATION$",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "Песни, начатые в каждый час вечера, за всё время",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_one": {
+    "message": "Песни, начатые каждую $COUNT$ минуту за сеанс",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_few": {
+    "message": "Песни, начатые каждые $COUNT$ минуты за сеанс",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_many": {
+    "message": "Песни, начатые каждые $COUNT$ минут за сеанс",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_other": {
+    "message": "Песни, начатые каждые $COUNT$ минуты за сеанс",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_one": {
+    "message": "Песни, спетые за последний $COUNT$ вечер",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_few": {
+    "message": "Песни, спетые за каждый из последних $COUNT$ вечеров",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_many": {
+    "message": "Песни, спетые за каждый из последних $COUNT$ вечеров",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "Песни, спетые за каждый из последних $COUNT$ вечеров",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "Самый яркий вечер",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "Марафон",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "Высокий полёт",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "Глубокие ноты",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "Скоростной демон",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "Вместе веселее",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "песен спели в компании: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "Смена тональности",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "спеты в другой тональности",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_one": {
+    "message": "Выше на $COUNT$",
+    "description": "A key raised by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_few": {
+    "message": "Выше на $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_many": {
+    "message": "Выше на $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_other": {
+    "message": "Выше на $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_one": {
+    "message": "Ниже на $COUNT$",
+    "description": "A key lowered by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_few": {
+    "message": "Ниже на $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_many": {
+    "message": "Ниже на $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "Ниже на $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_one": {
+    "message": "$COUNT$ дуэт",
+    "description": "A number of duets (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_few": {
+    "message": "$COUNT$ дуэта",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_many": {
+    "message": "$COUNT$ дуэтов",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ дуэта",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_one": {
+    "message": "$COUNT$ для всех",
+    "description": "A number of songs sung by everyone together (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_few": {
+    "message": "$COUNT$ для всех",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_many": {
+    "message": "$COUNT$ для всех",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ для всех",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "Ждём, когда добавят песню",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "Далее",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerKeyPrompt": {
+    "message": "Нажмите в любом месте, чтобы изменить тональность",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "Следом",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "Выступает",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "Исполняет",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "titleCardIn": {
+    "message": "Через $NUMBER$...",
+    "description": "Countdown on the title card, e.g. \"In 5...\"",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "popupSetupTitle": {
+    "message": "Как настроить",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "Один экран для управления, другой, чтобы петь",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "О расширении",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (для YouTube) — расширение с открытым исходным кодом. Автор: Josh Thompson.",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "Открыть сайт",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "Весело? Угостите меня кофе в благодарность!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "Угостить кофе",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "Назад",
+    "description": "Link"
+  },
+  "popupSessionRunning_one": {
+    "message": "Сеанс идёт · в очереди: $COUNT$",
+    "description": "Status (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_few": {
+    "message": "Сеанс идёт · в очереди: $COUNT$",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_many": {
+    "message": "Сеанс идёт · в очереди: $COUNT$",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_other": {
+    "message": "Сеанс идёт · в очереди: $COUNT$",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "Сеанс караоке не запущен",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "Завершить сеанс",
+    "description": "Button"
+  },
+  "language": {
+    "message": "Язык",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "Автоматически",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Язык Karaoke Night. «Автоматически» — как в Chrome.",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "Как настроить · Karaoke Night (для YouTube)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "Пиксельные зверята на домашнем караоке. Кот управляет Пультом караоке на ноутбуке, проектор показывает песню на стене, медведь поёт, а остальные подпевают с дивана.",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "Как настроить вечер караоке",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "Два экрана, один компьютер и все поют. Вот как начать вечеринку.",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "Два экрана: один для управления, другой, чтобы петь",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night делит работу на две части, чтобы ведущий мог выбирать песни, а остальным не приходилось смотреть, как он ищет.",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "Ноутбук с Пультом караоке: поиск, очередь и кнопки управления",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "Экран 1 · Управление",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "На экране ведущего: ноутбук или компьютер.",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "Ищите песни и добавляйте их в очередь",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "Выбирайте, кто поёт, а также скорость и тональность",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "Запускайте, ставьте на паузу, пропускайте и меняйте громкость",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "Следите за большим экраном в маленьком окне предпросмотра",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "Пульт караоке работает без звука. Весь звук идёт из Плеера.",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "Телевизор с караоке-песней и текстом внизу экрана",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "Экран 2 · Показ",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "Плеер",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "На большом экране: проекторе, телевизоре или втором мониторе.",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "Показывает каждую песню во весь экран, с текстом",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "Воспроизводит музыку через свои колонки",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "Показывает, кто поёт следующим, и заставку для каждого певца",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "Сам переходит к следующей песне",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "Когда он запущен, трогать его не нужно.",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "Что понадобится",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>Компьютер</strong> с Chrome и этим расширением. Оба экрана работают с него.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>Второй экран</strong>: проектор, телевизор или монитор, подключённый кабелем HDMI (или через адаптер USB-C).",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>Колонки</strong>: встроенные в телевизор или любые, которые можно подключить к компьютеру. Сделайте погромче!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>Микрофоны</strong> — на ваше усмотрение. Расширение проигрывает песни и не использует микрофон.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "Настройка",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "Подключите большой экран",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "Подключите проектор или телевизор к компьютеру. Затем настройте его так, чтобы он <strong>расширял</strong> рабочий стол, а не дублировал его, и на большом экране были видны только песни:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: Системные настройки › Мониторы, выберите телевизор или проектор и укажите <em>Использовать как: Расширенный дисплей</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: нажмите <kbd>Windows</kbd> + <kbd>P</kbd> и выберите <em>Расширить</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "Откройте Пульт караоке",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Нажмите на значок Karaoke Night на панели инструментов Chrome (закрепите его в меню с пазлом, чтобы его было легко найти) и выберите <strong>Начать караоке</strong> или <strong>Открыть Пульт караоке</strong>. Они откроются во вкладке на вашем экране.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "Отправьте Плеер на большой экран",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "В Пульте караоке нажмите <strong>Открыть Плеер</strong>. Он откроется в отдельном окне: перетащите его на проектор или телевизор, наведите на него мышь и нажмите кнопку <strong>во весь экран</strong> в нижнем углу.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "Один раз нажмите в любом месте Плеера. Браузеры могут блокировать звук и смену тональности, пока на странице не кликнули.",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "Добавьте певцов",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "Откройте вкладку <strong>Певцы</strong> в Пульте караоке и добавьте имена всех. У каждого певца будет своё пиксельное животное. Вариант <strong>Все</strong> есть всегда, для песен, которые поёт вся компания.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "Добавляйте песни и пойте!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "Ищите слева (кнопка <strong>Караоке</strong> находит караоке-версии), выберите песню, укажите, кто поёт, и добавьте её в очередь. Песни играют одна за другой. Нажмите <strong>Перемешать певцов</strong>, чтобы всем досталась очередь.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "Советы",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "Слишком высоко? Слишком быстро?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "Меняйте <strong>тональность</strong> и <strong>скорость</strong> песни при добавлении или во время игры, в Пульте караоке.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "Добавляйте откуда угодно",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "Нашлась песня, пока вы смотрели YouTube? Выберите <strong>Добавить в караоке</strong> в меню <strong>⋮</strong> видео.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "Один компьютер",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "Пульт караоке и Плеер общаются между собой внутри Chrome, поэтому держите оба на одном компьютере.",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "Не закрывайте",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "Не закрывайте окно Плеера весь вечер. Если его закрыли, снова нажмите <strong>Открыть Плеер</strong>, и он продолжит с очереди.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "Кто тут звезда?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "Вкладка <strong>Статистика</strong> показывает, кто пел больше всех, самые оживлённые моменты вечера и несколько наград.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "Только один экран?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "Тоже подойдёт. Откройте Плеер во весь экран и переключайтесь на Пульт караоке, когда нужно добавить песни.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "Реклама на большом экране и два пиксельных зверька, ждущих её конца",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "Реклама и YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night проигрывает песни с YouTube, поэтому без YouTube Premium YouTube может показывать рекламу в Плеере, обычно в начале каждой песни. С рекламой всё работает хуже:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "Кому-то придётся подойти и нажать <strong>Пропустить</strong> на большом экране. Пульт караоке не может пропускать рекламу.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "Песня и её заставка ждут, пока реклама закончится.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "Время ожидания в очереди не учитывает рекламу, поэтому показывает с опозданием.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "В предпросмотре в Пульте караоке на мгновение может появиться своя реклама.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "Чтобы вечер прошёл гладко и без перерывов, советуем <strong>YouTube Premium</strong>, где нет рекламы.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "Готовы?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>Только для домашнего использования.</strong> Karaoke Night создан для вечеринок дома с друзьями и семьёй. Караоке в баре, на площадке или на платном мероприятии требует лицензий на публичное воспроизведение музыки, а условия YouTube разрешают только личное использование.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (для YouTube) — независимый проект. Он не создан и не одобрен YouTube или Google.",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "Далее на сцене: $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "Встречайте на сцене: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "Громче аплодисменты: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "Шумим! На сцене: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "Хлопаем в ладоши: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "Микрофон ждёт: $NAME$. Ваш выход!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "Сцена ваша: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "У микрофона: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "Все вместе приветствуем: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "Давайте поддержим: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "Дамы и господа: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "Свет на сцену: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "Погромче! На сцене: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "А теперь момент, которого вы все ждали: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "Шоу начинается: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "Наша следующая суперзвезда: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "Выходите на сцену: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "Разогреваем голосовые связки! На сцене: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "Далее: $NAME$, песня — $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "На сцене: $NAME$, песня: $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "Аплодисменты: $NAME$, песня: $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "Готовьтесь к песне $SONG$! У микрофона: $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "Встречайте: $NAME$, песня: $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "Скоро зазвучит $SONG$! У микрофона: $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "Шумим! На сцене: $NAME$, песня: $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "Сцена ваша: $NAME$! Песня: $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "Все вместе приветствуем: $NAME$! Песня: $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "Звучит $SONG$! У микрофона: $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "Кто следующий? Хватайте микрофон!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "Далее — загадочный гость!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "Кто-нибудь, берите микрофон. Время шоу!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "Микрофон свободен. Кто самый смелый?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "Сцена пуста! Кто её займёт?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "Кто следующий? Выходите на сцену!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "Далее: $SONG$! Кто поёт?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "Готовьтесь к песне $SONG$! Хватайте микрофон!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "Время для песни $SONG$!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "Сейчас прозвучит $SONG$! Кто у микрофона?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "Скоро: $SONG$! Выходите на сцену!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "Кто возьмётся за песню $SONG$?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "Очередь закончилась. Кто следующий?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "Сцена пуста! Добавьте песню, чтобы вечеринка продолжалась.",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "Кто самый смелый? Выбирайте песню!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "Не стесняйтесь. Микрофон ждёт!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "Очередь пуста. Пора выбрать песню!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "Кто хочет микрофон? Добавьте песню!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "В очереди пусто. Самое время для песни, которую вы давно хотели спеть!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "В очереди пусто. Может, пора выбрать ту странную песню, которая нравится только вам?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "Аплодисменты: $NAME$! А теперь кто следующий?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "Какое выступление: $NAME$! Кто следующий?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "Бурные аплодисменты: $NAME$! Очередь пуста, выбирайте песню!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "Блестяще: $NAME$! Кто сможет это повторить?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "Отличная работа: $NAME$! Кто рискнёт после такого?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "Все встаём! Эта песня для всего зала!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "Песня для всех! Поют все!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "От этой никто не отвертится. Поём все вместе!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "А теперь все вместе!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "Эта для всех. Поём громко!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "Все встаём: $SONG$!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "Песня для всех! Звучит $SONG$, и поют все!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "Все вместе: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "Под эту никто не усидит. Звучит $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "Вот это хор! Кто следующий?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "Прекрасное многоголосие! Кто теперь?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "Похлопайте себе! Кто хочет микрофон?",
+    "description": "See voiceEveryoneCheer1"
+  }
+}

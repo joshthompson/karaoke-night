@@ -1,0 +1,1868 @@
+{
+  "locale": {
+    "message": "hi",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (YouTube के लिए)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "YouTube से घर पर कराओके करें: एक स्क्रीन पर गाने और गायक लगाएँ, और बड़ी स्क्रीन पर सब मिलकर गाएँ।",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "कराओके कंट्रोल",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "कराओके शुरू करें",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "कराओके कंट्रोल खोलें",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "प्लेयर खोलें",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "प्लेयर खोलें",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "दर्शकों के लिए प्लेयर खोलें",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "सब लोग",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "कोई",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "ठीक है",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "रद्द करें",
+    "description": "Button"
+  },
+  "save": {
+    "message": "सहेजें",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "हटाएँ",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "छोड़ें",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "चलाएँ / रोकें",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "अगला गाना",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "restartSong": {
+    "message": "गाना दोबारा शुरू करें",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "फ़ुल स्क्रीन",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "प्लेयर बंद करें",
+    "description": "Tooltip of the Player's close button"
+  },
+  "seek": {
+    "message": "गाने की प्रगति",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "स्पीड",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "धीमा",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "तेज़",
+    "description": "Tooltip"
+  },
+  "key": {
+    "message": "स्केल",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "स्केल घटाएँ",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "स्केल बढ़ाएँ",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyChange": {
+    "message": "स्केल $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "volume": {
+    "message": "वॉल्यूम",
+    "description": "Label"
+  },
+  "addToQueue": {
+    "message": "क्यू में जोड़ें",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "अगले",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "क्यू में कुछ नहीं",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "अभी क्यू में कुछ नहीं",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "अनजान वीडियो",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 मिनट",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "अभी-अभी",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_one": {
+    "message": "$COUNT$ गाना",
+    "description": "A number of songs (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_other": {
+    "message": "$COUNT$ गाने",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_one": {
+    "message": "+$COUNT$ और",
+    "description": "More items not shown, e.g. singers in a list (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ और",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "कराओके",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "headerRefresh": {
+    "message": "रीफ़्रेश",
+    "description": "Button in YouTube's header after the extension was updated. Keep it short."
+  },
+  "headerRefreshTitle": {
+    "message": "Karaoke Night इस्तेमाल करने के लिए पेज रीफ़्रेश करें",
+    "description": "Tooltip of headerRefresh"
+  },
+  "menuAddToKaraoke": {
+    "message": "कराओके में जोड़ें",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "कराओके सेशन शुरू करें",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "यह वीडियो पढ़ नहीं पाए, माफ़ कीजिए!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night लाइव वीडियो सपोर्ट नहीं करता",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "कौन गा रहा है?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "कोई और? नाम लिखें और Enter दबाएँ",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "प्रीव्यू",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "YouTube पर देखें, नए टैब में",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "खोजें",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "क्यू",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "चल रहा है",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "खत्म करें",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "कराओके सेशन खत्म करें",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "YouTube पर वापस जाएँ",
+    "description": "Tooltip of kioskExit"
+  },
+  "themeLight": {
+    "message": "लाइट",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "डार्क",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "लाइट मोड में जाएँ",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "डार्क मोड में जाएँ",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "गाने, कलाकार खोजें या YouTube लिंक पेस्ट करें",
+    "description": "Placeholder of the search box"
+  },
+  "kioskKaraokeOnly": {
+    "message": "कराओके",
+    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+  },
+  "kioskKaraokeOnlyTitle": {
+    "message": "सिर्फ़ कराओके वर्शन खोजें",
+    "description": "Tooltip of kioskKaraokeOnly"
+  },
+  "kioskTabQueue": {
+    "message": "क्यू",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "हिस्ट्री",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "गायक",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "आंकड़े",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "खोज नहीं हो पाई। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।",
+    "description": "Error message"
+  },
+  "searching": {
+    "message": "खोज रहे हैं…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "फिर से गाएँ",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "पॉपुलर कराओके",
+    "description": "Heading over suggested songs"
+  },
+  "searchResults": {
+    "message": "नतीजे",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "कोई गाना नहीं मिला",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "क्यू खाली है",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "पार्टी शुरू करने के लिए बाईं तरफ़ गाना खोजें",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "खाली करें",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "सब खाली करें?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "और कुछ क्यू में नहीं है",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "अभी",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "सबसे पहले",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_one": {
+    "message": "क्यू में $COUNT$",
+    "description": "How many songs a singer has in the queue (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_other": {
+    "message": "क्यू में $COUNT$",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "अगला चलाएँ",
+    "description": "Tooltip"
+  },
+  "moveUp": {
+    "message": "ऊपर करें",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "नीचे करें",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "क्रम बदलने के लिए खींचें",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "गायक मिलाएँ",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "अगले गानों का क्रम ऐसे बदलता है कि किसी के दोबारा गाने से पहले सबको मौका मिले",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "क्रम मिलाने के लिए कुछ और गाने जोड़ें",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "सब बारी-बारी से गा रहे हैं",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "गाए जा चुके गाने यहाँ दिखेंगे",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "गाए गए",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "हिस्ट्री साफ़ करें",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "पूरी हिस्ट्री साफ़ करें?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "अब तक गाए सभी गाने हट जाएँगे। आंकड़े शून्य से शुरू होंगे और सबके गाए गानों की गिनती भी शून्य हो जाएगी। इसे वापस नहीं किया जा सकता।",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "फिर से क्यू करें",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "हिस्ट्री से हटाएँ",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "गायक जोड़ें…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "नए गायक का नाम",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "जोड़ें",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "आज रात के गायक",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "अभी कोई गायक नहीं। आज रात गाने वाले सबको जोड़ें।",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "क्यू में ये भी हैं",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "गाना जोड़ते समय गायक झटपट चुनाव के रूप में दिखते हैं। किसी का नाम बदलने पर क्यू में उनके गाने भी बदल जाते हैं।",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "अभी की बारी",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_one": {
+    "message": "$COUNT$ क्यू में",
+    "description": "How many songs a singer has queued (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$ क्यू में",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_one": {
+    "message": "$COUNT$ गाया",
+    "description": "How many songs a singer has sung (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "$COUNT$ गाए",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "$NAME$ के गाए गानों की गिनती साफ़ करें",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "गायक का नाम",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "$NAME$ के लिए नया जानवर",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "नाम बदलें",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "गायकों से हटाएँ (उनके गाने क्यू में रहेंगे)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "गायकों में जोड़ें",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "स्क्रीन पर दिखाएँ कि अगला कौन है",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingIntro": {
+    "message": "हर गाने से पहले इंट्रो",
+    "description": "Setting"
+  },
+  "introOff": {
+    "message": "बंद",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "सीधे गाना शुरू करें",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "कार्ड",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "हर गाने से पहले काउंटडाउन के साथ टाइटल कार्ड दिखाएँ",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "कार्ड + आवाज़",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "टाइटल कार्ड दिखाएँ और ज़ोर से बताएँ कि कौन गा रहा है",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "आवाज़",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "अपने-आप",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "अपने-आप: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "टेस्ट",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "इस आवाज़ में घोषणा सुनें",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "आप जब कहें, तैयार",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "क्यू में गाने जोड़ें, फिर दर्शकों के लिए प्लेयर खोलें",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "क्यू खाली है। चलते रहने के लिए और गाने जोड़ें।",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "प्लेयर पर विज्ञापन चल रहा है…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "$TITLE$ लोड हो रहा है…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewIntro": {
+    "message": "प्लेयर पर इंट्रो दिख रहा है",
+    "description": "Over the preview"
+  },
+  "previewPaused": {
+    "message": "रुका हुआ",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "प्लेयर पर लोड हो रहा है",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "प्लेयर पर चल रहा है",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "नया स्केल सुनने के लिए प्लेयर पर क्लिक करें",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "इस प्लेयर में स्केल बदला नहीं जा सकता",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "यह सेशन",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "अब तक",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "इस सेशन में अभी कोई गाना नहीं",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "पहला गाना शुरू होते ही आंकड़े यहाँ दिखेंगे",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "अभी तक कुछ नहीं गाया गया",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "हर गाए गए गाने से यहाँ आंकड़े बढ़ेंगे",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "$TIME$ पर शुरू · अब तक $DURATION$ कराओके",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "$DATE$ से",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "गाने",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "स्टेज पर",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "गायक",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "गाने प्रति घंटा",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "डुएट",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "रातें",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "सबसे ज़्यादा किसने गाया",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "रात भर के गाने",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "एक से ज़्यादा बार गाए",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "सबसे ज़्यादा गाए गए गाने",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "जब माइक जाग उठता है",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "सबसे बड़ी रातें",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "अवॉर्ड",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "$DURATION$ स्टेज पर",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "शाम के हर घंटे में शुरू हुए गाने, अब तक के",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_one": {
+    "message": "सेशन भर में हर $COUNT$ मिनट में शुरू हुए गाने",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_other": {
+    "message": "सेशन भर में हर $COUNT$ मिनट में शुरू हुए गाने",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_one": {
+    "message": "पिछली $COUNT$ रात में गाए गए गाने",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "पिछली $COUNT$ रातों में से हर रात गाए गए गाने",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "सबसे बड़ी रात",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "मैराथन",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "ऊँचे सुर",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "गहरे सुर",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "स्पीड का बादशाह",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "टीमवर्क",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "गाने साथ में गाए गए: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "स्केल बदलाव",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "अलग स्केल में गाए गए",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_one": {
+    "message": "$COUNT$ ऊपर",
+    "description": "A key raised by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_other": {
+    "message": "$COUNT$ ऊपर",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_one": {
+    "message": "$COUNT$ नीचे",
+    "description": "A key lowered by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "$COUNT$ नीचे",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_one": {
+    "message": "$COUNT$ डुएट",
+    "description": "A number of duets (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ डुएट",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_one": {
+    "message": "$COUNT$ सबके लिए",
+    "description": "A number of songs sung by everyone together (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ सबके लिए",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "क्यू में गाना आने का इंतज़ार",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "अगला",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerKeyPrompt": {
+    "message": "स्केल बदलने के लिए कहीं भी क्लिक करें",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "अगला",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "पेश है",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "प्रस्तुति",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "titleCardIn": {
+    "message": "शुरू होने में $NUMBER$...",
+    "description": "Countdown on the title card, e.g. \"In 5...\"",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "popupSetupTitle": {
+    "message": "सेटअप कैसे करें",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "एक स्क्रीन कंट्रोल के लिए, एक सबके साथ गाने के लिए",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "जानकारी",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (YouTube के लिए) Josh Thompson का बनाया ओपन सोर्स एक्सटेंशन है।",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "वेबसाइट देखें",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "मज़ा आ रहा है? शुक्रिया कहने के लिए मुझे एक कॉफ़ी पिलाएँ!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "मुझे कॉफ़ी पिलाएँ",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "वापस",
+    "description": "Link"
+  },
+  "popupSessionRunning_one": {
+    "message": "सेशन चालू है · $COUNT$ गाना क्यू में",
+    "description": "Status (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_other": {
+    "message": "सेशन चालू है · $COUNT$ गाने क्यू में",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "कोई कराओके सेशन नहीं चल रहा",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "सेशन खत्म करें",
+    "description": "Button"
+  },
+  "language": {
+    "message": "भाषा",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "अपने आप",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Karaoke Night की भाषा। 'अपने आप' पर Chrome की भाषा इस्तेमाल होती है।",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "सेटअप कैसे करें · Karaoke Night (YouTube के लिए)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "पिक्सल जानवर घर पर कराओके नाइट मना रहे हैं। एक बिल्ली लैपटॉप पर कराओके कंट्रोल चला रही है, प्रोजेक्टर दीवार पर गाना दिखा रहा है, एक भालू गा रहा है, और बाकी सोफ़े से साथ गा रहे हैं।",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "कराओके नाइट कैसे सेट करें",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "दो स्क्रीन, एक कंप्यूटर, और सबका गाना। पार्टी शुरू करने का तरीका यह रहा।",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "दो स्क्रीन: एक कंट्रोल के लिए, एक साथ गाने के लिए",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night काम दो हिस्सों में बाँटता है, ताकि होस्ट गाने चुन सके और सबको उसकी खोजबीन न देखनी पड़े।",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "लैपटॉप पर कराओके कंट्रोल: खोज, क्यू और कंट्रोल",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "स्क्रीन 1 · कंट्रोल",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "होस्ट की स्क्रीन पर: आपका लैपटॉप या कंप्यूटर।",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "गाने खोजें और क्यू में जोड़ें",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "चुनें कि कौन गा रहा है, और स्पीड व स्केल",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "चलाएँ, रोकें, छोड़ें, और वॉल्यूम बदलें",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "छोटे प्रीव्यू में बड़ी स्क्रीन पर नज़र रखें",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "कराओके कंट्रोल में आवाज़ नहीं आती। सारी आवाज़ प्लेयर से आती है।",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "टीवी पर कराओके गाना, नीचे बोल के साथ",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "स्क्रीन 2 · डिस्प्ले",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "प्लेयर",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "बड़ी स्क्रीन पर: प्रोजेक्टर, टीवी या दूसरा मॉनिटर।",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "हर गाना बोल के साथ फ़ुल स्क्रीन में दिखाता है",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "अपने स्पीकर से म्यूज़िक बजाता है",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "दिखाता है कि अगला कौन है, और हर गायक के लिए इंट्रो",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "अगला गाना अपने-आप चला देता है",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "एक बार चालू होने के बाद किसी को छूने की ज़रूरत नहीं।",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "क्या चाहिए",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>एक कंप्यूटर</strong> जिसमें Chrome और यह एक्सटेंशन हो। दोनों स्क्रीन इसी से चलती हैं।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>दूसरी स्क्रीन</strong>: प्रोजेक्टर, टीवी या मॉनिटर, HDMI केबल (या USB-C अडैप्टर) से जुड़ा हुआ।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>स्पीकर</strong>: टीवी के अपने, या कंप्यूटर से जुड़ने वाला कोई भी। आवाज़ तेज़ कर लें!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>माइक्रोफ़ोन</strong> आपके ऊपर है। एक्सटेंशन गाने चलाता है और माइक्रोफ़ोन इस्तेमाल नहीं करता।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "सेटअप",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "बड़ी स्क्रीन जोड़ें",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "प्रोजेक्टर या टीवी को कंप्यूटर से जोड़ें। फिर उसे डेस्कटॉप की कॉपी दिखाने के बजाय <strong>एक्सटेंड</strong> पर सेट करें, ताकि बड़ी स्क्रीन पर सिर्फ़ गाने दिखें:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: सिस्टम सेटिंग्स › डिस्प्ले में टीवी या प्रोजेक्टर चुनें, और <em>इस रूप में इस्तेमाल करें: एक्सटेंडेड डिस्प्ले</em> चुनें।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: <kbd>Windows</kbd> + <kbd>P</kbd> दबाएँ और <em>एक्सटेंड</em> चुनें।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "कराओके कंट्रोल खोलें",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Chrome के टूलबार में Karaoke Night आइकन पर क्लिक करें (आसानी से मिलने के लिए उसे पज़ल पीस मेन्यू से पिन कर लें) और <strong>कराओके शुरू करें</strong> या <strong>कराओके कंट्रोल खोलें</strong> चुनें। ये आपकी स्क्रीन पर एक टैब में खुलते हैं।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "प्लेयर को बड़ी स्क्रीन पर भेजें",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "कराओके कंट्रोल में <strong>प्लेयर खोलें</strong> दबाएँ। यह अपनी अलग विंडो में खुलता है: उस विंडो को प्रोजेक्टर या टीवी पर खींच ले जाएँ, फिर माउस उस पर ले जाकर नीचे कोने में <strong>फ़ुल स्क्रीन</strong> बटन दबाएँ।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "प्लेयर पर कहीं भी एक बार क्लिक करें। जब तक पेज पर क्लिक न हो, ब्राउज़र आवाज़ और स्केल बदलना रोके रख सकते हैं।",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "अपने गायक जोड़ें",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "कराओके कंट्रोल में <strong>गायक</strong> टैब खोलें और सबके नाम जोड़ें। हर गायक को अपना पिक्सल जानवर मिलता है। जिन गानों को पूरा कमरा साथ गाता है, उनके लिए <strong>सब लोग</strong> हमेशा मौजूद रहता है।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "गाने क्यू करें और गाएँ!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "बाईं तरफ़ खोजें (<strong>कराओके</strong> बटन कराओके वर्शन ढूँढता है), गाना चुनें, चुनें कि कौन गा रहा है, और क्यू में जोड़ें। गाने एक के बाद एक चलते हैं। सबको बारी मिले, इसके लिए <strong>गायक मिलाएँ</strong> इस्तेमाल करें।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "टिप्स",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "बहुत ऊँचा? बहुत तेज़?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "गाना जोड़ते समय या चलते समय, कराओके कंट्रोल से उसका <strong>स्केल</strong> और <strong>स्पीड</strong> बदलें।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "कहीं से भी जोड़ें",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "YouTube ब्राउज़ करते हुए कोई गाना मिला? वीडियो के <strong>⋮</strong> मेन्यू से <strong>कराओके में जोड़ें</strong> चुनें।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "एक ही कंप्यूटर",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "कराओके कंट्रोल और प्लेयर Chrome के अंदर आपस में बात करते हैं, इसलिए दोनों को एक ही कंप्यूटर पर रखें।",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "खुला रहने दें",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "प्लेयर की विंडो पूरी रात खुली रखें। अगर बंद हो जाए तो दोबारा <strong>प्लेयर खोलें</strong> दबाएँ, यह क्यू से आगे चलता रहेगा।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "स्टार कौन?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "<strong>आंकड़े</strong> टैब में दिखता है कि सबसे ज़्यादा किसने गाया, रात के सबसे व्यस्त पल और कुछ अवॉर्ड।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "सिर्फ़ एक स्क्रीन?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "वह भी चलेगा। प्लेयर को फ़ुल स्क्रीन में खोलें, और गाने जोड़ने हों तो कराओके कंट्रोल पर आ जाएँ।",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "बड़ी स्क्रीन पर विज्ञापन, और दो पिक्सल जानवर उसके खत्म होने का इंतज़ार करते हुए",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "विज्ञापन और YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night गाने YouTube से चलाता है, इसलिए YouTube Premium के बिना YouTube प्लेयर पर विज्ञापन चला सकता है, आमतौर पर हर गाने की शुरुआत में। विज्ञापनों के साथ यह इतना अच्छा नहीं चलता:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "किसी को चलकर बड़ी स्क्रीन पर <strong>छोड़ें</strong> दबाना पड़ता है। कराओके कंट्रोल विज्ञापन नहीं छोड़ सकता।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "गाना और उसका इंट्रो विज्ञापन खत्म होने तक रुके रहते हैं।",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "क्यू का इंतज़ार वाला समय विज्ञापनों को नहीं गिनता, इसलिए वह पीछे चलता है।",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "कराओके कंट्रोल के प्रीव्यू में कुछ देर के लिए अपने विज्ञापन दिख सकते हैं।",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "बिना रुकावट की मज़ेदार रात के लिए हम <strong>YouTube Premium</strong> सुझाते हैं, जिसमें विज्ञापन नहीं आते।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "तैयार?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>सिर्फ़ घर पर इस्तेमाल के लिए।</strong> Karaoke Night दोस्तों और परिवार के साथ घर की पार्टियों के लिए बना है। बार, किसी वेन्यू या पेड इवेंट में कराओके के लिए सार्वजनिक रूप से संगीत चलाने का लाइसेंस चाहिए, और YouTube की शर्तें सिर्फ़ निजी इस्तेमाल की इजाज़त देती हैं।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (YouTube के लिए) एक स्वतंत्र प्रोजेक्ट है। इसे YouTube या Google ने नहीं बनाया है और न ही मंज़ूर किया है।",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "अगली बारी है $NAME$ की!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "स्टेज पर स्वागत कीजिए $NAME$ का!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "$NAME$ के लिए ज़ोरदार तालियाँ!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "$NAME$ के लिए शोर मचाइए!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "तालियों से स्वागत कीजिए $NAME$ का!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "माइक संभालिए, $NAME$। अब आपकी बारी है!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "स्टेज आपका है, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "माइक पर आ रहे हैं, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "सब मिलकर $NAME$ के लिए चीयर कीजिए!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "$NAME$ के लिए ज़ोर से बोलिए, वाह वाह!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "देवियो और सज्जनो, पेश हैं $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "$NAME$ के लिए लाइट्स ऑन!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "$NAME$ के लिए आवाज़ ऊँची कीजिए!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "और अब वो पल, जिसका आप सबको इंतज़ार था। $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "शो टाइम, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "हमारे अगले सुपरस्टार, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "आगे आइए, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "गला तैयार कर लीजिए, $NAME$। आपकी बारी है!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "अगली बारी $NAME$ की, गाना है $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "ये रहे $NAME$, गाना है $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "$NAME$ के लिए तालियाँ, पेश है $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "तैयार हो जाइए $SONG$ के लिए, $NAME$ की आवाज़ में!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "ये हैं $NAME$, और गाना है $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "आ रहा है $SONG$, $NAME$ की आवाज़ में!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "$NAME$ के लिए शोर मचाइए, गाना है $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$, $SONG$ के लिए स्टेज आपका है!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "सब $NAME$ का स्वागत कीजिए, गाना है $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "$SONG$ आ रहा है, माइक पर हैं $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "अगला कौन? माइक उठाइए!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "अगली बारी एक मिस्ट्री सिंगर की!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "कोई तो माइक पकड़िए। शो टाइम है!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "माइक खुला है। किसमें है दम?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "स्टेज खाली है! किसे चाहिए?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "अगले गायक, आगे आइए!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "अगला गाना $SONG$! कौन गाएगा?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "$SONG$ के लिए तैयार हो जाइए! माइक उठाइए!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "अब बारी है $SONG$ की!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "आ रहा है $SONG$! माइक पर कौन है?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "अगला गाना $SONG$! आगे आइए!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "$SONG$ गाने की हिम्मत किसमें है?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "क्यू खत्म हो गया। अब अगला कौन?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "स्टेज खाली है! पार्टी चालू रखने के लिए गाना जोड़िए।",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "अगला जाने की हिम्मत किसमें है? गाना चुनिए!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "शर्माइए मत। माइक इंतज़ार कर रहा है!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "क्यू खाली है। अब अपना गाना चुनने का वक़्त है!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "अगला माइक किसे चाहिए? गाना जोड़िए!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "क्यू में कुछ नहीं है। वो गाना गाने का सही मौका, जो हमेशा से गाना था!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "क्यू में कुछ नहीं है। क्या आखिरकार वो अजीब गाना चुनने का वक़्त आ गया, जो किसी और को पसंद नहीं?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "$NAME$ के लिए तालियाँ! अब अगला कौन?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "क्या परफ़ॉर्मेंस थी, $NAME$! अगला कौन?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "$NAME$ के लिए तालियों की गड़गड़ाहट! क्यू खाली है, गाना चुनिए!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "कमाल कर दिया, $NAME$! इसके बाद कौन आएगा?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "शानदार, $NAME$! इसके बाद कौन गाएगा?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "सब लोग खड़े हो जाइए! ये गाना पूरे कमरे के लिए है!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "ग्रुप सॉन्ग! सब मिलकर गाइए!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "इस गाने से कोई नहीं बचेगा। सब गाइए!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "अब सब एक साथ!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "ये गाना सबके लिए है। ज़ोर से गाइए!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "सब लोग तैयार हो जाइए, $SONG$ के लिए!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "ग्रुप सॉन्ग! $SONG$, और सब गा रहे हैं!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "सब एक साथ: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "इस गाने पर कोई बैठा नहीं रहेगा। ये है $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "क्या कोरस था! अब किसकी बारी?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "शानदार सुर, सब लोग! अब कौन?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "अपने लिए तालियाँ बजाइए! अब माइक कौन लेगा?",
+    "description": "See voiceEveryoneCheer1"
+  }
+}

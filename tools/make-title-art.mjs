@@ -1,6 +1,6 @@
 /**
  * Draws the background for the Player's intro title card,
- * assets/title-card.png: an old-school karaoke video. A striped sun sets
+ * extension/assets/title-card.png: an old-school karaoke video. A striped sun sets
  * behind the city, a neon grid runs off to the horizon and the pixel
  * animals watch from the front.
  *
@@ -121,4 +121,4 @@ AUDIENCE.forEach((seed, i) => {
   canvas.fromBehind(seed, left, HEIGHT - 16 + (i % 2), { light: 0.75, dark: 0.45 })
 })
 
-canvas.write(new URL('../assets/title-card.png', import.meta.url))
+canvas.write(new URL('../extension/assets/title-card.png', import.meta.url))

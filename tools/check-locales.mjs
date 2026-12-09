@@ -1,5 +1,5 @@
 /**
- * Checks each language's _locales/<language>/messages.json against the
+ * Checks each language's extension/_locales/<language>/messages.json against the
  * English one (the default_locale), so a translation can't go out with a
  * message missing or broken. The build runs it first.
  *
@@ -20,12 +20,22 @@
  * only needs the messages that differ, and its own "locale": Chrome looks in
  * en_US first, then en, then the default_locale. Each of its messages is
  * checked like any other.
+ *
+ * Languages Chrome doesn't support for extensions (Welsh) are in
+ * extension/locales/ instead, and are checked the same way. They can only be
+ * picked from the popup's language menu, which lists the languages in
+ * scripts/languages.mjs: that list must match the folders.
  */
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { EXTRA_LANGUAGES, LANGUAGES } from '../extension/scripts/languages.mjs'
 
-const root = new URL('../_locales/', import.meta.url)
-const read = language => JSON.parse(readFileSync(new URL(`${language}/messages.json`, root), 'utf8'))
+const root = new URL('../extension/_locales/', import.meta.url)
+const extraRoot = new URL('../extension/locales/', import.meta.url)
+const folders = folder => existsSync(folder) ? readdirSync(folder).filter(name => !name.startsWith('.')).sort() : []
+const supported = folders(root)
+const extra = folders(extraRoot)
+const read = language => JSON.parse(readFileSync(new URL(`${language}/messages.json`, extra.includes(language) ? extraRoot : root), 'utf8'))
 
 const english = read('en')
 const LIST = /^(voice[A-Z]\w*?)(\d+)$/
@@ -47,7 +57,24 @@ function englishFor(key) {
 }
 
 let problems = 0
-const languages = readdirSync(root).filter(name => !name.startsWith('.')).sort()
+const languages = [...supported, ...extra].sort()
+
+// The popup's language menu: every language but the default, in the right folder
+const menuErrors = []
+for (const language of languages) {
+  if (language !== 'en' && !LANGUAGES.includes(language)) menuErrors.push(`${language} isn't in LANGUAGES`)
+}
+for (const language of LANGUAGES) if (!languages.includes(language)) menuErrors.push(`${language} is in LANGUAGES but has no folder`)
+for (const language of extra) {
+  if (!EXTRA_LANGUAGES.includes(language)) menuErrors.push(`${language} is in locales/ but not EXTRA_LANGUAGES`)
+  if (supported.includes(language)) menuErrors.push(`${language} is in both _locales/ and locales/`)
+}
+for (const language of EXTRA_LANGUAGES) if (!extra.includes(language)) menuErrors.push(`${language} is in EXTRA_LANGUAGES but not locales/`)
+if (menuErrors.length) {
+  problems += menuErrors.length
+  console.log('✗ scripts/languages.mjs')
+  menuErrors.forEach(error => console.log(`    ${error}`))
+}
 
 for (const language of languages) {
   const errors = []

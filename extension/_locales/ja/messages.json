@@ -1,0 +1,1748 @@
+{
+  "locale": {
+    "message": "ja",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night（YouTube用）",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "YouTubeで家カラオケ。曲と歌う人を1つの画面で順番に並べて、みんなは大画面で一緒に歌えます。",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "カラオケコントロール",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "カラオケを始める",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "カラオケコントロールを開く",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "プレーヤーを開く",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "プレーヤーを開く",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "みんなが見るプレーヤーを開く",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "みんな",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "だれか",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "OK",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "キャンセル",
+    "description": "Button"
+  },
+  "save": {
+    "message": "保存",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "削除",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "スキップ",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "再生 / 一時停止",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "次の曲",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "restartSong": {
+    "message": "最初からやり直す",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "全画面",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "プレーヤーを閉じる",
+    "description": "Tooltip of the Player's close button"
+  },
+  "seek": {
+    "message": "再生位置",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "速さ",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "ゆっくり",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "はやく",
+    "description": "Tooltip"
+  },
+  "key": {
+    "message": "キー",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "キーを下げる",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "キーを上げる",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyChange": {
+    "message": "キー $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "volume": {
+    "message": "音量",
+    "description": "Label"
+  },
+  "addToQueue": {
+    "message": "キューに追加",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "次の曲",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "キューは空です",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "次の曲はまだありません",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "不明な動画",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1分",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "たった今",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_other": {
+    "message": "$COUNT$曲",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "ほか$COUNT$",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "カラオケ",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "headerRefresh": {
+    "message": "更新",
+    "description": "Button in YouTube's header after the extension was updated. Keep it short."
+  },
+  "headerRefreshTitle": {
+    "message": "ページを更新してKaraoke Nightを使う",
+    "description": "Tooltip of headerRefresh"
+  },
+  "menuAddToKaraoke": {
+    "message": "カラオケに追加",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "カラオケを始める",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "この動画を読み込めませんでした。ごめんなさい！",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Nightはライブ配信に対応していません",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "だれが歌う？",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "ほかの人？ 名前を入力してEnterを押してください",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "プレビュー",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "YouTubeで新しいタブに開く",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "検索",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "キュー",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "再生中",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "終了",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "カラオケを終了する",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "YouTubeに戻る",
+    "description": "Tooltip of kioskExit"
+  },
+  "themeLight": {
+    "message": "ライト",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "ダーク",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "ライトモードに切り替える",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "ダークモードに切り替える",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "曲名やアーティストを検索、またはYouTubeのリンクを貼り付け",
+    "description": "Placeholder of the search box"
+  },
+  "kioskKaraokeOnly": {
+    "message": "カラオケ",
+    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+  },
+  "kioskKaraokeOnlyTitle": {
+    "message": "カラオケ版だけを探す",
+    "description": "Tooltip of kioskKaraokeOnly"
+  },
+  "kioskTabQueue": {
+    "message": "キュー",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "履歴",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "歌う人",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "統計",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "検索できませんでした。接続を確認して、もう一度お試しください。",
+    "description": "Error message"
+  },
+  "searching": {
+    "message": "検索中…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "もう一度歌う",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "人気のカラオケ",
+    "description": "Heading over suggested songs"
+  },
+  "searchResults": {
+    "message": "検索結果",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "曲が見つかりません",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "キューは空です",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "左で曲を検索して、パーティーを始めましょう",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "クリア",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "全部消す？",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "次の曲はまだありません",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "今",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "最初の曲",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_other": {
+    "message": "キューに$COUNT$曲",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "次に再生",
+    "description": "Tooltip"
+  },
+  "moveUp": {
+    "message": "上へ",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "下へ",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "ドラッグで並べ替え",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "歌う人をまぜる",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "全員が1回歌うまで、同じ人が続けて歌わないように次の曲を並べ替えます",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "あと何曲かキューに入れると順番をまぜられます",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "もうみんな順番に歌っています",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "歌った曲がここに表示されます",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "歌った曲",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "履歴を消す",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "履歴をすべて消しますか？",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "これまでに歌った曲がすべて消えます。統計は0からやり直しになり、みんなの歌った回数も0に戻ります。元には戻せません。",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "もう一度キューに入れる",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "履歴から削除",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "歌う人を追加…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "新しい歌う人の名前",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "追加",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "今夜の歌う人",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "まだだれもいません。今夜歌う人をみんな追加しましょう。",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "キューにもいる人",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "曲を追加するときに、歌う人がすぐ選べます。名前を変えると、キューの曲も一緒に変わります。",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "歌い中",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$曲待ち",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "$COUNT$曲歌った",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "$NAME$さんの歌った曲数をクリア",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "歌う人の名前",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "$NAME$さんの動物を変える",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "名前を変更",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "歌う人から削除（キューの曲は残ります）",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "歌う人に追加",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "次に歌う人を画面に表示",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingIntro": {
+    "message": "曲の前のイントロ",
+    "description": "Setting"
+  },
+  "introOff": {
+    "message": "なし",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "そのまま曲を始める",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "カード",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "曲の前にカウントダウン付きのタイトルカードを出す",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "カード＋声",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "タイトルカードを出して、歌う人を声で紹介する",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "声",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "自動",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "自動: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "試す",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "この声でアナウンスを聞く",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "いつでもどうぞ",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "曲をキューに追加して、みんなが見るプレーヤーを開きましょう",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "キューは空です。曲を追加して続けましょう。",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "プレーヤーで広告を再生中…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "$TITLE$を読み込み中…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewIntro": {
+    "message": "プレーヤーでイントロを表示中",
+    "description": "Over the preview"
+  },
+  "previewPaused": {
+    "message": "一時停止中",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "プレーヤーで読み込み中",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "プレーヤーで再生中",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "新しいキーにするには、プレーヤーをクリックしてください",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "このプレーヤーではキーを変えられません",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "今夜",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "これまで全部",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "今夜はまだ曲がありません",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "最初の曲が始まると、ここに統計が表示されます",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "まだだれも歌っていません",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "歌うたびに、ここの統計が増えていきます",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "$TIME$開始 · ここまでカラオケ$DURATION$",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "$DATE$から",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "曲数",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "ステージ時間",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "歌う人",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "1時間あたりの曲数",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "デュエット",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "夜",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "いちばん歌った人",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "夜の曲数の流れ",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "2回以上歌った曲",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "よく歌われた曲",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "マイクが盛り上がる時間",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "盛り上がった夜",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "アワード",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "ステージ時間 $DURATION$",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "これまでの夜の時間帯ごとに始まった曲数",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_other": {
+    "message": "$COUNT$分ごとに始まった曲数（今夜の流れ）",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "直近$COUNT$夜それぞれで歌った曲数",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "盛り上がった夜",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "マラソン",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "高音チャレンジ",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "低音チャレンジ",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "スピード王",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "チームワーク",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "の曲は仲間と一緒に歌いました: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "キー変更",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "曲をキーを変えて歌いました",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_other": {
+    "message": "$COUNT$アップ",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "$COUNT$ダウン",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "デュエット$COUNT$曲",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "みんなで$COUNT$曲",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "曲がキューに入るのを待っています",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "次の曲",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerKeyPrompt": {
+    "message": "どこかをクリックしてキーを変更",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "次",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "お届けするのは",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "歌",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "titleCardIn": {
+    "message": "あと$NUMBER$...",
+    "description": "Countdown on the title card, e.g. \"In 5...\"",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "popupSetupTitle": {
+    "message": "セットアップ方法",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "操作する画面と、みんなで歌う画面の2つを使います",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "このアプリについて",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night（YouTube用）は、Josh Thompsonが作ったオープンソースの拡張機能です。",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "ウェブサイトを見る",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "楽しめましたか？ コーヒーをごちそうして応援してね！",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "コーヒーをごちそうする",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "戻る",
+    "description": "Link"
+  },
+  "popupSessionRunning_other": {
+    "message": "実行中 · $COUNT$曲待ち",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "カラオケは実行されていません",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "終了する",
+    "description": "Button"
+  },
+  "language": {
+    "message": "言語",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "自動",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Karaoke Nightの言語。自動はChromeの言語に合わせます。",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "セットアップ方法 · Karaoke Night（YouTube用）",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "家でカラオケナイトを楽しむドット絵の動物たち。ネコがノートパソコンでカラオケコントロールを操作し、プロジェクターが壁に曲を映し、クマが歌い、ほかのみんなはソファから一緒に歌っています。",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "カラオケナイトのセットアップ",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "画面は2つ、パソコンは1台、そしてみんなで大合唱。パーティーの始め方はこちらです。",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "2つの画面: 操作する画面と、一緒に歌う画面",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Nightは役割を2つに分けているので、ホストが曲を探すところをみんなに見られずに済みます。",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "カラオケコントロールを表示したノートパソコン。検索、キュー、操作ボタンがあります",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "画面1 · 操作",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "ホストの画面: ノートパソコンやパソコンです。",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "曲を検索してキューに追加します",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "歌う人、速さ、キーを選びます",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "再生、一時停止、スキップ、音量の調整ができます",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "小さなプレビューで大画面の様子を確認できます",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "カラオケコントロールからは音が出ません。音はすべてプレーヤーから出ます。",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "歌詞が下に表示されたカラオケの曲を映しているテレビ",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "画面2 · 表示",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "プレーヤー",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "大画面: プロジェクター、テレビ、2台目のモニターです。",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "曲を歌詞つきで全画面に表示します",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "スピーカーから音楽を流します",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "次に歌う人と、歌う人ごとのイントロを表示します",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "次の曲へ自動で進みます",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "始まったら、だれも触らなくて大丈夫です。",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "必要なもの",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>パソコン</strong>: Chromeとこの拡張機能が入ったもの。2つの画面はどちらもこのパソコンから動かします。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>2つ目の画面</strong>: プロジェクター、テレビ、モニターのどれか。HDMIケーブル（またはUSB-Cアダプター）でつなぎます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>スピーカー</strong>: テレビのものでも、パソコンにつなげるものでもOK。音量は大きめに！",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>マイク</strong>はお好みで。拡張機能は曲を流すだけで、マイクは使いません。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "セットアップ",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "大画面をつなぐ",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "プロジェクターやテレビをパソコンにつなぎます。次に、デスクトップを<strong>拡張</strong>する設定にしてください（ミラーリングではありません）。そうすると大画面には曲だけが映ります。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: システム設定 › ディスプレイでテレビかプロジェクターを選び、<em>使用目的: 拡張ディスプレイ</em>を選びます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: <kbd>Windows</kbd> + <kbd>P</kbd>を押して<em>拡張</em>を選びます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "カラオケコントロールを開く",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Chromeのツールバーにある Karaoke Night のアイコンをクリックして（見つけやすいよう、パズルのピースのメニューからピン留めしてください）、<strong>カラオケを始める</strong>または<strong>カラオケコントロールを開く</strong>を選びます。手元の画面のタブで開きます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "プレーヤーを大画面に移す",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "カラオケコントロールで<strong>プレーヤーを開く</strong>を押します。専用のウィンドウで開くので、それをプロジェクターやテレビにドラッグし、マウスを乗せて右下の<strong>全画面</strong>ボタンを押してください。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "プレーヤーのどこかを1回クリックしてください。ページがクリックされるまで、ブラウザーは音やキーの変更を止めることがあります。",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "歌う人を追加する",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "カラオケコントロールの<strong>歌う人</strong>タブを開いて、みんなの名前を追加します。歌う人にはそれぞれドット絵の動物がつきます。<strong>みんな</strong>はいつでも選べて、全員で歌う曲に使えます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "曲を入れて歌おう！",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "左で検索して（<strong>カラオケ</strong>ボタンでカラオケ版を探せます）、曲を選び、歌う人を選んでキューに追加します。曲は順番に流れます。<strong>歌う人をまぜる</strong>を使うと、みんなに順番が回ります。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "ヒント",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "高すぎる？ 速すぎる？",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "曲を追加するときや再生中に、カラオケコントロールで<strong>キー</strong>と<strong>速さ</strong>を変えられます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "どこからでも追加",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "YouTubeを見ていて曲を見つけたら、動画の<strong>⋮</strong>メニューから<strong>カラオケに追加</strong>を選びます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "パソコンは1台",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "カラオケコントロールとプレーヤーはChromeの中でやり取りしているので、両方を同じパソコンで開いておきましょう。",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "開いたままに",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "プレーヤーのウィンドウは夜のあいだ開いたままにしてください。閉じてしまったら、もう一度<strong>プレーヤーを開く</strong>を押すと、キューの続きから再開します。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "今夜のスターは？",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "<strong>統計</strong>タブでは、いちばん歌った人、夜の盛り上がった時間、いくつかのアワードが見られます。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "画面が1つだけ？",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "それでも大丈夫です。プレーヤーを全画面にして、曲を追加したいときだけカラオケコントロールに切り替えましょう。",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "大画面に広告が流れていて、2匹のドット絵の動物が終わるのを待っています",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "広告とYouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke NightはYouTubeの曲を再生するので、YouTube Premiumがないと、プレーヤーで広告が流れることがあります（たいてい曲の始まりです）。広告があると、あまりうまく動きません。",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "だれかが大画面のところまで行って<strong>スキップ</strong>を押す必要があります。カラオケコントロールからは広告をスキップできません。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "曲とイントロは、広告が終わるまで待ちます。",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "キューの待ち時間は広告を考えていないので、実際より遅れます。",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "カラオケコントロールのプレビューにも、一瞬だけ別の広告が出ることがあります。",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "中断なしでなめらかに楽しむなら、広告のない<strong>YouTube Premium</strong>がおすすめです。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "準備はいい？",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>家庭内での利用専用です。</strong>Karaoke Nightは、家で友だちや家族と楽しむパーティー向けに作られています。バーや店、有料イベントでのカラオケには、音楽を公に流すためのライセンスが必要で、YouTubeの利用規約も個人での利用のみを認めています。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night（YouTube用）は独立したプロジェクトです。YouTubeやGoogleが作ったものでも、承認したものでもありません。",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "次は$NAME$さんです！",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "$NAME$さん、ステージへどうぞ！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "$NAME$さんに大きな拍手を！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "$NAME$さんに大歓声をお願いします！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "みんなで拍手！$NAME$さんです！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "マイクを持って、$NAME$さん。出番ですよ！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "ステージは$NAME$さんのものです！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "マイクの前に登場するのは、$NAME$さん！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "みなさん、$NAME$さんを応援しましょう！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "$NAME$さんに声援を送りましょう！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "レディース＆ジェントルメン、$NAME$さん！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "$NAME$さんにスポットライト！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "盛り上がっていきましょう、$NAME$さんです！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "お待たせしました。$NAME$さんの登場です！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "ショータイム、$NAME$さん！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "次のスーパースターは$NAME$さん！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "さあ前へどうぞ、$NAME$さん！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "声の準備はいいですか、$NAME$さん。出番です！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "次は$NAME$さんで、$SONG$！",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "$NAME$さんが歌うのは、$SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "$NAME$さんの$SONG$、大きな拍手でどうぞ！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "$SONG$の準備はいいですか！歌うのは$NAME$さんです！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "$NAME$さんで、$SONG$です！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "まもなく、$NAME$さんが歌う$SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "$NAME$さんの$SONG$、盛り上がっていきましょう！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$さん、$SONG$のステージです！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "みなさん、$SONG$を歌う$NAME$さんを迎えましょう！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "$SONG$が始まります、マイクは$NAME$さん！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "次はだれかな？ マイクをどうぞ！",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "次は、ミステリーシンガーの登場です！",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "だれかマイクを持って。ショータイムです！",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "マイクは空いています。勇気のある人はだれ？",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "ステージが空いています！ やりたい人は？",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "次の人、前へどうぞ！",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "次は$SONG$！ だれが歌う？",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "$SONG$の準備はいい？ マイクをどうぞ！",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "$SONG$の時間です！",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "$SONG$が始まります！ マイクはだれ？",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "まもなく$SONG$！ さあ前へどうぞ！",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "$SONG$に挑戦するのはだれ？",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "キューはここまで。次はだれ？",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "ステージが空っぽです！ 曲を追加して盛り上げましょう。",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "次に行く勇者はだれ？ 曲を選んでね！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "恥ずかしがらないで。マイクが待っています！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "キューは空っぽ。さあ、曲を選びましょう！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "次にマイクを持つのはだれ？ 曲を追加してね！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "キューは空です。ずっと歌いたかったあの曲の出番かも！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "キューは空です。ほかのだれも選ばない、あのマニアックな曲を入れるチャンスかも？",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "$NAME$さんに大きな拍手を！さて、次はだれ？",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "すばらしいステージでした、$NAME$さん！次はだれ？",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "$NAME$さんに盛大な拍手を！キューは空なので、曲を選んでね！",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "決まりましたね、$NAME$さん！これに続けるのはだれ？",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "最高でした、$NAME$さん！続きたい人は？",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "みんな立って！この曲は全員で！",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "全員参加の曲です！みんなで歌いましょう！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "この曲からは誰も逃げられません。みんなで歌おう！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "さあ、みんなで一緒に！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "この曲はみんなのための曲。大きな声で！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "みんなで$SONG$を歌いましょう！",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "全員参加！$SONG$をみんなで！",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "さあ一緒に、$SONG$！",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "この曲は座っていられません。$SONG$です！",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "すばらしい合唱でした！次は誰？",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "みんな、ナイスハーモニー！次は誰が歌う？",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "みんなに拍手！次にマイクを持つのは誰？",
+    "description": "See voiceEveryoneCheer1"
+  }
+}

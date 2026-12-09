@@ -1,0 +1,1748 @@
+{
+  "locale": {
+    "message": "id",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (untuk YouTube)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "Karaoke di rumah lewat YouTube: atur lagu dan penyanyi di satu layar, semua bernyanyi bersama di layar besar.",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "Kontrol Karaoke",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "Mulai karaoke",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "Buka Kontrol Karaoke",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "Buka Player",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "Buka Player",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "Buka Player untuk penonton",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "Semua",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "Seseorang",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "Oke",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "Batal",
+    "description": "Button"
+  },
+  "save": {
+    "message": "Simpan",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "Hapus",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "Lewati",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "Putar / jeda",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "Lagu berikutnya",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "restartSong": {
+    "message": "Ulangi lagu",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "Layar penuh",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "Tutup Player",
+    "description": "Tooltip of the Player's close button"
+  },
+  "seek": {
+    "message": "Geser posisi lagu",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "Kecepatan",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "Lebih lambat",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "Lebih cepat",
+    "description": "Tooltip"
+  },
+  "key": {
+    "message": "Nada",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "Turunkan nada",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "Naikkan nada",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyChange": {
+    "message": "Nada $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "volume": {
+    "message": "Volume",
+    "description": "Label"
+  },
+  "addToQueue": {
+    "message": "Tambah ke antrean",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "Berikutnya",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "Antrean kosong",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "Belum ada antrean",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "Video tak dikenal",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 mnt",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "Baru saja",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_other": {
+    "message": "$COUNT$ lagu",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ lagi",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "Karaoke",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "headerRefresh": {
+    "message": "Muat ulang",
+    "description": "Button in YouTube's header after the extension was updated. Keep it short."
+  },
+  "headerRefreshTitle": {
+    "message": "Muat ulang halaman untuk memakai Karaoke Night",
+    "description": "Tooltip of headerRefresh"
+  },
+  "menuAddToKaraoke": {
+    "message": "Tambah ke karaoke",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "Mulai sesi karaoke",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "Video ini tidak bisa dibaca, maaf ya!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night tidak mendukung video live",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "Siapa yang nyanyi?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "Orang lain? Ketik namanya lalu tekan Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "Pratinjau",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "Tonton di YouTube, di tab baru",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "Cari",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "Antrean",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "Diputar",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "Akhiri",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "Akhiri sesi karaoke",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "Kembali ke YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "themeLight": {
+    "message": "Terang",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "Gelap",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "Ganti ke mode terang",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "Ganti ke mode gelap",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "Cari lagu, artis, atau tempel tautan YouTube",
+    "description": "Placeholder of the search box"
+  },
+  "kioskKaraokeOnly": {
+    "message": "Karaoke",
+    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+  },
+  "kioskKaraokeOnlyTitle": {
+    "message": "Cari versi karaoke saja",
+    "description": "Tooltip of kioskKaraokeOnly"
+  },
+  "kioskTabQueue": {
+    "message": "Antrean",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "Riwayat",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "Penyanyi",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "Statistik",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "Pencarian gagal. Periksa koneksimu lalu coba lagi.",
+    "description": "Error message"
+  },
+  "searching": {
+    "message": "Mencari…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "Nyanyi lagi",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "Karaoke populer",
+    "description": "Heading over suggested songs"
+  },
+  "searchResults": {
+    "message": "Hasil",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "Lagu tidak ditemukan",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "Antrean kosong",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "Cari lagu di sebelah kiri untuk memulai pesta",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "Kosongkan",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "Kosongkan semua?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "Belum ada antrean lainnya",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "Sekarang",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "Pertama",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_other": {
+    "message": "$COUNT$ di antrean",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "Putar berikutnya",
+    "description": "Tooltip"
+  },
+  "moveUp": {
+    "message": "Naikkan",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "Turunkan",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "Seret untuk mengurutkan",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "Acak penyanyi",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "Mengatur ulang antrean supaya semua kebagian giliran sebelum ada yang nyanyi lagi",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "Tambah beberapa lagu lagi untuk mengacak urutan",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "Semua sudah bergiliran",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "Lagu yang sudah dinyanyikan akan muncul di sini",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "Dinyanyikan",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "Hapus riwayat",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "Hapus seluruh riwayat?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "Semua lagu yang sudah dinyanyikan akan dihapus. Statistik mulai lagi dari nol, dan jumlah lagu yang dinyanyikan tiap orang kembali ke nol. Ini tidak bisa dibatalkan.",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "Antrekan lagi",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "Hapus dari riwayat",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "Tambah penyanyi…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "Nama penyanyi baru",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "Tambah",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "Penyanyi malam ini",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "Belum ada penyanyi. Tambahkan semua yang nyanyi malam ini.",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "Juga ada di antrean",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "Penyanyi muncul sebagai pilihan cepat saat kamu menambah lagu. Mengganti nama seseorang juga memperbarui lagunya di antrean.",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "Giliran sekarang",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$ antre",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "$COUNT$ dinyanyikan",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "Nolkan jumlah lagu yang dinyanyikan $NAME$",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "Nama penyanyi",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "Hewan baru untuk $NAME$",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "Ganti nama",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "Hapus dari penyanyi (lagunya tetap di antrean)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "Tambah ke penyanyi",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "Tampilkan siapa yang berikutnya di layar",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingIntro": {
+    "message": "Intro sebelum tiap lagu",
+    "description": "Setting"
+  },
+  "introOff": {
+    "message": "Mati",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "Langsung masuk ke tiap lagu",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "Kartu",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "Tampilkan kartu judul dengan hitung mundur sebelum tiap lagu",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "Kartu + suara",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "Tampilkan kartu judul, dan umumkan dengan suara siapa yang nyanyi",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "Suara",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "Otomatis",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "Otomatis: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "Tes",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "Dengar pengumuman dengan suara ini",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "Siap kapan saja",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "Tambah lagu ke antrean, lalu buka Player untuk penonton",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "Antrean kosong. Tambah lagu lagi supaya terus lanjut.",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "Iklan sedang diputar di Player…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "Memuat $TITLE$…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewIntro": {
+    "message": "Menampilkan intro di Player",
+    "description": "Over the preview"
+  },
+  "previewPaused": {
+    "message": "Dijeda",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "Memuat di Player",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "Diputar di Player",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "Klik Player untuk mendengar nada baru",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "Nada tidak bisa diubah di player ini",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "Sesi ini",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "Sepanjang masa",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "Belum ada lagu di sesi ini",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "Statistik muncul di sini setelah lagu pertama dimulai",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "Belum ada yang dinyanyikan",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "Setiap lagu yang dinyanyikan menambah statistik di sini",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "Mulai $TIME$ · sejauh ini $DURATION$ karaoke",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "Sejak $DATE$",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "Lagu",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "Di panggung",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "Penyanyi",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "Lagu per jam",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "Duet",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "Malam",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "Siapa paling sering nyanyi",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "Lagu sepanjang malam",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "Dinyanyikan lebih dari sekali",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "Lagu paling sering dinyanyikan",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "Saat mikrofon menyala",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "Malam terbesar",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "Penghargaan",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "$DURATION$ di panggung",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "Lagu yang dimulai tiap jam di malam hari, sepanjang masa",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_other": {
+    "message": "Lagu dimulai tiap $COUNT$ menit sepanjang sesi",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "Lagu yang dinyanyikan pada tiap $COUNT$ malam terakhir",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "Malam terbesar",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "Maraton",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "Nada tinggi",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "Nada rendah",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "Raja ngebut",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "Kerja sama",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "lagu dinyanyikan bersama: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "Ganti nada",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "dinyanyikan dengan nada berbeda",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_other": {
+    "message": "Naik $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "Turun $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ duet",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ untuk semua",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "Menunggu lagu masuk antrean",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "Berikutnya",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerKeyPrompt": {
+    "message": "Klik di mana saja untuk mengubah nada",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "Berikutnya",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "Mempersembahkan",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "Dinyanyikan oleh",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "titleCardIn": {
+    "message": "Dalam $NUMBER$...",
+    "description": "Countdown on the title card, e.g. \"In 5...\"",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "popupSetupTitle": {
+    "message": "Cara memulai",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "Satu layar untuk mengontrol, satu untuk bernyanyi bersama",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "Tentang",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (untuk YouTube) adalah ekstensi open source buatan Josh Thompson.",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "Kunjungi situs web",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "Senang? Traktir aku kopi sebagai tanda terima kasih!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "Traktir aku kopi",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "Kembali",
+    "description": "Link"
+  },
+  "popupSessionRunning_other": {
+    "message": "Sesi berjalan · $COUNT$ lagu di antrean",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "Tidak ada sesi karaoke yang berjalan",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "Akhiri sesi",
+    "description": "Button"
+  },
+  "language": {
+    "message": "Bahasa",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "Otomatis",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Bahasa Karaoke Night. Otomatis mengikuti bahasa Chrome.",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "Cara memulai · Karaoke Night (untuk YouTube)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "Hewan-hewan piksel berkaraoke di rumah. Seekor kucing menjalankan Kontrol Karaoke di laptop, proyektor menampilkan lagu di dinding, seekor beruang bernyanyi, dan yang lain ikut bernyanyi dari sofa.",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "Cara menyiapkan malam karaoke",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "Dua layar, satu komputer, dan semua bernyanyi. Begini cara memulai pestanya.",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "Dua layar: satu untuk mengontrol, satu untuk bernyanyi bersama",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night membagi tugas jadi dua, jadi tuan rumah bisa memilih lagu tanpa ditonton semua orang yang sedang mencari.",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "Laptop menampilkan Kontrol Karaoke: pencarian, antrean, dan kontrol",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "Layar 1 · Kontrol",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "Di layar tuan rumah: laptop atau komputermu.",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "Cari lagu dan tambahkan ke antrean",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "Pilih siapa yang nyanyi, serta kecepatan dan nada",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "Putar, jeda, lewati, dan atur volume",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "Pantau layar besar lewat pratinjau kecil",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "Kontrol Karaoke tidak mengeluarkan suara. Semua suara berasal dari Player.",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "TV menampilkan lagu karaoke dengan lirik di bagian bawah",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "Layar 2 · Tampilan",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "Player",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "Di layar besar: proyektor, TV, atau monitor kedua.",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "Menampilkan tiap lagu layar penuh, lengkap dengan lirik",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "Memutar musik lewat speakernya",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "Menampilkan siapa yang berikutnya, dan intro untuk tiap penyanyi",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "Lanjut ke lagu berikutnya dengan sendirinya",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "Tidak perlu disentuh lagi setelah berjalan.",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "Yang dibutuhkan",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>Sebuah komputer</strong> dengan Chrome dan ekstensi ini. Kedua layar berjalan dari komputer ini.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>Layar kedua</strong>: proyektor, TV, atau monitor, disambungkan dengan kabel HDMI (atau adaptor USB-C).",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>Speaker</strong>: bawaan TV, atau yang bisa dicolokkan ke komputer. Keraskan volumenya!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>Mikrofon</strong> terserah kamu. Ekstensi ini memutar lagu dan tidak memakai mikrofon.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "Persiapan",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "Sambungkan layar besar",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "Sambungkan proyektor atau TV ke komputer. Lalu atur agar <strong>memperluas</strong> desktop, bukan menduplikasinya, sehingga layar besar hanya menampilkan lagu:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: Pengaturan Sistem › Monitor, pilih TV atau proyektor, lalu pilih <em>Gunakan sebagai: Layar perluasan</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: tekan <kbd>Windows</kbd> + <kbd>P</kbd> lalu pilih <em>Perluas</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "Buka Kontrol Karaoke",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Klik ikon Karaoke Night di toolbar Chrome (sematkan dari menu potongan puzzle agar mudah ditemukan) lalu pilih <strong>Mulai karaoke</strong> atau <strong>Buka Kontrol Karaoke</strong>. Keduanya terbuka di tab pada layarmu.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "Kirim Player ke layar besar",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "Di Kontrol Karaoke, tekan <strong>Buka Player</strong>. Player terbuka di jendela sendiri: seret jendela itu ke proyektor atau TV, lalu arahkan mouse ke atasnya dan tekan tombol <strong>layar penuh</strong> di pojok bawah.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "Klik sekali di mana saja pada Player. Browser bisa menahan suara, dan perubahan nada, sampai halaman diklik.",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "Tambahkan penyanyi",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "Buka tab <strong>Penyanyi</strong> di Kontrol Karaoke dan tambahkan nama semua orang. Tiap penyanyi punya hewan piksel sendiri. <strong>Semua</strong> selalu ada untuk lagu yang dinyanyikan seluruh ruangan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "Antrekan lagu dan bernyanyilah!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "Cari di sebelah kiri (tombol <strong>Karaoke</strong> mencari versi karaoke), pilih lagu, tentukan siapa yang nyanyi, lalu tambahkan ke antrean. Lagu diputar satu per satu. Pakai <strong>Acak penyanyi</strong> supaya semua kebagian giliran.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "Tips",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "Terlalu tinggi? Terlalu cepat?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "Ubah <strong>nada</strong> dan <strong>kecepatan</strong> lagu saat menambahkannya, atau saat sedang diputar, dari Kontrol Karaoke.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "Tambah dari mana saja",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "Menemukan lagu saat menjelajah YouTube? Pilih <strong>Tambah ke karaoke</strong> dari menu <strong>⋮</strong> video.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "Satu komputer",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "Kontrol Karaoke dan Player saling berkomunikasi di dalam Chrome, jadi pakai keduanya di komputer yang sama.",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "Biarkan terbuka",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "Biarkan jendela Player terbuka semalaman. Kalau tertutup, tekan <strong>Buka Player</strong> lagi dan antrean dilanjutkan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "Siapa bintangnya?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "Tab <strong>Statistik</strong> menunjukkan siapa yang paling banyak nyanyi, momen tersibuk malam itu, dan beberapa penghargaan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "Cuma satu layar?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "Bisa juga. Buka Player layar penuh, dan pindah ke Kontrol Karaoke saat perlu menambah lagu.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "Iklan di layar besar, dengan dua hewan piksel menunggu iklannya selesai",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "Iklan dan YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night memutar lagu dari YouTube, jadi tanpa YouTube Premium, YouTube bisa memutar iklan di Player, biasanya saat tiap lagu dimulai. Dengan iklan, hasilnya kurang mulus:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "Seseorang harus berjalan ke layar besar dan menekan <strong>Lewati</strong>. Kontrol Karaoke tidak bisa melewati iklan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "Lagu, beserta intronya, menunggu sampai iklan selesai.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "Perkiraan waktu tunggu di antrean tidak memperhitungkan iklan, jadi meleset.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "Pratinjau di Kontrol Karaoke mungkin sesaat menampilkan iklannya sendiri.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "Untuk malam yang lancar tanpa gangguan, kami sarankan <strong>YouTube Premium</strong>, yang bebas iklan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "Siap?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>Hanya untuk penggunaan di rumah.</strong> Karaoke Night dibuat untuk pesta di rumah bersama teman dan keluarga. Karaoke di bar, tempat usaha, atau acara berbayar memerlukan lisensi untuk memutar musik di depan umum, dan ketentuan YouTube hanya mengizinkan penggunaan pribadi.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (untuk YouTube) adalah proyek independen. Proyek ini tidak dibuat atau didukung oleh YouTube maupun Google.",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "Berikutnya, kita punya $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "Sambut di panggung, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "Tepuk tangan buat $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "Mana suaranya buat $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "Satukan tangan kalian untuk $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "Ambil mikrofonnya, $NAME$. Giliran tampil!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "Panggung milik $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "Menuju mikrofon, inilah $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "Semuanya, sorak buat $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "Ayo, dengarkan $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "Hadirin sekalian, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "Lampu sorot untuk $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "Yang kencang buat $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "Dan inilah saat yang kalian tunggu-tunggu. $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "Waktunya pertunjukan, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "Superstar kita berikutnya, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "Ayo maju, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "Latih pita suara dulu, $NAME$. Giliran tampil!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "Berikutnya, $NAME$ dengan $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "Inilah $NAME$, menyanyikan $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "Tepuk tangan buat $NAME$ yang membawakan $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "Siap-siap untuk $SONG$, dinyanyikan $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "Ini dia $NAME$ dengan $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "Segera hadir, $SONG$ oleh $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "Bikin heboh buat $NAME$ dengan $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$, panggung milik kalian untuk $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "Semuanya sambut $NAME$, menyanyikan $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "Datanglah $SONG$, dengan $NAME$ di mikrofon!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "Siapa berikutnya? Ambil mikrofonnya!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "Berikutnya, penyanyi misterius!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "Ada yang ambil mikrofon dong. Waktunya tampil!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "Mikrofon terbuka. Siapa yang berani?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "Panggung kosong! Siapa mau?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "Penyanyi berikutnya, ayo naik!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "Berikutnya, $SONG$! Siapa yang nyanyi?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "Siap-siap untuk $SONG$! Ambil mikrofonnya!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "Waktunya $SONG$!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "Datang $SONG$! Siapa yang pegang mikrofon?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "Segera hadir, $SONG$! Ayo maju!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "Siapa yang mau menantang $SONG$?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "Antrean sudah habis. Siapa berikutnya?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "Panggung kosong! Tambah lagu biar pestanya lanjut.",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "Siapa yang berani maju? Pilih lagu!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "Jangan malu-malu. Mikrofonnya menunggu!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "Antrean kosong. Saatnya pilih lagumu!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "Siapa mau mikrofon berikutnya? Tambah lagu!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "Antrean kosong. Saat yang pas buat lagu yang selalu ingin kamu nyanyikan!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "Antrean kosong. Akhirnya waktunya pilih lagu aneh yang tak disukai siapa pun?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "Tepuk tangan buat $NAME$! Nah, siapa berikutnya?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "Penampilan keren, $NAME$! Siapa berikutnya?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "Tepuk tangan meriah buat $NAME$! Antrean kosong, ayo pilih lagu!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "Mantap, $NAME$! Siapa yang bisa menyaingi?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "Hebat sekali, $NAME$! Siapa yang berani menyusul?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "Semua berdiri! Lagu ini untuk satu ruangan!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "Lagu bareng! Semua ikut nyanyi!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "Nggak ada yang bisa kabur dari lagu ini. Semua nyanyi!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "Sekarang semua bareng!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "Lagu ini buat semua. Nyanyi yang kencang!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "Semua berdiri untuk $SONG$!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "Lagu bareng! Ini $SONG$, dan semua nyanyi!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "Semua bareng: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "Nggak ada yang duduk di lagu ini. Ini $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "Paduan suara yang keren! Siapa berikutnya?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "Harmoninya mantap, semuanya! Sekarang siapa?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "Tepuk tangan untuk kalian semua! Siapa mau pegang mic sekarang?",
+    "description": "See voiceEveryoneCheer1"
+  }
+}

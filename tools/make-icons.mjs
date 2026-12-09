@@ -1,17 +1,17 @@
 /**
- * Draws the extension's icons from the pixel logo in scripts/svg.mjs:
+ * Draws the extension's icons from the pixel logo in extension/scripts/svg.mjs:
  *
- * - images/icon-16.png, icon-32.png, icon-48.png: the toolbar and extensions
+ * - extension/icons/icon-16.png, icon-32.png, icon-48.png: the toolbar and extensions
  *   page sizes, filling the whole icon
- * - images/icon-128.png: the Chrome Web Store size, 96px of art with 16px
+ * - extension/icons/icon-128.png: the Chrome Web Store size, 96px of art with 16px
  *   of clear space around it, as the store asks
- * - assets/logo.png: one pixel per art pixel, for the popup and setup guide
+ * - extension/assets/logo.png: one pixel per art pixel, for the popup and setup guide
  *   (shown with image-rendering: pixelated)
  *
  *   node tools/make-icons.mjs
  */
 import { createCanvas, hex, rgb } from './pixel-canvas.mjs'
-import { LOGO_PIXELS } from '../scripts/svg.mjs'
+import { LOGO_PIXELS } from '../extension/scripts/svg.mjs'
 
 const SIZE = LOGO_PIXELS.length
 
@@ -62,8 +62,8 @@ function draw(file, scale, padding = 0) {
   canvas.write(file)
 }
 
-draw(new URL('../images/icon-16.png', import.meta.url), 1)
-draw(new URL('../images/icon-32.png', import.meta.url), 2)
-draw(new URL('../images/icon-48.png', import.meta.url), 3)
-draw(new URL('../images/icon-128.png', import.meta.url), 6, 16)
-draw(new URL('../assets/logo.png', import.meta.url), 1)
+draw(new URL('../extension/icons/icon-16.png', import.meta.url), 1)
+draw(new URL('../extension/icons/icon-32.png', import.meta.url), 2)
+draw(new URL('../extension/icons/icon-48.png', import.meta.url), 3)
+draw(new URL('../extension/icons/icon-128.png', import.meta.url), 6, 16)
+draw(new URL('../extension/assets/logo.png', import.meta.url), 1)

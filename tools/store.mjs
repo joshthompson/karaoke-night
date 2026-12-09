@@ -30,7 +30,7 @@ const API = 'https://chromewebstore.googleapis.com'
 let token
 
 const root = new URL('..', import.meta.url)
-const version = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8')).version
+const version = JSON.parse(readFileSync(new URL('extension/manifest.json', root), 'utf8')).version
 const publisherId = requireEnv('CWS_PUBLISHER_ID')
 const itemPath = `publishers/${publisherId}/items/${ITEM_ID}`
 

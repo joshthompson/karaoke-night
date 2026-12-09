@@ -1,7 +1,7 @@
 {
   "name": "karaoke-night",
   "private": true,
-  "description": "Build scripts only. The extension's version lives in manifest.json.",
+  "description": "Build scripts only. The extension is in extension/, and its version is in extension/manifest.json.",
   "scripts": {
     "build": "sh tools/package.sh",
     "check:locales": "node tools/check-locales.mjs",

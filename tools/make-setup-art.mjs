@@ -1,5 +1,5 @@
 /**
- * Draws the pictures for the setup guide (setup.html), into assets/setup/:
+ * Draws the pictures for the setup guide (setup.html), into extension/assets/setup/:
  *
  * - room.png: karaoke night at home. The host runs the Kiosk on a laptop,
  *   a projector puts the Player on the wall, someone sings and the
@@ -14,10 +14,10 @@
  *   node tools/make-setup-art.mjs
  */
 import { mkdirSync } from 'node:fs'
-import { PixelAnimals } from '../scripts/pixel-animals.mjs'
+import { PixelAnimals } from '../extension/scripts/pixel-animals.mjs'
 import { commonest, createCanvas, dither, hex, rgb } from './pixel-canvas.mjs'
 
-const OUT = new URL('../assets/setup/', import.meta.url)
+const OUT = new URL('../extension/assets/setup/', import.meta.url)
 mkdirSync(OUT, { recursive: true })
 
 /** The animals: seeds picked for a mix (the same ones as the stage art) */
