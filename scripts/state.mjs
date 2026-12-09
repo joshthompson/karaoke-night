@@ -7,8 +7,8 @@ export const State = {
    */
   Default: {
     on: false,
-    singers: ['Josh', 'Alisa', 'Jamie', 'Remi', 'Linkor'],
-    titleCards: true,
+    singers: [],
+    titleCards: false,
     upNextBanner: true,
     volume: 1,
     theme: 'system',
