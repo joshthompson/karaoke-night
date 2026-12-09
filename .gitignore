@@ -1,2 +1,6 @@
 .DS_Store
 dist/
+
+# Google Cloud service account keys. The store publishing key lives in the
+# repo's GitHub secrets: never commit one
+karaoke-night-publish*.json

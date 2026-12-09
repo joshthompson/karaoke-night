@@ -1,0 +1,59 @@
+name: Store
+
+# Uploads the extension to the Chrome Web Store and submits it for review.
+# It goes live once Google approves it, as when submitting from the dashboard.
+# Run it from the Actions tab ("Run workflow"), or push to the release branch.
+#
+# Raise "version" in manifest.json first: the store won't take the same
+# version twice, so this stops early if that version already has a tag. The
+# secrets it needs are described at the top of tools/store.mjs.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [release]
+
+permissions:
+  contents: write # to tag the commit that was published
+
+concurrency:
+  group: store
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CWS_SERVICE_ACCOUNT_KEY: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
+      CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # with tags, to check this version is new
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check the version is new
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "::error::Version $version is already in the store (tag v$version). Raise the version in manifest.json."
+            exit 1
+          fi
+
+      - name: Build the zip
+        run: sh tools/package.sh
+
+      - name: Upload to the store
+        run: node tools/store.mjs upload
+
+      - name: Submit for review
+        run: node tools/store.mjs publish
+
+      - name: Tag the release
+        run: |
+          git tag "v$VERSION"
+          git push origin "v$VERSION"

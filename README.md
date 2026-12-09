@@ -93,6 +93,16 @@ node tools/make-icons.mjs            # images/icon-*.png and assets/logo.png
 
 The website (https://joshthompson.github.io/karaoke-night/) is plain HTML in `site/`. `tools/build-site.sh` puts it together with the pictures it shares with the extension, and `.github/workflows/pages.yml` publishes it to GitHub Pages when it changes. `tools/package.sh` makes the zip for the Chrome Web Store, and `store/` has the store's screenshots and promo tile.
 
+Both builds have pnpm (or npm) scripts, which need nothing installed:
+
+```sh
+pnpm build         # the store zip: dist/karaoke-night-<version>.zip
+pnpm build:site    # the website, in dist/site
+pnpm preview:site  # builds the website and serves it at http://localhost:8000
+```
+
+Raise `version` in `manifest.json` before building a zip for a store update: the store won't take the same version twice.
+
 ## Credits
 
 Made by Josh Thompson and Alisa Vasileva. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0).
