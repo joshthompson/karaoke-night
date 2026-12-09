@@ -1,4 +1,5 @@
 import { Utils } from './utils.mjs'
+import { t } from './i18n.mjs'
 
 /**
  * Finds the "cards" (thumbnail + title blocks) for videos anywhere on a YouTube
@@ -130,7 +131,7 @@ export const VideoCards = {
    * @returns {string | null} A reason the card can't be queued, or null if it can
    */
   blockReason(card) {
-    if (isLive(card)) return 'Karaoke Night does not support live videos'
+    if (isLive(card)) return t('liveNotSupported')
     return null
   },
 
@@ -147,7 +148,7 @@ export const VideoCards = {
 
     const video = {
       id,
-      title: findTitle(card, link) || 'Unknown video',
+      title: findTitle(card, link) || t('unknownVideo'),
       url: `/watch?v=${id}`,
       image: Utils.videoImage(id),
       duration: null,

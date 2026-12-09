@@ -6,6 +6,7 @@ import { State } from '../state.mjs'
 import { Icon } from '../svg.mjs'
 import { Theme } from '../theme.mjs'
 import { Utils } from '../utils.mjs'
+import { t } from '../i18n.mjs'
 
 const SPEED_STEP = 0.05
 
@@ -45,37 +46,37 @@ export async function AddItemModal(video, success) {
       </header>
 
       <section class="ytkn-add-section">
-        <h3 class="ytkn-add-label">Who's singing?</h3>
+        <h3 class="ytkn-add-label">${t('addWhosSinging')}</h3>
         <div class="ytkn-add-singers"></div>
-        <input class="ytkn-add-input" name="new-singer" placeholder="Someone else? Type their name and press Enter" autocomplete="off" />
+        <input class="ytkn-add-input" name="new-singer" placeholder="${t('addSomeoneElse')}" autocomplete="off" />
       </section>
 
       <section class="ytkn-add-settings">
         <div class="ytkn-add-setting">
-          <span class="ytkn-add-label">Speed</span>
+          <span class="ytkn-add-label">${t('speed')}</span>
           <div class="ytkn-add-stepper">
-            <button type="button" ytkn-action="slower" title="Slower">${Icon('remove')}</button>
+            <button type="button" ytkn-action="slower" title="${t('slower')}">${Icon('remove')}</button>
             <output ytkn-speed></output>
-            <button type="button" ytkn-action="faster" title="Faster">${Icon('add')}</button>
+            <button type="button" ytkn-action="faster" title="${t('faster')}">${Icon('add')}</button>
           </div>
         </div>
         <div class="ytkn-add-setting">
-          <span class="ytkn-add-label">Key</span>
+          <span class="ytkn-add-label">${t('key')}</span>
           <div class="ytkn-add-stepper">
-            <button type="button" ytkn-action="key-down" title="Lower key">${Icon('remove')}</button>
+            <button type="button" ytkn-action="key-down" title="${t('lowerKey')}">${Icon('remove')}</button>
             <output ytkn-key></output>
-            <button type="button" ytkn-action="key-up" title="Higher key">${Icon('add')}</button>
+            <button type="button" ytkn-action="key-up" title="${t('higherKey')}">${Icon('add')}</button>
           </div>
         </div>
       </section>
 
       <footer class="ytkn-add-actions">
-        <a class="ytkn-add-btn ytkn-add-btn-quiet" href="${Utils.safeText(video.url)}" target="_blank" rel="noopener" title="Watch on YouTube, in a new tab">
-          ${Icon('play')} Preview
+        <a class="ytkn-add-btn ytkn-add-btn-quiet" href="${Utils.safeText(video.url)}" target="_blank" rel="noopener" title="${t('addPreviewTitle')}">
+          ${Icon('play')} ${t('addPreview')}
         </a>
         <span class="ytkn-add-spacer"></span>
-        <button type="button" class="ytkn-add-btn" ytkn-action="dismiss">Cancel</button>
-        <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">Add to queue</button>
+        <button type="button" class="ytkn-add-btn" ytkn-action="dismiss">${t('cancel')}</button>
+        <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${t('addToQueue')}</button>
       </footer>
     </form>
   `, 'ytkn-add-modal')
@@ -90,13 +91,13 @@ export async function AddItemModal(video, success) {
     singersElement.innerHTML = names.map((name, i) => `
       <button type="button" class="ytkn-add-singer" ytkn-index="${i}" aria-pressed="${isPicked(name)}">
         <img src="${Singers.avatarURL(name, avatars, roster)}" alt="" />
-        <span>${Utils.safeText(name)}</span>
+        <span>${Utils.safeText(Singers.label(name))}</span>
       </button>
     `).join('')
   }
 
   const renderSettings = () => {
-    modalElement.querySelector('[ytkn-speed]').textContent = `${speed.toFixed(2)}×`
+    modalElement.querySelector('[ytkn-speed]').textContent = Utils.speedString(speed)
     modalElement.querySelector('[ytkn-key]').textContent = Utils.keyString(pitch)
     modalElement.querySelector('[ytkn-action=slower]').disabled = speed <= Config.MIN_SPEED
     modalElement.querySelector('[ytkn-action=faster]').disabled = speed >= Config.MAX_SPEED
@@ -126,7 +127,8 @@ export async function AddItemModal(video, success) {
     const name = Singers.normalise(input.value)
     input.value = ''
     if (!name) return false
-    const known = names.find(other => other.toLowerCase() === name.toLowerCase())
+    // Everyone, typed in the reader's language, is the Everyone that's there already
+    const known = names.find(other => other.toLowerCase() === name.toLowerCase() || (Singers.isEveryone(name) && Singers.isEveryone(other)))
     if (!known) names.push(name)
     if (!isPicked(known ?? name)) toggle(known ?? name)
     return true

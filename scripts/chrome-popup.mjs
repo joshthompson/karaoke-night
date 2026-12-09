@@ -1,7 +1,9 @@
 import { State } from './state.mjs'
 import { Queue } from './queue.mjs'
+import { t, tn, translatePage } from './i18n.mjs'
 
 async function init() {
+  translatePage()
   render()
   State.addChangeListener(() => render())
   Queue.addChangeListener(() => render())
@@ -27,16 +29,16 @@ async function render() {
   const status = document.getElementById('status')
   status.classList.toggle('status-on', state.on)
   status.textContent = state.on
-    ? `Session running · ${songs === 1 ? '1 song' : `${songs} songs`} queued`
-    : 'No karaoke session running'
+    ? tn('popupSessionRunning', songs)
+    : t('popupNoSession')
 
   const actions = document.getElementById('actions')
   actions.innerHTML = state.on
     ? `
-      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">Open Karaoke Controls</button>
-      <button class="ytkn-btn" ytkn-action="end">End session</button>`
+      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">${t('openKaraokeControls')}</button>
+      <button class="ytkn-btn" ytkn-action="end">${t('popupEndSession')}</button>`
     : `
-      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">Start karaoke</button>`
+      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">${t('startKaraoke')}</button>`
 
   actions.querySelector('[ytkn-action=open-kiosk]')?.addEventListener('click', () => openKiosk())
 

@@ -1,0 +1,1856 @@
+{
+  "locale": {
+    "message": "nl",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (voor YouTube)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "Houd thuis karaoke met YouTube: zet nummers en zangers in de wachtrij op één scherm terwijl iedereen meezingt op het grote scherm.",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "Karaokebediening",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "Start karaoke",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "Open Karaokebediening",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "Open Speler",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "Open de Speler",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "Open de Speler voor het publiek",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "Iedereen",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "Iemand",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "Oké",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "Annuleren",
+    "description": "Button"
+  },
+  "save": {
+    "message": "Opslaan",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "Verwijderen",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "Overslaan",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "Afspelen / pauzeren",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "Volgend nummer",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "restartSong": {
+    "message": "Nummer opnieuw starten",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "Volledig scherm",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "Sluit de Speler",
+    "description": "Tooltip of the Player's close button"
+  },
+  "seek": {
+    "message": "Positie",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "Tempo",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "Langzamer",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "Sneller",
+    "description": "Tooltip"
+  },
+  "key": {
+    "message": "Toonsoort",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "Lagere toonsoort",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "Hogere toonsoort",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyChange": {
+    "message": "Toonsoort $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "volume": {
+    "message": "Volume",
+    "description": "Label"
+  },
+  "addToQueue": {
+    "message": "Toevoegen aan wachtrij",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "Hierna",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "Niets in de wachtrij",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "Nog niets in de wachtrij",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "Onbekende video",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 min",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "Zojuist",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_one": {
+    "message": "$COUNT$ nummer",
+    "description": "A number of songs (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_other": {
+    "message": "$COUNT$ nummers",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_one": {
+    "message": "+$COUNT$ meer",
+    "description": "More items not shown, e.g. singers in a list (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ meer",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "Karaoke",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "headerRefresh": {
+    "message": "Vernieuwen",
+    "description": "Button in YouTube's header after the extension was updated. Keep it short."
+  },
+  "headerRefreshTitle": {
+    "message": "Vernieuw de pagina om Karaoke Night te gebruiken",
+    "description": "Tooltip of headerRefresh"
+  },
+  "menuAddToKaraoke": {
+    "message": "Toevoegen aan karaoke",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "Start een karaokesessie",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "Kon deze video niet lezen, sorry!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night ondersteunt geen livevideo's",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "Wie zingt er?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "Iemand anders? Typ de naam en druk op Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "Voorbeeld",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "Bekijk op YouTube, in een nieuw tabblad",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "Zoeken",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "Wachtrij",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "Speelt",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "Stop",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "Karaokesessie beëindigen",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "Terug naar YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "themeLight": {
+    "message": "Licht",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "Donker",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "Schakel over naar de lichte modus",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "Schakel over naar de donkere modus",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "Zoek nummers of artiesten, of plak een YouTube-link",
+    "description": "Placeholder of the search box"
+  },
+  "kioskKaraokeOnly": {
+    "message": "Karaoke",
+    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+  },
+  "kioskKaraokeOnlyTitle": {
+    "message": "Zoek alleen karaokeversies",
+    "description": "Tooltip of kioskKaraokeOnly"
+  },
+  "kioskTabQueue": {
+    "message": "Wachtrij",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "Geschiedenis",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "Zangers",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "Statistieken",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "Zoeken mislukt. Controleer je verbinding en probeer het opnieuw.",
+    "description": "Error message"
+  },
+  "searching": {
+    "message": "Zoeken…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "Nog eens zingen",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "Populaire karaoke",
+    "description": "Heading over suggested songs"
+  },
+  "searchResults": {
+    "message": "Resultaten",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "Geen nummers gevonden",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "De wachtrij is leeg",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "Zoek links een nummer om het feest te starten",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "Wissen",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "Alles wissen?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "Nog niets anders in de wachtrij",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "Nu",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "Eerst",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_one": {
+    "message": "$COUNT$ in de wachtrij",
+    "description": "How many songs a singer has in the queue (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_other": {
+    "message": "$COUNT$ in de wachtrij",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "Hierna afspelen",
+    "description": "Tooltip"
+  },
+  "moveUp": {
+    "message": "Omhoog",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "Omlaag",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "Sleep om te herschikken",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "Zangers mixen",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "Schudt de volgorde door zodat iedereen aan de beurt komt voordat iemand weer zingt",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "Zet nog een paar nummers in de wachtrij om de volgorde te mixen",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "Iedereen komt al om de beurt aan bod",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "Gezongen nummers verschijnen hier",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "Gezongen",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "Geschiedenis wissen",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "De hele geschiedenis wissen?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "Alle tot nu toe gezongen nummers worden verwijderd. De statistieken beginnen weer bij nul en het aantal gezongen nummers van iedereen gaat terug naar nul. Dit kan niet ongedaan worden gemaakt.",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "Opnieuw in de wachtrij",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "Uit geschiedenis verwijderen",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "Zanger toevoegen…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "Naam van nieuwe zanger",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "Toevoegen",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "De zangers van vanavond",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "Nog geen zangers. Voeg iedereen toe die vanavond zingt.",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "Ook in de wachtrij",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "Zangers verschijnen als snelkeuze wanneer je een nummer toevoegt. Als je iemand hernoemt, worden ook de nummers in de wachtrij bijgewerkt.",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "Nu aan de beurt",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_one": {
+    "message": "$COUNT$ in wachtrij",
+    "description": "How many songs a singer has queued (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$ in wachtrij",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_one": {
+    "message": "$COUNT$ gezongen",
+    "description": "How many songs a singer has sung (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "$COUNT$ gezongen",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "Wis het aantal nummers dat $NAME$ heeft gezongen",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "Naam van zanger",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "Nieuw dier voor $NAME$",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "Hernoemen",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "Verwijderen uit zangers (de nummers blijven in de wachtrij)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "Toevoegen aan zangers",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "Toon op het scherm wie er hierna is",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingIntro": {
+    "message": "Intro voor elk nummer",
+    "description": "Setting"
+  },
+  "introOff": {
+    "message": "Uit",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "Direct elk nummer starten",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "Kaart",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "Toon voor elk nummer een titelkaart met aftelling",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "Kaart + stem",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "Toon de titelkaart en kondig hardop aan wie er zingt",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "Stem",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "Automatisch",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "Automatisch: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "Test",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "Hoor de aankondiging in deze stem",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "Klaar wanneer jij het bent",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "Zet nummers in de wachtrij en open dan de Speler voor het publiek",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "De wachtrij is leeg. Voeg meer nummers toe om door te gaan.",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "Reclame bezig op de Speler…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "$TITLE$ wordt geladen…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewIntro": {
+    "message": "Intro wordt getoond op de Speler",
+    "description": "Over the preview"
+  },
+  "previewPaused": {
+    "message": "Gepauzeerd",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "Laden op de Speler",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "Speelt af op de Speler",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "Klik op de Speler om de nieuwe toonsoort te horen",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "De toonsoort kan op deze speler niet worden gewijzigd",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "Deze sessie",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "Altijd",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "Nog geen nummers deze sessie",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "Statistieken verschijnen hier zodra het eerste nummer begint",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "Nog niets gezongen",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "Elk gezongen nummer telt hier mee in de statistieken",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "Gestart om $TIME$ · tot nu toe $DURATION$ karaoke",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "Sinds $DATE$",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "Nummers",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "Op het podium",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "Zangers",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "Nummers per uur",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "Duetten",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "Avonden",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "Wie zong het meest",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "Nummers door de avond heen",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "Meer dan eens gezongen",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "Meest gezongen nummers",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "Wanneer de microfoon tot leven komt",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "Grootste avonden",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "Prijzen",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "$DURATION$ op het podium",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "Gestarte nummers per uur van de avond, altijd",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_one": {
+    "message": "Nummers gestart elke $COUNT$ minuut tijdens de sessie",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_other": {
+    "message": "Nummers gestart elke $COUNT$ minuten tijdens de sessie",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_one": {
+    "message": "Gezongen nummers op de laatste $COUNT$ avond",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "Gezongen nummers op elk van de laatste $COUNT$ avonden",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "Grootste avond",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "Marathon",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "Hoog reiken",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "Diep gaan",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "Snelheidsduivel",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "Teamwork",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "van de nummers had gezelschap: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "Toonsoortwijzigingen",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "in een andere toonsoort gezongen",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_one": {
+    "message": "$COUNT$ hoger",
+    "description": "A key raised by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_other": {
+    "message": "$COUNT$ hoger",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_one": {
+    "message": "$COUNT$ lager",
+    "description": "A key lowered by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "$COUNT$ lager",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_one": {
+    "message": "$COUNT$ duet",
+    "description": "A number of duets (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ duetten",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_one": {
+    "message": "$COUNT$ voor iedereen",
+    "description": "A number of songs sung by everyone together (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ voor iedereen",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "Wachten tot er een nummer in de wachtrij staat",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "Hierna",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerKeyPrompt": {
+    "message": "Klik ergens om de toonsoort te wijzigen",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "Volgende",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "Presentatie",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "Gezongen door",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "titleCardIn": {
+    "message": "Over $NUMBER$...",
+    "description": "Countdown on the title card, e.g. \"In 5...\"",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "popupSetupTitle": {
+    "message": "Zo stel je het in",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "Eén scherm om te bedienen, één om op mee te zingen",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "Over",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (voor YouTube) is een open-sourceextensie gemaakt door Josh Thompson.",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "Bezoek de website",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "Plezier gehad? Trakteer me op een kop koffie om bedankt te zeggen!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "Trakteer me op koffie",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "Terug",
+    "description": "Link"
+  },
+  "popupSessionRunning_one": {
+    "message": "Sessie actief · $COUNT$ nummer in de wachtrij",
+    "description": "Status (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_other": {
+    "message": "Sessie actief · $COUNT$ nummers in de wachtrij",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "Geen karaokesessie actief",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "Sessie beëindigen",
+    "description": "Button"
+  },
+  "setupPageTitle": {
+    "message": "Zo stel je het in · Karaoke Night (voor YouTube)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "Pixeldieren houden thuis een karaokeavond. Een kat bedient de Karaokebediening op een laptop, een beamer toont het nummer op de muur, een beer zingt en de rest zingt mee vanaf de bank.",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "Zo stel je een karaokeavond in",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "Twee schermen, één computer en iedereen zingt. Zo krijg je het feest op gang.",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "Twee schermen: één om te bedienen, één om op mee te zingen",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night verdeelt het werk in tweeën, zodat de gastheer nummers kan kiezen zonder dat iedereen meekijkt met het zoeken.",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "Een laptop met de Karaokebediening: zoeken, de wachtrij en de bediening",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "Scherm 1 · Bediening",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "Op het scherm van de gastheer: je laptop of computer.",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "Zoek nummers en zet ze in de wachtrij",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "Kies wie er zingt, en het tempo en de toonsoort",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "Afspelen, pauzeren, overslaan en het volume aanpassen",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "Houd het grote scherm in de gaten in het kleine voorbeeld",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "De Karaokebediening is stil. Al het geluid komt van de Speler.",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "Een tv met een karaokenummer en de tekst onderaan",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "Scherm 2 · Weergave",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "De Speler",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "Op het grote scherm: een beamer, tv of tweede monitor.",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "Toont elk nummer op volledig scherm, met de tekst",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "Speelt de muziek af via de eigen speakers",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "Toont wie er hierna is, en een intro voor elke zanger",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "Gaat zelf door naar het volgende nummer",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "Niemand hoeft eraan te komen als het eenmaal draait.",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "Wat je nodig hebt",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>Een computer</strong> met Chrome en deze extensie. Beide schermen draaien erop.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>Een tweede scherm</strong>: een beamer, tv of monitor, aangesloten met een HDMI-kabel (of een USB-C-adapter).",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>Speakers</strong>: die van de tv, of andere die je op de computer kunt aansluiten. Zet ze lekker hard!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>Microfoons</strong> regel je zelf. De extensie speelt de nummers af en gebruikt geen microfoon.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "Instellen",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "Sluit het grote scherm aan",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "Verbind de beamer of tv met de computer. Stel hem dan in om je bureaublad te <strong>uitbreiden</strong> in plaats van te spiegelen, zodat het grote scherm alleen de nummers toont:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: Systeeminstellingen › Schermen, kies de tv of beamer en kies <em>Gebruik als: Uitgebreid beeldscherm</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: druk op <kbd>Windows</kbd> + <kbd>P</kbd> en kies <em>Uitbreiden</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "Open Karaokebediening",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Klik op het Karaoke Night-pictogram in de werkbalk van Chrome (maak het vast via het puzzelstukmenu zodat je het makkelijk vindt) en kies <strong>Start karaoke</strong> of <strong>Open Karaokebediening</strong>. Deze opent in een tabblad op je scherm.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "Stuur de Speler naar het grote scherm",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "Druk in de Karaokebediening op <strong>Open Speler</strong>. De Speler opent in een eigen venster: sleep dat venster naar de beamer of tv, beweeg de muis erover en druk op de knop <strong>Volledig scherm</strong> in de hoek onderaan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "Klik één keer ergens op de Speler. Browsers kunnen geluid, en het wijzigen van de toonsoort, tegenhouden totdat er op een pagina is geklikt.",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "Voeg je zangers toe",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "Open het tabblad <strong>Zangers</strong> in de Karaokebediening en voeg ieders naam toe. Elke zanger krijgt een eigen pixeldier. <strong>Iedereen</strong> is er altijd voor nummers die de hele kamer samen zingt.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "Zet nummers in de wachtrij en zing!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "Zoek links (met de knop <strong>Karaoke</strong> vind je karaokeversies), kies een nummer, kies wie er zingt en zet het in de wachtrij. De nummers spelen na elkaar. Gebruik <strong>Zangers mixen</strong> zodat iedereen aan de beurt komt.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "Tips",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "Te hoog? Te snel?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "Wijzig de <strong>toonsoort</strong> en het <strong>tempo</strong> van een nummer bij het toevoegen, of tijdens het afspelen, vanuit de Karaokebediening.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "Overal toevoegen",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "Een nummer gevonden tijdens het browsen op YouTube? Kies <strong>Toevoegen aan karaoke</strong> in het <strong>⋮</strong>-menu van de video.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "Eén computer",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "De Karaokebediening en de Speler praten met elkaar binnen Chrome, dus houd ze allebei op dezelfde computer.",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "Laat hem open",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "Houd het venster van de Speler de hele avond open. Wordt het gesloten, druk dan opnieuw op <strong>Open Speler</strong> en het gaat verder met de wachtrij.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "Wie is de ster?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "Het tabblad <strong>Statistieken</strong> toont wie het meest heeft gezongen, de drukste momenten van de avond en een paar prijzen.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "Maar één scherm?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "Dat werkt ook. Open de Speler op volledig scherm en schakel over naar de Karaokebediening als je nummers wilt toevoegen.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "Een reclame op het grote scherm, met twee pixeldieren die wachten tot die afgelopen is",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "Reclame en YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night speelt nummers af van YouTube. Zonder YouTube Premium kan YouTube dus reclame tonen op de Speler, meestal als elk nummer begint. Met reclame werkt het minder goed:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "Iemand moet naar het grote scherm lopen en op <strong>Overslaan</strong> drukken. De Karaokebediening kan reclame niet overslaan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "Het nummer, en de intro, wachten tot de reclame is afgelopen.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "De wachttijden in de wachtrij weten niets van reclame en lopen daardoor achter.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "Het voorbeeld in de Karaokebediening kan even eigen reclame tonen.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "Voor een soepele avond zonder onderbrekingen raden we <strong>YouTube Premium</strong> aan, dat geen reclame heeft.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "Klaar?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>Alleen voor thuisgebruik.</strong> Karaoke Night is gemaakt voor feestjes thuis met vrienden en familie. Karaoke in een bar, op een locatie of bij een betaald evenement vereist licenties om muziek in het openbaar af te spelen, en de voorwaarden van YouTube staan alleen persoonlijk gebruik toe.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (voor YouTube) is een onafhankelijk project. Het is niet gemaakt of goedgekeurd door YouTube of Google.",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "Hierna: $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "Welkom op het podium: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "Een groot applaus voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "Maak lawaai voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "Handen in elkaar voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "De microfoon is voor $NAME$. Aan de beurt!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "Het podium is van $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "Naar de microfoon komt $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "Allemaal juichen voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "Laat het horen voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "Dames en heren, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "Lichten aan voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "Harder voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "En nu het moment waar jullie allemaal op wachtten: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "Showtime voor $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "Onze volgende superster: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "Kom maar op het podium, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "Warm die stembanden maar op, $NAME$. Daar gaan we!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "Hierna: $NAME$ met $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "Op het podium: $NAME$ met $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "Applaus voor $NAME$ met $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "Maak je klaar voor $SONG$, gezongen door $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "Nu: $NAME$ met $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "Zo meteen: $SONG$, gezongen door $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "Lawaai voor $NAME$ met $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "Podium vrij voor $NAME$ en $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "Een warm welkom voor $NAME$ met $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "Hier komt $SONG$, met $NAME$ achter de microfoon!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "Wie is er hierna? Pak de microfoon!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "Hierna: een mysterieuze zanger!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "Iemand de microfoon pakken. Showtime!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "De microfoon is vrij. Wie durft?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "Het podium is leeg! Wie wil het?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "Volgende zanger, kom maar op!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "Hierna: $SONG$! Wie zingt er?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "Maak je klaar voor $SONG$! Pak de microfoon!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "Tijd voor $SONG$!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "Hier komt $SONG$! Wie staat er achter de microfoon?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "Zo meteen: $SONG$! Kom maar op!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "Wie waagt zich aan $SONG$?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "Dat was het einde van de wachtrij. Wie is er hierna?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "Het podium is leeg! Voeg een nummer toe om het feest gaande te houden.",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "Wie durft als volgende? Kies een nummer!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "Niet verlegen zijn. De microfoon wacht!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "De wachtrij is leeg. Tijd om je nummer te kiezen!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "Wie wil als volgende de microfoon? Voeg een nummer toe!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "Niets in de wachtrij. Perfect moment voor dat nummer dat je altijd al wilde zingen!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "Niets in de wachtrij. Is het eindelijk tijd voor dat rare nummer dat niemand anders leuk vindt?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "Applaus voor $NAME$! En wie is er nu aan de beurt?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "Wat een optreden, $NAME$! Wie is de volgende?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "Een groot applaus voor $NAME$! De wachtrij is leeg, kies een nummer!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "Geweldig, $NAME$! Wie kan dat overtreffen?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "Fantastisch gedaan, $NAME$! Wie durft daarna?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "Iedereen opstaan! Deze is voor de hele zaal!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "Groepsnummer! Iedereen zingen!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "Hier komt niemand onderuit. Iedereen zingt mee!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "Nu allemaal samen!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "Deze is voor iedereen. Zing het luid!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "Iedereen opstaan voor $SONG$!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "Groepsnummer! Het is $SONG$, en iedereen zingt mee!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "Allemaal samen: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "Niemand blijft zitten bij deze. Het is $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "Wat een koor! Wie is de volgende?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "Prachtige harmonieën, allemaal! Wie komt er nu?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "Een applaus voor jezelf! Wie wil de microfoon nu?",
+    "description": "See voiceEveryoneCheer1"
+  }
+}

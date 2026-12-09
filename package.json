@@ -4,6 +4,7 @@
   "description": "Build scripts only. The extension's version lives in manifest.json.",
   "scripts": {
     "build": "sh tools/package.sh",
+    "check:locales": "node tools/check-locales.mjs",
     "build:site": "sh tools/build-site.sh",
     "preview:site": "sh tools/build-site.sh && python3 -m http.server 8000 -d dist/site"
   }

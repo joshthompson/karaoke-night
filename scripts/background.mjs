@@ -12,7 +12,7 @@
  *    in a new tab.
  *
  * Messages:
- * - { type: 'ytkn-speak', text, voiceName?, volume? } answers with how it
+ * - { type: 'ytkn-speak', text, voiceName?, lang?, volume? } answers with how it
  *   ended ('end', 'interrupted', 'cancelled' or 'error') once it's said
  * - { type: 'ytkn-stop-speaking' } stops anything being said
  * - { type: 'ytkn-voices' } answers with the voices: { name, lang, remote }[]
@@ -50,13 +50,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 /* Speaking */
 
 /**
- * @param {{ text: string, voiceName?: string, volume?: number }} message
+ * @param {{ text: string, voiceName?: string, lang?: string, volume?: number }} message
  * @returns {Promise<string>} How it ended
  */
-function speak({ text, voiceName, volume }) {
+function speak({ text, voiceName, lang, volume }) {
   return new Promise(resolve => {
     chrome.tts.speak(text, {
       voiceName: voiceName || undefined,
+      // Without a voice, one for the language
+      lang: voiceName ? undefined : lang,
       volume: Math.min(Math.max(volume ?? 1, 0), 1),
       // After anything already being said
       enqueue: true,

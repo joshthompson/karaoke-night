@@ -1,4 +1,5 @@
 import { Utils } from './utils.mjs'
+import { t } from './i18n.mjs'
 
 /**
  * @param {string} html
@@ -26,6 +27,6 @@ export function Modal(html, className = undefined) {
  * @param {string} text
  */
 export function Alert(text) {
-  const modal = Modal(`<div>${text}</div><button class="ytkn-btn" ytkn-action="close">Okay</button>`, 'ytkn-modal-alert')
+  const modal = Modal(`<div>${text}</div><button class="ytkn-btn" ytkn-action="close">${t('okay')}</button>`, 'ytkn-modal-alert')
   modal.querySelector('[ytkn-action=close]').addEventListener('click', () => modal.remove())
 }

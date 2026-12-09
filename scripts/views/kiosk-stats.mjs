@@ -2,6 +2,7 @@ import { Singers } from '../singers.mjs'
 import { SESSION_GAP, Stats } from '../stats.mjs'
 import { Icon } from '../svg.mjs'
 import { Utils } from '../utils.mjs'
+import { formatDuration, formatList, formatNumber, locale, t, tn } from '../i18n.mjs'
 
 /**
  * The Kiosk's Stats tab: numbers and charts about the songs sung, for this
@@ -31,15 +32,15 @@ export const KioskStats = {
 
     const picker = `
       <div class="ytkn-stats-scope" role="tablist">
-        <button role="tab" ytkn-list-action="stats-scope" ytkn-scope="session" aria-selected="${scope === 'session'}">This session</button>
-        <button role="tab" ytkn-list-action="stats-scope" ytkn-scope="all" aria-selected="${scope === 'all'}">All time</button>
+        <button role="tab" ytkn-list-action="stats-scope" ytkn-scope="session" aria-selected="${scope === 'session'}">${t('statsThisSession')}</button>
+        <button role="tab" ytkn-list-action="stats-scope" ytkn-scope="all" aria-selected="${scope === 'all'}">${t('statsAllTime')}</button>
       </div>
     `
     const avatar = name => `<img class="ytkn-stats-avatar" src="${Singers.avatarURL(name, avatars, roster)}" alt="" />`
 
     if (scope === 'session') {
       if (!session.length) {
-        return { scope, html: picker + empty('No songs yet this session', 'Stats show up here once the first song starts') }
+        return { scope, html: picker + empty(t('statsSessionEmptyTitle'), t('statsSessionEmptyText')) }
       }
       const stats = Stats.summarise(session)
       const ongoing = now - stats.last <= SESSION_GAP
@@ -49,23 +50,25 @@ export const KioskStats = {
         scope,
         html: `
           ${picker}
-          <p class="ytkn-stats-intro">Started ${timeString(stats.first)} · ${durationString(length / 1000)} of karaoke so far</p>
+          <p class="ytkn-stats-intro">${t('statsSessionIntro', timeString(stats.first), formatDuration(length / 1000))}</p>
           ${tiles([
-            ['Songs', stats.songs],
-            ['On stage', durationString(stats.seconds, true)],
-            ['Singers', singerCount(stats)],
-            hours >= 0.5 ? ['Songs an hour', (stats.songs / hours).toFixed(1)] : ['Duets', stats.duets],
+            [t('statsSongs'), formatNumber(stats.songs)],
+            [t('statsOnStage'), formatDuration(stats.seconds, 'narrow')],
+            [t('statsSingers'), formatNumber(singerCount(stats))],
+            hours >= 0.5
+              ? [t('statsSongsAnHour'), formatNumber(stats.songs / hours, { minimumFractionDigits: 1, maximumFractionDigits: 1 })]
+              : [t('statsDuets'), formatNumber(stats.duets)],
           ])}
-          ${section('Who sang most', singerBars(stats, avatar))}
-          ${section('Songs through the night', timelineChart(session, ongoing ? now : stats.last))}
-          ${stats.topSongs[0]?.count > 1 ? section('Sung more than once', songList(stats.topSongs.filter(song => song.count > 1))) : ''}
+          ${section(t('statsWhoSangMost'), singerBars(stats, avatar))}
+          ${section(t('statsThroughTheNight'), timelineChart(session, ongoing ? now : stats.last))}
+          ${stats.topSongs[0]?.count > 1 ? section(t('statsSungMoreThanOnce'), songList(stats.topSongs.filter(song => song.count > 1))) : ''}
           ${awards(stats)}
         `,
       }
     }
 
     if (!goes.length) {
-      return { scope, html: picker + empty('Nothing sung yet', 'Every song sung adds to the stats here') }
+      return { scope, html: picker + empty(t('statsAllEmptyTitle'), t('statsAllEmptyText')) }
     }
     const stats = Stats.summarise(goes)
     const sessions = Stats.sessions(goes)
@@ -73,17 +76,17 @@ export const KioskStats = {
       scope,
       html: `
         ${picker}
-        <p class="ytkn-stats-intro">Since ${dateString(stats.first)}</p>
+        <p class="ytkn-stats-intro">${t('statsSince', dateString(stats.first))}</p>
         ${tiles([
-          ['Songs', stats.songs],
-          ['On stage', durationString(stats.seconds, true)],
-          ['Nights', sessions.length],
-          ['Singers', singerCount(stats)],
+          [t('statsSongs'), formatNumber(stats.songs)],
+          [t('statsOnStage'), formatDuration(stats.seconds, 'narrow')],
+          [t('statsNights'), formatNumber(sessions.length)],
+          [t('statsSingers'), formatNumber(singerCount(stats))],
         ])}
-        ${section('Who sang most', singerBars(stats, avatar))}
-        ${section('Most sung songs', songList(stats.topSongs.slice(0, 5)))}
-        ${section('When the mic comes alive', hourChart(stats.byHour))}
-        ${sessions.length > 1 ? section('Biggest nights', nightsChart(sessions)) : ''}
+        ${section(t('statsWhoSangMost'), singerBars(stats, avatar))}
+        ${section(t('statsMostSung'), songList(stats.topSongs.slice(0, 5)))}
+        ${section(t('statsMicComesAlive'), hourChart(stats.byHour))}
+        ${sessions.length > 1 ? section(t('statsBiggestNights'), nightsChart(sessions)) : ''}
         ${awards(stats, sessions)}
       `,
     }
@@ -167,21 +170,21 @@ function singerBars(stats, avatar) {
   const rest = stats.singers.slice(TOP_SINGERS)
   const max = shown[0].songs
   const row = (picture, name, songs, seconds, tipName) => `
-    <div class="ytkn-stats-bar-row" tabindex="0" ytkn-tip="${Utils.safeText(tipName)}: ${plural(songs, 'song')}${seconds ? ` · ${durationString(seconds)} on stage` : ''}">
+    <div class="ytkn-stats-bar-row" tabindex="0" ytkn-tip="${Utils.safeText(tipName)}: ${tn('songCount', songs)}${seconds ? ` · ${t('statsOnStageFor', formatDuration(seconds))}` : ''}">
       ${picture}
       <span class="ytkn-stats-bar-name">${Utils.safeText(name)}</span>
       <span class="ytkn-stats-bar-track"><span class="ytkn-stats-bar" style="width: ${Math.max(songs / max * 100, 2)}%"></span></span>
-      <span class="ytkn-stats-bar-value">${songs}</span>
+      <span class="ytkn-stats-bar-value">${formatNumber(songs)}</span>
     </div>
   `
   return `<div class="ytkn-stats-bars">
-    ${shown.map(singer => row(avatar(singer.name), singer.name, singer.songs, singer.seconds, singer.name)).join('')}
+    ${shown.map(singer => row(avatar(singer.name), Singers.label(singer.name), singer.songs, singer.seconds, Singers.label(singer.name))).join('')}
     ${rest.length ? row(
-      `<span class="ytkn-stats-avatar ytkn-stats-avatar-more">+${rest.length}</span>`,
-      `${rest.length} more`,
+      `<span class="ytkn-stats-avatar ytkn-stats-avatar-more">+${formatNumber(rest.length)}</span>`,
+      tn('moreCount', rest.length),
       rest.reduce((sum, singer) => sum + singer.songs, 0),
       rest.reduce((sum, singer) => sum + singer.seconds, 0),
-      rest.map(singer => singer.name).join(', '),
+      formatList(rest.map(singer => Singers.label(singer.name))),
     ) : ''}
   </div>`
 }
@@ -200,7 +203,7 @@ function columnChart(columns, description) {
         ${columns.map((column, i) => `
           <span class="ytkn-stats-col" ytkn-tip="${Utils.safeText(column.tip)}">
             ${column.count ? `<span class="ytkn-stats-col-bar" style="height: ${column.count / max * 100}%">
-              ${i === peak ? `<span class="ytkn-stats-col-value">${column.count}</span>` : ''}
+              ${i === peak ? `<span class="ytkn-stats-col-value">${formatNumber(column.count)}</span>` : ''}
             </span>` : ''}
           </span>
         `).join('')}
@@ -233,9 +236,9 @@ function timelineChart(session, end) {
   const labelled = labelEvery(counts.length)
   return columnChart(counts.map((count, i) => ({
     count,
-    tip: `${timeString(start + i * size)} – ${timeString(start + (i + 1) * size)}: ${plural(count, 'song')}`,
+    tip: `${timeString(start + i * size)} – ${timeString(start + (i + 1) * size)}: ${tn('songCount', count)}`,
     label: labelled(i) ? timeString(start + i * size) : '',
-  })), `Songs started every ${size / 60000} minutes through the session`)
+  })), tn('statsTimelineDescription', size / 60000))
 }
 
 /**
@@ -254,9 +257,9 @@ function hourChart(byHour) {
   const labelled = labelEvery(shown.length)
   return columnChart(shown.map((hour, i) => ({
     count: byHour[hour],
-    tip: `${hourString(hour)} – ${hourString((hour + 1) % 24)}: ${plural(byHour[hour], 'song')}`,
+    tip: `${hourString(hour)} – ${hourString((hour + 1) % 24)}: ${tn('songCount', byHour[hour])}`,
     label: labelled(i) ? hourString(hour) : '',
-  })), 'Songs started in each hour of the evening, all time')
+  })), t('statsHoursDescription'))
 }
 
 /**
@@ -270,10 +273,10 @@ function nightsChart(sessions) {
     const seconds = session.reduce((sum, entry) => sum + Stats.seconds(entry), 0)
     return {
       count: session.length,
-      tip: `${dateString(session[0].when, true)}: ${plural(session.length, 'song')}${seconds ? ` · ${durationString(seconds)}` : ''}`,
+      tip: `${dateString(session[0].when, true)}: ${tn('songCount', session.length)}${seconds ? ` · ${formatDuration(seconds)}` : ''}`,
       label: labelled(i) || i === shown.length - 1 ? dateString(session[0].when) : '',
     }
-  }), `Songs sung on each of the last ${shown.length} nights`)
+  }), tn('statsNightsDescription', shown.length))
 }
 
 /**
@@ -283,13 +286,13 @@ function songList(songs) {
   if (!songs.length) return ''
   return songs.map((song, i) => `
     <div class="ytkn-kiosk-row ytkn-stats-song">
-      <span class="ytkn-stats-rank">${i + 1}</span>
+      <span class="ytkn-stats-rank">${formatNumber(i + 1)}</span>
       <span class="ytkn-kiosk-thumb"><img src="${Utils.videoImage(song.video.id, 'mqdefault')}" alt="" loading="lazy" /></span>
       <span class="ytkn-kiosk-row-text">
         <span class="ytkn-kiosk-row-title">${Utils.safeText(song.video.title)}</span>
-        <span class="ytkn-kiosk-row-sub">${Utils.safeText(song.singers.slice(0, 3).join(', '))}${song.singers.length > 3 ? ` +${song.singers.length - 3}` : ''}</span>
+        <span class="ytkn-kiosk-row-sub">${Utils.safeText(formatList(song.singers.slice(0, 3).map(name => Singers.label(name))))}${song.singers.length > 3 ? ` +${formatNumber(song.singers.length - 3)}` : ''}</span>
       </span>
-      <span class="ytkn-stats-times">${song.count}×</span>
+      <span class="ytkn-stats-times">${formatNumber(song.count)}×</span>
     </div>
   `).join('')
 }
@@ -308,70 +311,49 @@ function awards(stats, sessions) {
       ${detail ? `<span class="ytkn-stats-award-detail">${detail}</span>` : ''}
     </div>
   `)
-  const who = entry => Utils.safeText(entry.item.name || Singers.EVERYONE)
+  const who = entry => Utils.safeText(Singers.label(entry.item.name || Singers.EVERYONE))
   const title = entry => Utils.safeText(entry.item.video.title)
 
   if (sessions?.length > 1) {
     const biggest = sessions.reduce((best, session) => session.length > best.length ? session : best)
-    card('history', 'Biggest night', plural(biggest.length, 'song'), dateString(biggest[0].when, true))
+    card('history', t('awardBiggestNight'), tn('songCount', biggest.length), dateString(biggest[0].when, true))
   }
   if (stats.longest) {
-    card('restart', 'Marathon', Utils.clockString(Stats.seconds(stats.longest)), `${title(stats.longest)} · ${who(stats.longest)}`)
+    card('restart', t('awardMarathon'), Utils.clockString(Stats.seconds(stats.longest)), `${title(stats.longest)} · ${who(stats.longest)}`)
   }
   if (stats.highest) {
-    card('up', 'Reaching high', `Up ${stats.highest.item.pitch}`, `${who(stats.highest)} · ${title(stats.highest)}`)
+    card('up', t('awardReachingHigh'), tn('awardKeyUp', stats.highest.item.pitch), `${who(stats.highest)} · ${title(stats.highest)}`)
   }
   if (stats.lowest) {
-    card('down', 'Going deep', `Down ${-stats.lowest.item.pitch}`, `${who(stats.lowest)} · ${title(stats.lowest)}`)
+    card('down', t('awardGoingDeep'), tn('awardKeyDown', -stats.lowest.item.pitch), `${who(stats.lowest)} · ${title(stats.lowest)}`)
   }
   if (stats.fastest) {
-    card('next', 'Speed demon', `${Number(stats.fastest.item.speed).toFixed(2)}×`, `${who(stats.fastest)} · ${title(stats.fastest)}`)
+    card('next', t('awardSpeedDemon'), Utils.speedString(stats.fastest.item.speed), `${who(stats.fastest)} · ${title(stats.fastest)}`)
   }
   if (stats.duets || stats.group) {
-    const parts = [stats.duets ? plural(stats.duets, 'duet') : '', stats.group ? `${stats.group} for everyone` : ''].filter(Boolean)
-    card('group', 'Teamwork', `${Math.round((stats.duets + stats.group) / stats.songs * 100)}%`, `of songs had company: ${parts.join(', ')}`)
+    const parts = [stats.duets ? tn('duetCount', stats.duets) : '', stats.group ? tn('forEveryoneCount', stats.group) : ''].filter(Boolean)
+    card('group', t('awardTeamwork'), formatNumber((stats.duets + stats.group) / stats.songs, { style: 'percent' }), t('awardTeamworkDetail', formatList(parts)))
   }
   if (stats.keyChanges) {
-    card('mic', 'Key changes', plural(stats.keyChanges, 'song'), `sung in a different key`)
+    card('mic', t('awardKeyChanges'), tn('songCount', stats.keyChanges), t('awardKeyChangesDetail'))
   }
-  return cards.length ? section('Awards', `<div class="ytkn-stats-awards">${cards.join('')}</div>`) : ''
-}
-
-/**
- * @param {number} count
- * @param {string} word
- */
-function plural(count, word) {
-  return `${count} ${word}${count === 1 ? '' : 's'}`
-}
-
-/**
- * @param {number} seconds
- * @param {boolean=} short For the tiles
- * @returns {string} e.g. "42 min" or "1 h 12 min" ("1h 12m" short)
- */
-function durationString(seconds, short = false) {
-  const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return short ? `${minutes}m` : `${minutes} min`
-  const hours = Math.floor(minutes / 60)
-  if (!(minutes % 60)) return short ? `${hours}h` : `${hours} h`
-  return short ? `${hours}h ${minutes % 60}m` : `${hours} h ${minutes % 60} min`
+  return cards.length ? section(t('statsAwards'), `<div class="ytkn-stats-awards">${cards.join('')}</div>`) : ''
 }
 
 /**
  * @param {number} when
- * @returns {string} e.g. "8:15 pm", in the browser's way
+ * @returns {string} e.g. "8:15 pm", in the reader's language's way
  */
 function timeString(when) {
-  return new Date(when).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  return new Date(when).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
 }
 
 /**
  * @param {number} hour 0 to 23
- * @returns {string} e.g. "9:00 pm" or "21:00", in the browser's way
+ * @returns {string} e.g. "9:00 pm" or "21:00", in the reader's language's way
  */
 function hourString(hour) {
-  return new Date(2000, 0, 1, hour).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  return new Date(2000, 0, 1, hour).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
 }
 
 /**
@@ -379,7 +361,7 @@ function hourString(hour) {
  * @param {boolean=} long With the weekday
  */
 function dateString(when, long = false) {
-  return new Date(when).toLocaleDateString([], long
+  return new Date(when).toLocaleDateString(locale, long
     ? { weekday: 'short', day: 'numeric', month: 'short' }
     : { day: 'numeric', month: 'short' })
 }

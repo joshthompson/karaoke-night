@@ -10,6 +10,7 @@ import { Icon } from './svg.mjs'
 import { Singers } from './singers.mjs'
 import { Jingle } from './jingle.mjs'
 import { Voice } from './voice.mjs'
+import { t, tn } from './i18n.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -181,7 +182,7 @@ async function tick() {
 
   // Opened on a video with an empty queue: queue that video
   if (!Player.startedOnce && watchId && queue.items.length === 0) {
-    queue = await Queue.add({ name: 'Everyone', speed: 1, video: Utils.currentVideo() })
+    queue = await Queue.add({ name: Singers.EVERYONE, speed: 1, video: Utils.currentVideo() })
   }
 
   const current = queue.items[0] ?? null
@@ -505,25 +506,25 @@ function createOverlay() {
       <div class="ytkn-stage-waiting ytkn-hidden">
         <div class="ytkn-stage-scene">
           <img src="${Assets.EMPTY_STAGE}" alt="" />
-          <span class="ytkn-stage-waiting-text">Waiting for a song to be queued</span>
+          <span class="ytkn-stage-waiting-text">${t('playerWaiting')}</span>
         </div>
       </div>
       <div class="ytkn-stage-loading ytkn-hidden">
         <img class="ytkn-stage-loading-bg" alt="" />
         <div class="ytkn-stage-loading-card">
           <span class="ytkn-stage-spinner"></span>
-          <span class="ytkn-stage-loading-label">Next up</span>
+          <span class="ytkn-stage-loading-label">${t('playerNextUp')}</span>
           <span class="ytkn-stage-loading-title"></span>
           <span class="ytkn-stage-loading-singer"><img alt="" /><span></span></span>
         </div>
       </div>
       <div class="ytkn-up-next"></div>
-      <div class="ytkn-stage-key-prompt ytkn-hidden">Click anywhere to change the key</div>
+      <div class="ytkn-stage-key-prompt ytkn-hidden">${t('playerKeyPrompt')}</div>
       <div class="ytkn-stage-toolbar">
-        <button class="ytkn-stage-btn" ytkn-action="play" title="Play / pause">${Icon('pause')}</button>
-        <button class="ytkn-stage-btn" ytkn-action="next" title="Next song">${Icon('next')}</button>
-        <button class="ytkn-stage-btn" ytkn-action="fullscreen" title="Full screen">${Icon('fullscreen')}</button>
-        <button class="ytkn-stage-btn" ytkn-action="exit" title="Close the Player">${Icon('close')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="play" title="${t('playPause')}">${Icon('pause')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="next" title="${t('nextSong')}">${Icon('next')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="fullscreen" title="${t('fullScreen')}">${Icon('fullscreen')}</button>
+        <button class="ytkn-stage-btn" ytkn-action="exit" title="${t('closePlayer')}">${Icon('close')}</button>
       </div>
     </div>
   `)
@@ -584,15 +585,15 @@ function updateOverlay(queue, state, onSong) {
     return `<span class="ytkn-up-next-faces">${names.map(singer =>
       `<img src="${Singers.avatarURL(singer, avatars, roster)}" alt="" />`).join('')}</span>`
   }
-  const html = `<span class="ytkn-up-next-label">Up next</span>` + (upNext.length === 0
-    ? '<span class="ytkn-up-next-empty">Nothing queued yet</span>'
+  const html = `<span class="ytkn-up-next-label">${t('upNext')}</span>` + (upNext.length === 0
+    ? `<span class="ytkn-up-next-empty">${t('nothingQueuedYet')}</span>`
     : upNext.map((item, i) => `
         <span class="ytkn-up-next-item">
-          ${faces(item.name || Config.DEFAULT_SINGER)}
-          <span class="ytkn-up-next-name">${Utils.safeText(item.name || Config.DEFAULT_SINGER)}</span>
-          <span class="ytkn-up-next-time">${i === 0 && waits[1] < 60 ? 'Next' : Utils.minutesString(waits[i + 1])}</span>
+          ${faces(item.name || Singers.EVERYONE)}
+          <span class="ytkn-up-next-name">${Utils.safeText(Singers.label(item.name))}</span>
+          <span class="ytkn-up-next-time">${i === 0 && waits[1] < 60 ? t('upNextNext') : Utils.minutesString(waits[i + 1])}</span>
         </span>
-      `).join('') + (more > 0 ? `<span class="ytkn-up-next-more">+${more} more</span>` : ''))
+      `).join('') + (more > 0 ? `<span class="ytkn-up-next-more">${tn('moreCount', more)}</span>` : ''))
   if (banner.innerHTML !== html) banner.innerHTML = html
 }
 
@@ -614,12 +615,12 @@ function updateStage(queue, state, onSong) {
   const key = `${current.id}|${current.name}`
   if (loading.getAttribute('ytkn-item') === key) return
   loading.setAttribute('ytkn-item', key)
-  const name = current.name || Config.DEFAULT_SINGER
+  const name = current.name || Singers.EVERYONE
   const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(singer => !Singers.isEveryone(singer))]
   loading.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id)
   loading.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
   loading.querySelector('.ytkn-stage-loading-singer img').src = Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
-  loading.querySelector('.ytkn-stage-loading-singer span').textContent = name
+  loading.querySelector('.ytkn-stage-loading-singer span').textContent = Singers.label(current.name)
 }
 
 /**
@@ -645,11 +646,11 @@ function showTitleCard(item, state) {
     <div class="ytkn-title-card">
       <div class="ytkn-title-card-inner">
         <div class="ytkn-title-card-title">Karaoke Night</div>
-        <div class="ytkn-title-card-presenting">― Presenting ―</div>
+        <div class="ytkn-title-card-presenting">― ${t('titleCardPresenting')} ―</div>
         <div class="ytkn-title-card-song">${Utils.safeText(item.video.title)}</div>
-        <div class="ytkn-title-card-name"><small>Performed by</small> ${Utils.safeText(item.name || Config.DEFAULT_SINGER)}</div>
+        <div class="ytkn-title-card-name"><small>${t('titleCardPerformedBy')}</small> ${Utils.safeText(Singers.label(item.name))}</div>
         <div class="ytkn-title-card-countdown">
-          In <span class="ytkn-title-card-countdown-number">5</span>...
+          ${t('titleCardIn', '<span class="ytkn-title-card-countdown-number">5</span>')}
         </div>
       </div>
     </div>

@@ -1,0 +1,50 @@
+{
+  "locale": {
+    "message": "en_US",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "previewAdvert": {
+    "message": "Ad playing on the Player…",
+    "description": "Over the preview"
+  },
+  "setupHeroAlt": {
+    "message": "Pixel animals having karaoke night at home. A cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the couch.",
+    "description": "Image description"
+  },
+  "setupAdvertsAlt": {
+    "message": "An ad on the big screen, with two pixel animals waiting for it to end",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "Ads and YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night plays songs from YouTube, so without YouTube Premium, YouTube may play ads on the Player, usually as each song starts. It doesn't work so well with ads:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "Someone has to walk over and press <strong>Skip</strong> on the big screen. Karaoke Controls can't skip ads.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "The song, and its intro, wait until the ad has finished.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "The queue's wait times don't know about ads, so they run late.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "The preview in Karaoke Controls may show ads of its own for a moment.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "For a smooth night with no interruptions, we suggest <strong>YouTube Premium</strong>, which has no ads.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupHomeUse": {
+    "message": "<strong>For home use only.</strong> Karaoke Night is made for parties at home with friends and family. Karaoke in a bar, at a venue or at a paid event needs licenses to play music in public, and YouTube's terms only allow personal use.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  }
+}

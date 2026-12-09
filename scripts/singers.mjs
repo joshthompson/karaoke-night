@@ -2,6 +2,7 @@ import { Config } from './config.mjs'
 import { PixelAnimals } from './pixel-animals.mjs'
 import { State } from './state.mjs'
 import { Utils } from './utils.mjs'
+import { t } from './i18n.mjs'
 
 /**
  * The roster of tonight's singers, kept in the state. It's what the "add to
@@ -14,17 +15,32 @@ import { Utils } from './utils.mjs'
  * it doesn't look like anyone else's.
  *
  * "Everyone" is always on the roster, first, and can't be renamed or removed.
- * Their avatar is a crowd of the other singers' animals.
+ * Their avatar is a crowd of the other singers' animals. It's stored in
+ * English, and shown in the reader's language (see label).
  */
 export const Singers = {
   EVERYONE: 'Everyone',
+
+  /**
+   * How a queue item's singers are shown: Everyone in the reader's language,
+   * and "Somebody" when nobody was named
+   * @param {string=} nameString
+   * @returns {string}
+   */
+  label(nameString = '') {
+    const names = Singers.split(nameString)
+    if (!names.length) return t('somebody')
+    return names.map(name => Singers.isEveryone(name) ? t('everyone') : name).join(Config.SINGER_LIST_SPLIT)
+  },
 
   /**
    * @param {string=} name
    * @returns {boolean}
    */
   isEveryone(name = '') {
-    return name.trim().toLowerCase() === Singers.EVERYONE.toLowerCase()
+    const lower = name.trim().toLowerCase()
+    // Typed in the reader's language counts too
+    return lower === Singers.EVERYONE.toLowerCase() || lower === t('everyone').toLowerCase()
   },
 
   /**

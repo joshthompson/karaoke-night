@@ -1,0 +1,6 @@
+{
+  "locale": {
+    "message": "en_GB",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  }
+}

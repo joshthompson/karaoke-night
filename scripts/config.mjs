@@ -19,5 +19,4 @@ export const Config = {
   KIOSK_PING_STORAGE_KEY: 'ytkn-kiosk-ping',
   INITIAL_SEARCH: 'karaoke hits',
   SINGER_LIST_SPLIT: ' + ',
-  DEFAULT_SINGER: 'Somebody',
 }

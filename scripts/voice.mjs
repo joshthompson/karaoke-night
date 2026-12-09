@@ -5,9 +5,12 @@
  * the computer's speakers whichever tab asks, so the Kiosk's Test button
  * sounds just like the real thing without the Kiosk itself making a sound.
  *
- * The announcements are in English, so only English voices are offered.
- * "Automatic" picks the best one available: one of Google's natural sounding
- * voices if Chrome has them, in the browser's own kind of English if possible.
+ * What's said is in the extension's language (see i18n.mjs): numbered lists
+ * of lines in messages.json, e.g. voiceNamed1, voiceNamed2… Only voices for
+ * that language are offered, unless the computer has none, when all of them
+ * are. "Automatic" picks the best one available: one of Google's natural
+ * sounding voices if Chrome has them, in the browser's own kind of the
+ * language (e.g. British English) if possible.
  */
 
 /**
@@ -20,16 +23,21 @@
 /** @type {Promise<YTKNVoice[]> | null} */
 let voicesPromise = null
 
-import { Config } from './config.mjs'
+import { baseLanguage, formatList, lang, tList } from './i18n.mjs'
+import { Singers } from './singers.mjs'
 
 export const Voice = {
   /**
-   * The English voices, best first (see best())
+   * The voices for the extension's language, best first (see best())
    * @returns {Promise<YTKNVoice[]>}
    */
   list() {
     voicesPromise ??= chrome.runtime.sendMessage({ type: 'ytkn-voices' })
-      .then(voices => (voices ?? []).filter(voice => /^en\b/i.test(voice.lang)).sort(byQuality))
+      .then(voices => {
+        const all = voices ?? []
+        const ours = all.filter(voice => baseLanguage(voice.lang) === baseLanguage(lang))
+        return (ours.length ? ours : all).sort(byQuality)
+      })
       .catch(() => [])
       .then(voices => {
         // Chrome can still be loading its voices: ask again next time
@@ -76,7 +84,7 @@ export const Voice = {
    */
   async say(text, state) {
     const voice = await Voice.chosen(state)
-    return chrome.runtime.sendMessage({ type: 'ytkn-speak', text, voiceName: voice?.name, volume: state.volume ?? 1 })
+    return chrome.runtime.sendMessage({ type: 'ytkn-speak', text, voiceName: voice?.name, lang, volume: state.volume ?? 1 })
       .catch(() => 'error')
   },
 
@@ -87,13 +95,17 @@ export const Voice = {
    * @param {string=} videoTitle e.g. "Queen - Bohemian Rhapsody (Karaoke Version)"
    */
   announcement(nameString, videoTitle) {
-    const names = formatNameList(nameString)
+    const names = formatNames(nameString)
     const song = sayableSong(videoTitle)
+    // The whole room's singing: lines of its own
+    if (isEveryone(nameString)) {
+      return pickFresh(song && Math.random() < SONG_CHANCE ? 'voiceEveryoneSong' : 'voiceEveryone', names, song)
+    }
     const withSong = song && (!names || Math.random() < SONG_CHANCE)
     const lines = names
-      ? (withSong ? NAMED_SONG_LINES : NAMED_LINES)
-      : (withSong ? UNNAMED_SONG_LINES : UNNAMED_LINES)
-    return pickFresh(lines).replace('{name}', names).replace('{song}', song)
+      ? (withSong ? 'voiceNamedSong' : 'voiceNamed')
+      : (withSong ? 'voiceUnnamedSong' : 'voiceUnnamed')
+    return pickFresh(lines, names, song)
   },
 
   /**
@@ -101,9 +113,10 @@ export const Voice = {
    * @param {string=} nameString Who just sang, e.g. "Sam + Priya"
    */
   queueEmpty(nameString) {
-    const names = formatNameList(nameString)
-    const lines = names && Math.random() < 0.5 ? CHEER_LINES : EMPTY_QUEUE_LINES
-    return pickFresh(lines).replace('{name}', names)
+    const names = formatNames(nameString)
+    const cheer = isEveryone(nameString) ? 'voiceEveryoneCheer' : 'voiceCheer'
+    const lines = names && Math.random() < 0.5 ? cheer : 'voiceQueueEmpty'
+    return pickFresh(lines, names, '')
   },
 
   /** Stops anything being said, e.g. when the song's skipped during its intro */
@@ -115,89 +128,21 @@ export const Voice = {
 /** How often a singer's announcement names the song too, when it can */
 const SONG_CHANCE = 0.4
 
-const NAMED_LINES = [
-  'Next up, we have {name}!',
-  'Please welcome to the stage, {name}!',
-  'Give it up for {name}!',
-  'Make some noise for {name}!',
-  'Put your hands together for {name}!',
-  'Grab the mic, {name}. It\'s your turn!',
-  'The stage is yours, {name}!',
-  'Coming up to the mic, it\'s {name}!',
-  'Everybody, cheer for {name}!',
-  'Let\'s hear it for {name}!',
-  'Ladies and gentlemen, {name}!',
-  'Lights up for {name}!',
-  'Get loud for {name}!',
-  'And now, the moment you\'ve all been waiting for. {name}!',
-  'Showtime, {name}!',
-  'Our next superstar, {name}!',
-  'Step right up, {name}!',
-  'Warm up those vocal cords, {name}. You\'re on!',
-]
-
-const NAMED_SONG_LINES = [
-  'Next up, {name}, with {song}!',
-  'Here\'s {name}, singing {song}!',
-  'Give it up for {name}, performing {song}!',
-  'Get ready for {song}, sung by {name}!',
-  'It\'s {name}, with {song}!',
-  'Coming up, {song}, sung by {name}!',
-  'Make some noise for {name}, with {song}!',
-  '{name}, the stage is yours for {song}!',
-  'Everybody welcome {name}, singing {song}!',
-  'Here comes {song}, with {name} on the mic!',
-]
-
-// When nobody's name was given
-const UNNAMED_LINES = [
-  'Who\'s up next? Grab the mic!',
-  'Next up, a mystery singer!',
-  'Somebody grab the mic. It\'s showtime!',
-  'The mic is open. Who\'s brave enough?',
-  'Stage is empty! Who wants it?',
-  'Next singer, come on up!',
-]
-
-const UNNAMED_SONG_LINES = [
-  'Next up, {song}! Who\'s singing?',
-  'Get ready for {song}! Grab the mic!',
-  'It\'s time for {song}!',
-  'Here comes {song}! Who\'s on the mic?',
-  'Coming up, {song}! Step right up!',
-  'Who\'s taking on {song}?',
-]
-
-// When a song's finished and nothing's queued next
-const EMPTY_QUEUE_LINES = [
-  'That\'s the end of the queue. Who\'s next?',
-  'The stage is empty! Add a song to keep the party going.',
-  'Who\'s brave enough to go next? Pick a song!',
-  'Don\'t be shy. The mic is waiting!',
-  'The queue is empty. Time to pick your song!',
-  'Who wants the mic next? Add a song!',
-  'Nothing is queued. Perfect time for a song you always wanted to sing!',
-  'Nothing is queued. Is it finally time to pick that weird song nobody else likes?',
-]
-
-// The same, but cheering whoever just sang first
-const CHEER_LINES = [
-  'Give it up for {name}! Now, who\'s next?',
-  'What a performance, {name}! Who\'s up next?',
-  'Big round of applause for {name}! The queue is empty, so pick a song!',
-  'Nailed it, {name}! Who can follow that?',
-  'Fantastic job, {name}! Who wants to follow that?',
-]
-
 /** The last line said from each list, so the same one isn't said twice in a row */
 const lastSaid = new Map()
 
-/** @param {string[]} lines */
-function pickFresh(lines) {
-  const choices = lines.filter(line => line !== lastSaid.get(lines))
-  const line = choices[Math.floor(Math.random() * choices.length)] ?? lines[0]
-  lastSaid.set(lines, line)
-  return line
+/**
+ * A line from one of the lists, with the names and song filled in
+ * @param {string} key The list's messages, e.g. voiceNamed for voiceNamed1, voiceNamed2…
+ * @param {string} names For $NAME$
+ * @param {string} song For $SONG$
+ */
+function pickFresh(key, names, song) {
+  const lines = tList(key, names, song)
+  const choices = lines.map((_, i) => i).filter(i => i !== lastSaid.get(key))
+  const index = choices[Math.floor(Math.random() * choices.length)] ?? 0
+  lastSaid.set(key, index)
+  return lines[index] ?? ''
 }
 
 // The parts of a video's title that aren't the song or the artist
@@ -224,7 +169,7 @@ function sayableSong(title = '') {
 /**
  * Best first: Google's voices (they sound the most natural), then other
  * online voices, then the computer's own, its enhanced or premium versions
- * first. Within those, the browser's own kinds of English first (e.g.
+ * first. Within those, the browser's own kinds of the language first (e.g.
  * British English for en-GB), then by name.
  * @param {YTKNVoice} a
  * @param {YTKNVoice} b
@@ -241,23 +186,33 @@ function quality(voice) {
 }
 
 /**
- * Where the voice's English comes in the browser's preferred languages. With
- * no English there, American English first, as Chrome does.
+ * Where the voice's kind of the language comes in the browser's preferred
+ * languages, then the extension's own (e.g. pt-BR), then American English,
+ * as Chrome does.
  * @param {YTKNVoice} voice
  */
 function languageRank(voice) {
-  const preferred = [...navigator.languages, 'en-US'].map(language => language.toLowerCase())
+  const preferred = [...navigator.languages, lang, 'en-US'].map(language => language.toLowerCase())
   const index = preferred.indexOf(voice.lang.toLowerCase().replace('_', '-'))
   return index === -1 ? preferred.length : index
 }
 
 /**
- * "Sam", "Sam and Priya" or "Sam, Priya and Leo"
+ * Is it the whole room singing (Everyone, and nobody else)
+ * @param {string=} nameString
+ */
+function isEveryone(nameString = '') {
+  const names = Singers.split(nameString)
+  return names.length > 0 && names.every(name => Singers.isEveryone(name))
+}
+
+/**
+ * "Sam", "Sam and Priya" or "Sam, Priya and Leo", in the extension's language,
+ * or '' if nobody was named
  * @param {string=} nameString
  * @returns {string}
  */
-function formatNameList(nameString = '') {
-  const names = nameString.split(Config.SINGER_LIST_SPLIT).filter(Boolean)
-  if (names.length <= 2) return names.join(' and ')
-  return names.slice(0, -1).join(', ') + ' and ' + names.at(-1)
+function formatNames(nameString = '') {
+  if (!Singers.split(nameString).length) return ''
+  return formatList(Singers.split(Singers.label(nameString)))
 }

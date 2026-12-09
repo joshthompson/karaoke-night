@@ -12,6 +12,7 @@ import { VideoCards } from './video-cards.mjs'
 import { Kiosk } from './views/kiosk.mjs'
 import { VideoMenu } from './video-menu.mjs'
 import { PageHeader } from './page-header.mjs'
+import { t } from './i18n.mjs'
 
 /** Where the Karaoke button goes: the buttons on the right of YouTube's header, or YouTube Music's */
 const HEADER_ENDS = ['ytd-masthead #end', 'ytmusic-nav-bar #right-content']
@@ -63,11 +64,11 @@ async function startSession() {
  */
 async function addVideoFromMenu(card, watchPage) {
   if (watchPage) return AddItemModal(Utils.currentVideo(), listItem => Queue.add(listItem))
-  if (!card?.isConnected) return Alert('Could not read this video, sorry!')
+  if (!card?.isConnected) return Alert(t('couldNotReadVideo'))
   const blockReason = VideoCards.blockReason(card)
   if (blockReason) return Alert(blockReason)
   const video = await VideoCards.details(card)
-  if (!video) return Alert('Could not read this video, sorry!')
+  if (!video) return Alert(t('couldNotReadVideo'))
   AddItemModal(video, listItem => Queue.add(listItem))
 }
 
@@ -78,9 +79,9 @@ function runDisconnect() {
   newHeaderEnds().forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
-      <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload" title="Refresh the page to use Karaoke Night">
+      <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload" title="${t('headerRefreshTitle')}">
         ${WarningSvg()}
-        <span>Refresh</span>
+        <span>${t('headerRefresh')}</span>
       </button>
     </div>`)
     headerEndElement.querySelector('[ytkn-action=reload]').addEventListener('click', () => window.location.reload())
@@ -98,9 +99,9 @@ async function run() {
     newHeaderEnds().forEach(headerEndElement => {
       headerEndElement.classList.add(Dom.classes.processed)
       addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
-        <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session" title="Start karaoke">
+        <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session" title="${t('startKaraoke')}">
           ${LogoSvg()}
-          <span>Karaoke</span>
+          <span>${t('headerKaraoke')}</span>
         </button>
       </div>`)
       headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => startSession())
@@ -113,9 +114,9 @@ async function run() {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
     addHeader(headerEndElement, `<div class="ytkn-page-header">
-      <button class="ytkn-btn ytkn-btn-white" ytkn-action="open-kiosk" title="Open Karaoke Controls">
+      <button class="ytkn-btn ytkn-btn-white" ytkn-action="open-kiosk" title="${t('openKaraokeControls')}">
         ${LogoSvg()}
-        <span>Karaoke</span>
+        <span>${t('headerKaraoke')}</span>
       </button>
     </div>`)
     headerEndElement.querySelector('[ytkn-action=open-kiosk]').addEventListener('click', () => Kiosk.openInTab())

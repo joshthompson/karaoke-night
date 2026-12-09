@@ -1,6 +1,7 @@
 import { Icon } from './svg.mjs'
 import { VideoCards } from './video-cards.mjs'
 import { ViewMode } from './view-mode.mjs'
+import { t } from './i18n.mjs'
 
 /**
  * Adds an item to the top of YouTube's ⋮ menu on videos: "Add to karaoke"
@@ -123,7 +124,7 @@ function addItem(list, source, sessionOn) {
   const first = items[0]
   if (!first) return
 
-  const label = sessionOn ? 'Add to karaoke' : 'Start a karaoke session'
+  const label = sessionOn ? t('menuAddToKaraoke') : t('menuStartSession')
   const existing = list.querySelector('[ytkn-menu-item]')
   if (existing && existing.nextElementSibling === first && existing.ytknSource === source) return
   existing?.remove()

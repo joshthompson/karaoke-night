@@ -1,4 +1,5 @@
 import { Utils } from './utils.mjs'
+import { t } from './i18n.mjs'
 
 /**
  * Searches YouTube by fetching the normal results page and reading the data
@@ -86,7 +87,7 @@ function fromVideoRenderer(renderer) {
   if (!id || !durationText) return null
   return {
     id,
-    title: text(renderer.title) || 'Unknown video',
+    title: text(renderer.title) || t('unknownVideo'),
     channel: text(renderer.ownerText) || text(renderer.longBylineText),
     url: `/watch?v=${id}`,
     image: Utils.videoImage(id),
@@ -108,7 +109,7 @@ function fromLockup(lockup) {
   const rows = metadata?.metadata?.contentMetadataViewModel?.metadataRows ?? []
   return {
     id,
-    title: metadata?.title?.content || 'Unknown video',
+    title: metadata?.title?.content || t('unknownVideo'),
     channel: rows[0]?.metadataParts?.[0]?.text?.content,
     url: `/watch?v=${id}`,
     image: Utils.videoImage(id),

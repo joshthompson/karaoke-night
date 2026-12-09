@@ -1,3 +1,5 @@
+import { formatNumber, locale, t } from './i18n.mjs'
+
 /** @type {{ url: string, at: number } | null} See Utils.youtubeNavigate */
 let lastNavigation = null
 
@@ -65,8 +67,8 @@ export const Utils = {
    * @return {string} e.g. "4 min"
    */
   minutesString(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 60) return '<1 min'
-    return `${Math.round(seconds / 60)} min`
+    if (!Number.isFinite(seconds) || seconds < 60) return t('lessThanAMinute')
+    return formatNumber(Math.round(seconds / 60), { style: 'unit', unit: 'minute', unitDisplay: 'short' })
   },
 
   /**
@@ -75,24 +77,12 @@ export const Utils = {
    */
   timeAgoString(timestamp) {
     const minutes = Math.floor((Date.now() - timestamp) / 60000)
-    if (minutes < 1) return 'Just now'
-    if (minutes < 60) return `${minutes} min ago`
+    if (minutes < 1) return t('justNow')
+    const ago = new Intl.RelativeTimeFormat(locale, { style: 'short' })
+    if (minutes < 60) return ago.format(-minutes, 'minute')
     const hours = Math.floor(minutes / 60)
-    if (hours < 24) return `${hours} h ago`
-    return new Date(timestamp).toLocaleDateString()
-  },
-
-  /**
-   * @param {number} time
-   * @return {string} 
-   */
-  timeRemainingString(time) {
-    const mins = Math.floor(time / 60)
-    const seconds = Math.ceil(time)
-    if (seconds <= 0) return '0 seconds'
-    return mins === 0
-      ? (seconds === 1 ? '1 second' : `${seconds} seconds`)
-      : (mins === 1 ? '1 min' : `${mins} mins`)
+    if (hours < 24) return ago.format(-hours, 'hour')
+    return new Date(timestamp).toLocaleDateString(locale)
   },
 
   /**
@@ -166,6 +156,15 @@ export const Utils = {
    */
   titleCase(string) {
     return string.toLowerCase().replace(/(^\w|\s\w)/g, m => m.toUpperCase());
+  },
+
+  /**
+   * A playback speed, for showing to people
+   * @param {number|string} speed
+   * @return {string} e.g. "1.05×" ("1,05×" in some languages)
+   */
+  speedString(speed) {
+    return `${formatNumber(Number(speed) || 1, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×`
   },
 
   /**
