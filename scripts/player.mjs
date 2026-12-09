@@ -9,6 +9,7 @@ import { Pitch } from './pitch.mjs'
 import { Icon } from './svg.mjs'
 import { Singers } from './singers.mjs'
 import { Jingle } from './jingle.mjs'
+import { Voice } from './voice.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -38,6 +39,13 @@ export const Player = {
 
   /** Is the intro title card showing */
   titleCardActive: false,
+
+  /**
+   * The song startSong() has finished starting (shown its title card, or set
+   * it playing). Until then YouTube's own autoplay is kept quiet (see hold).
+   * @type {string | null}
+   */
+  startedId: null,
 
   /** Has a song been started since this page loaded */
   startedOnce: false,
@@ -125,6 +133,7 @@ export const Player = {
     stopSong()
     syncPitch(null)
     Player.videoElement?.pause()
+    releaseAll()
     removeLayout()
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
     Utils.youtubeNavigate('/')
@@ -143,6 +152,14 @@ PlayerLink.onCommand(({ action, value }) => {
   if (action === 'seek') Player.seek(value)
 })
 
+// Hold each song from the moment YouTube starts playing it until the Player
+// has started it itself (see hold). Media events don't bubble, so this
+// listens as they pass the document on the way down.
+document.addEventListener('play', holdUnstarted, true)
+document.addEventListener('playing', holdUnstarted, true)
+// view-flag.js held videos while the page loaded, until this script took over
+if (globalThis.ytknEarlyHold) document.removeEventListener('play', globalThis.ytknEarlyHold, true)
+
 async function tick() {
   const state = await State.load()
   const container = document.querySelector('ytd-watch-flexy ytd-player#ytd-player')
@@ -153,6 +170,7 @@ async function tick() {
       stopSong()
       Player.videoElement?.pause()
     }
+    releaseAll()
     // Back to normal YouTube: original key
     syncPitch(null)
     removeLayout()
@@ -170,9 +188,13 @@ async function tick() {
 
   // The loaded song is no longer first in the queue (skipped, removed or finished)
   if (Player.item && Player.item.id !== current?.id) {
+    const finished = Player.item
+    const duringIntro = Player.titleCardActive
     stopSong()
     if (!current) {
       Player.videoElement?.pause()
+      // The queue's run out: ask for more, unless the song never got going
+      if (state.titleCards && state.voice && !duringIntro) Voice.say(Voice.queueEmpty(finished.name), state)
     }
   }
 
@@ -193,6 +215,16 @@ async function tick() {
   }
 
   const video = container?.querySelector('video')
+  if (video) {
+    // Adverts play as normal (including one held before it was known to be
+    // an advert); a song that's started before the Player starts it doesn't
+    if (isAdShowing()) {
+      if (video.ytknHeld && video.paused) video.play()
+      release(video)
+    } else if (isUnstarted() && !video.paused) {
+      hold(video)
+    }
+  }
   if (onQueuedSong && video) {
     // Start the song once YouTube has loaded it and any ads have finished
     const loadedId = document.querySelector('ytd-watch-flexy')?.getAttribute('video-id')
@@ -285,6 +317,8 @@ async function startSong(item, video, state) {
   // Carry on from where a reload left off
   const position = await PlayerLink.loadPosition(item.id)
   if (Player.item?.id !== item.id) return
+  Player.startedId = item.id
+  release(video)
   if (state.titleCards && position < 2) {
     showTitleCard(item, state)
   } else {
@@ -294,9 +328,57 @@ async function startSong(item, video, state) {
 }
 
 function stopSong() {
+  // Skipped during its intro: stop the announcement too
+  if (Player.titleCardActive) Voice.stop()
   Player.item = null
+  Player.startedId = null
   Player.ended = false
   hideTitleCard()
+}
+
+/* Holding songs until they're started */
+
+/**
+ * YouTube starts playing each song the moment it loads it, a moment before
+ * the Player has started it (and paused it for the intro title card), so
+ * until then it's kept paused. view-flag.js does the same while the page
+ * loads. (Not muted: YouTube mutes and unmutes the video itself as it loads.)
+ * @param {HTMLVideoElement} video
+ */
+function hold(video) {
+  video.ytknHeld = true
+  video.pause()
+}
+
+/**
+ * The Player has started the song (or it's an advert): stop holding it.
+ * It doesn't play it: whoever releases it does that.
+ * @param {HTMLVideoElement | null | undefined} video
+ */
+function release(video) {
+  if (video) video.ytknHeld = false
+}
+
+/** Is the Player on a song it hasn't finished starting (see startSong) */
+function isUnstarted() {
+  return !Player.item || Player.startedId !== Player.item.id
+}
+
+/** Back to normal YouTube: nothing's held back */
+function releaseAll() {
+  document.querySelectorAll('video').forEach(release)
+}
+
+/**
+ * Something started playing in the Player: hold it if it's a song the
+ * Player hasn't started yet. Adverts play as normal.
+ * @param {Event} event
+ */
+function holdUnstarted(event) {
+  const video = event.target
+  if (!(video instanceof HTMLVideoElement) || !video.closest('#movie_player') || !ViewMode.isPlayer()) return
+  if (isAdShowing()) release(video)
+  else if (isUnstarted()) hold(video)
 }
 
 /**
@@ -583,7 +665,10 @@ function showTitleCard(item, state) {
   setTimeout(() => {
     if (!stillCurrent()) return
     counter.innerHTML = '4'
-    const intro = Utils.say('Next up we have ' + (formatNameList(item.name) || Config.DEFAULT_SINGER))
+    // Who's up, out loud too unless that's turned off in the Kiosk. The countdown waits for it.
+    const intro = state.voice
+      ? Voice.say(Voice.announcement(item.name, item.video.title), state)
+      : new Promise(resolve => setTimeout(resolve, 1500))
 
     let counted = false
     const countdown = () => {
@@ -591,18 +676,15 @@ function showTitleCard(item, state) {
       counted = true
       counterContainer.classList.add('ytkn-title-card-countdown-active')
       counter.innerHTML = '3'
-      Utils.say('3')
       setTimeout(() => {
         if (!stillCurrent()) return
         counterContainer.innerHTML = '2'
         counterContainer.animate([{ opacity: 0, scale: 3 }, { opacity: 1, scale: 1 }], { duration: 500 })
-        Utils.say('2')
       }, 1000)
       setTimeout(() => {
         if (!stillCurrent()) return
         counterContainer.innerHTML = '1!'
         counterContainer.animate([{ opacity: 0, scale: 5 }, { opacity: 1, scale: 1 }], { duration: 500 })
-        Utils.say('1')
       }, 2000)
       setTimeout(() => {
         if (!stillCurrent()) return
@@ -611,8 +693,8 @@ function showTitleCard(item, state) {
         Player.videoElement.play()
       }, 3000)
     }
-    intro.addEventListener('end', countdown)
-    // In case speech isn't available
+    intro.then(countdown)
+    // In case the voice never finishes
     setTimeout(countdown, 8000)
   }, 1000)
 }
@@ -622,19 +704,4 @@ function hideTitleCard() {
   Player.titleCardActive = false
   Player.overlayElement?.querySelector('.ytkn-title-card')?.remove()
   publishStatus(true)
-}
-
-/**
- * @param {string} nameString
- * @returns {string}
- */
-function formatNameList(nameString = '') {
-  const names = nameString.split(Config.SINGER_LIST_SPLIT)
-  if (names.length === 1) {
-    return names[0]
-  } else if (names.length === 2) {
-    return names.join(' and ')
-  } else {
-    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]
-  }
 }

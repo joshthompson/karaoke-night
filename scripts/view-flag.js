@@ -16,3 +16,17 @@ if (window.location.hash === '#ytkn-kiosk') {
   sessionStorage.setItem('ytkn-player', '1')
   sessionStorage.removeItem('ytkn-kiosk')
 }
+
+// The Player: YouTube starts playing the song as soon as it loads, before the
+// Player's own script has loaded to start it properly (and show the intro
+// title card first). Hold it paused until then: hold() in player.mjs takes
+// over, and plays any advert this paused before it was known to be one.
+if (sessionStorage.getItem('ytkn-player') === '1' && sessionStorage.getItem('ytkn-kiosk') !== '1') {
+  globalThis.ytknEarlyHold = event => {
+    const video = event.target
+    if (!(video instanceof HTMLVideoElement)) return
+    video.ytknHeld = true
+    video.pause()
+  }
+  document.addEventListener('play', globalThis.ytknEarlyHold, true)
+}

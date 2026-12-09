@@ -13,6 +13,14 @@ import { Kiosk } from './views/kiosk.mjs'
 import { VideoMenu } from './video-menu.mjs'
 import { PageHeader } from './page-header.mjs'
 
+/** Where the Karaoke button goes: the buttons on the right of YouTube's header, or YouTube Music's */
+const HEADER_ENDS = ['ytd-masthead #end', 'ytmusic-nav-bar #right-content']
+
+/** @returns {HTMLElement[]} The headers that haven't had the button put in yet */
+function newHeaderEnds() {
+  return [...document.querySelectorAll(HEADER_ENDS.map(selector => `${selector}:not(.${Dom.classes.processed})`).join(', '))]
+}
+
 let runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
 let disconnectInterval;
 
@@ -67,7 +75,7 @@ function runDisconnect() {
   clearInterval(runInterval)
   clearInterval(disconnectInterval)
   Dom.cleanup()
-  document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+  newHeaderEnds().forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
       <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload" title="Refresh the page to use Karaoke Night">
@@ -87,7 +95,7 @@ async function run() {
   Kiosk.run(state)
 
   if (!state.on) {
-    document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+    newHeaderEnds().forEach(headerEndElement => {
       headerEndElement.classList.add(Dom.classes.processed)
       addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
         <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session" title="Start karaoke">
@@ -101,7 +109,7 @@ async function run() {
   }
 
   // YouTube stays as it is, apart from a button for the Kiosk
-  document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
+  newHeaderEnds().forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
     addHeader(headerEndElement, `<div class="ytkn-page-header">
@@ -117,7 +125,7 @@ async function run() {
 /**
  * Puts our button at the start of YouTube's header buttons, shrinking it to
  * just the icon whenever it would run into the search box
- * @param {HTMLElement} headerEndElement YouTube's ytd-masthead #end
+ * @param {HTMLElement} headerEndElement The buttons on the right of the header (see HEADER_ENDS)
  * @param {string} html
  */
 function addHeader(headerEndElement, html) {

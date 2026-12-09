@@ -10,8 +10,8 @@ import { Utils } from './utils.mjs'
  * fallback for any card type we don't know about yet.
  */
 
-/** Links that point at a single video */
-const VIDEO_LINK_SELECTOR = 'a[href*="/watch?v="], a[href*="/shorts/"]'
+/** Links that point at a single video (YouTube Music's are relative: watch?v=) */
+const VIDEO_LINK_SELECTOR = 'a[href*="watch?v="], a[href*="/shorts/"]'
 
 /**
  * Known card elements. `closest()` returns the innermost match, so wrapper
@@ -36,7 +36,15 @@ const KNOWN_CARD_SELECTOR = [
   'ytd-radio-renderer',
   'ytd-compact-radio-renderer',
   'ytd-rich-item-renderer',
+  // YouTube Music: rows of songs and videos, cards in its shelves, and the
+  // top result of a search (which holds rows of its own)
+  'ytmusic-responsive-list-item-renderer',
+  'ytmusic-two-row-item-renderer',
+  'ytmusic-card-shelf-renderer',
 ].join(', ')
+
+/** YouTube Music's cards that hold rows of other songs, which aren't theirs */
+const MUSIC_ROW_SELECTOR = 'ytmusic-responsive-list-item-renderer'
 
 /** Cards that are always a playlist or mix rather than a single video */
 const PLAYLIST_CARD_SELECTOR = [
@@ -64,7 +72,17 @@ const LIVE_MARKER_SELECTOR = [
 ].join(', ')
 
 /** Places that contain video links which aren't cards we should touch */
-const IGNORE_SELECTOR = '[ytkn], #movie_player, ytd-player, ytd-masthead, tp-yt-app-drawer, ytd-mini-guide-renderer'
+const IGNORE_SELECTOR = [
+  '[ytkn]',
+  '#movie_player',
+  'ytd-player',
+  'ytd-masthead',
+  'tp-yt-app-drawer',
+  'ytd-mini-guide-renderer',
+  'ytmusic-nav-bar',
+  'ytmusic-player-bar',
+  'ytmusic-miniplayer',
+].join(', ')
 
 /** When climbing the DOM for an unknown card type, never go past these */
 const GENERIC_STOP_SELECTOR = [
@@ -133,6 +151,7 @@ export const VideoCards = {
       url: `/watch?v=${id}`,
       image: Utils.videoImage(id),
       duration: null,
+      ...(findArtist(card) && { channel: findArtist(card) }),
     }
 
     if (isPlaylist(card)) {
@@ -225,6 +244,7 @@ function findGenericCard(link) {
 function primaryLink(card) {
   if (card.matches('a') && card.matches(VIDEO_LINK_SELECTOR)) return card
   const links = [...card.querySelectorAll(VIDEO_LINK_SELECTOR)]
+    .filter(link => link.closest(MUSIC_ROW_SELECTOR) === card.closest(MUSIC_ROW_SELECTOR))
   // Prefer the thumbnail link, as title links may include timestamps etc.
   return links.find(link => link.querySelector('img')) ?? links[0] ?? null
 }
@@ -238,6 +258,10 @@ function findTitle(card, link) {
   const candidates = [
     '#video-title',
     '#video-title-link',
+    // YouTube Music
+    'ytmusic-responsive-list-item-renderer .title-column .title',
+    'ytmusic-two-row-item-renderer .title',
+    'ytmusic-card-shelf-renderer .main-card-content-container .title',
     'h3',
     '[class*="Title"]',
     '[class*="title"]',
@@ -255,11 +279,26 @@ function findTitle(card, link) {
 }
 
 /**
+ * YouTube Music only shows a song's name as its title, so the artist goes
+ * underneath it (in YouTube, that's where the channel goes)
+ * @param {HTMLElement} card
+ * @returns {string | null}
+ */
+function findArtist(card) {
+  if (!card.localName.startsWith('ytmusic-')) return null
+  const artist = [...card.querySelectorAll('a[href^="channel/"], a[href^="browse/UC"]')]
+    .find(link => link.closest(MUSIC_ROW_SELECTOR) === card.closest(MUSIC_ROW_SELECTOR))
+  return clean(artist?.textContent) || null
+}
+
+/**
  * @param {HTMLElement} card
  * @returns {boolean}
  */
 function isPlaylist(card) {
   if (card.matches(PLAYLIST_CARD_SELECTOR)) return true
+  // YouTube Music's mixes link to their first song, in the mix
+  if (card.matches('ytmusic-two-row-item-renderer') && /[?&]list=/.test(primaryLink(card)?.getAttribute('href'))) return true
   if (card.querySelector(PLAYLIST_MARKER_SELECTOR)) return true
   // Lockups are used for videos, playlists and mixes, and tag themselves with a
   // content-id-<id> class. For playlists/mixes that ID is a playlist ID rather

@@ -9,6 +9,7 @@ import { Singers } from '../singers.mjs'
 import { State } from '../state.mjs'
 import { Icon, LogoSvg } from '../svg.mjs'
 import { Utils } from '../utils.mjs'
+import { Voice } from '../voice.mjs'
 import { ViewMode } from '../view-mode.mjs'
 import { Theme } from '../theme.mjs'
 import { AddItemModal } from './add-item-modal.mjs'
@@ -34,27 +35,19 @@ export const Kiosk = {
   },
 
   /**
-   * Opens the Kiosk in its own tab, or brings it to the front if one is
-   * already open, so this tab can carry on as normal YouTube
+   * Brings the Kiosk to the front if it's open already. If not, this tab
+   * becomes the Kiosk if it's only showing YouTube's home page, or else it
+   * opens in a new tab so this one can carry on as normal YouTube. The
+   * background script does this (see openKiosk in background.mjs), as the
+   * popup's Start karaoke does too.
    */
-  openInTab() {
-    const url = `https://www.youtube.com/#${Config.KIOSK_HASH}`
-    let tab = null
+  async openInTab() {
     try {
-      // An empty URL finds the named tab without reloading it
-      tab = window.open('', Config.KIOSK_WINDOW_NAME)
-    } catch {}
-    if (!tab) {
-      // Pop-ups blocked: use this tab instead
-      Kiosk.open()
-      return
-    }
-    try {
-      if (tab.location.href === 'about:blank') tab.location.href = url
+      await chrome.runtime.sendMessage({ type: 'ytkn-open-kiosk' })
     } catch {
-      tab.location.href = url
+      // The extension's been reloaded under this page: use this tab
+      Kiosk.open()
     }
-    tab.focus()
   },
 
   close() {
@@ -195,13 +188,25 @@ function build() {
             <input type="range" min="0" max="1" step="0.01" ytkn-action="volume" aria-label="Volume" />
           </label>
           <label class="ytkn-kiosk-setting">
-            <span>Intro title card</span>
-            <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="titleCards" />
-          </label>
-          <label class="ytkn-kiosk-setting">
             <span>Show who's up next on screen</span>
             <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="upNextBanner" />
           </label>
+          <div class="ytkn-kiosk-setting ytkn-kiosk-intro">
+            <span id="ytkn-intro-label">Intro before each song</span>
+            <div class="ytkn-kiosk-segmented" role="radiogroup" aria-labelledby="ytkn-intro-label">
+              ${INTRO_MODES.map(mode => `<button type="button" role="radio" ytkn-intro="${mode.value}" title="${mode.title}">${mode.label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="ytkn-kiosk-setting ytkn-kiosk-suboption ytkn-kiosk-voice" ytkn-voice-option>
+            <span>Voice</span>
+            <div class="ytkn-kiosk-select">
+              <select ytkn-action="voice-name" aria-label="Voice">
+                <option value="">Automatic</option>
+              </select>
+              ${Icon('down')}
+            </div>
+            <button type="button" ytkn-action="test-voice" title="Hear the announcement in this voice">Test</button>
+          </div>
         </div>
       </section>
     </div>
@@ -223,8 +228,6 @@ function build() {
   const slot = element.querySelector('.ytkn-kiosk-preview-slot')
   element.querySelector('.ytkn-kiosk-player').addEventListener('scroll', () => KioskPreview.position(slot))
   window.addEventListener('resize', () => Kiosk.element && KioskPreview.position(slot))
-  // Lets other tabs find this one (see openInTab)
-  window.name = Config.KIOSK_WINDOW_NAME
 
   bindRail(element)
   bindSearch(element)
@@ -260,14 +263,25 @@ function destroy() {
   placeholderElement = null
   tapElement?.remove()
   tapElement = null
-  if (window.name === Config.KIOSK_WINDOW_NAME) window.name = ''
 }
 
-// The extension popup asks whether a Kiosk is open, so it can switch to it
-// rather than open another
+// Asked (by the background script, see openKiosk in background.mjs) whether
+// a Kiosk is open, so it can switch to it rather than open another
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace !== StorageMethod || !changes[Config.KIOSK_PING_STORAGE_KEY] || !Kiosk.element) return
   chrome.runtime.sendMessage({ type: 'ytkn-kiosk-here' }).catch(() => {})
+})
+
+// With no Kiosk open, a tab that's just showing YouTube's home page becomes
+// the Kiosk, rather than a new tab opening and this one being left behind.
+// Not a search, a video or anything else someone might want to come back to,
+// and not the Player (which opens on the home page too).
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type !== 'ytkn-become-kiosk') return
+  const home = window.location.hostname === 'www.youtube.com' && window.location.pathname === '/'
+    && !ViewMode.isPlayer() && !ViewMode.isKiosk()
+  if (home) Kiosk.open()
+  sendResponse(home)
 })
 
 /** The system's light / dark preference, used until the host picks one */
@@ -976,13 +990,14 @@ async function openPlayer() {
     window.open('', Config.PLAYER_WINDOW_NAME)?.focus()
     return
   }
-  const queue = await Queue.load()
-  const current = queue.items[0]
-  const path = current ? `/watch?v=${current.video.id}` : '/'
+  // Opened on YouTube's home page, not the first song's: the Player then
+  // goes to the song itself once it's loaded and ready to hold it for the
+  // intro. Opened straight on the song, YouTube starts playing it while
+  // the page is still too busy loading for the Player to stop it in time.
   // If the window is still around from before (showing YouTube after
   // leaving karaoke), this reuses it, so bring it to the front
   window.open(
-    `https://www.youtube.com${path}#${Config.PLAYER_HASH}`,
+    `https://www.youtube.com/#${Config.PLAYER_HASH}`,
     Config.PLAYER_WINDOW_NAME,
     'popup,width=1280,height=720',
   )?.focus()
@@ -1028,6 +1043,7 @@ function bindPlayer(element) {
   element.querySelectorAll('[ytkn-setting]').forEach(input => input.addEventListener('change', () => {
     State.update({ [input.getAttribute('ytkn-setting')]: input.checked })
   }))
+  bindVoice(element)
 
   // With no Player open, pressing anywhere on the preview opens one
   placeholderElement.addEventListener('click', event => {
@@ -1142,6 +1158,62 @@ async function changePitch(change) {
   await Queue.save(queue)
 }
 
+/**
+ * The intro before each song: nothing, the title card, or the title card
+ * read out. Each is a pair of settings (titleCards and voice).
+ */
+const INTRO_MODES = [
+  { value: 'off', label: 'Off', title: 'Go straight into each song', state: { titleCards: false } },
+  { value: 'card', label: 'Card', title: 'Show a title card with a countdown before each song', state: { titleCards: true, voice: false } },
+  { value: 'voice', label: 'Card + voice', title: 'Show the title card, and announce who\'s singing out loud', state: { titleCards: true, voice: true } },
+]
+
+/**
+ * @param {YTKNState} state
+ * @returns {'off' | 'card' | 'voice'}
+ */
+function introMode(state) {
+  if (!state.titleCards) return 'off'
+  return state.voice ? 'voice' : 'card'
+}
+
+/**
+ * The intro's choices, and its voice. Test speaks straight away, with or
+ * without a Player: the voice comes from Chrome's text-to-speech (see
+ * voice.mjs), not from this tab, so it sounds just as it will for real.
+ * @param {HTMLElement} element
+ */
+async function bindVoice(element) {
+  element.querySelectorAll('[ytkn-intro]').forEach(button => button.addEventListener('click', () => {
+    State.update(INTRO_MODES.find(mode => mode.value === button.getAttribute('ytkn-intro')).state)
+  }))
+
+  const select = element.querySelector('[ytkn-action=voice-name]')
+  select.addEventListener('change', () => State.update({ voiceName: select.value }))
+  element.querySelector('[ytkn-action=test-voice]').addEventListener('click', async () => {
+    const [state, queue] = await Promise.all([State.load(), Queue.load()])
+    Voice.stop()
+    Voice.say(Voice.announcement(queue.items[0]?.name, queue.items[0]?.video.title), state)
+  })
+
+  // Chrome can take a moment to load its voices, so try again for a while
+  for (let tries = 0; tries < 10 && select.isConnected; tries++) {
+    const voices = await Voice.list()
+    if (voices.length) {
+      const best = Voice.best(voices)
+      select.replaceChildren(
+        new Option(`Automatic: ${Voice.label(best)}`, ''),
+        ...voices.map(voice => new Option(Voice.label(voice), voice.name)),
+      )
+      // Chosen before, but Chrome doesn't have it any more: Automatic is used
+      const state = await State.load()
+      select.value = voices.some(voice => voice.name === state.voiceName) ? state.voiceName : ''
+      return
+    }
+    await new Promise(resolve => setTimeout(resolve, 1000))
+  }
+}
+
 async function renderSettings() {
   const element = Kiosk.element
   if (!element) return
@@ -1156,6 +1228,14 @@ async function renderSettings() {
   element.querySelectorAll('[ytkn-setting]').forEach(input => {
     input.checked = !!state[input.getAttribute('ytkn-setting')]
   })
+  const intro = introMode(state)
+  element.querySelectorAll('[ytkn-intro]').forEach(button => {
+    button.setAttribute('aria-checked', String(button.getAttribute('ytkn-intro') === intro))
+  })
+  // Which voice only matters when there is one
+  element.querySelector('[ytkn-voice-option]').classList.toggle('ytkn-hidden', intro !== 'voice')
+  const voiceSelect = element.querySelector('[ytkn-action=voice-name]')
+  if (document.activeElement !== voiceSelect) voiceSelect.value = state.voiceName ?? ''
   const volume = element.querySelector('[ytkn-action=volume]')
   if (document.activeElement !== volume) volume.value = String(state.volume ?? 1)
 }

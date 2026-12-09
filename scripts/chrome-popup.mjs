@@ -1,9 +1,5 @@
 import { State } from './state.mjs'
 import { Queue } from './queue.mjs'
-import { Config } from './config.mjs'
-import { Storage } from './storage.mjs'
-
-const KIOSK_URL = `https://www.youtube.com/#${Config.KIOSK_HASH}`
 
 async function init() {
   render()
@@ -50,41 +46,15 @@ async function render() {
 }
 
 /**
- * Starts the session and switches to the Kiosk, opening it if it isn't
- * open in any tab yet
+ * Starts the session and switches to the Kiosk: the background script finds
+ * it, turns the tab in front into it if that's just YouTube's home page, or
+ * opens it in a new tab (see openKiosk in background.mjs)
  */
 async function openKiosk() {
   await State.update({ on: true })
-  const tab = await findKioskTab()
-  if (tab?.id !== undefined) {
-    await chrome.tabs.update(tab.id, { active: true })
-    await chrome.windows.update(tab.windowId, { focused: true })
-  } else {
-    await chrome.tabs.create({ url: KIOSK_URL })
-  }
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+  await chrome.runtime.sendMessage({ type: 'ytkn-open-kiosk', tabId: tab?.id })
   window.close()
-}
-
-/**
- * Asks any open Kiosk to say where it is (it answers with a message, which
- * tells us its tab)
- * @returns {Promise<chrome.tabs.Tab | null>}
- */
-function findKioskTab() {
-  return new Promise(resolve => {
-    const listener = (message, sender) => {
-      if (message?.type !== 'ytkn-kiosk-here' || !sender.tab) return
-      done(sender.tab)
-    }
-    const timer = setTimeout(() => done(null), 400)
-    const done = tab => {
-      clearTimeout(timer)
-      chrome.runtime.onMessage.removeListener(listener)
-      resolve(tab)
-    }
-    chrome.runtime.onMessage.addListener(listener)
-    Storage.set({ [Config.KIOSK_PING_STORAGE_KEY]: Date.now() })
-  })
 }
 
 init()

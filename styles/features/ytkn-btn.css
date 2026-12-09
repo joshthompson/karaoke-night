@@ -55,7 +55,9 @@
   }
 }
 
-ytd-masthead[dark] .ytkn-btn {
+/* YouTube's dark theme, and YouTube Music (always dark) */
+ytd-masthead[dark] .ytkn-btn,
+ytmusic-nav-bar .ytkn-btn {
   --ytkn-btn-bg: var(--ytkn-lighter-10);
   --ytkn-btn-bg-hover: var(--ytkn-lighter-20);
   --ytkn-btn-bg-active: var(--ytkn-lighter-30);

@@ -8,6 +8,7 @@ import { ViewMode } from './view-mode.mjs'
  *
  * YouTube builds its menus on the fly, in one shared popup, and has two kinds:
  * ytd-menu-popup-renderer (older cards) and yt-list-view-model (newer ones).
+ * YouTube Music has a third, ytmusic-menu-popup-renderer.
  * So this watches for clicks on buttons in video cards, and if a menu opens
  * just after, puts an item of ours at the top.
  *
@@ -26,6 +27,15 @@ const MENU_WAIT = 1500
 const MENUS = [
   { list: 'ytd-menu-popup-renderer #items', item: 'ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer' },
   { list: 'yt-list-view-model', item: 'yt-list-item-view-model' },
+  {
+    list: 'ytmusic-menu-popup-renderer #items',
+    item: [
+      'ytmusic-menu-navigation-item-renderer',
+      'ytmusic-menu-service-item-renderer',
+      'ytmusic-toggle-menu-service-item-renderer',
+      'ytmusic-menu-service-item-download-renderer',
+    ].join(', '),
+  },
 ]
 
 /**
@@ -58,7 +68,7 @@ function onClick(event) {
   const target = /** @type {Element} */ (event.target)
   if (!(target instanceof Element) || target.closest('[ytkn]')) return
   const button = target.closest('button, yt-icon-button, [role="button"]')
-  if (!button || button.closest('ytd-popup-container')) return
+  if (!button || button.closest('ytd-popup-container, ytmusic-popup-container')) return
 
   // The ⋮ menu under the video on a watch page
   const watchPage = window.location.pathname === '/watch' && !!button.closest('ytd-watch-metadata')
@@ -69,7 +79,7 @@ function onClick(event) {
 }
 
 /** Where YouTube puts its popups */
-const POPUP_SELECTOR = 'ytd-popup-container, tp-yt-iron-dropdown, yt-sheet-view-model'
+const POPUP_SELECTOR = 'ytd-popup-container, ytmusic-popup-container, tp-yt-iron-dropdown, yt-sheet-view-model'
 
 /**
  * @returns {HTMLElement[]} The lists of the menus that are open
@@ -125,7 +135,7 @@ function addItem(list, source, sessionOn) {
   }
 
   // Polymer items can't be copied (see above)
-  const polymer = first.localName.startsWith('ytd-')
+  const polymer = first.localName.startsWith('ytd-') || first.localName.startsWith('ytmusic-')
   const item = polymer ? plainItem(label) : copiedItem(first, label)
   setUp(item, source, onChoose)
   first.before(item)

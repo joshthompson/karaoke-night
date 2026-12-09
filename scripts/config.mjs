@@ -16,7 +16,6 @@ export const Config = {
   PLAYER_COMMAND_STORAGE_KEY: 'ytkn-player-command',
   PLAYER_POSITION_STORAGE_KEY: 'ytkn-player-position',
   PLAYER_WINDOW_NAME: 'ytkn-player',
-  KIOSK_WINDOW_NAME: 'ytkn-kiosk',
   KIOSK_PING_STORAGE_KEY: 'ytkn-kiosk-ping',
   INITIAL_SEARCH: 'karaoke hits',
   SINGER_LIST_SPLIT: ' + ',

@@ -1,7 +1,7 @@
 /**
- * Keeps the Karaoke button in YouTube's header from running into the search
- * box. When there isn't room for the whole button it shrinks to just the
- * icon, and it grows back once there is. In the few window widths where even
+ * Keeps the Karaoke button in YouTube's header (or YouTube Music's) from
+ * running into the search box. When there isn't room for the whole button it
+ * shrinks to just the icon, and it grows back once there is. In the few window widths where even
  * the icon doesn't fit (YouTube has squeezed its own search box down to
  * nothing just before it collapses it), the button is hidden until there's room.
  */
@@ -11,6 +11,20 @@ const FIT_CLASSES = ['', 'ytkn-page-header-compact', 'ytkn-page-header-hidden']
 
 /** The space to keep between the button and whatever is to its left, in px */
 const MIN_GAP = 8
+
+/**
+ * The headers the button goes in: YouTube's, and YouTube Music's. In each,
+ * the parts on the left (the logo), in the middle (the search box) and on the
+ * right (the buttons, ours first).
+ */
+const HEADERS = [
+  { bar: 'ytd-masthead', start: '#start > *', center: '#center > *', end: '#end > *' },
+  // YouTube Music's middle part runs under its buttons, so measure the search box itself
+  { bar: 'ytmusic-nav-bar', start: '#left-content > *', center: 'ytmusic-search-box', end: '#right-content > *' },
+]
+
+/** Any of the headers */
+const BAR_SELECTOR = HEADERS.map(({ bar }) => bar).join(', ')
 
 let fitFrame = 0
 const resizeObserver = new ResizeObserver(() => {
@@ -27,11 +41,10 @@ export const PageHeader = {
    * @param {HTMLElement} header The .ytkn-page-header element
    */
   watch(header) {
-    const masthead = header.closest('ytd-masthead')
+    const masthead = header.closest(BAR_SELECTOR)
     if (!masthead) return
     resizeObserver.observe(masthead)
-    const end = masthead.querySelector('#end')
-    if (end) resizeObserver.observe(end)
+    resizeObserver.observe(header.parentElement)
     PageHeader.fit(header)
   },
 
@@ -41,7 +54,7 @@ export const PageHeader = {
 
   /** @param {HTMLElement} header */
   fit(header) {
-    const masthead = header.closest('ytd-masthead')
+    const masthead = header.closest(BAR_SELECTOR)
     if (!masthead) return
     // Try each size, biggest first, measuring before the browser paints so
     // the button never flickers
@@ -65,12 +78,13 @@ export const PageHeader = {
  * @return {boolean}
  */
 function isClear(header, masthead) {
+  const parts = HEADERS.find(({ bar }) => masthead.matches(bar))
   const boxes = selector => [...masthead.querySelectorAll(selector)]
     .map(element => element.getBoundingClientRect())
     .filter(box => box.width > 0)
-  const start = boxes('#start > *')
-  const center = boxes('#center > *')
-  const end = boxes('#end > *')
+  const start = boxes(parts.start)
+  const center = boxes(parts.center)
+  const end = boxes(parts.end)
   const startRight = Math.max(...start.map(box => box.right))
   const centerLeft = Math.min(...center.map(box => box.left))
   const centerRight = Math.max(...center.map(box => box.right))

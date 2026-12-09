@@ -18,7 +18,9 @@ Karaoke Night (for YouTube) is a Chrome extension for hosting karaoke at home ([
 
 ## Installing
 
-The extension isn't on the Chrome Web Store yet, so you load it straight from this folder:
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik), then pin it: click the puzzle piece in Chrome's toolbar, then the pin next to **Karaoke Night (for YouTube)**.
+
+### Loading it from this folder (for development)
 
 1. Download this project (**Code › Download ZIP** on GitHub, then unzip it), or clone it.
 2. In Chrome, go to `chrome://extensions`.
@@ -105,7 +107,7 @@ Raise `version` in `manifest.json` before building a zip for a store update: the
 
 ## Credits
 
-Made by Josh Thompson and Alisa Vasileva. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0).
+Made by Josh Thompson. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0).
 
 Having fun? [Buy me a coffee](https://buymeacoffee.com/joshandalisa) to say thanks!
 

@@ -117,12 +117,12 @@ kbd {
   color: #fff;
   font-weight: 700;
   text-decoration: none;
-}
+  transition: background 0.15s, transform 0.15s;
 
-.cta-soon {
-  border: 2px dashed rgb(185 140 255 / 0.6);
-  background: none;
-  color: var(--purple-light);
+  &:hover {
+    background: #7a2fe0;
+    transform: translateY(-1px);
+  }
 }
 
 .hero-art {

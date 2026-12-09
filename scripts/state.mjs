@@ -9,6 +9,8 @@ export const State = {
     on: false,
     singers: [],
     titleCards: false,
+    voice: true,
+    voiceName: '',
     upNextBanner: true,
     volume: 1,
     theme: 'system',

@@ -201,6 +201,23 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       &::after { top: 3px; left: 3px; width: 14px; height: 14px; }
       &:checked::after { translate: 16px 0; }
     }
+
+    .ytkn-kiosk-suboption {
+      min-height: 36px;
+      margin-left: 16px;
+      font-size: 13px;
+    }
+
+    .ytkn-kiosk-select select,
+    .ytkn-kiosk-voice button {
+      height: 28px;
+    }
+
+    .ytkn-kiosk-segmented button {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
   }
 }
 
@@ -1033,6 +1050,111 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     min-width: 48px;
     text-align: center;
     font-variant-numeric: tabular-nums;
+  }
+}
+
+.ytkn-kiosk-intro {
+  grid-column: 1 / -1;
+}
+
+/* A dropdown, with our own arrow: Chrome's sits right against the edge */
+.ytkn-kiosk-select {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+
+  select {
+    appearance: none;
+    width: 100%;
+    height: 32px;
+    padding: 0 36px 0 10px;
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .ytkn-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    translate: 0 -50%;
+    color: var(--c-muted);
+    pointer-events: none;
+  }
+}
+
+/* A few choices side by side, like the intro's Off / Card / Card + voice */
+.ytkn-kiosk-segmented {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--c-bg);
+
+  button {
+    height: 30px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 15px;
+    background: none;
+    color: var(--c-muted);
+    font: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      color: var(--c-text);
+    }
+
+    &[aria-checked="true"] {
+      background: var(--c-accent);
+      color: #fff;
+    }
+  }
+}
+
+/* Options of the setting above (the intro title card's voice), set in under it */
+.ytkn-kiosk-suboption {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  margin-left: 24px;
+  font-size: 14px;
+}
+
+.ytkn-kiosk-voice {
+  > span {
+    flex-shrink: 0;
+  }
+
+  button {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 16px;
+    background: var(--c-hover);
+    color: var(--c-text);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--c-accent-soft);
+    }
+
+    &:disabled {
+      color: var(--c-dim);
+      cursor: default;
+    }
   }
 }
 

@@ -154,31 +154,6 @@ export const Utils = {
   },
 
   /**
-   * Select a voice
-   * @param {string=} langBias The target language voice if available
-   * @return {SpeechSynthesisVoice}
-   */
-  selectRandomVoice(langBias = 'en') {
-    const allVoices = window.speechSynthesis.getVoices()
-    const langVoices = allVoices.filter(voice => voice.lang.startsWith(langBias))
-    const voices = langVoices.length > 0 ? langVoices : allVoices
-    return voices[Math.floor(Math.random() * voices.length)]
-  },
-
-  /**
-   * Speak
-   * @param {string} text
-   * @param {voice=} SpeechSynthesisVoice
-   * @return {SpeechSynthesisUtterance}
-   */
-  say(text, voice = undefined) {
-    const utterance = new SpeechSynthesisUtterance(text)
-    if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
-    return utterance
-  },
-
-  /**
    * @return {string}
    */
   generateID() {
