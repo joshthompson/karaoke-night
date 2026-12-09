@@ -1,11 +1,14 @@
 {
   "name": "karaoke-night",
   "private": true,
-  "description": "Build scripts only. The extension is in extension/, and its version is in extension/manifest.json.",
+  "description": "Build and test scripts only. The extension is in extension/, and its version is in extension/manifest.json. The tests have their own package in tests/.",
   "scripts": {
     "build": "sh tools/package.sh",
     "check:locales": "node tools/check-locales.mjs",
     "build:site": "sh tools/build-site.sh",
-    "preview:site": "sh tools/build-site.sh && python3 -m http.server 8000 -d dist/site"
+    "preview:site": "sh tools/build-site.sh && python3 -m http.server 8000 -d dist/site",
+    "test:youtube:setup": "npm --prefix tests run setup",
+    "test:youtube": "npm --prefix tests test",
+    "test:youtube:report": "npm --prefix tests run report"
   }
 }

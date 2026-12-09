@@ -1,4 +1,5 @@
 import { Config } from './config.mjs'
+import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
 
 /**
@@ -33,6 +34,7 @@ export const LyricsMemory = {
    * @returns {Promise<number>} The setting last used for this video, or 0
    */
   async get(videoId) {
+    if (!(await State.load()).rememberOffsets) return 0
     const saved = (await Storage.get(Config.LYRICS_STORAGE_KEY))[Config.LYRICS_STORAGE_KEY] ?? {}
     return clampLyrics(saved[videoId])
   },
@@ -42,6 +44,7 @@ export const LyricsMemory = {
    * @param {number} seconds 0 forgets it
    */
   async set(videoId, seconds) {
+    if (!(await State.load()).rememberOffsets) return
     const saved = (await Storage.get(Config.LYRICS_STORAGE_KEY))[Config.LYRICS_STORAGE_KEY] ?? {}
     const value = clampLyrics(seconds)
     if ((saved[videoId] ?? 0) === value) return

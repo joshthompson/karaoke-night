@@ -6,7 +6,7 @@ import { isExtensionAlive } from './storage.mjs'
 import { Alert } from './modal.mjs'
 import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
-import { LogoSvg } from './svg.mjs'
+import { LogoColourSvg } from './svg.mjs'
 import { AddItemModal } from './views/add-item-modal.mjs'
 import { VideoCards } from './video-cards.mjs'
 import { Kiosk } from './views/kiosk.mjs'
@@ -118,7 +118,7 @@ async function run() {
       headerEndElement.classList.add(Dom.classes.processed)
       addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
         <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session" title="${t('startKaraoke')}">
-          ${LogoSvg()}
+          ${LogoColourSvg()}
           <span>${t('headerKaraoke')}</span>
         </button>
       </div>`)
@@ -133,7 +133,7 @@ async function run() {
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
     addHeader(headerEndElement, `<div class="ytkn-page-header">
       <button class="ytkn-btn ytkn-btn-white" ytkn-action="open-kiosk" title="${t('openKaraokeControls')}">
-        ${LogoSvg()}
+        ${LogoColourSvg()}
         <span>${t('headerKaraoke')}</span>
       </button>
     </div>`)

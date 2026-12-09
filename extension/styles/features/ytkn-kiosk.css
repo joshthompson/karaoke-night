@@ -235,14 +235,15 @@ html.ytkn-kiosk-open::view-transition-new(*) {
  * turned on its side). Keep the width in step with oneColumn in kiosk.mjs.
  */
 @media (max-width: 720px) {
+  /* The logo and the tabs along the top, the actions along the bottom */
   .ytkn-kiosk {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     padding-top: 0;
     padding-bottom: 0;
   }
 
-  .ytkn-kiosk .ytkn-kiosk-panel { grid-column: 1; grid-row: 2; }
+  .ytkn-kiosk .ytkn-kiosk-panel { grid-column: 1 / -1; grid-row: 2; }
 
   .ytkn-kiosk:not([ytkn-view="search"]) .ytkn-kiosk-search,
   .ytkn-kiosk:not([ytkn-view="queue"]) .ytkn-kiosk-queue,
@@ -258,20 +259,28 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     display: contents;
   }
 
-  .ytkn-kiosk-logo,
   .ytkn-kiosk-rail-spacer {
     display: none;
   }
 
-  .ytkn-kiosk .ytkn-kiosk-views {
+  /* (Inside the rail, to outdo the rail's own logo rule further down) */
+  .ytkn-kiosk .ytkn-kiosk-rail .ytkn-kiosk-logo {
     grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 32px;
+    margin: calc(2px + env(safe-area-inset-top)) 4px 0 12px;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-views {
+    grid-column: 2;
     grid-row: 1;
     display: flex;
     padding: calc(2px + env(safe-area-inset-top)) 0 0;
   }
 
   .ytkn-kiosk .ytkn-kiosk-actions {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 3;
     flex-direction: row;
     gap: 0;
@@ -447,23 +456,34 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 }
 
-/* Search */
+/* Search: one pill, split by a line into the search box and, at its end,
+   the dropdown of what kind of video to find. The dropdown has its own
+   arrow and hover, so it doesn't pass for a search button. */
 
-.ytkn-kiosk-search-bar {
+.ytkn-kiosk-search-form {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 12px;
-  padding: 0 6px 0 14px;
+  align-items: stretch;
+  /* (Less under it: what's under it starts with a row 32px tall, its text
+     in the middle, so about 16px from the box to the text) */
+  margin: 12px 12px 8px;
   height: 48px;
   border-radius: 24px;
   background: var(--c-bg);
   border: 1px solid var(--c-border);
-  color: var(--c-muted);
 
   &:focus-within {
     border-color: #3ea6ff;
   }
+}
+
+.ytkn-kiosk-search-bar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 12px 0 14px;
+  color: var(--c-muted);
 
   input {
     flex: 1;
@@ -482,24 +502,43 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
     &::-webkit-search-cancel-button {
       filter: invert(var(--c-invert)) opacity(0.5);
+      cursor: pointer;
     }
   }
 }
 
-.ytkn-kiosk-chip {
-  height: 34px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 17px;
-  background: var(--c-raised);
-  color: var(--c-muted) !important;
-  font-size: 13px !important;
-  cursor: pointer;
-  white-space: nowrap;
+.ytkn-kiosk-select.ytkn-kiosk-search-kind {
+  flex: none;
 
-  &[aria-pressed="true"] {
-    background: var(--c-text);
-    color: var(--c-bg) !important;
+  /* The line between the two halves, short of the pill's edges */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 1px;
+    background: var(--c-border);
+    pointer-events: none;
+  }
+
+  select {
+    width: auto;
+    height: 100%;
+    padding: 0 38px 0 14px;
+    border: none;
+    border-radius: 0 23px 23px 0;
+    background: none;
+    outline: none;
+    font-size: 14px;
+
+    &:hover {
+      background: var(--c-hover);
+    }
+  }
+
+  .ytkn-icon {
+    right: 14px;
   }
 }
 
@@ -584,6 +623,264 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+}
+
+/* Search panel: More, at the end of an open list there's more of to fetch */
+.ytkn-kiosk-more {
+  margin: 4px auto 8px;
+}
+
+/* A heading with buttons at its end (More, and Playlists' Add playlist) */
+.ytkn-kiosk-heading-spacer {
+  flex: 1;
+}
+
+/* A playlist to open: the row's a box, so its remove button can sit beside the button that opens it */
+.ytkn-kiosk-playlist-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* A saved playlist's ›, round as a song's add is, and filled as the row's
+   hovered, as that is: the row opens it */
+.ytkn-kiosk-playlist:hover .ytkn-kiosk-row-open {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+
+/* Says a found playlist opens (its Save button's after it) */
+.ytkn-kiosk-playlist-chevron {
+  display: grid;
+  flex-shrink: 0;
+  color: var(--c-muted);
+
+  .ytkn-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* A found playlist's Save: its own button, round as a song's add is */
+.ytkn-kiosk-row-save {
+  margin-left: 8px;
+  border: none;
+  color: var(--c-text) !important;
+  cursor: pointer;
+
+  /* (The row's grey on hover is the button's: so it's a shade further from
+     the panel then, darker in light, lighter in dark) */
+  .ytkn-kiosk-row:hover &:not(.ytkn-kiosk-saved) {
+    background: color-mix(in srgb, var(--c-text) 12%, var(--c-raised));
+  }
+
+  .ytkn-kiosk-row &:hover:not(.ytkn-kiosk-saved) {
+    background: var(--c-text);
+    color: var(--c-bg) !important;
+  }
+
+  &.ytkn-kiosk-saved {
+    background: #2ba640;
+    color: #fff !important;
+  }
+}
+
+/* Marks a thumbnail as a playlist's, as YouTube does */
+.ytkn-kiosk-thumb-playlist {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+
+  .ytkn-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Christmas, Halloween: a playlist for the time of year */
+.ytkn-kiosk-season {
+  flex-shrink: 0;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  font-weight: 500;
+}
+
+/* The search panel's lists start right under the search: the first row's
+   a heading or an open list's path, each 32px tall, so all are the same
+   distance down */
+.ytkn-kiosk-scroll.ytkn-kiosk-results {
+  padding-top: 0;
+
+  > .ytkn-kiosk-heading:first-child,
+  > .ytkn-kiosk-home > .ytkn-kiosk-section:first-child > .ytkn-kiosk-heading {
+    min-height: 32px;
+    margin-top: 0;
+  }
+}
+
+/* The search panel's Home: its lists share the room (see fitHome), each
+   hiding the rows it has no room for */
+.ytkn-kiosk-home {
+  display: flow-root;
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.ytkn-kiosk-section {
+  /* (So a heading's as tall with More as without) */
+  .ytkn-kiosk-heading {
+    min-height: 32px;
+    margin-right: 0;
+  }
+
+  .ytkn-kiosk-empty {
+    padding: 16px;
+  }
+}
+
+/* Opens a list on Home in full */
+.ytkn-kiosk-see-more {
+  gap: 0;
+  padding: 0 4px 0 12px;
+
+  .ytkn-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* An open list's path back: Home > Playlists > a playlist. It stays at the
+   top as the list scrolls. */
+.ytkn-kiosk-crumbs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -8px 4px;
+  padding: 0 8px 8px;
+  background: var(--c-panel);
+}
+
+.ytkn-kiosk-crumbs-path {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  min-width: 0;
+}
+
+.ytkn-kiosk-crumb {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  color: var(--c-muted) !important;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  .ytkn-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: var(--c-raised);
+    color: var(--c-text) !important;
+  }
+}
+
+.ytkn-kiosk-crumb-home {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ytkn-kiosk-crumb-sep {
+  display: grid;
+  flex-shrink: 0;
+  color: var(--c-muted);
+
+  .ytkn-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.ytkn-kiosk-crumb-current {
+  min-width: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A playlist's owner and count, under its path, with its Save button */
+.ytkn-kiosk-crumbs-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 0 10px;
+  font-size: 12px;
+  color: var(--c-muted);
+
+  .ytkn-kiosk-save {
+    margin-top: 4px;
+  }
+}
+
+/* Save playlist: saved, it's ticked in green (as songs added to the queue are) */
+.ytkn-kiosk-save {
+  flex-shrink: 0;
+
+  &.ytkn-kiosk-text-btn {
+    background: var(--c-raised);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &.ytkn-kiosk-saved .ytkn-icon {
+    color: #2ba640;
+  }
+}
+
+a.ytkn-kiosk-icon-btn {
+  flex-shrink: 0;
+  text-decoration: none;
+
+  .ytkn-icon {
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -716,7 +1013,8 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
 .ytkn-kiosk-row-actions {
   position: absolute;
-  right: 0;
+  /* (Inside the row's padding, as its other buttons are) */
+  right: 8px;
   display: flex;
   gap: 2px;
   padding-left: 8px;
@@ -1203,6 +1501,29 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 }
 
 /* A setting's name, with an (i) after it */
+/* The volume's icon: mutes, and unmutes */
+.ytkn-kiosk-mute {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 -6px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--c-hover);
+  }
+
+  &:hover .ytkn-icon,
+  &[aria-pressed="true"] .ytkn-icon {
+    color: var(--c-text);
+  }
+}
+
 .ytkn-kiosk-setting-name {
   display: flex;
   align-items: center;
@@ -1581,6 +1902,19 @@ html.ytkn-kiosk-previewing {
 
 .ytkn-kiosk-preview-placeholder.ytkn-kiosk-preview-over-video {
   background: rgb(0 0 0 / 0.55);
+}
+
+/* The song's title card while the Player shows it, scaled down to fit (its
+   sizes are in cqh: see youtube.css) */
+.ytkn-kiosk-preview-intro {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  font-family: Roboto, Arial, sans-serif;
+
+  .ytkn-title-card {
+    pointer-events: none;
+  }
 }
 
 /* A small label in the corner, so the video stays visible */

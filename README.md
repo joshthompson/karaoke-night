@@ -87,6 +87,7 @@ extension/      The extension (Manifest V3): load this folder unpacked
   setup.html    The setup guide
 site/           The website (GitHub Pages)
 store/          Chrome Web Store screenshots and promo tile
+tests/          Checks the extension against live YouTube (not part of the extension)
 tools/          Build, publishing and art scripts (not part of the extension)
 ```
 
@@ -121,6 +122,8 @@ pnpm preview:site  # builds the website and serves it at http://localhost:8000
 ```
 
 Raise `version` in `extension/manifest.json` before building a zip for a store update: the store won't take the same version twice.
+
+`tests/` checks the extension still works on live YouTube, which can change (or try a change out on some visitors) at any time. It runs twice a day on GitHub and opens an issue when something breaks. To run it yourself: `pnpm test:youtube:setup` once, then `pnpm test:youtube`. See [tests/README.md](tests/README.md).
 
 ## Credits
 

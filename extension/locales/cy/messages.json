@@ -75,6 +75,10 @@
     "message": "Y gân nesaf",
     "description": "Tooltip of the button that skips to the next song"
   },
+  "skipIntro": {
+    "message": "Neidio dros y cyflwyniad",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
   "restartSong": {
     "message": "Ailddechrau'r gân",
     "description": "Tooltip"
@@ -166,6 +170,14 @@
   "volume": {
     "message": "Sain",
     "description": "Label"
+  },
+  "mute": {
+    "message": "Tewi",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "Dad-dewi",
+    "description": "The same tooltip while the Player is muted: turns it back up"
   },
   "addToQueue": {
     "message": "Ychwanegu at y ciw",
@@ -399,6 +411,50 @@
     "message": "Cymorth",
     "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
+  "kioskSettings": {
+    "message": "Gosodiadau",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "Wedi gorffen",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "Cofio gwrthbwyso pob cân",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "Cadw Oedi pob cân ar gyfer y tro nesaf y caiff ei chiwio.",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "Creu rhestr chwarae yn awtomatig",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "Ychwanegu pob cân rydych chi’n ei chiwio at restr chwarae breifat ar eich cyfrif YouTube, o’r enw “Karaoke Night” a’r dyddiad. Un newydd bob nos.",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "Mewngofnodwch i YouTube i ddefnyddio hyn",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "Rhestrau chwarae diofyn",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "Yn dod â’r rhestrau chwarae sy’n dod gyda Karaoke Night yn ôl os ydych wedi’u tynnu, gan gynnwys rhai’r Nadolig a Chalan Gaeaf. Mae’r rhestrau rydych wedi’u hychwanegu’n aros.",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "Adfer",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "Wedi adfer",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
   "themeLight": {
     "message": "Golau",
     "description": "Short button label: light colours"
@@ -416,16 +472,28 @@
     "description": "Tooltip"
   },
   "kioskSearchPlaceholder": {
-    "message": "Chwiliwch am ganeuon, artistiaid neu gludwch ddolen YouTube",
-    "description": "Placeholder of the search box"
+    "message": "Chwiliwch neu gludwch ddolen",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
   },
-  "kioskKaraokeOnly": {
+  "kioskSearchKind": {
+    "message": "Math o fideo",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
     "message": "Carioci",
-    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
   },
-  "kioskKaraokeOnlyTitle": {
-    "message": "Dod o hyd i fersiynau carioci yn unig",
-    "description": "Tooltip of kioskKaraokeOnly"
+  "kioskSearchAny": {
+    "message": "Unrhyw fideo",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "Fideo geiriau",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "Offerynnol",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
   },
   "kioskTabQueue": {
     "message": "Ciw",
@@ -458,6 +526,74 @@
   "popularKaraoke": {
     "message": "Carioci poblogaidd",
     "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "Mwy",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "Yn llwytho…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "Hafan",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "Rhestrau chwarae",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "Ychwanegu rhestr",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "Ychwanegu rhestr chwarae",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "Chwilio rhestrau neu gludo dolen",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "Eich rhestrau chwarae YouTube",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "Dim rhestrau chwarae",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "Chwiliwch am restr chwarae, neu gludwch ddolen iddi. Mewngofnodwch i YouTube i ddewis o’ch rhai chi.",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "Tynnu’r rhestr",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "Agor ar YouTube",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "Cadw’r rhestr",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "Wedi’i chadw",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "Methu llwytho’r rhestr chwarae hon",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "Nadolig",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "Calan Gaeaf",
+    "description": "Label on a playlist that only shows around Halloween"
   },
   "searchResults": {
     "message": "Canlyniadau",
@@ -558,6 +694,10 @@
   "playNext": {
     "message": "Chwarae nesaf",
     "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "Golygu",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
   "moveUp": {
     "message": "Symud i fyny",
@@ -894,10 +1034,6 @@
         "example": "Bohemian Rhapsody"
       }
     }
-  },
-  "previewIntro": {
-    "message": "Yn dangos y cyflwyniad ar y Chwaraeydd",
-    "description": "Over the preview"
   },
   "previewPaused": {
     "message": "Wedi oedi",

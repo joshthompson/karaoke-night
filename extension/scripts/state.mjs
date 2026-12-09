@@ -16,6 +16,11 @@ export const State = {
     theme: 'system',
     avatars: {},
     sungResets: {},
+    rememberOffsets: true,
+    autoPlaylist: false,
+    playlists: null,
+    hiddenPlaylists: [],
+    playlistsOpened: {},
   },
 
   /**

@@ -61,17 +61,9 @@ function pixelSvg(pixels, fill, isSquare) {
 }
 
 /**
- * The logo in one colour (currentcolor), with the mic cut out of the square
- * @param {string=} micColour Fill the mic with this colour, rather than leave it see-through
- */
-export function LogoSvg(micColour) {
-  return pixelSvg(LOGO_PIXELS, micColour, character => character === '#' || character === 'g')
-}
-
-
-/**
- * The logo in full colour, as the extension's icons are drawn (see
- * tools/make-icons.mjs), for the Kiosk's and the Player's tabs
+ * The logo, in full colour as the extension's icons are drawn (see
+ * tools/make-icons.mjs). Always in colour: in one colour the mic in its
+ * square looks like a tennis racket.
  * @returns {string} An SVG document
  */
 export function LogoColourSvg() {
@@ -79,20 +71,22 @@ export function LogoColourSvg() {
   const colours = { m: '#ece6f7', h: '#ffffff', d: '#a99cc9', g: '#5b4a85', b: '#ff5c86', s: '#ffe066' }
   const top = [0x6a, 0x2f, 0xb5]
   const bottom = [0x3a, 0x18, 0x73]
-  const rects = []
-  LOGO_PIXELS.forEach((row, y) => {
-    // The square fades from top to bottom, a row at a time
-    const square = `rgb(${top.map((value, i) => Math.round(value + (bottom[i] - value) * (y / (size - 1)))).join(' ')})`
-    for (let x = 0; x < size;) {
-      const character = row[x]
-      let end = x + 1
-      while (end < size && row[end] === character) end++
-      const colour = character === '#' ? square : colours[character]
-      if (colour) rects.push(`<rect x="${x}" y="${y}" width="${end - x}" height="1" fill="${colour}"/>`)
-      x = end
-    }
+  /** The square's colour at row y: it fades from top to bottom, a row at a time */
+  const square = y => `rgb(${top.map((value, i) => Math.round(value + (bottom[i] - value) * (y / (size - 1)))).join(' ')})`
+  /** Just row y of the pixels, for a path of that row alone */
+  const onlyRow = y => LOGO_PIXELS.map((row, i) => (i === y ? row : ''))
+  // Moved, scaled or turned (the Kiosk's logo when hovered), the edges where
+  // separate shapes meet are smoothed and let the page through in hairlines.
+  // So first one shape under the whole logo, and then a shape per colour on
+  // top, which can only let the purple under them through.
+  const paths = [`<path fill="${square(size / 2)}" d="${pixelPath(LOGO_PIXELS, character => character !== '.')}"/>`]
+  LOGO_PIXELS.forEach((_, y) => {
+    paths.push(`<path fill="${square(y)}" d="${pixelPath(onlyRow(y), character => character === '#')}"/>`)
   })
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">${rects.join('')}</svg>`
+  for (const [character, colour] of Object.entries(colours)) {
+    paths.push(`<path fill="${colour}" d="${pixelPath(LOGO_PIXELS, pixel => pixel === character)}"/>`)
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">${paths.join('')}</svg>`
 }
 
 /** Pixel-art music notes and a sparkle, 8x8, that burst out of the Kiosk's logo when it's clicked */
@@ -154,10 +148,15 @@ const IconPaths = {
   remove: 'M5 11h14v2H5z',
   drag: 'M9 5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-6 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM9 16a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z',
   volume: 'M4 9v6h4l5 5V4L8 9H4Zm12.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12ZM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23Z',
+  muted: 'M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63Zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71ZM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3ZM12 4 9.91 6.09 12 8.18V4Z',
   exit: 'M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5v-2H6V6h4V4Zm4.6 3.4L13.2 8.8 15.4 11H9v2h6.4l-2.2 2.2 1.4 1.4L19.2 12l-4.6-4.6Z',
   history: 'M13 3a9 9 0 0 0-9 9H1l3.9 3.9L8.8 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3Zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12Z',
   sun: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0ZM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58Zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06Zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06ZM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06Z',
   moon: 'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z',
+  home: 'M6 19h3v-6h6v6h3v-9l-6-4.5L6 10v9Zm-2 2V9l8-6 8 6v12h-7v-6h-2v6H4Z',
+  open: 'M5 21q-.825 0-1.413-.587T3 19V5q0-.825.587-1.413T5 3h7v2H5v14h14v-7h2v7q0 .825-.587 1.413T19 21H5Zm4.7-5.3-1.4-1.4L17.6 5H14V3h7v7h-2V6.4l-9.3 9.3Z',
+  chevron: 'M9.4 18 8 16.6l4.6-4.6L8 7.4 9.4 6l6 6-6 6Z',
+  settings: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58ZM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z',
   edit: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z',
   check: 'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17Z',
   group: 'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z',

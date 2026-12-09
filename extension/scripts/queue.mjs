@@ -4,6 +4,7 @@ import { History } from './history.mjs'
 import { State } from './state.mjs'
 import { Storage, StorageMethod } from './storage.mjs'
 import { Singers } from './singers.mjs'
+import { NightPlaylist } from './night-playlist.mjs'
 
 export const Queue = {
   /**
@@ -41,6 +42,8 @@ export const Queue = {
     else queue.items.push(entry)
     await Queue.save(queue)
     await Queue.updateSingers(item.name)
+    // Into tonight's playlist on YouTube, if that's on (it doesn't wait)
+    NightPlaylist.add(entry.video)
     return queue
   },
 
@@ -52,6 +55,23 @@ export const Queue = {
     await Storage.set({
       [Config.QUEUE_STORAGE_KEY]: JSON.stringify(queue),
     })
+  },
+
+  /**
+   * Changes a song in the queue, wherever it is now (by its id, as the queue
+   * may have moved on since it was picked)
+   * @param {string} id
+   * @param {Partial<YTKNQueueItem>} changes
+   * @returns {Promise<boolean>} Whether it's still in the queue
+   */
+  async updateItem(id, changes) {
+    const queue = await Queue.load()
+    const item = queue.items.find(other => other.id === id)
+    if (!item) return false
+    Object.assign(item, changes)
+    await Queue.save(queue)
+    await Queue.updateSingers(changes.name)
+    return true
   },
 
   /**

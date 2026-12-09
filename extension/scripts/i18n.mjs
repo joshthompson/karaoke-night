@@ -143,6 +143,14 @@ export function formatNumber(number, options) {
 }
 
 /**
+ * A date the language's way, e.g. "9 Dec 2026"
+ * @param {Date} date
+ */
+export function formatDate(date) {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date)
+}
+
+/**
  * "Sam", "Sam and Priya" or "Sam, Priya and Leo", the language's way
  * @param {string[]} items
  */

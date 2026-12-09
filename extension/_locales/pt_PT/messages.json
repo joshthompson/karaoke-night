@@ -75,6 +75,10 @@
     "message": "Próxima música",
     "description": "Tooltip of the button that skips to the next song"
   },
+  "skipIntro": {
+    "message": "Saltar introdução",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
   "restartSong": {
     "message": "Reiniciar música",
     "description": "Tooltip"
@@ -166,6 +170,14 @@
   "volume": {
     "message": "Volume",
     "description": "Label"
+  },
+  "mute": {
+    "message": "Desativar som",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "Ativar som",
+    "description": "The same tooltip while the Player is muted: turns it back up"
   },
   "addToQueue": {
     "message": "Adicionar à fila",
@@ -339,6 +351,50 @@
     "message": "Ajuda",
     "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
+  "kioskSettings": {
+    "message": "Definições",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "Concluído",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "Lembrar o ajuste de cada música",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "Guarda o atraso de cada música para a próxima vez que entrar na fila.",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "Criar playlist automaticamente",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "Adiciona cada música da fila a uma playlist privada na sua conta do YouTube, chamada “Karaoke Night” e a data. Uma nova cada noite.",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "Inicie sessão no YouTube para usar",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "Playlists predefinidas",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "Repõe as playlists incluídas no Karaoke Night que removeu, incluindo as de Natal e Halloween. As playlists que adicionou mantêm-se.",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "Repor",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "Repostas",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
   "themeLight": {
     "message": "Claro",
     "description": "Short button label: light colours"
@@ -356,16 +412,28 @@
     "description": "Tooltip"
   },
   "kioskSearchPlaceholder": {
-    "message": "Pesquise músicas, artistas ou cole uma ligação do YouTube",
-    "description": "Placeholder of the search box"
+    "message": "Pesquise ou cole uma ligação",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
   },
-  "kioskKaraokeOnly": {
+  "kioskSearchKind": {
+    "message": "Tipo de vídeo",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
     "message": "Karaoke",
-    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
   },
-  "kioskKaraokeOnlyTitle": {
-    "message": "Pesquisar só versões de karaoke",
-    "description": "Tooltip of kioskKaraokeOnly"
+  "kioskSearchAny": {
+    "message": "Qualquer vídeo",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "Vídeo com letra",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "Instrumental",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
   },
   "kioskTabQueue": {
     "message": "Fila",
@@ -398,6 +466,74 @@
   "popularKaraoke": {
     "message": "Karaokes populares",
     "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "Mais",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "A carregar…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "Início",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "Playlists",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "Adicionar playlist",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "Adicionar uma playlist",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "Pesquise playlists ou cole uma ligação",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "As suas playlists do YouTube",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "Nenhuma playlist encontrada",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "Pesquise uma playlist ou cole uma ligação. Inicie sessão no YouTube para escolher entre as suas.",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "Remover playlist",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "Abrir no YouTube",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "Guardar playlist",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "Guardada",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "Não foi possível carregar esta playlist",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "Natal",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "Halloween",
+    "description": "Label on a playlist that only shows around Halloween"
   },
   "searchResults": {
     "message": "Resultados",
@@ -468,6 +604,10 @@
   "playNext": {
     "message": "Tocar a seguir",
     "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "Editar",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
   "moveUp": {
     "message": "Subir",
@@ -744,10 +884,6 @@
         "example": "Bohemian Rhapsody"
       }
     }
-  },
-  "previewIntro": {
-    "message": "A mostrar a introdução no Reprodutor",
-    "description": "Over the preview"
   },
   "previewPaused": {
     "message": "Pausado",

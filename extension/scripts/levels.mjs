@@ -26,6 +26,11 @@ const BANDS = [[0, 2], [2, 6], [6, 18], [18, 50]]
 const PEAK_KEEP = 0.995
 /** The quietest a band's loudest can be (of 255), so near-silence stays low */
 const PEAK_FLOOR = 48
+/**
+ * Dead silence for this long (ms), while the video's playing out loud, means
+ * the copy of its sound has stopped coming (see send), so capture it afresh
+ */
+const SILENT_FOR = 1500
 /** Bars this many, for the Kiosk */
 export const LEVEL_BARS = BANDS.length
 
@@ -48,6 +53,8 @@ let timer = null
 /** @type {string | null} */
 let sendingFor = null
 let failed = false
+/** @type {number | null} When the sound measured went dead silent */
+let silentSince = null
 /** The loudest each band's been lately */
 const peaks = BANDS.map(() => PEAK_FLOOR)
 
@@ -72,11 +79,7 @@ export const Levels = {
   /** The Player's gone */
   stop() {
     stopSending()
-    source?.disconnect()
-    source = null
-    track = null
-    stream = null
-    capturedVideo = null
+    release()
     context?.close().catch(() => {})
     context = null
     analyser = null
@@ -112,12 +115,13 @@ function capture(video) {
     }
     if (context.state === 'suspended') context.resume().catch(() => {})
     if (video !== capturedVideo) {
+      release()
       capturedVideo = video
       stream = video.captureStream()
     }
     // YouTube plays every video in the same element; each one's sound comes
-    // as a new track
-    const current = stream.getAudioTracks().find(audio => audio.readyState === 'live') ?? null
+    // as a new track. The newest, if an old one hasn't ended yet.
+    const current = stream.getAudioTracks().filter(audio => audio.readyState === 'live').at(-1) ?? null
     if (current !== track) {
       source?.disconnect()
       track = current
@@ -132,10 +136,37 @@ function capture(video) {
   }
 }
 
+/** Lets go of the video's sound, to capture it afresh next time (or not at all) */
+function release() {
+  source?.disconnect()
+  source = null
+  track = null
+  // Only our copies: the video plays on as it was
+  stream?.getTracks().forEach(copy => copy.stop())
+  stream = null
+  capturedVideo = null
+  silentSince = null
+}
+
 function send() {
   if (!analyser || !sendingFor) return
   const data = new Uint8Array(analyser.frequencyBinCount)
   analyser.getByteFrequencyData(data)
+  // Now and then the copy of the sound goes dead while the song plays on (a
+  // track for the last video that never ended, perhaps), and the equaliser
+  // would stand still for the whole song. Songs are never this silent for
+  // long, so start again with a fresh copy.
+  const audible = !!capturedVideo && !capturedVideo.muted && capturedVideo.volume > 0
+  if (audible && data.every(value => value === 0)) {
+    silentSince ??= Date.now()
+    if (Date.now() - silentSince > SILENT_FOR) {
+      console.log('YTKN Sound levels silent, capturing the sound again')
+      release()
+      return
+    }
+  } else {
+    silentSince = null
+  }
   const bars = BANDS.map(([from, to], band) => {
     let sum = 0
     for (let i = from; i < to; i++) sum += data[i]

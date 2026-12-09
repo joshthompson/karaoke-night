@@ -294,3 +294,117 @@
   margin: 0 0 8px;
   color: var(--c-muted);
 }
+
+/* The Kiosk's settings (settings-modal.mjs): a switch on each row */
+.ytkn-settings {
+  gap: 4px;
+
+  .ytkn-confirm-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ytkn-add-actions {
+    margin-top: 12px;
+  }
+}
+
+/* Experimental: only in dev builds for now */
+.ytkn-settings-dev {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ytkn-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.ytkn-settings-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ytkn-settings-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+/* A row with a button (Restore), not a switch */
+div.ytkn-settings-row {
+  cursor: default;
+
+  .ytkn-add-btn {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .ytkn-add-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+/* Can't be turned on right now (e.g. signed out of YouTube): says why */
+.ytkn-settings-note {
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+.ytkn-settings-unavailable {
+  cursor: default;
+
+  .ytkn-settings-name > span:first-child {
+    color: var(--c-muted);
+  }
+
+  .ytkn-kiosk-switch {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+/* Adding a playlist (add-playlist-modal.mjs): the Kiosk's own rows, in a list that scrolls */
+.ytkn-add-playlist {
+  gap: 12px;
+}
+
+.ytkn-add-playlist-list {
+  min-height: 160px;
+  max-height: min(50vh, 420px);
+  margin: 0 -8px;
+  overflow-y: auto;
+
+  .ytkn-kiosk-heading {
+    margin-top: 4px;
+  }
+
+  .ytkn-kiosk-row {
+    color: inherit;
+    font: inherit;
+  }
+
+  .ytkn-kiosk-row:disabled {
+    cursor: default;
+  }
+}

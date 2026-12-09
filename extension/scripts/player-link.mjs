@@ -10,8 +10,16 @@ import { Storage, StorageMethod } from './storage.mjs'
  * - The player publishes its status a couple of times a second so the Kiosk
  *   can show progress. A status older than STALE_AFTER means no Player
  *   is open.
+ * - When the Player closes (or stops being the Player) it says so at once
+ *   over a BroadcastChannel, which every YouTube page can hear, so the
+ *   Kiosk needn't wait for its status to go stale (see closed).
  */
 const STALE_AFTER = 3000
+
+/** Where the Player says it's closing */
+const CLOSING_CHANNEL = 'ytkn-player-closing'
+/** @type {BroadcastChannel | null} The Player's end of it */
+let closingChannel = null
 
 /**
  * @typedef {Object} YTKNPlayerStatus
@@ -29,7 +37,8 @@ const STALE_AFTER = 3000
  */
 
 /**
- * @typedef {'toggle-play' | 'restart' | 'seek'} YTKNPlayerAction
+ * skip-intro: cut a song's intro short and start the song
+ * @typedef {'toggle-play' | 'restart' | 'seek' | 'skip-intro'} YTKNPlayerAction
  */
 
 export const PlayerLink = {
@@ -74,6 +83,17 @@ export const PlayerLink = {
     await Storage.set({ [Config.PLAYER_STATUS_STORAGE_KEY]: { ...status, at: Date.now() } })
   },
 
+  /**
+   * The Player: its window is closing, or it's stopped being the Player.
+   * Safe to call as the page goes away: the message is sent straight off.
+   */
+  closed() {
+    closingChannel ??= new BroadcastChannel(CLOSING_CHANNEL)
+    closingChannel.postMessage({ closed: true, at: Date.now() })
+    // And for any Kiosk that opens later (if this gets out before the page goes)
+    Storage.set({ [Config.PLAYER_STATUS_STORAGE_KEY]: null }).catch(() => {})
+  },
+
   /** @returns {Promise<YTKNPlayerStatus | null>} */
   async load() {
     const storage = await Storage.get(Config.PLAYER_STATUS_STORAGE_KEY)
@@ -108,6 +128,15 @@ export const PlayerLink = {
     const position = storage?.[Config.PLAYER_POSITION_STORAGE_KEY]
     return position?.itemId === itemId ? position.time : 0
   },
+}
+
+/** The Kiosk: the Player's closed, so no status is live any more */
+new BroadcastChannel(CLOSING_CHANNEL).onmessage = event => {
+  if (!event.data?.closed) return
+  // Unless a new Player has already reported in since
+  if (PlayerLink.status && PlayerLink.status.at > event.data.at) return
+  PlayerLink.status = null
+  PlayerLink.statusListeners.forEach(listener => listener(null))
 }
 
 chrome.storage.onChanged.addListener((changes, namespace) => {

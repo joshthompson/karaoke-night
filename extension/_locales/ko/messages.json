@@ -75,6 +75,10 @@
     "message": "다음 곡",
     "description": "Tooltip of the button that skips to the next song"
   },
+  "skipIntro": {
+    "message": "인트로 건너뛰기",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
   "restartSong": {
     "message": "처음부터 다시",
     "description": "Tooltip"
@@ -166,6 +170,14 @@
   "volume": {
     "message": "볼륨",
     "description": "Label"
+  },
+  "mute": {
+    "message": "음소거",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "음소거 해제",
+    "description": "The same tooltip while the Player is muted: turns it back up"
   },
   "addToQueue": {
     "message": "대기열에 추가",
@@ -299,6 +311,50 @@
     "message": "도움말",
     "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
+  "kioskSettings": {
+    "message": "설정",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "완료",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "곡별 오프셋 기억",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "다음에 예약할 때를 위해 곡마다 지연을 기억합니다.",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "재생목록 자동 생성",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "예약한 곡을 YouTube 계정의 비공개 재생목록(“Karaoke Night”와 날짜)에 추가합니다. 밤마다 새로 만듭니다.",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "사용하려면 YouTube에 로그인하세요",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "기본 재생목록",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "Karaoke Night에 기본으로 있던 재생목록 중 삭제한 것을 되돌려요. 크리스마스와 핼러윈 재생목록도 포함돼요. 추가한 재생목록은 그대로 남아요.",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "복원",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "복원됨",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
   "themeLight": {
     "message": "라이트",
     "description": "Short button label: light colours"
@@ -316,16 +372,28 @@
     "description": "Tooltip"
   },
   "kioskSearchPlaceholder": {
-    "message": "곡이나 아티스트를 검색하거나 YouTube 링크를 붙여넣으세요",
-    "description": "Placeholder of the search box"
+    "message": "검색하거나 링크 붙여넣기",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
   },
-  "kioskKaraokeOnly": {
+  "kioskSearchKind": {
+    "message": "동영상 종류",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
     "message": "노래방",
-    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
   },
-  "kioskKaraokeOnlyTitle": {
-    "message": "노래방 버전만 찾기",
-    "description": "Tooltip of kioskKaraokeOnly"
+  "kioskSearchAny": {
+    "message": "모든 동영상",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "가사 영상",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "반주",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
   },
   "kioskTabQueue": {
     "message": "대기열",
@@ -358,6 +426,74 @@
   "popularKaraoke": {
     "message": "인기 노래방",
     "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "더보기",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "불러오는 중…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "홈",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "재생목록",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "재생목록 추가",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "재생목록 추가",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "재생목록 검색 또는 링크 붙여넣기",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "내 YouTube 재생목록",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "재생목록을 찾지 못했어요",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "재생목록을 검색하거나 링크를 붙여넣으세요. YouTube에 로그인하면 내 재생목록에서 고를 수 있어요.",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "재생목록 삭제",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "YouTube에서 열기",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "재생목록 저장",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "저장됨",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "이 재생목록을 불러올 수 없어요",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "크리스마스",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "핼러윈",
+    "description": "Label on a playlist that only shows around Halloween"
   },
   "searchResults": {
     "message": "검색 결과",
@@ -408,6 +544,10 @@
   "playNext": {
     "message": "다음에 재생",
     "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "편집",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
   "moveUp": {
     "message": "위로",
@@ -644,10 +784,6 @@
         "example": "Bohemian Rhapsody"
       }
     }
-  },
-  "previewIntro": {
-    "message": "플레이어에서 인트로 표시 중",
-    "description": "Over the preview"
   },
   "previewPaused": {
     "message": "일시정지됨",

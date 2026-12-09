@@ -13,7 +13,8 @@ import { InfoButton } from '../info-tip.mjs'
 const SPEED_STEP = 0.05
 
 /**
- * Adding a song to the queue: who's singing it, and its speed and key.
+ * Adding a song to the queue: who's singing it, and its speed, key and
+ * delay. Or changing them for a song that's queued already (options.item).
  * In the Kiosk's light or dark colours, wherever it's opened.
  *
  * Singers are picked by tapping them (several for a duet). Everyone is a
@@ -22,10 +23,11 @@ const SPEED_STEP = 0.05
  *
  * @param {YTKNVideo} video
  * @param {YTKNQueueItemCallback=} success
- * @param {{ submitLabel?: string }=} options submitLabel: in place of "Add to queue"
+ * @param {{ submitLabel?: string, item?: YTKNQueueItem }=} options submitLabel: in place of "Add to queue".
+ *   item: a song in the queue, to start from its singers and settings
  * @returns {Promise<HTMLDialogElement>}
  */
-export async function AddItemModal(video, success, { submitLabel = t('addToQueue') } = {}) {
+export async function AddItemModal(video, success, { submitLabel = t('addToQueue'), item } = {}) {
   const [state, roster, avatars, rememberedLyrics] = await Promise.all([
     State.load(), Singers.list(), Singers.avatars(), LyricsMemory.get(video.id),
   ])
@@ -38,6 +40,17 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
   let pitch = 0
   /** Seconds to move the lyrics (see lyrics.mjs): as last time this video was queued */
   let lyrics = rememberedLyrics
+  if (item) {
+    // Its singers, as they are on offer (anyone not on the roster joins the end)
+    picked = Singers.split(item.name).map(name => {
+      const known = names.find(other => other.toLowerCase() === name.toLowerCase() || (Singers.isEveryone(name) && Singers.isEveryone(other)))
+      if (!known) names.push(name)
+      return known ?? name
+    })
+    speed = parseFloat(String(item.speed)) || 1
+    pitch = item.pitch ?? 0
+    lyrics = clampLyrics(item.lyrics)
+  }
 
   const meta = [video.channel, video.duration ? Utils.clockString(video.duration) : '']
     .filter(Boolean).map(text => Utils.safeText(text)).join(' · ')
@@ -190,6 +203,8 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
 
   renderSingers()
   renderSettings()
-  input.focus()
+  // Editing: its singers are picked already, so don't open the keyboard
+  if (item) modalElement.querySelector('[type=submit]').focus()
+  else input.focus()
   return modalElement
 }

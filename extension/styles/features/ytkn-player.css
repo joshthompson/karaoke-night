@@ -101,7 +101,15 @@ html.ytkn-player-active .ytkn-player-container {
   .ytp-miniplayer-ui,
   .ytp-info-panel-preview,
   .ytp-fullerscreen-edu-button,
-  .ytp-fullerscreen-edu-panel {
+  .ytp-fullerscreen-edu-panel,
+  /* Full screen's "more videos" grid, its chevron and its title/actions */
+  .ytp-fullscreen-grid,
+  .ytp-fullscreen-grid-buttons-container,
+  .ytp-fullscreen-grid-expand-button,
+  .ytp-fullscreen-grid-hover-overlay,
+  .ytp-more-videos-button,
+  .ytp-fullscreen-metadata,
+  .ytp-fullscreen-quick-actions {
     display: none !important;
   }
 }
@@ -361,6 +369,11 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 .ytkn-player-overlay.ytkn-awake .ytkn-stage-toolbar {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* During a song's intro there's nothing to play or pause (skip skips the intro) */
+.ytkn-stage-intro .ytkn-stage-toolbar [ytkn-action="play"] {
+  display: none;
 }
 
 .ytkn-stage-btn {

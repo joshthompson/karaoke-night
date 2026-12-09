@@ -4,6 +4,7 @@ import { Utils } from './utils.mjs'
 import { State } from './state.mjs'
 import { Assets } from './assets.mjs'
 import { ViewMode } from './view-mode.mjs'
+import { titleCardHtml } from './title-card.mjs'
 import { PlayerLink } from './player-link.mjs'
 import { Pitch } from './pitch.mjs'
 import { Icon } from './svg.mjs'
@@ -99,6 +100,20 @@ export const Player = {
     await Queue.removeItem(0)
   },
 
+  /**
+   * During a song's intro: straight on to the song, cutting off the fanfare
+   * and the announcement
+   */
+  skipIntro() {
+    if (!Player.titleCardActive || !Player.item || !Player.videoElement) return
+    Voice.stop()
+    Jingle.stop()
+    // (the intro's own timers then find it's over and leave the song be)
+    hideTitleCard()
+    Player.videoElement.currentTime = 0.01
+    Player.videoElement.play()
+  },
+
   togglePlay() {
     const video = Player.videoElement
     if (!video || Player.titleCardActive) return
@@ -178,6 +193,7 @@ export const Player = {
 
   exit() {
     ViewMode.setPlayer(false)
+    PlayerLink.closed()
     stopSong()
     syncAdjustments(null)
     Levels.stop()
@@ -189,6 +205,12 @@ export const Player = {
   },
 }
 
+// Closed (or reloaded): tell the Kiosk now, rather than let it find out when
+// the status goes stale, while presses of its play button go nowhere
+window.addEventListener('pagehide', () => {
+  if (ViewMode.isPlayer()) PlayerLink.closed()
+})
+
 // Follow the Kiosk's changes (queue, speed, key, volume) straight away
 // rather than on the next tick, which a background tab only gets once a second
 Queue.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
@@ -198,6 +220,7 @@ PlayerLink.onCommand(({ action, value }) => {
   if (!ViewMode.isPlayer()) return
   if (action === 'toggle-play') Player.togglePlay()
   if (action === 'restart') Player.restart()
+  if (action === 'skip-intro') Player.skipIntro()
   if (action === 'seek') Player.seek(value)
 })
 
@@ -602,7 +625,11 @@ function createOverlay() {
   bindTips(overlay)
 
   overlay.querySelector('[ytkn-action=play]').addEventListener('click', () => Player.togglePlay())
-  overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => Player.skip())
+  // During the intro it skips just that, to the song
+  overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => {
+    if (Player.titleCardActive) Player.skipIntro()
+    else Player.skip()
+  })
   overlay.querySelector('[ytkn-action=fullscreen]').addEventListener('click', () => Player.toggleFullscreen())
   overlay.querySelector('[ytkn-action=exit]').addEventListener('click', () => Player.close())
 
@@ -666,7 +693,8 @@ function updateStage(queue, state, onSong) {
   loading.setAttribute('ytkn-item', key)
   const name = current.name || Singers.EVERYONE
   const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(singer => !Singers.isEveryone(singer))]
-  loading.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id)
+  // mqdefault, not the hqdefault YouTube preloads (see the Kiosk's preview)
+  loading.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id, 'mqdefault')
   loading.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
   loading.querySelector('.ytkn-stage-loading-singer img').src = Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
   loading.querySelector('.ytkn-stage-loading-singer span').textContent = Singers.label(current.name)
@@ -706,17 +734,10 @@ function showTitleCard(item, state) {
   Player.videoElement?.pause()
   publishStatus(true)
 
-  const titleCardElement = Utils.stringToDOM(`
-    <div class="ytkn-title-card">
-      <div class="ytkn-title-card-inner">
-        <div class="ytkn-title-card-title">Karaoke Night</div>
-        <div class="ytkn-title-card-presenting">― ${t('titleCardPresenting')} ―</div>
-        <div class="ytkn-title-card-song">${Utils.safeText(item.video.title)}</div>
-        <div class="ytkn-title-card-name"><small>${t('titleCardPerformedBy')}</small> ${Utils.safeText(Singers.label(item.name))}</div>
-      </div>
-    </div>
-  `)
-  Player.overlayElement.append(titleCardElement)
+  const titleCardElement = Utils.stringToDOM(titleCardHtml(item))
+  // (under the toolbar, which stays usable)
+  Player.overlayElement.querySelector('.ytkn-stage-toolbar').before(titleCardElement)
+  showIntroToolbar(true)
   Jingle.play(state.volume ?? 1)
 
   // Stop if the song changes (e.g. skipped) while the card is up
@@ -748,8 +769,21 @@ function hideTitleCard() {
   if (!Player.titleCardActive) return
   Player.titleCardActive = false
   Player.overlayElement?.querySelector('.ytkn-title-card')?.remove()
+  showIntroToolbar(false)
   publishStatus(true)
   if (languageChanged) redrawOverlay()
+}
+
+/**
+ * The toolbar during a song's intro: no play / pause (there's nothing to
+ * pause), and skip skips the intro rather than the song
+ * @param {boolean} intro
+ */
+function showIntroToolbar(intro) {
+  const overlay = Player.overlayElement
+  if (!overlay) return
+  overlay.classList.toggle('ytkn-stage-intro', intro)
+  overlay.querySelector('[ytkn-action=next]')?.setAttribute('title', intro ? t('skipIntro') : t('nextSong'))
 }
 
 /** A new language was picked during a song's intro: change over once it's done */

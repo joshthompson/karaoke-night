@@ -1,0 +1,85 @@
+name: YouTube check
+
+# Checks Karaoke Night still works on live YouTube, which can change at any
+# time, and often tries a change out on some visitors before everyone.
+# Runs twice a day, by hand ("Run workflow"), and on pull requests that
+# change the extension. See tests/README.md.
+#
+# When a scheduled run finds something broken it opens an issue (labelled
+# youtube-check) saying what, and closes it once everything passes again.
+
+on:
+  schedule:
+    - cron: '23 5,17 * * *'
+  workflow_dispatch:
+    inputs:
+      repeat:
+        description: Times to run each check, each as a new visitor (more tries more of YouTube's experiments)
+        default: '2'
+  pull_request:
+    paths:
+      - extension/scripts/**
+      - extension/styles/**
+      - tests/**
+      - .github/workflows/youtube-check.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: youtube-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - run: npm ci
+      - run: npx playwright install --with-deps --no-shell chromium
+
+      - name: Check against live YouTube
+        id: check
+        run: npx playwright test
+        continue-on-error: true
+        env:
+          CI: 'true'
+          YTKN_REPEAT: ${{ inputs.repeat || '2' }}
+
+      - name: Summary
+        if: always()
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: tests/reports
+          retention-days: 14
+
+      - name: Open, update or close the issue
+        if: github.event_name != 'pull_request'
+        run: node support/report-issue.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Result
+        run: |
+          verdict=$(node -p "require('./reports/summary.json').verdict")
+          case "$verdict" in
+            broken) echo "::error::Something YouTube changed has broken Karaoke Night"; exit 1 ;;
+            intermittent) echo "::warning::Some checks fail for some visitors: YouTube is probably trying out a change" ;;
+            blocked) echo "::warning::YouTube blocked every check from GitHub's computers, so nothing was checked. Run it locally (see tests/README.md)." ;;
+          esac

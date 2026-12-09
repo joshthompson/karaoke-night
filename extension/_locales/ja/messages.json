@@ -75,6 +75,10 @@
     "message": "次の曲",
     "description": "Tooltip of the button that skips to the next song"
   },
+  "skipIntro": {
+    "message": "イントロをスキップ",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
   "restartSong": {
     "message": "最初からやり直す",
     "description": "Tooltip"
@@ -166,6 +170,14 @@
   "volume": {
     "message": "音量",
     "description": "Label"
+  },
+  "mute": {
+    "message": "ミュート",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "ミュート解除",
+    "description": "The same tooltip while the Player is muted: turns it back up"
   },
   "addToQueue": {
     "message": "キューに追加",
@@ -299,6 +311,50 @@
     "message": "ヘルプ",
     "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
+  "kioskSettings": {
+    "message": "設定",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "完了",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "曲ごとのずれを記憶",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "次に予約するときのために、曲ごとの遅延を保存します。",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "プレイリストを自動作成",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "予約した曲を YouTube アカウントの非公開プレイリスト（「Karaoke Night」と日付）に追加します。毎晩新しく作られます。",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "使うには YouTube にログインしてください",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "デフォルトのプレイリスト",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "Karaoke Night に最初から入っているプレイリストのうち、削除したものを元に戻します（クリスマスとハロウィンのものも含む）。追加したプレイリストはそのまま残ります。",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "元に戻す",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "元に戻しました",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
   "themeLight": {
     "message": "ライト",
     "description": "Short button label: light colours"
@@ -316,16 +372,28 @@
     "description": "Tooltip"
   },
   "kioskSearchPlaceholder": {
-    "message": "曲名やアーティストを検索、またはYouTubeのリンクを貼り付け",
-    "description": "Placeholder of the search box"
+    "message": "検索またはリンクを貼り付け",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
   },
-  "kioskKaraokeOnly": {
+  "kioskSearchKind": {
+    "message": "動画の種類",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
     "message": "カラオケ",
-    "description": "Toggle next to the search box: only find karaoke versions. Keep it short."
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
   },
-  "kioskKaraokeOnlyTitle": {
-    "message": "カラオケ版だけを探す",
-    "description": "Tooltip of kioskKaraokeOnly"
+  "kioskSearchAny": {
+    "message": "すべての動画",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "歌詞動画",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "インスト",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
   },
   "kioskTabQueue": {
     "message": "キュー",
@@ -358,6 +426,74 @@
   "popularKaraoke": {
     "message": "人気のカラオケ",
     "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "もっと見る",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "読み込み中…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "ホーム",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "プレイリスト",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "プレイリストを追加",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "プレイリストを追加",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "プレイリストを検索またはリンクを貼り付け",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "あなたの YouTube プレイリスト",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "プレイリストが見つかりません",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "プレイリストを検索するか、リンクを貼り付けてください。YouTube にログインすると自分のプレイリストから選べます。",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "プレイリストを削除",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "YouTube で開く",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "プレイリストを保存",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "保存済み",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "このプレイリストを読み込めませんでした",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "クリスマス",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "ハロウィン",
+    "description": "Label on a playlist that only shows around Halloween"
   },
   "searchResults": {
     "message": "検索結果",
@@ -408,6 +544,10 @@
   "playNext": {
     "message": "次に再生",
     "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "編集",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
   "moveUp": {
     "message": "上へ",
@@ -644,10 +784,6 @@
         "example": "Bohemian Rhapsody"
       }
     }
-  },
-  "previewIntro": {
-    "message": "プレーヤーでイントロを表示中",
-    "description": "Over the preview"
   },
   "previewPaused": {
     "message": "一時停止中",

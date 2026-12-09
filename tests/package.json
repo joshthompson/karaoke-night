@@ -1,0 +1,14 @@
+{
+  "name": "karaoke-night-tests",
+  "private": true,
+  "type": "module",
+  "description": "Checks the extension still works on live YouTube. See README.md.",
+  "scripts": {
+    "setup": "npm ci && playwright install chromium --no-shell",
+    "test": "playwright test",
+    "report": "playwright show-report reports/html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

@@ -8,11 +8,15 @@ import { Queue } from '../queue.mjs'
 import { Search } from '../search.mjs'
 import { Singers } from '../singers.mjs'
 import { State } from '../state.mjs'
-import { Icon, LogoSvg } from '../svg.mjs'
+import { Icon, LogoColourSvg } from '../svg.mjs'
 import { Utils } from '../utils.mjs'
 import { Voice } from '../voice.mjs'
 import { ViewMode } from '../view-mode.mjs'
 import { Theme } from '../theme.mjs'
+import { titleCardHtml } from '../title-card.mjs'
+import { SettingsModal } from './settings-modal.mjs'
+import { AddPlaylistModal } from './add-playlist-modal.mjs'
+import { Playlists } from '../playlists.mjs'
 import { AddItemModal } from './add-item-modal.mjs'
 import { Confirm } from '../modal.mjs'
 import { TabTitle } from '../tab-title.mjs'
@@ -98,7 +102,10 @@ export const Kiosk = {
   },
 }
 
-/** @type {{ tab: 'queue' | 'history' | 'singers' | 'stats', statsScope: 'session' | 'all' | null, confirmClearHistory: boolean, editingSinger: string | null, karaokeOnly: boolean, query: string, results: YTKNVideo[] | null, loading: boolean, error: string | null, searchController: AbortController | null }} */
+/** @typedef {'again' | 'playlists' | 'popular'} YTKNSearchList A list on the search panel's Home */
+/** @typedef {YTKNSearchKind | 'playlists'} YTKNSearchFor What the search finds: a kind of video, or playlists */
+
+/** @type {{ tab: 'queue' | 'history' | 'singers' | 'stats', statsScope: 'session' | 'all' | null, confirmClearHistory: boolean, editingSinger: string | null, kind: YTKNSearchFor, query: string, results: YTKNVideo[] | null, loading: boolean, error: string | null, searchController: AbortController | null }} */
 const ui = {
   /** @type {'search' | 'queue' | 'player'} The panel showing, when there's only room for one */
   view: 'queue',
@@ -108,13 +115,38 @@ const ui = {
   /** Stats for this session or all time (null until picked: this session, if it has songs) */
   statsScope: null,
   editingSinger: null,
-  karaokeOnly: true,
+  kind: 'karaoke',
   query: '',
   results: null,
+  /** @type {import('../search.mjs').YTKNPlaylistInfo[] | null} What a search for playlists found (null when the search was for videos) */
+  playlistResults: null,
+  /** @type {string | null} A token for more results (see Search.more) */
+  more: null,
+  /** @type {YTKNSearchList | null} The list open in full, in place of Home (before searching) */
+  list: null,
+  /** Fetching more of a list */
+  loadingMore: false,
   loading: false,
   error: null,
   searchController: null,
+  /**
+   * The playlist open in the search panel (from Playlists, or a search for
+   * playlists), in place of Home or the search's results
+   * @type {{ id: string, info: import('../search.mjs').YTKNPlaylistInfo | null, videos: YTKNVideo[], more: string | null, loading: boolean, error: string | null } | null}
+   */
+  playlist: null,
 }
+
+/**
+ * The search's dropdown: what kind of video to look for. Any video first, as
+ * the broadest, though karaoke is the default (ui.kind).
+ */
+const SEARCH_KINDS = [
+  { value: 'any', label: 'kioskSearchAny' },
+  { value: 'karaoke', label: 'kioskSearchKaraoke' },
+  { value: 'lyrics', label: 'kioskSearchLyrics' },
+  { value: 'instrumental', label: 'kioskSearchInstrumental' },
+]
 
 /** @type {HTMLElement | null} See build() */
 let placeholderElement = null
@@ -127,7 +159,7 @@ let upNextElement = null
 let upNextFit = null
 
 /** Change listener ids to remove on destroy */
-let listeners = { queue: null, state: null, resize: null, levels: null }
+let listeners = { queue: null, state: null, resize: null, levels: null, fit: null }
 let queueSignature = ''
 
 function build() {
@@ -137,7 +169,7 @@ function build() {
   const element = Utils.stringToDOM(`
     <div class="ytkn-kiosk" ytkn-view="${ui.view}">
       <nav class="ytkn-kiosk-rail">
-        <button type="button" class="ytkn-kiosk-logo" ytkn-action="logo" title="${t('extName')}">${LogoSvg('#fff')}</button>
+        <button type="button" class="ytkn-kiosk-logo" ytkn-action="logo" title="${t('extName')}">${LogoColourSvg()}</button>
         <!-- Only on narrow screens, which show one panel at a time -->
         <div class="ytkn-kiosk-views" role="tablist">
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="search">${Icon('search')}<span>${t('kioskViewSearch')}</span></button>
@@ -146,6 +178,8 @@ function build() {
         </div>
         <div class="ytkn-kiosk-rail-spacer"></div>
         <div class="ytkn-kiosk-actions">
+          <!-- Experimental, dev builds only for now -->
+          ${Config.DEV ? `<button class="ytkn-kiosk-rail-btn" ytkn-action="settings" title="${t('kioskSettings')}">${Icon('settings')}<span>${t('kioskSettings')}</span></button>` : ''}
           <button class="ytkn-kiosk-rail-btn" ytkn-action="help" title="${t('popupSetupTitle')}">${Icon('help')}<span>${t('kioskHelp')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('stop')}<span>${t('kioskEnd')}</span></button>
@@ -154,10 +188,20 @@ function build() {
       </nav>
 
       <section class="ytkn-kiosk-panel ytkn-kiosk-search">
-        <form class="ytkn-kiosk-search-bar">
-          ${Icon('search')}
-          <input type="search" name="query" placeholder="${t('kioskSearchPlaceholder')}" autocomplete="off" />
-          <button type="button" class="ytkn-kiosk-chip" ytkn-action="karaoke-only" aria-pressed="true" title="${t('kioskKaraokeOnlyTitle')}">${t('kioskKaraokeOnly')}</button>
+        <form class="ytkn-kiosk-search-form">
+          <label class="ytkn-kiosk-search-bar">
+            ${Icon('search')}
+            <input type="search" name="query" placeholder="${t('kioskSearchPlaceholder')}" autocomplete="off" />
+          </label>
+          <div class="ytkn-kiosk-select ytkn-kiosk-search-kind">
+            <select name="kind" aria-label="${t('kioskSearchKind')}" title="${t('kioskSearchKind')}">
+              <!-- Any video, apart: then each kind of karaoke video; then playlists -->
+              ${SEARCH_KINDS.map(kind => `<option value="${kind.value}">${t(kind.label)}</option>${kind.value === 'any' ? '<hr />' : ''}`).join('')}
+              <hr />
+              <option value="playlists">${t('playlists')}</option>
+            </select>
+            ${Icon('down')}
+          </div>
         </form>
         <div class="ytkn-kiosk-scroll ytkn-kiosk-results"></div>
       </section>
@@ -227,7 +271,7 @@ function build() {
           </div>
           <label class="ytkn-kiosk-setting">
             <span>${t('volume')}</span>
-            ${Icon('volume')}
+            <button type="button" class="ytkn-kiosk-mute" ytkn-action="mute"></button>
             <input type="range" min="0" max="1" step="0.01" ytkn-action="volume" aria-label="${t('volume')}" />
           </label>
           <label class="ytkn-kiosk-setting">
@@ -329,7 +373,8 @@ function destroy() {
   if (listeners.state !== null) State.removeChangeListener(listeners.state)
   if (listeners.resize !== null) window.removeEventListener('resize', listeners.resize)
   listeners.levels?.()
-  listeners = { queue: null, state: null, resize: null, levels: null }
+  listeners.fit?.disconnect()
+  listeners = { queue: null, state: null, resize: null, levels: null, fit: null }
   colourScheme.removeEventListener('change', renderSettings)
   KioskPreview.release()
   placeholderElement?.remove()
@@ -408,13 +453,19 @@ function bindRail(element) {
   showView(element, ui.view)
 
   element.querySelector('[ytkn-action=exit]').addEventListener('click', () => Kiosk.close())
+  // The logo's a little party, and the way back to the search's Home
+  const logo = element.querySelector('[ytkn-action=logo]')
+  logo.addEventListener('click', () => {
+    celebrate(logo)
+    if (oneColumn.matches) showView(element, 'search')
+    goHome()
+  })
   // The setup guide, in a tab of its own (an extension page, which only the
   // background script can open from here)
-  const logo = element.querySelector('[ytkn-action=logo]')
-  logo.addEventListener('click', () => celebrate(logo))
   element.querySelector('[ytkn-action=help]').addEventListener('click', () => {
     chrome.runtime.sendMessage({ type: 'ytkn-open-setup' }).catch(() => {})
   })
+  element.querySelector('[ytkn-action=settings]')?.addEventListener('click', () => SettingsModal(() => renderResults()))
   element.querySelector('[ytkn-action=theme]').addEventListener('click', async () => {
     const state = await State.load()
     State.update({ theme: resolvedTheme(state) === 'dark' ? 'light' : 'dark' })
@@ -447,9 +498,10 @@ async function confirmEnd() {
 /* Search (left panel) */
 
 function bindSearch(element) {
-  const form = element.querySelector('.ytkn-kiosk-search-bar')
+  const form = element.querySelector('.ytkn-kiosk-search-form')
   const input = form.querySelector('input')
-  const chip = form.querySelector('[ytkn-action=karaoke-only]')
+  const kind = form.querySelector('select')
+  kind.value = ui.kind
   let debounce
 
   form.addEventListener('submit', event => {
@@ -461,22 +513,29 @@ function bindSearch(element) {
     clearTimeout(debounce)
     debounce = setTimeout(() => runSearch(input.value), 500)
   })
-  chip.addEventListener('click', () => {
-    ui.karaokeOnly = !ui.karaokeOnly
-    chip.setAttribute('aria-pressed', String(ui.karaokeOnly))
+  kind.addEventListener('change', () => {
+    ui.kind = /** @type {YTKNSearchFor} */ (kind.value)
     // Search again with the new setting (what's typed, even if not searched yet)
     clearTimeout(debounce)
     if (input.value.trim()) runSearch(input.value, { force: true })
   })
 
-  element.querySelector('.ytkn-kiosk-results').addEventListener('click', event => {
+  const results = element.querySelector('.ytkn-kiosk-results')
+  results.addEventListener('click', event => {
+    const button = event.target.closest('[ytkn-results-action]')
+    if (button) return resultsAction(button.getAttribute('ytkn-results-action'), button.getAttribute('ytkn-id'), results)
     const row = event.target.closest('[ytkn-result]')
     if (!row) return
     const source = row.getAttribute('ytkn-source')
     const index = Number(row.getAttribute('ytkn-result'))
-    const video = source === 'again' ? recentSongs[index] : ui.results?.[index]
+    const list = source === 'again' ? recentSongs : source === 'playlist' ? ui.playlist?.videos : ui.results
+    const video = list?.[index]
     if (video) addToQueue(video, row)
   })
+  results.addEventListener('scroll', () => maybeLoadMore(results), { passive: true })
+  // Home shares out the room it has, so fits again when that changes
+  listeners.fit = new ResizeObserver(() => fitHome(results))
+  listeners.fit.observe(results)
 }
 
 /**
@@ -489,6 +548,11 @@ async function runSearch(query, { initial = false, force = false } = {}) {
   if (!initial) ui.query = query
   ui.searchController?.abort()
 
+  // Searching (or clearing the search) leaves the list or playlist that was open
+  if (!initial) {
+    ui.list = null
+    ui.playlist = null
+  }
   if (!query) {
     ui.query = ''
     return runSearch(Config.INITIAL_SEARCH, { initial: true })
@@ -501,14 +565,28 @@ async function runSearch(query, { initial = false, force = false } = {}) {
   renderResults()
 
   try {
-    const results = await Search.videos(query, { karaokeOnly: ui.karaokeOnly || initial, signal: controller.signal })
+    const kind = initial ? 'karaoke' : ui.kind
+    if (kind === 'playlists') {
+      const playlists = await findPlaylists(query, controller.signal)
+      if (controller.signal.aborted) return
+      ui.results = []
+      ui.more = null
+      ui.playlistResults = playlists
+      ui.loading = false
+      return renderResults()
+    }
+    const { videos: results, more } = await Search.page(query, { kind, signal: controller.signal })
     if (controller.signal.aborted) return
     ui.results = results
+    ui.more = more
+    ui.playlistResults = null
     // A link to a video that isn't there
     if (!results.length && Search.linkedVideoId(query)) ui.error = t('couldNotReadVideo')
   } catch (error) {
     if (controller.signal.aborted) return
     ui.results = []
+    ui.more = null
+    ui.playlistResults = null
     ui.error = t('searchFailed')
     console.log('YTKN Search error', error)
   }
@@ -519,47 +597,490 @@ async function runSearch(query, { initial = false, force = false } = {}) {
 /** @type {YTKNVideo[]} Songs from the history, for "Sing again" */
 let recentSongs = []
 
+/** The fewest rows each list on Home shows, however little room there is (the panel then scrolls) */
+const HOME_MIN_ROWS = 2
+/** The most rows a list on Home could need */
+const HOME_MAX_ROWS = 30
+/** How near the end of an open list (in pixels) to fetch more of it */
+const LOAD_MORE_WITHIN = 400
+
+/** @type {Record<YTKNSearchList, () => string>} */
+const LIST_NAMES = {
+  again: () => t('singAgain'),
+  playlists: () => t('playlists'),
+  popular: () => t('popularKaraoke'),
+}
+
+// A playlist's title and picture came in
+Playlists.onInfo(() => {
+  if (Kiosk.element && !ui.query && !ui.playlist && (ui.list === null || ui.list === 'playlists')) renderResults()
+})
+
+/**
+ * The search panel: search results; or Home, its lists sharing the room; or
+ * one of those lists, open in full; or a playlist
+ */
 async function renderResults() {
   const container = Kiosk.element?.querySelector('.ytkn-kiosk-results')
   if (!container) return
 
-  if (ui.loading) {
-    container.innerHTML = `<div class="ytkn-kiosk-empty">${t('searching')}</div>`
-    return
+  if (ui.playlist) {
+    const playlist = ui.playlist
+    const state = await State.load()
+    if (ui.playlist !== playlist) return
+    container.innerHTML = playlistHtml(playlist, state)
+    return maybeLoadMore(container)
   }
-
-  const resultsHtml = (ui.results ?? []).map((video, i) => resultRow(video, i, 'search')).join('')
-  let html = ''
-
-  if (!ui.query) {
-    // Before searching: songs sung earlier, then popular karaoke
-    const history = await History.load()
-    const seen = new Set()
-    recentSongs = [...history.items]
-      .sort((a, b) => b.when - a.when)
-      .map(entry => entry.item?.video)
-      .filter(video => video && !seen.has(video.id) && seen.add(video.id))
-      .slice(0, 5)
-    if (recentSongs.length) {
-      html += `<h3 class="ytkn-kiosk-heading">${t('singAgain')}</h3>`
-      html += recentSongs.map((video, i) => resultRow(video, i, 'again')).join('')
+  if (ui.query) {
+    if (ui.loading) {
+      container.innerHTML = `<div class="ytkn-kiosk-empty">${t('searching')}</div>`
+      return
     }
-    html += `<h3 class="ytkn-kiosk-heading">${t('popularKaraoke')}</h3>`
-  } else {
-    html += `<h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>`
+    if (ui.playlistResults) {
+      const state = await State.load()
+      // (unless the search, or what's open, changed meanwhile)
+      if (!ui.playlistResults || ui.playlist) return
+      container.innerHTML = `<h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>${foundPlaylistsHtml(ui.playlistResults, state)}`
+      return
+    }
+    container.innerHTML = `
+      <h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>
+      ${resultsHtml()}
+      ${moreButton(!ui.error && !!ui.more)}
+    `
+    return maybeLoadMore(container)
   }
 
-  if (ui.error) html += `<div class="ytkn-kiosk-empty">${ui.error}</div>`
-  else if (!resultsHtml) html += `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
-  else html += resultsHtml
+  const list = ui.list
+  const [history, state] = await Promise.all([History.load(), State.load()])
+  // (The search, the list or the playlist may have changed while the history loaded)
+  if (ui.query || ui.playlist || ui.list !== list || !container.isConnected) return
+  const seen = new Set()
+  recentSongs = [...history.items]
+    .sort((a, b) => b.when - a.when)
+    .map(entry => entry.item?.video)
+    .filter(video => video && !seen.has(video.id) && seen.add(video.id))
 
-  container.innerHTML = html
+  if (list === null) {
+    container.innerHTML = homeHtml(state)
+    return fitHome(container)
+  }
+  if (list === 'again') {
+    container.innerHTML = crumbsHtml(LIST_NAMES.again()) + (
+      recentSongs.map((video, i) => resultRow(video, i, 'again')).join('') ||
+      `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
+    )
+  } else if (list === 'playlists') {
+    const add = `<button class="ytkn-kiosk-text-btn" ytkn-results-action="add-playlist">${Icon('add')} ${t('playlistAdd')}</button>`
+    container.innerHTML = crumbsHtml(LIST_NAMES.playlists(), { end: add }) + playlistRowsHtml(state)
+  } else {
+    container.innerHTML = crumbsHtml(LIST_NAMES.popular()) + resultsHtml() + moreButton(!ui.loading && !ui.error && !!ui.more)
+  }
+  maybeLoadMore(container)
+}
+
+/**
+ * Home: "Sing again" (if there's any), Playlists and Popular karaoke. Each
+ * has every row it might show; fitHome then hides those there's no room for.
+ * @param {YTKNState} state
+ */
+function homeHtml(state) {
+  let html = ''
+  if (recentSongs.length) {
+    const rows = recentSongs.slice(0, HOME_MAX_ROWS).map((video, i) => resultRow(video, i, 'again')).join('')
+    html += sectionHtml('again', rows, recentSongs.length > HOME_MAX_ROWS)
+  }
+  const add = `<button class="ytkn-kiosk-icon-btn" ytkn-results-action="add-playlist" title="${t('playlistAdd')}" aria-label="${t('playlistAdd')}">${Icon('add')}</button>`
+  html += sectionHtml('playlists', playlistRowsHtml(state), false, add)
+  html += sectionHtml('popular', resultsHtml(), !ui.loading && !ui.error && !!ui.more)
+  return `<div class="ytkn-kiosk-home">${html}</div>`
+}
+
+/**
+ * A list on Home, with More to open it in full
+ * @param {YTKNSearchList} list
+ * @param {string} rows
+ * @param {boolean} more Is there more of it than it has rows for
+ * @param {string=} buttons Others, before More
+ */
+function sectionHtml(list, rows, more, buttons = '') {
+  return `
+    <section class="ytkn-kiosk-section" ${more ? 'ytkn-more' : ''}>
+      <h3 class="ytkn-kiosk-heading">
+        ${LIST_NAMES[list]()}
+        <span class="ytkn-kiosk-heading-spacer"></span>
+        ${buttons}
+        <button class="ytkn-kiosk-text-btn ytkn-kiosk-see-more" ytkn-results-action="open-list" ytkn-id="${list}" hidden>
+          ${t('more')}${Icon('chevron')}
+        </button>
+      </h3>
+      <div class="ytkn-kiosk-section-rows">${rows}</div>
+    </section>
+  `
+}
+
+/**
+ * Shares Home's room between its lists: a few rows each, then a row each in
+ * turn while there's room, so each gets about the same (and a short list
+ * leaves its share to the others). Rows there's no room for are hidden, and
+ * a list with any hidden (or more to fetch) shows More.
+ * @param {HTMLElement} container
+ */
+function fitHome(container) {
+  const home = container.querySelector('.ytkn-kiosk-home')
+  if (!home) return
+  const sections = [...home.querySelectorAll('.ytkn-kiosk-section')].map(section => {
+    /** @type {HTMLElement[]} */
+    const rows = [...section.querySelectorAll('.ytkn-kiosk-section-rows > .ytkn-kiosk-row')]
+    rows.forEach(row => { row.hidden = false })
+    return { section, rows, heights: rows.map(row => row.offsetHeight), shown: 0 }
+  })
+
+  const style = getComputedStyle(container)
+  // (A pixel spare, so rounding never makes it scroll)
+  const room = container.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 1
+  if (room > 0) {
+    const allRows = sections.reduce((sum, { heights }) => sum + heights.reduce((a, b) => a + b, 0), 0)
+    let spare = room - (home.offsetHeight - allRows)
+    for (const section of sections) {
+      section.shown = Math.min(HOME_MIN_ROWS, section.rows.length)
+      spare -= section.heights.slice(0, section.shown).reduce((a, b) => a + b, 0)
+    }
+    let added = true
+    while (added) {
+      added = false
+      for (const section of sections) {
+        const height = section.heights[section.shown]
+        if (height === undefined || height > spare) continue
+        spare -= height
+        section.shown++
+        added = true
+      }
+    }
+  } else {
+    // Not showing (one panel at a time): until it does
+    sections.forEach(section => { section.shown = Math.min(5, section.rows.length) })
+  }
+
+  for (const { section, rows, shown } of sections) {
+    rows.forEach((row, i) => { row.hidden = i >= shown })
+    const more = section.querySelector('.ytkn-kiosk-see-more')
+    if (more) more.hidden = shown >= rows.length && !section.hasAttribute('ytkn-more')
+  }
+}
+
+/**
+ * The path at the top of an open list: Home > Playlists > a playlist
+ * @param {string} title What's open
+ * @param {{ playlist?: string, sub?: string, end?: string, save?: string }=} options A playlist's id, a line under (with its Save button), and buttons at the end
+ */
+function crumbsHtml(title, { playlist, sub = '', end = '', save = '' } = {}) {
+  const separator = `<span class="ytkn-kiosk-crumb-sep" aria-hidden="true">${Icon('chevron')}</span>`
+  return `
+    <div class="ytkn-kiosk-crumbs">
+      <nav class="ytkn-kiosk-crumbs-path">
+        <button class="ytkn-kiosk-crumb ytkn-kiosk-crumb-home" ytkn-results-action="go-home" title="${t('home')}" aria-label="${t('home')}">${Icon('home')}</button>
+        ${separator}
+        ${playlist ? `
+          ${ui.query
+            ? `<button class="ytkn-kiosk-crumb" ytkn-results-action="close-playlist">${t('searchResults')}</button>`
+            : `<button class="ytkn-kiosk-crumb" ytkn-results-action="open-list" ytkn-id="playlists">${LIST_NAMES.playlists()}</button>`}
+          ${separator}
+        ` : ''}
+        <span class="ytkn-kiosk-crumb-current" aria-current="page">${title}</span>
+        ${playlist || end ? '<span class="ytkn-kiosk-heading-spacer"></span>' : ''}
+        ${playlist ? `
+          <a class="ytkn-kiosk-icon-btn" href="/playlist?list=${encodeURIComponent(playlist)}" target="_blank" rel="noopener"
+            title="${t('playlistOpen')}" aria-label="${t('playlistOpen')}">${Icon('open')}</a>
+        ` : ''}
+        ${end}
+      </nav>
+      ${sub || save ? `<div class="ytkn-kiosk-crumbs-sub"><span>${sub}</span>${save}</div>` : ''}
+    </div>
+  `
+}
+
+/** The songs found (popular karaoke, before searching) */
+function resultsHtml() {
+  if (ui.loading) return `<div class="ytkn-kiosk-empty">${t('loading')}</div>`
+  if (ui.error) return `<div class="ytkn-kiosk-empty">${ui.error}</div>`
+  if (!ui.results?.length) return `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
+  return ui.results.map((video, i) => resultRow(video, i, 'search')).join('')
+}
+
+/**
+ * At the end of an open list, while there's more of it to fetch. Scrolling
+ * near the end fetches it anyway; this is for when that doesn't.
+ * @param {boolean} available
+ */
+function moreButton(available) {
+  if (!available) return ''
+  return `
+    <button class="ytkn-kiosk-text-btn ytkn-kiosk-more" ytkn-results-action="more" ${ui.loadingMore ? 'disabled' : ''}>
+      ${ui.loadingMore ? t('loading') : t('more')}
+    </button>
+  `
+}
+
+/**
+ * The playlists, each to open
+ * @param {YTKNState} state
+ */
+function playlistRowsHtml(state) {
+  // (Each taken off with its Saved button, once open, or in Add playlist)
+  const rows = Playlists.shown(state)
+    .map(({ id, season }) => playlistRowHtml(id, Playlists.info(id), { season, open: true }))
+    .join('')
+  return rows || `<div class="ytkn-kiosk-empty">${t('playlistNoneFound')}</div>`
+}
+
+/**
+ * What a search for playlists found, each to open, or save to Playlists
+ * @param {import('../search.mjs').YTKNPlaylistInfo[]} playlists
+ * @param {YTKNState} state
+ */
+function foundPlaylistsHtml(playlists, state) {
+  if (ui.error) return `<div class="ytkn-kiosk-empty">${ui.error}</div>`
+  if (!playlists.length) return `<div class="ytkn-kiosk-empty">${t('playlistNoneFound')}</div>`
+  return playlists.map(playlist => {
+    const saved = Playlists.isShown(state, playlist.id)
+    const label = saved ? t('playlistRemove') : t('playlistSave')
+    // (Round, as a song's add is; and, saved, ticked in green as a queued song is)
+    const save = `
+      <button class="ytkn-kiosk-row-add ytkn-kiosk-row-save ${saved ? 'ytkn-kiosk-saved' : ''}" ytkn-results-action="save-playlist" ytkn-id="${Utils.safeText(playlist.id)}"
+        title="${label}" aria-label="${label}" aria-pressed="${saved}">${Icon(saved ? 'check' : 'add')}</button>
+    `
+    return playlistRowHtml(playlist.id, playlist, { chevron: true, actions: save })
+  }).join('')
+}
+
+/**
+ * A playlist, to open
+ * @param {string} id
+ * @param {import('../search.mjs').YTKNPlaylistInfo | null} info null until it's loaded
+ * @param {{ season?: string, open?: boolean, chevron?: boolean, actions?: string }} options Its season's label;
+ *   a round › at its end, as a song's add is (open), or a plain one, before other buttons (chevron)
+ */
+function playlistRowHtml(id, info, { season, open = false, chevron = false, actions = '' }) {
+  const sub = [info?.channel, info?.count].filter(Boolean).map(text => Utils.safeText(text)).join(' · ')
+  return `
+    <div class="ytkn-kiosk-row ytkn-kiosk-playlist">
+      <button class="ytkn-kiosk-playlist-open" ytkn-results-action="open-playlist" ytkn-id="${Utils.safeText(id)}">
+        <span class="ytkn-kiosk-thumb">
+          ${info?.image ? `<img src="${Utils.safeText(info.image)}" alt="" loading="lazy" />` : ''}
+          <span class="ytkn-kiosk-thumb-playlist">${Icon('queue')}</span>
+        </span>
+        <span class="ytkn-kiosk-row-text">
+          <span class="ytkn-kiosk-row-title">${info ? Utils.safeText(info.title) : t('loading')}</span>
+          <span class="ytkn-kiosk-row-sub">
+            ${season ? `<span class="ytkn-kiosk-season">${t(season)}</span>` : ''}
+            ${sub ? `<span>${sub}</span>` : ''}
+          </span>
+        </span>
+        ${chevron ? `<span class="ytkn-kiosk-playlist-chevron" aria-hidden="true">${Icon('chevron')}</span>` : ''}
+        ${open ? `<span class="ytkn-kiosk-row-add ytkn-kiosk-row-open" aria-hidden="true">${Icon('chevron')}</span>` : ''}
+      </button>
+      ${actions}
+    </div>
+  `
+}
+
+/**
+ * An open playlist: its songs, to add to the queue
+ * @param {NonNullable<typeof ui.playlist>} playlist
+ */
+function playlistHtml(playlist, state) {
+  const info = playlist.info
+  const sub = [info?.channel, info?.count].filter(Boolean).map(text => Utils.safeText(text)).join(' · ')
+  const saved = Playlists.isShown(state, playlist.id)
+  const save = `
+    <button class="ytkn-kiosk-text-btn ytkn-kiosk-save ${saved ? 'ytkn-kiosk-saved' : ''}" ytkn-results-action="save-playlist" ytkn-id="${Utils.safeText(playlist.id)}"
+      aria-pressed="${saved}" ${saved ? `title="${t('playlistRemove')}"` : ''} ${info ? '' : 'disabled'}>
+      ${Icon(saved ? 'check' : 'add')} ${saved ? t('playlistSaved') : t('playlistSave')}
+    </button>
+  `
+  let html = crumbsHtml(info ? Utils.safeText(info.title) : t('loading'), { playlist: playlist.id, sub, save })
+  if (playlist.loading) html += `<div class="ytkn-kiosk-empty">${t('loading')}</div>`
+  else if (playlist.error) html += `<div class="ytkn-kiosk-empty">${playlist.error}</div>`
+  else if (!playlist.videos.length) html += `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
+  else html += playlist.videos.map((video, i) => resultRow(video, i, 'playlist')).join('') + moreButton(!!playlist.more)
+  return html
+}
+
+/**
+ * The search panel's buttons, other than adding a song
+ * @param {string} action
+ * @param {string | null} id A playlist's, or a list's
+ * @param {HTMLElement} container The results, to scroll
+ */
+async function resultsAction(action, id, container) {
+  if (action === 'more') return loadNext()
+  if (action === 'go-home') return goHome()
+  if (action === 'close-playlist') {
+    ui.playlist = null
+    container.scrollTop = 0
+    return renderResults()
+  }
+  if (action === 'save-playlist' && id) {
+    const state = await State.load()
+    if (Playlists.isShown(state, id)) await Playlists.remove(id)
+    else {
+      const info = ui.playlist?.id === id ? ui.playlist.info : ui.playlistResults?.find(playlist => playlist.id === id)
+      if (info) await Playlists.add(info)
+    }
+    return renderResults()
+  }
+  if (action === 'open-list' && id && id in LIST_NAMES) {
+    ui.list = /** @type {YTKNSearchList} */ (id)
+    ui.playlist = null
+    container.scrollTop = 0
+    return renderResults()
+  }
+  if (action === 'open-playlist' && id) {
+    // (Its path's Home > Playlists > it, from Home too; or, from a search,
+    // Home > Search results > it)
+    if (!ui.query) ui.list = 'playlists'
+    container.scrollTop = 0
+    return openPlaylist(id, ui.playlistResults?.find(playlist => playlist.id === id))
+  }
+  if (action === 'add-playlist') {
+    AddPlaylistModal(() => renderResults())
+  }
+}
+
+/** Back to the search panel's Home: out of any list or playlist, and the search cleared */
+function goHome() {
+  ui.list = null
+  ui.playlist = null
+  const container = Kiosk.element?.querySelector('.ytkn-kiosk-results')
+  if (container) container.scrollTop = 0
+  // Home is what's there before searching (and something typed, not yet
+  // searched for, goes too)
+  const input = /** @type {HTMLInputElement | null} */ (Kiosk.element?.querySelector('.ytkn-kiosk-search-form input'))
+  if (input) input.value = ''
+  if (ui.query) return runSearch('')
+  return renderResults()
+}
+
+/**
+ * The list open (or the search's results) if it's one there may be more of
+ * @returns {'search' | 'playlist' | null}
+ */
+function pagedList() {
+  if (ui.playlist) return ui.playlist.loading ? null : 'playlist'
+  if (ui.query ? !ui.playlistResults : ui.list === 'popular') return ui.loading ? null : 'search'
+  return null
+}
+
+/**
+ * Fetches more of the list open, when it's scrolled near its end (or is too
+ * short to scroll)
+ * @param {HTMLElement} container
+ */
+function maybeLoadMore(container) {
+  if (ui.loadingMore || !pagedList()) return
+  if (container.scrollTop + container.clientHeight < container.scrollHeight - LOAD_MORE_WITHIN) return
+  loadNext()
+}
+
+/** Fetches the next lot of the list open */
+async function loadNext() {
+  if (ui.loadingMore) return
+  const list = pagedList()
+  if (list === 'playlist') {
+    const playlist = /** @type {NonNullable<typeof ui.playlist>} */ (ui.playlist)
+    if (!playlist.more) return
+    const more = await loadMore('browse', playlist.more)
+    const videos = more ? joinVideos(playlist.videos, more.videos) : playlist.videos
+    // (It ends if the next lot has nothing new)
+    playlist.more = videos.length > playlist.videos.length ? more?.more ?? null : null
+    playlist.videos = videos
+  } else if (list === 'search') {
+    if (!ui.more) return
+    const results = ui.results ?? []
+    const more = await loadMore('search', ui.more)
+    // (unless there's been another search since)
+    if (ui.results !== results) return
+    const videos = more ? joinVideos(results, more.videos) : results
+    ui.more = videos.length > results.length ? more?.more ?? null : null
+    ui.results = videos
+  } else return
+  renderResults()
+}
+
+/**
+ * The next lot of a list. If it won't come (YouTube's API changes now and
+ * then), the list just ends where it is.
+ * @param {'search' | 'browse'} endpoint
+ * @param {string} token
+ * @returns {Promise<import('../search.mjs').YTKNVideoPage | null>}
+ */
+async function loadMore(endpoint, token) {
+  ui.loadingMore = true
+  renderResults()
+  try {
+    return await Search.more(endpoint, token)
+  } catch (error) {
+    console.log('YTKN More', error)
+    return null
+  } finally {
+    ui.loadingMore = false
+  }
+}
+
+/**
+ * @param {YTKNVideo[]} videos
+ * @param {YTKNVideo[]} more
+ * @returns {YTKNVideo[]} Both, without repeats
+ */
+function joinVideos(videos, more) {
+  const seen = new Set(videos.map(video => video.id))
+  return [...videos, ...more.filter(video => !seen.has(video.id) && seen.add(video.id))]
+}
+
+/**
+ * Playlists for what's typed: or, for a link to one, that one
+ * @param {string} query
+ * @param {AbortSignal} signal
+ * @returns {Promise<import('../search.mjs').YTKNPlaylistInfo[]>}
+ */
+async function findPlaylists(query, signal) {
+  const linked = Search.linkedPlaylistId(query)
+  if (!linked) return Search.playlists(query, { signal })
+  const found = await Search.playlist(linked, { signal })
+  return found ? [found.info] : []
+}
+
+/**
+ * Shows a playlist's songs in the search panel
+ * @param {string} id
+ * @param {import('../search.mjs').YTKNPlaylistInfo=} known What a search found about it
+ */
+async function openPlaylist(id, known) {
+  const playlist = { id, info: known ?? Playlists.info(id), videos: [], more: null, loading: true, error: null }
+  Playlists.opened(id)
+  ui.playlist = playlist
+  renderResults()
+  try {
+    const found = await Search.playlist(id)
+    if (!found) throw new Error('No such playlist')
+    // (Its page doesn't say whose it is, but the playlist's listing may)
+    playlist.info = { ...found.info, channel: playlist.info?.channel }
+    playlist.videos = found.page.videos
+    playlist.more = found.page.more
+    Playlists.remember(found.info)
+  } catch (error) {
+    console.log('YTKN Playlist', id, error)
+    playlist.error = t('playlistCouldNotLoad')
+  }
+  playlist.loading = false
+  if (ui.playlist === playlist) renderResults()
 }
 
 /**
  * @param {YTKNVideo} video
  * @param {number} index
- * @param {'search' | 'again'} source
+ * @param {'search' | 'again' | 'playlist'} source
  */
 function resultRow(video, index, source) {
   return `
@@ -626,6 +1147,7 @@ function bindTabs(element) {
     if (action === 'down') await Queue.moveItem(index, 1)
     if (action === 'remove') await Queue.removeItem(index)
     if (action === 'play-next') await Queue.moveTo(index, 1)
+    if (action === 'edit') await editQueued(index)
     if (action === 'redistribute') await Queue.redistribute()
     if (action === 'ask-clear-history' || action === 'cancel-clear-history') {
       ui.confirmClearHistory = action === 'ask-clear-history'
@@ -1047,6 +1569,20 @@ function thumb(video, label = '') {
 }
 
 /**
+ * Who's singing a song in the queue, and its speed, key and delay, in the
+ * same dialog as adding it. The Player follows the changes, even to the
+ * song that's playing.
+ * @param {number} index
+ */
+async function editQueued(index) {
+  const item = (await Queue.load()).items[index]
+  if (!item) return
+  AddItemModal(item.video, ({ name, speed, pitch, lyrics }) => {
+    Queue.updateItem(item.id, { name, speed, pitch, lyrics })
+  }, { item, submitLabel: t('save') })
+}
+
+/**
  * @param {YTKNQueueItem} item
  * @param {number} index
  * @param {Map<string, number>} counts
@@ -1078,6 +1614,7 @@ function queueRow(item, index, counts, isFirst, upNextCount = 0) {
             <button class="ytkn-kiosk-icon-btn" ytkn-list-action="up" ytkn-index="${index}" title="${t('moveUp')}" ${index <= 1 ? 'disabled' : ''}>${Icon('up')}</button>
             <button class="ytkn-kiosk-icon-btn" ytkn-list-action="down" ytkn-index="${index}" title="${t('moveDown')}" ${index >= upNextCount ? 'disabled' : ''}>${Icon('down')}</button>
           `}
+          <button class="ytkn-kiosk-icon-btn" ytkn-list-action="edit" ytkn-index="${index}" title="${t('queueEdit')}">${Icon('edit')}</button>
           <button class="ytkn-kiosk-icon-btn" ytkn-list-action="remove" ytkn-index="${index}" title="${isFirst ? t('skip') : t('remove')}">${Icon('close')}</button>
         </span>
       </span>
@@ -1147,6 +1684,11 @@ function playingId() {
   return PlayerLink.live()?.itemId ?? null
 }
 
+/** How long a Player just opened may take to report in, before opening it again reloads it */
+const STILL_LOADING_FOR = 10000
+/** @type {{ window: Window, at: number } | null} The Player window this Kiosk last opened */
+let openedPlayer = null
+
 /**
  * Opens the Player in its own window, ready to drag to the TV or
  * projector. If it's already open, just brings it to the front.
@@ -1157,17 +1699,25 @@ async function openPlayer() {
     window.open('', Config.PLAYER_WINDOW_NAME)?.focus()
     return
   }
+  // Opened a moment ago and still loading (it hasn't reported in yet):
+  // bring it forward, but opening it again would reload it and start over
+  if (openedPlayer && !openedPlayer.window.closed && Date.now() - openedPlayer.at < STILL_LOADING_FOR) {
+    openedPlayer.window.focus()
+    return
+  }
   // Opened on YouTube's home page, not the first song's: the Player then
   // goes to the song itself once it's loaded and ready to hold it for the
   // intro. Opened straight on the song, YouTube starts playing it while
   // the page is still too busy loading for the Player to stop it in time.
   // If the window is still around from before (showing YouTube after
   // leaving karaoke), this reuses it, so bring it to the front
-  window.open(
+  const opened = window.open(
     `https://www.youtube.com/#${Config.PLAYER_HASH}`,
     Config.PLAYER_WINDOW_NAME,
     'popup,width=1280,height=720',
-  )?.focus()
+  )
+  opened?.focus()
+  openedPlayer = opened ? { window: opened, at: Date.now() } : null
 }
 
 function bindPlayer(element) {
@@ -1180,7 +1730,11 @@ function bindPlayer(element) {
     // With the intro on, the song waits for its title card again
     expect({ time: 0, paused: !!(await State.load()).titleCards })
   })
-  element.querySelector('[ytkn-action=next]').addEventListener('click', () => Queue.removeItem(0))
+  // During a song's intro it skips just that, to the song (as on the Player)
+  element.querySelector('[ytkn-action=next]').addEventListener('click', () => {
+    if (PlayerLink.live()?.titleCard) PlayerLink.send('skip-intro')
+    else Queue.removeItem(0)
+  })
   element.querySelector('[ytkn-action=stage]').addEventListener('click', () => openPlayer())
   element.querySelector('[ytkn-action=slower]').addEventListener('click', () => changeSpeed(-0.05))
   element.querySelector('[ytkn-action=faster]').addEventListener('click', () => changeSpeed(0.05))
@@ -1217,6 +1771,14 @@ function bindPlayer(element) {
 
   element.querySelector('[ytkn-action=volume]').addEventListener('input', event => {
     State.update({ volume: parseFloat(event.target.value) })
+  })
+  // Mutes (volume 0), and turns it back up to where it was
+  element.querySelector('[ytkn-action=mute]').addEventListener('click', async () => {
+    const volume = (await State.load()).volume ?? 1
+    if (volume > 0) {
+      volumeBeforeMute = volume
+      State.update({ volume: 0 })
+    } else State.update({ volume: volumeBeforeMute })
   })
 
   element.querySelectorAll('[ytkn-setting]').forEach(input => input.addEventListener('change', () => {
@@ -1432,7 +1994,17 @@ async function renderSettings() {
   if (document.activeElement !== voiceSelect) voiceSelect.value = state.voiceName ?? ''
   const volume = element.querySelector('[ytkn-action=volume]')
   if (document.activeElement !== volume) volume.value = String(state.volume ?? 1)
+  const mute = element.querySelector('[ytkn-action=mute]')
+  const muted = (state.volume ?? 1) === 0
+  if (mute.getAttribute('aria-pressed') !== String(muted)) {
+    mute.innerHTML = Icon(muted ? 'muted' : 'volume')
+    mute.setAttribute('aria-pressed', String(muted))
+    setTip(mute, muted ? t('unmute') : t('mute'))
+  }
 }
+
+/** The volume to turn back up to after muting (until it's known, full) */
+let volumeBeforeMute = 1
 
 let lastLiveUpdate = 0
 /**
@@ -1472,6 +2044,9 @@ async function updateLive(now = false) {
   if (!element) return
 
   const queue = await Queue.load()
+  // The Kiosk may have closed (or been built again) while that loaded, and
+  // likewise after each wait below
+  if (Kiosk.element !== element) return
   const current = queue.items[0]
   const status = liveStatus()
   const loaded = !!status?.itemId && status.itemId === current?.id
@@ -1487,9 +2062,14 @@ async function updateLive(now = false) {
   // Messages over (or instead of) the preview
   const placeholder = placeholderElement
   const background = current && !showingVideo
-    ? `<img class="ytkn-kiosk-preview-bg" src="${Utils.videoImage(current.video.id)}" alt="" />`
+    // mqdefault, not hqdefault: YouTube preloads the watch page's hqdefault, and
+    // Chrome won't share a page's preload with an extension (it fetches it
+    // again and warns of a "cross-world-for-csp resource mismatch"). Blurred,
+    // the smaller one does just as well.
+    ? `<img class="ytkn-kiosk-preview-bg" src="${Utils.videoImage(current.video.id, 'mqdefault')}" alt="" />`
     : ''
   let message = ''
+  let intro = ''
   let pill = false
   let loading = false
   if (!status) {
@@ -1497,13 +2077,14 @@ async function updateLive(now = false) {
       <span>${current ? t('previewReady') : t('previewAddSongs')}</span>
       <button class="ytkn-kiosk-start" ytkn-action="start">${Icon('fullscreen')} ${t('openPlayer')}</button>`
   } else if (!current) {
-    message = `${LogoSvg()}<span>${t('previewQueueEmpty')}</span>`
+    message = `${LogoColourSvg()}<span>${t('previewQueueEmpty')}</span>`
   } else if (ad) {
     message = `<span>${t('previewAdvert')}</span>`
   } else if (!loaded) {
     message = `<span class="ytkn-kiosk-spinner"></span><span>${t('previewLoading', Utils.safeText(current.video.title))}</span>`
   } else if (status.titleCard) {
-    message = `<span>${t('previewIntro')}</span>`
+    // The title card, as the Player's showing it
+    intro = `<div class="ytkn-kiosk-preview-intro">${titleCardHtml(current)}</div>`
   } else if (status.paused) {
     message = `<span>${Icon('pause')} ${t('previewPaused')}</span>`
     pill = true
@@ -1513,9 +2094,9 @@ async function updateLive(now = false) {
   } else if (!showingVideo) {
     message = `<span>${t('previewPlaying')}</span>`
   }
-  const placeholderHtml = message || background
+  const placeholderHtml = intro || (message || background
     ? `${background}<div class="ytkn-kiosk-preview-message ${pill ? 'ytkn-kiosk-preview-pill' : ''}">${message}</div>`
-    : ''
+    : '')
   if (placeholder.getAttribute('ytkn-html') !== placeholderHtml) {
     placeholder.setAttribute('ytkn-html', placeholderHtml)
     placeholder.innerHTML = placeholderHtml
@@ -1527,6 +2108,7 @@ async function updateLive(now = false) {
 
   // Who's up next, as the Player shows it, while the song's on show
   const state = await State.load()
+  if (Kiosk.element !== element) return
   const upNextShown = !!state.upNextBanner && showingVideo && (!message || pill || loading) && !!upNextElement
   upNextElement?.classList.toggle('ytkn-hidden', !upNextShown)
   if (upNextShown) {
@@ -1564,6 +2146,7 @@ async function updateLive(now = false) {
   if (!waitingDuration) waitingSong = null
   else if (waitingSong?.itemId !== current.id) {
     const time = await PlayerLink.loadPosition(current.id)
+    if (Kiosk.element !== element) return
     waitingSong = { itemId: current.id, duration: waitingDuration, time: Math.min(time, waitingDuration) }
   }
   seek.disabled = !hasVideo && !waitingSong
@@ -1587,7 +2170,9 @@ async function updateLive(now = false) {
   // Tapping the preview plays or pauses, like the play button
   tapElement.classList.toggle('ytkn-hidden', !status || playButton.disabled)
   element.querySelector('[ytkn-action=restart]').disabled = !loaded || ad || status.titleCard
-  element.querySelector('[ytkn-action=next]').disabled = !current
+  const nextButton = element.querySelector('[ytkn-action=next]')
+  nextButton.disabled = !current
+  setTip(nextButton, loaded && status.titleCard ? t('skipIntro') : t('nextSong'))
   const speed = parseFloat(current?.speed) || 1
   element.querySelector('[ytkn-speed]').textContent = Utils.speedString(speed)
   element.querySelector('[ytkn-action=slower]').disabled = !current || speed <= Config.MIN_SPEED

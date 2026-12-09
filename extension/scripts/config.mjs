@@ -1,4 +1,10 @@
 export const Config = {
+  /**
+   * An unpacked build, loaded from the folder: experimental features (see
+   * the Kiosk's settings) only show in these. The Chrome Web Store adds an
+   * update_url to the manifest of every build it installs.
+   */
+  DEV: !('update_url' in chrome.runtime.getManifest()),
   ON_INTERVAL: 100,
   OFF_INTERVAL: 5000,
   VIDEO_END_BUFFER: 5,
@@ -9,6 +15,8 @@ export const Config = {
   QUEUE_STORAGE_KEY: 'ytkn-queue',
   HISTORY_STORAGE_KEY: 'ytkn-history',
   LYRICS_STORAGE_KEY: 'ytkn-lyrics',
+  PLAYLIST_STORAGE_KEY: 'ytkn-playlist',
+  PLAYLIST_INFO_STORAGE_KEY: 'ytkn-playlist-info',
   PLAYER_HASH: 'ytkn-play',
   KIOSK_HASH: 'ytkn-kiosk',
   /** How often to check the extension's still there (see youtube.mjs) */

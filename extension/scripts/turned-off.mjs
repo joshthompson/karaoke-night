@@ -1,5 +1,5 @@
 import { onLanguageChange, t } from './i18n.mjs'
-import { LogoSvg } from './svg.mjs'
+import { LogoColourSvg } from './svg.mjs'
 
 /**
  * What a Kiosk or Player tab shows once the extension's been turned off,
@@ -23,7 +23,7 @@ onLanguageChange(() => { words = read() })
 const probe = chrome.runtime.getURL('scripts/config.mjs')
 
 function read() {
-  return { title: t('turnedOffTitle'), body: t('turnedOffBody'), reload: t('turnedOffReload'), logo: LogoSvg() }
+  return { title: t('turnedOffTitle'), body: t('turnedOffBody'), reload: t('turnedOffReload'), logo: LogoColourSvg() }
 }
 
 export const TurnedOff = {

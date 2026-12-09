@@ -6,6 +6,8 @@
 
 /** @type {AudioContext | null} */
 let context = null
+/** @type {AudioNode[] | null} The nodes of the jingle playing, if one is */
+let playing = null
 
 /** MIDI note number to frequency in Hz */
 const frequency = note => 440 * 2 ** ((note - 69) / 12)
@@ -104,7 +106,17 @@ export const Jingle = {
     context ??= new AudioContext()
     context.resume().catch(() => {})
     const nodes = Jingle.schedule(context, context.currentTime + 0.05, volume)
+    playing = nodes
     // The echo feeds back on itself, so unhook it once it's quiet
-    setTimeout(() => nodes.forEach(node => node.disconnect()), (Jingle.LENGTH + 1) * 1000)
+    setTimeout(() => {
+      nodes.forEach(node => node.disconnect())
+      if (playing === nodes) playing = null
+    }, (Jingle.LENGTH + 1) * 1000)
+  },
+
+  /** Cuts it off part way, e.g. when the intro's skipped */
+  stop() {
+    playing?.forEach(node => node.disconnect())
+    playing = null
   },
 }
