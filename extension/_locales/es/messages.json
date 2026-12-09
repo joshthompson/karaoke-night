@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – Reproductor",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "Buscar",
@@ -107,6 +107,10 @@
     "message": "Más rápido",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "Baja la velocidad para aprender una canción o súbela como reto. El tono no cambia.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "Tono",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "Subir el tono",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "Sube o baja la canción por semitonos para adaptarla a tu voz. La velocidad no cambia.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Retraso",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Si la letra aparece demasiado pronto, pulsa + para retrasarla. Si aparece demasiado tarde, pulsa − para retrasar la música.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Letra antes",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Letra después",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "Tono $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Retraso $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -225,14 +259,6 @@
     "message": "Karaoke",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "Recargar",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Recarga la página para usar Karaoke Night",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "Añadir al karaoke",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -284,6 +310,22 @@
   "kioskEndTitle": {
     "message": "Terminar la sesión de karaoke",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "¿Terminar la sesión de karaoke?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Todavía está sonando una canción.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Todavía quedan canciones en la cola.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "El Reproductor se cerrará. La cola seguirá aquí la próxima vez.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -615,9 +657,17 @@
     "message": "Mostrar en pantalla quién sigue",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "Una barra en la parte de arriba del Reproductor muestra quién canta a continuación y cuánto falta más o menos, para que nadie se pierda su turno.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "Intro antes de cada canción",
+    "message": "Modo presentador de karaoke",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "Como tener un presentador: antes de cada canción, el Reproductor muestra una tarjeta con fanfarria que dice a quién le toca. Con «Tarjeta + voz», también se anuncia en voz alta.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "No",
@@ -717,6 +767,14 @@
   },
   "keyUnavailable": {
     "message": "No se puede cambiar el tono en este reproductor",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Haz clic en el Reproductor para adelantar la letra",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "No se puede adelantar la letra en este reproductor",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -1065,6 +1123,10 @@
   },
   "playerKeyPrompt": {
     "message": "Haz clic en cualquier parte para cambiar el tono",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Haz clic en cualquier parte para mover la letra",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1982,5 +2044,17 @@
   "voiceEveryoneCheer3": {
     "message": "¡Un aplauso para todos! ¿Quién quiere el micro ahora?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night se ha desactivado",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Vuelve a activarla en las extensiones de tu navegador y esta página volverá sola.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Recargar página",
+    "description": "Button under turnedOffBody"
   }
 }

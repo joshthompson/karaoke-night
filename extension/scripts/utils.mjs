@@ -178,4 +178,24 @@ export const Utils = {
     if (pitch < 0) return `−${-pitch}`
     return '0'
   },
+
+  /**
+   * A lyrics timing (see lyrics.mjs), for showing to people
+   * @param {number=} seconds
+   * @return {string} e.g. "+0.3s", "−1.2s" or "0s" (in the language's own way)
+   */
+  lyricsString(seconds) {
+    const value = Math.round((Number(seconds) || 0) * 10) / 10
+    const digits = value ? 1 : 0
+    const parts = new Intl.NumberFormat(locale, { style: 'unit', unit: 'second', unitDisplay: 'narrow', minimumFractionDigits: digits, maximumFractionDigits: digits })
+      .formatToParts(Math.abs(value))
+    // It sits in a small box: the SI "s" where the language's own is longer
+    // (German "Sek."), and never split over two lines
+    const text = parts.map(part => {
+      if (part.type === 'unit' && part.value.length > 2) return 's'
+      if (part.type === 'literal') return part.value.replace(/\s/g, '\u202f')
+      return part.value
+    }).join('')
+    return `${value > 0 ? '+' : value < 0 ? '−' : ''}${text}`
+  },
 }

@@ -27,6 +27,7 @@
  * @property {string} name - Name of singer
  * @property {number} speed - Playback speed
  * @property {number=} pitch - Key change in semitones (0 or missing for the original key)
+ * @property {number=} lyrics - Seconds to move the lyrics against the music: negative for earlier, positive for later (see lyrics.mjs)
  * @property {YTKNVideo} video - YouTube video data
  * @property {boolean} active - Is the item the current active song
  * @property {number} position - The playback position of the song

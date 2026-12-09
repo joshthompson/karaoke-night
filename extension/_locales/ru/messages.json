@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – Плеер",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "Перемотка",
@@ -107,6 +107,10 @@
     "message": "Быстрее",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "Замедлите песню, чтобы разучить её, или ускорьте для челленджа. Тональность не меняется.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "Тональность",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "Повысить тональность",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "Поднимите или опустите песню на полутоны под свой голос. Скорость не меняется.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Задержка",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Если текст появляется слишком рано, нажмите +, чтобы задержать его. Если слишком поздно — нажмите −, чтобы задержать музыку.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Текст раньше",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Текст позже",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "Тональность $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Задержка $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -245,14 +279,6 @@
     "message": "Караоке",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "Обновить",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Обновите страницу, чтобы использовать Karaoke Night",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "Добавить в караоке",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -304,6 +330,22 @@
   "kioskEndTitle": {
     "message": "Завершить сеанс караоке",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Завершить караоке-сессию?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Песня ещё играет.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "В очереди ещё есть песни.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "Плеер закроется. Очередь сохранится до следующего раза.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -665,9 +707,17 @@
     "message": "Показывать на экране, кто поёт следующим",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "Полоска вверху Плеера показывает следующих исполнителей и примерно, сколько осталось до их выхода, чтобы никто не пропустил свою очередь.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "Заставка перед каждой песней",
+    "message": "Режим ведущего караоке",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "Как с ведущим: перед каждой песней Плеер показывает карточку с фанфарами — кто поёт следующим. С вариантом «Карточка + голос» это ещё и объявляется вслух.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "Выкл.",
@@ -767,6 +817,14 @@
   },
   "keyUnavailable": {
     "message": "В этом плеере нельзя изменить тональность",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Нажмите на Плеер, чтобы сдвинуть текст раньше",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "В этом плеере нельзя сдвинуть текст раньше",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -1175,6 +1233,10 @@
   },
   "playerKeyPrompt": {
     "message": "Нажмите в любом месте, чтобы изменить тональность",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Нажмите в любом месте, чтобы сдвинуть текст",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -2102,5 +2164,17 @@
   "voiceEveryoneCheer3": {
     "message": "Похлопайте себе! Кто хочет микрофон?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night выключено",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Включите его снова в расширениях браузера, и эта страница вернётся сама.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Перезагрузить страницу",
+    "description": "Button under turnedOffBody"
   }
 }

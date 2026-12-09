@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – Spelaren",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "Spola",
@@ -107,6 +107,10 @@
     "message": "Snabbare",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "Sänk tempot för att lära dig en låt, eller höj det som en utmaning. Tonarten är densamma.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "Tonart",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "Högre tonart",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "Flytta låten upp eller ner i halvtoner så att den passar din röst. Tempot är detsamma.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Fördröjning",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Kommer låttexten för tidigt, tryck på + för att fördröja den. Kommer den för sent, tryck på − för att fördröja musiken.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Låttext tidigare",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Låttext senare",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "Tonart $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Fördröjning $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -205,14 +239,6 @@
     "message": "Karaoke",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "Uppdatera",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Uppdatera sidan för att använda Karaoke Night",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "Lägg till i karaoke",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -264,6 +290,22 @@
   "kioskEndTitle": {
     "message": "Avsluta karaokesessionen",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Avsluta karaokesessionen?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "En låt spelas fortfarande.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Det finns fortfarande låtar i kön.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "Spelaren stängs. Kön finns kvar till nästa gång.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -565,9 +607,17 @@
     "message": "Visa vem som står på tur på skärmen",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "En list högst upp i Spelaren visar de närmaste sångarna och ungefär hur länge det är kvar till deras tur, så att ingen missar sin tur.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "Intro före varje låt",
+    "message": "Karaokevärdläge",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "Som att ha en värd: före varje låt visar Spelaren ett titelkort med fanfar om vem som står på tur. Med \"Kort + röst\" ropas det också ut högt.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "Av",
@@ -667,6 +717,14 @@
   },
   "keyUnavailable": {
     "message": "Tonarten kan inte ändras i den här spelaren",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Klicka på Spelaren för att flytta låttexten tidigare",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "Låttexten kan inte flyttas tidigare i den här spelaren",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -955,6 +1013,10 @@
   },
   "playerKeyPrompt": {
     "message": "Klicka var som helst för att ändra tonart",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Klicka var som helst för att flytta låttexten",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1862,5 +1924,17 @@
   "voiceEveryoneCheer3": {
     "message": "En applåd för er själva! Vem vill ha micken nu?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night har stängts av",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Slå på det igen bland webbläsarens tillägg så kommer den här sidan tillbaka av sig själv.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Läs in sidan igen",
+    "description": "Button under turnedOffBody"
   }
 }

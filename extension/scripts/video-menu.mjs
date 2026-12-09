@@ -67,6 +67,12 @@ export const VideoMenu = {
     options = menuOptions
     document.addEventListener('click', onClick, true)
   },
+
+  /** The extension's gone (see runDisconnect in youtube.mjs): no more items */
+  stop() {
+    document.removeEventListener('click', onClick, true)
+    document.querySelectorAll('[ytkn-menu-item]').forEach(item => item.remove())
+  },
 }
 
 /**

@@ -1,12 +1,14 @@
 import { Config } from '../config.mjs'
 import { Modal } from '../modal.mjs'
 import { MAX_PITCH } from '../pitch.mjs'
+import { clampLyrics, LYRICS_STEP, LyricsMemory, MAX_LYRICS } from '../lyrics.mjs'
 import { Singers } from '../singers.mjs'
 import { State } from '../state.mjs'
 import { Icon } from '../svg.mjs'
 import { Theme } from '../theme.mjs'
 import { Utils } from '../utils.mjs'
 import { t } from '../i18n.mjs'
+import { InfoButton } from '../info-tip.mjs'
 
 const SPEED_STEP = 0.05
 
@@ -24,7 +26,9 @@ const SPEED_STEP = 0.05
  * @returns {Promise<HTMLDialogElement>}
  */
 export async function AddItemModal(video, success, { submitLabel = t('addToQueue') } = {}) {
-  const [state, roster, avatars] = await Promise.all([State.load(), Singers.list(), Singers.avatars()])
+  const [state, roster, avatars, rememberedLyrics] = await Promise.all([
+    State.load(), Singers.list(), Singers.avatars(), LyricsMemory.get(video.id),
+  ])
 
   /** Names on offer, in order: the roster, then anyone typed in */
   const names = [...roster]
@@ -32,6 +36,8 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
   let picked = []
   let speed = 1
   let pitch = 0
+  /** Seconds to move the lyrics (see lyrics.mjs): as last time this video was queued */
+  let lyrics = rememberedLyrics
 
   const meta = [video.channel, video.duration ? Utils.clockString(video.duration) : '']
     .filter(Boolean).map(text => Utils.safeText(text)).join(' · ')
@@ -54,6 +60,7 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
 
       <section class="ytkn-add-settings">
         <div class="ytkn-add-setting">
+          ${InfoButton(t('speedInfo'))}
           <span class="ytkn-add-label">${t('speed')}</span>
           <div class="ytkn-add-stepper">
             <button type="button" ytkn-action="slower" title="${t('slower')}">${Icon('remove')}</button>
@@ -62,11 +69,21 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
           </div>
         </div>
         <div class="ytkn-add-setting">
+          ${InfoButton(t('keyInfo'))}
           <span class="ytkn-add-label">${t('key')}</span>
           <div class="ytkn-add-stepper">
             <button type="button" ytkn-action="key-down" title="${t('lowerKey')}">${Icon('remove')}</button>
             <output ytkn-key></output>
             <button type="button" ytkn-action="key-up" title="${t('higherKey')}">${Icon('add')}</button>
+          </div>
+        </div>
+        <div class="ytkn-add-setting">
+          ${InfoButton(t('lyricsTitle'))}
+          <span class="ytkn-add-label">${t('lyrics')}</span>
+          <div class="ytkn-add-stepper">
+            <button type="button" ytkn-action="lyrics-earlier" title="${t('lyricsEarlier')}">${Icon('remove')}</button>
+            <output ytkn-lyrics></output>
+            <button type="button" ytkn-action="lyrics-later" title="${t('lyricsLater')}">${Icon('add')}</button>
           </div>
         </div>
       </section>
@@ -104,6 +121,9 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
     modalElement.querySelector('[ytkn-action=faster]').disabled = speed >= Config.MAX_SPEED
     modalElement.querySelector('[ytkn-action=key-down]').disabled = pitch <= -MAX_PITCH
     modalElement.querySelector('[ytkn-action=key-up]').disabled = pitch >= MAX_PITCH
+    modalElement.querySelector('[ytkn-lyrics]').textContent = Utils.lyricsString(lyrics)
+    modalElement.querySelector('[ytkn-action=lyrics-earlier]').disabled = lyrics <= -MAX_LYRICS
+    modalElement.querySelector('[ytkn-action=lyrics-later]').disabled = lyrics >= MAX_LYRICS
   }
 
   /**
@@ -154,13 +174,16 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
   step('faster', () => speed = Math.min(Config.MAX_SPEED, Math.round((speed + SPEED_STEP) * 100) / 100))
   step('key-down', () => pitch = Math.max(-MAX_PITCH, pitch - 1))
   step('key-up', () => pitch = Math.min(MAX_PITCH, pitch + 1))
+  step('lyrics-earlier', () => lyrics = clampLyrics(lyrics - LYRICS_STEP))
+  step('lyrics-later', () => lyrics = clampLyrics(lyrics + LYRICS_STEP))
 
   // (YouTube's content security policy blocks inline handlers like onsubmit)
   modalElement.querySelector('form').addEventListener('submit', event => {
     event.preventDefault()
     addTyped()
     const name = picked.join(Config.SINGER_LIST_SPLIT) || Singers.EVERYONE
-    success?.({ name, speed, pitch, video, active: false })
+    success?.({ name, speed, pitch, lyrics, video, active: false })
+    LyricsMemory.set(video.id, lyrics)
     modalElement.remove()
   })
   modalElement.querySelector('[ytkn-action=dismiss]').addEventListener('click', () => modalElement.remove())

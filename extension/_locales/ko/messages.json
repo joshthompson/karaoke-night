@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – 플레이어",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "재생 위치",
@@ -107,6 +107,10 @@
     "message": "빠르게",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "곡을 익힐 때는 느리게, 도전하고 싶을 때는 빠르게 바꿀 수 있어요. 키는 그대로예요.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "키",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "키 높이기",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "목소리에 맞게 반음 단위로 곡을 높이거나 낮출 수 있어요. 속도는 그대로예요.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "딜레이",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "가사가 너무 빨리 나오면 +를 눌러 가사를 늦추세요. 너무 늦게 나오면 −를 눌러 음악을 늦추세요.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "가사 앞당기기",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "가사 늦추기",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "키 $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "딜레이 $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -185,14 +219,6 @@
     "message": "노래방",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "새로고침",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "페이지를 새로고침해서 Karaoke Night 사용하기",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "노래방에 추가",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -244,6 +270,22 @@
   "kioskEndTitle": {
     "message": "노래방 종료",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "노래방 세션을 끝낼까요?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "아직 노래가 재생 중이에요.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "대기열에 아직 노래가 있어요.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "플레이어가 닫혀요. 대기열은 다음에도 그대로 남아 있어요.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -515,9 +557,17 @@
     "message": "다음 가수를 화면에 표시",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "플레이어 위쪽 막대에 다음 가수들과 차례까지 남은 대략적인 시간을 보여줘서, 아무도 자기 차례를 놓치지 않아요.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "곡 시작 전 인트로",
+    "message": "노래방 진행자 모드",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "진행자가 있는 것처럼: 곡마다 플레이어가 팡파르와 함께 다음 차례가 누구인지 타이틀 카드로 보여줘요. \"카드 + 음성\"을 고르면 소리 내어 안내도 해요.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "끔",
@@ -617,6 +667,14 @@
   },
   "keyUnavailable": {
     "message": "이 플레이어에서는 키를 바꿀 수 없어요",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "가사를 앞당기려면 플레이어를 클릭하세요",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "이 플레이어에서는 가사를 앞당길 수 없어요",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -845,6 +903,10 @@
   },
   "playerKeyPrompt": {
     "message": "아무 곳이나 클릭해서 키 바꾸기",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "아무 곳이나 클릭해서 가사 옮기기",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1742,5 +1804,17 @@
   "voiceEveryoneCheer3": {
     "message": "모두에게 박수! 다음 마이크는 누가 잡을까요?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night가 꺼졌어요",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "브라우저의 확장 프로그램에서 다시 켜면 이 페이지가 저절로 돌아와요.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "페이지 새로고침",
+    "description": "Button under turnedOffBody"
   }
 }

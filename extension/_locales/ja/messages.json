@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – プレーヤー",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "再生位置",
@@ -107,6 +107,10 @@
     "message": "はやく",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "曲を覚えるときはゆっくりに、チャレンジしたいときは速くできます。キーは変わりません。",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "キー",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "キーを上げる",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "声に合わせて、半音ずつキーを上げ下げできます。速さは変わりません。",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "ディレイ",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "歌詞が早すぎるときは＋で歌詞を遅らせます。遅すぎるときは−で音楽を遅らせます。",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "歌詞を早く",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "歌詞を遅く",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "キー $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "ディレイ $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -185,14 +219,6 @@
     "message": "カラオケ",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "更新",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "ページを更新してKaraoke Nightを使う",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "カラオケに追加",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -244,6 +270,22 @@
   "kioskEndTitle": {
     "message": "カラオケを終了する",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "カラオケセッションを終了しますか？",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "まだ曲が再生中です。",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "キューにまだ曲があります。",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "プレーヤーは閉じます。キューは次回もそのまま残ります。",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -515,9 +557,17 @@
     "message": "次に歌う人を画面に表示",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "プレーヤーの上部に、次に歌う人たちと出番までのおおよその時間を表示します。順番を聞き逃す人がいなくなります。",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "曲の前のイントロ",
+    "message": "カラオケ司会モード",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "司会者がいるような演出です。曲の前に、プレーヤーがファンファーレ付きのタイトルカードで次に歌う人を紹介します。「カード＋声」では読み上げもします。",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "なし",
@@ -617,6 +667,14 @@
   },
   "keyUnavailable": {
     "message": "このプレーヤーではキーを変えられません",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "歌詞を早めるには、プレーヤーをクリックしてください",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "このプレーヤーでは歌詞を早められません",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -845,6 +903,10 @@
   },
   "playerKeyPrompt": {
     "message": "どこかをクリックしてキーを変更",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "どこかをクリックして歌詞をずらす",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1742,5 +1804,17 @@
   "voiceEveryoneCheer3": {
     "message": "みんなに拍手！次にマイクを持つのは誰？",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night がオフになりました",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "ブラウザの拡張機能でオンに戻すと、このページは自動で元に戻ります。",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "ページを再読み込み",
+    "description": "Button under turnedOffBody"
   }
 }

@@ -6,13 +6,16 @@ import { isExtensionAlive } from './storage.mjs'
 import { Alert } from './modal.mjs'
 import { Dom } from './dom.mjs'
 import { Player } from './player.mjs'
-import { LogoSvg, WarningSvg } from './svg.mjs'
+import { LogoSvg } from './svg.mjs'
 import { AddItemModal } from './views/add-item-modal.mjs'
 import { VideoCards } from './video-cards.mjs'
 import { Kiosk } from './views/kiosk.mjs'
 import { VideoMenu } from './video-menu.mjs'
 import { PageHeader } from './page-header.mjs'
 import { onLanguageChange, t } from './i18n.mjs'
+import { ViewMode } from './view-mode.mjs'
+import { TurnedOff } from './turned-off.mjs'
+import { bindTips } from './info-tip.mjs'
 
 /** Where the Karaoke button goes: the buttons on the right of YouTube's header, or YouTube Music's */
 const HEADER_ENDS = ['ytd-masthead #end', 'ytmusic-nav-bar #right-content']
@@ -42,7 +45,7 @@ async function init() {
 
   disconnectInterval = setInterval(async () => {
     if (await hasDisconnected()) runDisconnect()
-  }, Config.OFF_INTERVAL)
+  }, Config.ALIVE_INTERVAL)
 
   // "Add to karaoke" / "Start a karaoke session" in YouTube's ⋮ menus
   VideoMenu.init({
@@ -85,20 +88,22 @@ async function addVideoFromMenu(card, watchPage, { start = false } = {}) {
   }, { submitLabel: t('startKaraoke') })
 }
 
+/**
+ * The extension's been turned off, reloaded or updated under this page, and
+ * Chrome has taken its styles away. Ordinary YouTube goes back to how it was;
+ * the Kiosk and Player say what's happened (see TurnedOff), and reload
+ * themselves when the extension's back.
+ */
 function runDisconnect() {
   clearInterval(runInterval)
   clearInterval(disconnectInterval)
+  const karaokeTab = ViewMode.isKiosk() || ViewMode.isPlayer()
+  for (const stop of [() => VideoMenu.stop(), () => Kiosk.shutdown(), () => Player.shutdown()]) {
+    try { stop() } catch (error) { console.debug('YTKN shutdown', error) }
+  }
   Dom.cleanup()
-  newHeaderEnds().forEach(headerEndElement => {
-    headerEndElement.classList.add(Dom.classes.processed)
-    addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
-      <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload" title="${t('headerRefreshTitle')}">
-        ${WarningSvg()}
-        <span>${t('headerRefresh')}</span>
-      </button>
-    </div>`)
-    headerEndElement.querySelector('[ytkn-action=reload]').addEventListener('click', () => window.location.reload())
-  })
+  document.querySelectorAll('.ytkn-page-header, [ytkn-menu-item], dialog.ytkn-modal, .ytkn-info-tip').forEach(element => element.remove())
+  if (karaokeTab) TurnedOff.show()
 }
 
 async function run() {
@@ -145,6 +150,7 @@ async function run() {
 function addHeader(headerEndElement, html) {
   const header = Utils.stringToDOM(html)
   headerEndElement.prepend(header)
+  bindTips(header)
   PageHeader.watch(header)
 }
 

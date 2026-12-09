@@ -1,3 +1,4 @@
+import { Config } from '../config.mjs'
 import { Utils } from '../utils.mjs'
 
 /**
@@ -82,7 +83,8 @@ export const KioskPreview = {
       const now = Date.now()
       if (KioskPreview.navigating?.id !== target.videoId || now - KioskPreview.navigating.at > 5000) {
         KioskPreview.navigating = { id: target.videoId, at: now }
-        Utils.youtubeNavigate(`/watch?v=${target.videoId}`)
+        // Still marked as the Kiosk (see markAddress in kiosk.mjs)
+        Utils.youtubeNavigate(`/watch?v=${target.videoId}#${Config.KIOSK_HASH}`)
       }
       KioskPreview.release()
       return false

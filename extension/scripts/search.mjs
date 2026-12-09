@@ -1,6 +1,9 @@
 import { Utils } from './utils.mjs'
 import { t } from './i18n.mjs'
 
+/** What YouTube video IDs look like */
+const VIDEO_ID = /^[\w-]{11}$/
+
 /**
  * Searches YouTube by fetching the normal results page and reading the data
  * YouTube embeds in it (ytInitialData). Runs on youtube.com so it uses the
@@ -15,6 +18,14 @@ export const Search = {
   async videos(query, { karaokeOnly = false, signal } = {}) {
     query = query.trim()
     if (!query) return []
+    const linked = Search.linkedVideoId(query)
+    if (linked) return Search.video(linked, { signal })
+    // Maybe a video's ID on its own, or maybe an 11-letter word to search for
+    // ("Bittersweet"): the video if there is one, or else a search
+    if (VIDEO_ID.test(query)) {
+      const found = await Search.video(query, { signal })
+      if (found.length) return found
+    }
     const fullQuery = karaokeOnly && !/karaoke|instrumental|backing track/i.test(query)
       ? `${query} karaoke`
       : query
@@ -25,6 +36,85 @@ export const Search = {
     const html = await response.text()
     return parseResults(extractInitialData(html))
   },
+
+  /**
+   * The video a YouTube link points to: youtube.com/watch?v=…, youtu.be/…,
+   * /shorts/…, /live/… or /embed/…, on any of YouTube's addresses, with or
+   * without https://
+   * @param {string} text
+   * @returns {string | null} Its ID, or null if it isn't a link to a video
+   */
+  linkedVideoId(text) {
+    let url
+    try {
+      url = new URL(/^https?:\/\//i.test(text.trim()) ? text.trim() : `https://${text.trim()}`)
+    } catch {
+      return null
+    }
+    const host = url.hostname.toLowerCase().replace(/^(?:www|m|music)\./, '')
+    let id = null
+    if (host === 'youtu.be') id = url.pathname.split('/')[1]
+    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      id = url.searchParams.get('v') ?? url.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/]+)/)?.[1] ?? null
+    }
+    return id && VIDEO_ID.test(id) ? id : null
+  },
+
+  /**
+   * One video, from its watch page (the data YouTube embeds in it,
+   * ytInitialPlayerResponse)
+   * @param {string} id
+   * @param {{ signal?: AbortSignal }=} options
+   * @returns {Promise<YTKNVideo[]>} It, or nothing if it can't be found or is live now
+   */
+  async video(id, { signal } = {}) {
+    const response = await fetch(`/watch?v=${encodeURIComponent(id)}`, { credentials: 'include', signal })
+    const player = extractJson(await response.text(), /var\s+ytInitialPlayerResponse\s*=\s*/)
+    const details = player?.videoDetails
+    if (!details?.videoId || details.isLive || player.playabilityStatus?.status === 'ERROR') return []
+    return [{
+      id: details.videoId,
+      title: details.title || t('unknownVideo'),
+      channel: details.author,
+      url: `/watch?v=${details.videoId}`,
+      image: Utils.videoImage(details.videoId),
+      duration: Number(details.lengthSeconds) || 0,
+    }]
+  },
+}
+
+/**
+ * The object after a marker in a page's scripts, found by matching its braces
+ * (so whatever follows it in the script doesn't matter)
+ * @param {string} html
+ * @param {RegExp} marker
+ * @returns {any}
+ */
+function extractJson(html, marker) {
+  const found = html.match(marker)
+  if (!found) return null
+  const start = found.index + found[0].length
+  if (html[start] !== '{') return null
+  let depth = 0
+  let inString = false
+  for (let i = start; i < html.length; i++) {
+    const character = html[i]
+    if (inString) {
+      if (character === '\\') i++
+      else if (character === '"') inString = false
+    } else if (character === '"') {
+      inString = true
+    } else if (character === '{') {
+      depth++
+    } else if (character === '}' && --depth === 0) {
+      try {
+        return JSON.parse(html.slice(start, i + 1))
+      } catch {
+        return null
+      }
+    }
+  }
+  return null
 }
 
 /**

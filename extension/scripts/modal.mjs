@@ -1,5 +1,6 @@
 import { Utils } from './utils.mjs'
 import { t } from './i18n.mjs'
+import { bindTips } from './info-tip.mjs'
 
 /**
  * @param {string} html
@@ -15,6 +16,7 @@ export function Modal(html, className = undefined) {
     }
   })
   document.body.appendChild(modalElement)
+  bindTips(modalElement)
   modalElement.showModal()
   modalElement.closeModal = () => {
     modalElement.dispatchEvent(new Event('ytkn-modal-close'))
@@ -29,4 +31,46 @@ export function Modal(html, className = undefined) {
 export function Alert(text) {
   const modal = Modal(`<div>${text}</div><button class="ytkn-btn" ytkn-action="close">${t('okay')}</button>`, 'ytkn-modal-alert')
   modal.querySelector('[ytkn-action=close]').addEventListener('click', () => modal.remove())
+}
+
+/**
+ * Asks before doing something that can't be undone, in the Kiosk's look
+ * @param {{ title: string, text: string, confirm: string, theme: string }} options
+ *   theme: the Kiosk's, 'light' or 'dark'
+ * @returns {Promise<boolean>} Whether it was confirmed
+ */
+export function Confirm({ title, text, confirm, theme }) {
+  return new Promise(resolve => {
+    const modal = Modal(`
+      <form class="ytkn-add ytkn-confirm">
+        <h2 class="ytkn-confirm-title">${Utils.safeText(title)}</h2>
+        <p class="ytkn-confirm-text">${Utils.safeText(text)}</p>
+        <footer class="ytkn-add-actions">
+          <span class="ytkn-add-spacer"></span>
+          <button type="button" class="ytkn-add-btn" ytkn-action="cancel">${t('cancel')}</button>
+          <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${Utils.safeText(confirm)}</button>
+        </footer>
+      </form>
+    `, 'ytkn-add-modal')
+    modal.classList.add('ytkn-themed', 'ytkn-confirm-modal')
+    modal.setAttribute('ytkn-theme', theme)
+    let answered = false
+    const answer = yes => {
+      if (answered) return
+      answered = true
+      resolve(yes)
+      modal.remove()
+    }
+    modal.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault()
+      answer(true)
+    })
+    modal.querySelector('[ytkn-action=cancel]').addEventListener('click', () => answer(false))
+    modal.addEventListener('ytkn-modal-close', () => answer(false)) // Clicked outside
+    modal.addEventListener('cancel', event => { // Escape
+      event.preventDefault()
+      answer(false)
+    })
+    modal.querySelector('[type=submit]').focus()
+  })
 }

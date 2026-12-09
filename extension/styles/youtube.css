@@ -163,3 +163,64 @@ ytmusic-menu-popup-renderer .ytkn-menu-item {
     height: 18px;
   }
 }
+
+/* (i) in the corner of a setting card: see info-tip.mjs */
+/* (doubled up to win over the Kiosk's and dialog's own button and icon styles) */
+.ytkn-info.ytkn-info {
+  all: unset;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--c-muted);
+  cursor: help;
+
+  .ytkn-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--c-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentcolor;
+  }
+
+  /* Just after a label */
+  &.ytkn-info-inline {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: inline-grid;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+}
+
+.ytkn-info-tip {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 240px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s;
+
+  &.ytkn-info-tip-on {
+    opacity: 1;
+  }
+}

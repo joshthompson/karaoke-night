@@ -165,6 +165,8 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       grid-area: settings;
       align-self: stretch;
       align-content: start;
+      /* (a row as tall as its cards, not squashed to fit the panel) */
+      grid-auto-rows: max-content;
       gap: 6px;
       min-height: 0;
       margin-top: 4px;
@@ -183,6 +185,12 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     .ytkn-kiosk-setting:has(input[type="range"]),
     .ytkn-kiosk-setting:has(.ytkn-kiosk-switch) {
       padding-right: 12px;
+    }
+
+    .ytkn-kiosk .ytkn-kiosk-setting:has(.ytkn-kiosk-stepper) {
+      justify-content: center;
+      gap: 0;
+      padding: 4px;
     }
 
     .ytkn-kiosk-stepper {
@@ -297,13 +305,51 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   padding: 16px 0;
 }
 
-.ytkn-kiosk-logo {
+.ytkn-kiosk .ytkn-kiosk-logo {
+  display: block;
   width: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: none;
   color: var(--c-accent);
+  cursor: pointer;
+  transition: transform 0.15s ease-out;
+  -webkit-tap-highlight-color: transparent;
 
   svg {
+    display: block;
     width: 100%;
     height: auto;
+  }
+
+  &:hover {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* What bursts out of the logo when it's clicked (kiosk-logo.mjs) */
+.ytkn-kiosk-party {
+  position: fixed;
+  z-index: 2147483646;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 }
 
@@ -632,6 +678,42 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 }
 
+/* In place of "Now" while the song plays: follows the Player's sound (showLevels in kiosk.mjs) */
+.ytkn-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  vertical-align: middle;
+
+  i {
+    width: 3px;
+    height: 100%;
+    border-radius: 1.5px;
+    background: var(--c-accent);
+    transform-origin: bottom;
+    transform: scaleY(var(--ytkn-eq-level, 0.3));
+    transition: transform 0.08s linear;
+  }
+
+  /* No levels coming from the Player: dance anyway */
+  &:not(.ytkn-eq-live) i {
+    animation: ytkn-eq-dance 0.8s ease-in-out infinite alternate;
+  }
+  &:not(.ytkn-eq-live) i:nth-child(2) { animation-duration: 0.6s; animation-delay: -0.3s; }
+  &:not(.ytkn-eq-live) i:nth-child(3) { animation-duration: 0.9s; animation-delay: -0.5s; }
+  &:not(.ytkn-eq-live) i:nth-child(4) { animation-duration: 0.7s; animation-delay: -0.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:not(.ytkn-eq-live) i { animation: none; }
+  }
+}
+
+@keyframes ytkn-eq-dance {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(0.9); }
+}
+
 .ytkn-kiosk-row-actions {
   position: absolute;
   right: 0;
@@ -945,6 +1027,15 @@ html.ytkn-kiosk-open::view-transition-new(*) {
         background: transparent;
       }
     }
+
+    /* The Player's closed: where the song will start, in grey */
+    &.ytkn-kiosk-seek-waiting {
+      background: linear-gradient(to right, var(--c-dim) var(--ytkn-progress), var(--c-hover) var(--ytkn-progress));
+
+      &::-webkit-slider-thumb {
+        background: var(--c-muted);
+      }
+    }
   }
 }
 
@@ -1005,7 +1096,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
 .ytkn-kiosk-settings {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--c-gap);
 }
 
@@ -1041,6 +1132,27 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   &:has(.ytkn-kiosk-switch) {
     grid-column: 1 / -1;
     cursor: pointer;
+  }
+
+  /* Speed, key and delay, side by side: each its name over its − value + */
+  &:has(.ytkn-kiosk-stepper) {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 6px 6px;
+    text-align: center;
+
+    .ytkn-kiosk-stepper {
+      align-self: stretch;
+      justify-content: space-between;
+    }
+
+    output {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+    }
   }
 }
 
@@ -1088,6 +1200,14 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
 .ytkn-kiosk-intro {
   grid-column: 1 / -1;
+}
+
+/* A setting's name, with an (i) after it */
+.ytkn-kiosk-setting-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
 }
 
 /* A dropdown, with our own arrow: Chrome's sits right against the edge */
@@ -1928,5 +2048,23 @@ html.ytkn-kiosk-previewing {
 
   &.ytkn-stats-tip-on {
     opacity: 1;
+  }
+}
+
+/* Who's up next over the preview: a small copy of the Player's pill (up-next.mjs) */
+.ytkn-kiosk-preview-up-next {
+  container-type: size;
+  pointer-events: none;
+
+  .ytkn-up-next {
+    top: 4cqh;
+    max-width: calc(100cqw - 12px);
+    /* About the Player's size for its screen (2cqh), readable when small */
+    font-size: clamp(6.5px, 2.2cqh, 12px);
+    box-shadow: 0 0.3em 1em rgb(0 0 0 / 0.3);
+
+    .ytkn-up-next-faces img {
+      box-shadow: 0 0 0 1px rgb(12 8 22);
+    }
   }
 }

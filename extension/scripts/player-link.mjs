@@ -24,6 +24,7 @@ const STALE_AFTER = 3000
  * @property {boolean} titleCard Is the intro title card showing
  * @property {boolean} ad Is an advert playing
  * @property {null | 'needs-click' | 'failed'} keyProblem Why the song's key change can't be heard
+ * @property {null | 'needs-click' | 'failed'} lyricsProblem Why its lyrics can't be moved earlier (which holds the audio back)
  * @property {number} at When this was published
  */
 

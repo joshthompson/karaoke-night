@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – Chwaraeydd",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "Chwilio",
@@ -107,6 +107,10 @@
     "message": "Cyflymach",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "Arafwch gân i'w dysgu, neu cyflymwch hi am her. Mae'r cywair yn aros yr un fath.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "Cywair",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "Cywair uwch",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "Codwch neu gostyngwch y gân fesul hanner tôn i siwtio'ch llais. Mae'r cyflymder yn aros yr un fath.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Oedi",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Os yw'r geiriau'n ymddangos yn rhy gynnar, pwyswch + i'w dal yn ôl. Os ydyn nhw'n rhy hwyr, pwyswch − i ddal y gerddoriaeth yn ôl.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Geiriau yn gynt",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Geiriau yn hwyrach",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "Cywair $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Oedi $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -285,14 +319,6 @@
     "message": "Carioci",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "Adfywio",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Adfywiwch y dudalen i ddefnyddio Karaoke Night",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "Ychwanegu at garioci",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -344,6 +370,22 @@
   "kioskEndTitle": {
     "message": "Gorffen y sesiwn carioci",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Gorffen y sesiwn karaoke?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Mae cân yn dal i chwarae.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Mae caneuon yn y ciw o hyd.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "Bydd y Chwaraeydd yn cau. Bydd y ciw yma o hyd y tro nesaf.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -765,9 +807,17 @@
     "message": "Dangos pwy sy'n nesaf ar y sgrin",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "Mae bar ar frig y Chwaraeydd yn dangos yr ychydig gantorion nesaf a thua faint o amser sydd tan eu tro, fel nad oes neb yn colli eu tro.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "Cyflwyniad cyn pob cân",
+    "message": "Modd Cyflwynydd Karaoke",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "Fel cael cyflwynydd: cyn pob cân, mae'r Chwaraeydd yn dangos cerdyn teitl gyda ffanffer yn dweud pwy sydd nesaf. Gyda \"Cerdyn + llais\", caiff ei gyhoeddi'n uchel hefyd.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "Diffodd",
@@ -867,6 +917,14 @@
   },
   "keyUnavailable": {
     "message": "Does dim modd newid y cywair ar y chwaraeydd hwn",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Cliciwch y Chwaraeydd i symud y geiriau'n gynt",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "Does dim modd symud y geiriau'n gynt ar y chwaraeydd hwn",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -1395,6 +1453,10 @@
   },
   "playerKeyPrompt": {
     "message": "Cliciwch unrhyw le i newid y cywair",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Cliciwch unrhyw le i symud y geiriau",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -2342,5 +2404,17 @@
   "voiceEveryoneCheer3": {
     "message": "Rhowch gymeradwyaeth i chi'ch hunain! Pwy sydd eisiau'r meic nawr?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Mae Karaoke Night wedi'i ddiffodd",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Trowch e ymlaen eto yn estyniadau eich porwr a bydd y dudalen hon yn dod yn ôl ohoni'i hun.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Ail-lwytho'r dudalen",
+    "description": "Button under turnedOffBody"
   }
 }

@@ -9,7 +9,7 @@
 if (window.location.hash === '#ytkn-kiosk') {
   sessionStorage.setItem('ytkn-kiosk', '1')
   sessionStorage.removeItem('ytkn-player')
-  history.replaceState(history.state, '', window.location.pathname + window.location.search)
+  // The hash stays: the Kiosk keeps it on the address (see markAddress in kiosk.mjs)
 } else if (window.location.hash === '#ytkn-play') {
   // A window opened from the Kiosk starts with a copy of the Kiosk's
   // sessionStorage, so the hash wins

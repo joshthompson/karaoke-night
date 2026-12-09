@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – प्लेयर",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "गाने की प्रगति",
@@ -107,6 +107,10 @@
     "message": "तेज़",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "गाना सीखने के लिए उसे धीमा करें, या चुनौती के लिए तेज़। स्केल वही रहता है।",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "स्केल",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "स्केल बढ़ाएँ",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "अपनी आवाज़ के हिसाब से गाने को सेमीटोन में ऊपर या नीचे करें। रफ़्तार वही रहती है।",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "देरी",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "अगर बोल बहुत पहले आते हैं, तो उन्हें रोकने के लिए + दबाएँ। अगर बहुत बाद में आते हैं, तो संगीत को रोकने के लिए − दबाएँ।",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "बोल पहले",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "बोल बाद में",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "स्केल $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "देरी $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -205,14 +239,6 @@
     "message": "कराओके",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "रीफ़्रेश",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Karaoke Night इस्तेमाल करने के लिए पेज रीफ़्रेश करें",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "कराओके में जोड़ें",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -264,6 +290,22 @@
   "kioskEndTitle": {
     "message": "कराओके सेशन खत्म करें",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "कराओके सेशन खत्म करें?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "एक गाना अभी चल रहा है।",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "कतार में अभी भी गाने हैं।",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "प्लेयर बंद हो जाएगा। कतार अगली बार भी यहीं रहेगी।",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -565,9 +607,17 @@
     "message": "स्क्रीन पर दिखाएँ कि अगला कौन है",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "प्लेयर के ऊपर एक पट्टी अगले कुछ गायकों को दिखाती है और लगभग कितनी देर में उनकी बारी आएगी, ताकि किसी की बारी न छूटे।",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "हर गाने से पहले इंट्रो",
+    "message": "कराओके होस्ट मोड",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "जैसे कोई होस्ट हो: हर गाने से पहले प्लेयर एक टाइटल कार्ड और धुन के साथ दिखाता है कि अगली बारी किसकी है। \"कार्ड + आवाज़\" से यह ज़ोर से भी बोला जाता है।",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "बंद",
@@ -667,6 +717,14 @@
   },
   "keyUnavailable": {
     "message": "इस प्लेयर में स्केल बदला नहीं जा सकता",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "बोल पहले लाने के लिए प्लेयर पर क्लिक करें",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "इस प्लेयर में बोल पहले नहीं लाए जा सकते",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -955,6 +1013,10 @@
   },
   "playerKeyPrompt": {
     "message": "स्केल बदलने के लिए कहीं भी क्लिक करें",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "बोल खिसकाने के लिए कहीं भी क्लिक करें",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1862,5 +1924,17 @@
   "voiceEveryoneCheer3": {
     "message": "अपने लिए तालियाँ बजाइए! अब माइक कौन लेगा?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night बंद कर दिया गया है",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "इसे अपने ब्राउज़र के एक्सटेंशन में फिर से चालू करें, यह पेज अपने आप वापस आ जाएगा।",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "पेज फिर से लोड करें",
+    "description": "Button under turnedOffBody"
   }
 }

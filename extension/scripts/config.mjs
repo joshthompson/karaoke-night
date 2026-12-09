@@ -8,8 +8,11 @@ export const Config = {
   STATE_STORAGE_KEY: 'ytkn-state',
   QUEUE_STORAGE_KEY: 'ytkn-queue',
   HISTORY_STORAGE_KEY: 'ytkn-history',
+  LYRICS_STORAGE_KEY: 'ytkn-lyrics',
   PLAYER_HASH: 'ytkn-play',
   KIOSK_HASH: 'ytkn-kiosk',
+  /** How often to check the extension's still there (see youtube.mjs) */
+  ALIVE_INTERVAL: 500,
   KIOSK_STORAGE_KEY: 'ytkn-kiosk',
   PLAYER_TAB_STORAGE_KEY: 'ytkn-player',
   PLAYER_STATUS_STORAGE_KEY: 'ytkn-player-status',

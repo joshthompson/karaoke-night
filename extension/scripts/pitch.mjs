@@ -1,11 +1,13 @@
 /**
- * Changes the key of a song without changing its speed, for the Player.
+ * Changes the key of a song without changing its speed, for the Player, and
+ * holds its audio back to move the lyrics earlier (see lyrics.mjs).
  *
- * YouTube's <video> element is routed through Web Audio and the SoundTouch
- * AudioWorklet (scripts/vendor/soundtouch-processor.js). This only happens the
- * first time a song needs a key change: once an element's audio is routed
- * through Web Audio it can't be undone, so songs in the original key never
- * touch it. After that, songs in the original key bypass SoundTouch.
+ * YouTube's <video> element is routed through Web Audio: the SoundTouch
+ * AudioWorklet (scripts/vendor/soundtouch-processor.js) for the key, then a
+ * delay. This only happens the first time a song needs either: once an
+ * element's audio is routed through Web Audio it can't be undone, so songs
+ * that need neither never touch it. After that, songs in the original key
+ * bypass SoundTouch, and the delay is 0 for songs that don't need it.
  *
  * Browsers only let audio contexts start after the page has been clicked (or
  * on sites the user plays a lot of media on). Until then the video keeps
@@ -21,10 +23,17 @@ const PROCESSOR_NAME = 'soundtouch-processor'
  */
 export const MAX_PITCH = 12
 
+/** The longest the audio can be held back, in seconds (see MAX_LYRICS) */
+const MAX_DELAY = 2
+
 /** @type {AudioContext | null} */
 let context = null
 /** @type {AudioWorkletNode | null} */
 let shifter = null
+/** @type {DelayNode | null} Between the key change and the speakers */
+let delayer = null
+/** Seconds the delay is set to (or on its way to) */
+let delayTarget = 0
 /** @type {MediaElementAudioSourceNode | null} */
 let source = null
 /** @type {HTMLVideoElement | null} The element `source` is attached to */
@@ -44,14 +53,19 @@ export const Pitch = {
    * @param {HTMLVideoElement | null} video
    * @param {number} semitones 0 for the original key
    * @param {number} rate The video's playback rate
+   * @param {number=} delay Seconds to hold the audio back, 0 for none
    */
-  apply(video, semitones, rate) {
+  apply(video, semitones, rate, delay = 0) {
     const pitch = clampPitch(semitones)
+    const seconds = Math.max(0, Math.min(MAX_DELAY, Number(delay) || 0))
     if (!video) return
 
-    if (!pitch) {
+    if (!pitch && !seconds) {
       if (Pitch.problem === 'needs-click') Pitch.problem = null
-      if (source && sourceVideo === video) connect('direct', pitch, rate)
+      if (source && sourceVideo === video) {
+        connect('direct', pitch, rate)
+        setDelay(0)
+      }
       return
     }
 
@@ -64,7 +78,8 @@ export const Pitch = {
       start(video)
       return
     }
-    connect('shifted', pitch, rate)
+    connect(pitch ? 'shifted' : 'direct', pitch, rate)
+    setDelay(seconds)
   },
 }
 
@@ -93,7 +108,9 @@ function start(video) {
         numberOfOutputs: 1,
         outputChannelCount: [2],
       })
-      shifter.connect(context.destination)
+      delayer = context.createDelay(MAX_DELAY)
+      delayer.connect(context.destination)
+      shifter.connect(delayer)
     }
 
     // Don't take over the video's audio until it can actually be heard
@@ -111,7 +128,7 @@ function start(video) {
     Pitch.problem = null
   })()
     .catch(error => {
-      console.log('YTKN Key change unavailable', error)
+      console.log('YTKN Key change and lyrics sync unavailable', error)
       Pitch.problem = 'failed'
     })
     .finally(() => {
@@ -140,7 +157,18 @@ function connect(newRoute, pitch, rate) {
   if (route === newRoute) return
   route = newRoute
   source.disconnect()
-  source.connect(newRoute === 'shifted' ? shifter : context.destination)
+  source.connect(newRoute === 'shifted' ? shifter : delayer)
+}
+
+/**
+ * Glides to the new delay rather than jumping, which would click
+ * @param {number} seconds
+ */
+function setDelay(seconds) {
+  if (!delayer || delayTarget === seconds) return
+  delayTarget = seconds
+  delayer.delayTime.cancelScheduledValues(context.currentTime)
+  delayer.delayTime.setTargetAtTime(seconds, context.currentTime, 0.05)
 }
 
 /**

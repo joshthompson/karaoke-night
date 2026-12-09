@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – Speler",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "Positie",
@@ -107,6 +107,10 @@
     "message": "Sneller",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "Zet een nummer langzamer om het te leren, of sneller als uitdaging. De toonsoort blijft hetzelfde.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "Toonsoort",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "Hogere toonsoort",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "Zet het nummer in halve tonen hoger of lager, zodat het bij je stem past. Het tempo blijft hetzelfde.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Vertraging",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Komt de songtekst te vroeg? Druk op + om hem later te laten komen. Komt hij te laat? Druk op − om de muziek later te laten komen.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Songtekst eerder",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Songtekst later",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "Toonsoort $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Vertraging $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -205,14 +239,6 @@
     "message": "Karaoke",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "Vernieuwen",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Vernieuw de pagina om Karaoke Night te gebruiken",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "Toevoegen aan karaoke",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -264,6 +290,22 @@
   "kioskEndTitle": {
     "message": "Karaokesessie beëindigen",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Karaokesessie beëindigen?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Er speelt nog een nummer.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Er staan nog nummers in de wachtrij.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "De Speler wordt gesloten. De wachtrij staat er de volgende keer nog.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -565,9 +607,17 @@
     "message": "Toon op het scherm wie er hierna is",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "Een balk boven in de Speler toont de volgende zangers en ongeveer hoe lang het nog duurt tot ze aan de beurt zijn, zodat niemand zijn beurt mist.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "Intro voor elk nummer",
+    "message": "Karaoke-presentatormodus",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "Alsof er een presentator is: voor elk nummer toont de Speler een titelkaart met fanfare die zegt wie er aan de beurt is. Met \"Kaart + stem\" wordt het ook hardop aangekondigd.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "Uit",
@@ -667,6 +717,14 @@
   },
   "keyUnavailable": {
     "message": "De toonsoort kan op deze speler niet worden gewijzigd",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Klik op de Speler om de songtekst eerder te zetten",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "De songtekst kan op deze speler niet eerder worden gezet",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -955,6 +1013,10 @@
   },
   "playerKeyPrompt": {
     "message": "Klik ergens om de toonsoort te wijzigen",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Klik ergens om de songtekst te verschuiven",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1862,5 +1924,17 @@
   "voiceEveryoneCheer3": {
     "message": "Een applaus voor jezelf! Wie wil de microfoon nu?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night is uitgezet",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Zet het weer aan bij de extensies van je browser, dan komt deze pagina vanzelf terug.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Pagina opnieuw laden",
+    "description": "Button under turnedOffBody"
   }
 }

@@ -10,8 +10,13 @@ import { Icon } from './svg.mjs'
 import { Singers } from './singers.mjs'
 import { Jingle } from './jingle.mjs'
 import { Voice } from './voice.mjs'
-import { onLanguageChange, t, tn } from './i18n.mjs'
+import { onLanguageChange, t } from './i18n.mjs'
 import { TabTitle } from './tab-title.mjs'
+import { VideoDelay } from './video-delay.mjs'
+import { clampLyrics, LyricsMemory } from './lyrics.mjs'
+import { Levels } from './levels.mjs'
+import { bindTips } from './info-tip.mjs'
+import { upNextHtml } from './up-next.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -148,10 +153,34 @@ export const Player = {
   },
 
   /** Leave the Player and go back to YouTube */
+  /**
+   * The extension's been turned off or reloaded under this page: stop and take
+   * the Player away (Chrome has already taken its styles), staying the Player
+   * for when the page is reloaded
+   */
+  shutdown() {
+    const steps = [
+      () => TabTitle.release('player'),
+      () => Player.videoElement?.pause(),
+      stopSong,
+      () => syncAdjustments(null),
+      () => VideoDelay.stop(),
+      () => Levels.stop(),
+      releaseAll,
+      removeLayout,
+      () => document.fullscreenElement && document.exitFullscreen().catch(() => {}),
+    ]
+    // Each whatever the others do: some may need the extension that's gone
+    for (const step of steps) {
+      try { step() } catch (error) { console.debug('YTKN Player.shutdown', error) }
+    }
+  },
+
   exit() {
     ViewMode.setPlayer(false)
     stopSong()
-    syncPitch(null)
+    syncAdjustments(null)
+    Levels.stop()
     Player.videoElement?.pause()
     releaseAll()
     removeLayout()
@@ -186,24 +215,31 @@ async function tick() {
   const watchId = window.location.pathname === '/watch' ? Utils.urlToID() : null
 
   if (!state.on || !ViewMode.isPlayer()) {
+    // The session's been ended: the Player's window closes too
+    if (!state.on && ViewMode.isPlayer() && !closing) {
+      closing = true
+      Player.close()
+    }
     if (Player.item) {
       stopSong()
       Player.videoElement?.pause()
     }
     releaseAll()
     // Back to normal YouTube: original key
-    syncPitch(null)
+    syncAdjustments(null)
+    Levels.follow(null, null)
     removeLayout()
     TabTitle.release('player')
     return
   }
 
-  TabTitle.keep('player', `🎤 ${t('playerTitle')}`)
+  TabTitle.keep('player', t('playerTitle'))
   let queue = await Queue.load()
 
   // Opened on a video with an empty queue: queue that video
   if (!Player.startedOnce && watchId && queue.items.length === 0) {
-    queue = await Queue.add({ name: Singers.EVERYONE, speed: 1, video: Utils.currentVideo() })
+    const video = Utils.currentVideo()
+    queue = await Queue.add({ name: Singers.EVERYONE, speed: 1, lyrics: await LyricsMemory.get(video.id), video })
   }
 
   const current = queue.items[0] ?? null
@@ -255,22 +291,28 @@ async function tick() {
     }
   }
 
-  // Speed, key and volume are set from the Kiosk
+  // Speed, key, lyrics and volume are set from the Kiosk
   if (Player.item && Player.videoElement && current?.id === Player.item.id && !isAdShowing()) {
     const rate = parseFloat(current.speed) || 1
     if (Player.videoElement.playbackRate !== rate) Player.videoElement.playbackRate = rate
     Player.item.speed = current.speed
     Player.item.pitch = current.pitch
+    Player.item.lyrics = current.lyrics
     const volume = state.volume ?? 1
     if (Math.abs(Player.videoElement.volume - volume) > 0.001) Player.videoElement.volume = volume
   }
-  syncPitch(current)
+  syncAdjustments(current)
+  // The Kiosk's equaliser for the song (not its title card or an advert)
+  const onSong = !!Player.item && current?.id === Player.item.id && !isAdShowing() && !Player.titleCardActive
+  Levels.follow(Player.videoElement, onSong ? Player.item.id : null)
 
   updateOverlay(queue, state, onQueuedSong)
   publishStatus()
 }
 
 let lastPublished = 0
+/** Closing the window, as the session's over */
+let closing = false
 
 /**
  * Tell the Kiosk what's playing
@@ -291,20 +333,26 @@ function publishStatus(now = false) {
     titleCard: Player.titleCardActive,
     ad: isAdShowing(),
     keyProblem: Player.item?.pitch ? Pitch.problem : null,
+    lyricsProblem: clampLyrics(Player.item?.lyrics) < 0 ? Pitch.problem : null,
   })
 }
 
 /**
- * The song's key change, set from the Kiosk. Adverts and anything else
- * that isn't the loaded song play in their original key.
+ * The song's key change and lyrics timing, set from the Kiosk. Adverts and
+ * anything else that isn't the loaded song play as they are.
  * @param {YTKNQueueItem | null} current First in the queue
  */
-function syncPitch(current) {
+function syncAdjustments(current) {
   const video = Player.videoElement
   if (!video) return
   const onSong = !!Player.item && current?.id === Player.item.id && !isAdShowing()
-  Pitch.apply(video, onSong ? current.pitch : 0, video.playbackRate)
-  updateKeyPrompt(onSong && !!current.pitch && Pitch.problem === 'needs-click')
+  const pitch = onSong ? current.pitch ?? 0 : 0
+  // Earlier lyrics hold the audio back, later ones the picture (see lyrics.mjs)
+  const lyrics = onSong ? clampLyrics(current.lyrics) : 0
+  Pitch.apply(video, pitch, video.playbackRate, Math.max(0, -lyrics))
+  VideoDelay.apply(video, Math.max(0, lyrics))
+  const needsClick = Pitch.problem === 'needs-click' && (!!pitch || lyrics < 0)
+  updateKeyPrompt(needsClick, !!pitch)
 }
 
 /**
@@ -334,7 +382,7 @@ async function startSong(item, video, state) {
 
   video.playbackRate = parseFloat(item.speed) || 1
   video.volume = state.volume ?? 1
-  syncPitch(item)
+  syncAdjustments(item)
 
   // Carry on from where a reload left off
   const position = await PlayerLink.loadPosition(item.id)
@@ -551,6 +599,7 @@ function createOverlay() {
   `)
   document.body.append(overlay)
   Player.overlayElement = overlay
+  bindTips(overlay)
 
   overlay.querySelector('[ytkn-action=play]').addEventListener('click', () => Player.togglePlay())
   overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => Player.skip())
@@ -571,8 +620,6 @@ function createOverlay() {
 
 let lastOverlayUpdate = 0
 
-/** How many singers the up next bar names */
-const UP_NEXT_SHOWN = 4
 
 /**
  * @param {YTKNQueue} queue
@@ -595,26 +642,7 @@ function updateOverlay(queue, state, onSong) {
   const remaining = video && Player.item
     ? (video.duration - video.currentTime - Config.VIDEO_END_BUFFER) / (video.playbackRate || 1)
     : undefined
-  const waits = Queue.waitTimes(queue, remaining)
-  const upNext = queue.items.slice(1, 1 + UP_NEXT_SHOWN)
-  const more = queue.items.length - 1 - upNext.length
-  const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(name => !Singers.isEveryone(name))]
-  const avatars = state.avatars ?? {}
-  // Everyone's avatar is a crowd; a duet shows both singers' animals
-  const faces = name => {
-    const names = Singers.isEveryone(name) ? [name] : Singers.split(name).slice(0, 2)
-    return `<span class="ytkn-up-next-faces">${names.map(singer =>
-      `<img src="${Singers.avatarURL(singer, avatars, roster)}" alt="" />`).join('')}</span>`
-  }
-  const html = `<span class="ytkn-up-next-label">${t('upNext')}</span>` + (upNext.length === 0
-    ? `<span class="ytkn-up-next-empty">${t('nothingQueuedYet')}</span>`
-    : upNext.map((item, i) => `
-        <span class="ytkn-up-next-item">
-          ${faces(item.name || Singers.EVERYONE)}
-          <span class="ytkn-up-next-name">${Utils.safeText(Singers.label(item.name))}</span>
-          <span class="ytkn-up-next-time">${i === 0 && waits[1] < 60 ? t('upNextNext') : Utils.minutesString(waits[i + 1])}</span>
-        </span>
-      `).join('') + (more > 0 ? `<span class="ytkn-up-next-more">${tn('moreCount', more)}</span>` : ''))
+  const html = upNextHtml(queue, state, remaining)
   if (banner.innerHTML !== html) banner.innerHTML = html
 }
 
@@ -645,11 +673,17 @@ function updateStage(queue, state, onSong) {
 }
 
 /**
- * The browser won't change the key until this tab has been clicked
+ * The browser won't change the key or hold the audio back (for the lyrics)
+ * until this tab has been clicked
  * @param {boolean} show
+ * @param {boolean=} forKey For a key change (or else just the lyrics)
  */
-function updateKeyPrompt(show) {
-  Player.overlayElement?.querySelector('.ytkn-stage-key-prompt')?.classList.toggle('ytkn-hidden', !show)
+function updateKeyPrompt(show, forKey = true) {
+  const prompt = Player.overlayElement?.querySelector('.ytkn-stage-key-prompt')
+  if (!prompt) return
+  prompt.classList.toggle('ytkn-hidden', !show)
+  const text = forKey ? t('playerKeyPrompt') : t('playerLyricsPrompt')
+  if (show && prompt.textContent !== text) prompt.textContent = text
 }
 
 /* Title card */

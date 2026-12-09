@@ -89,7 +89,7 @@
   },
   "playerTitle": {
     "message": "Karaoke Night – Player",
-    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
   },
   "seek": {
     "message": "Geser posisi lagu",
@@ -107,6 +107,10 @@
     "message": "Lebih cepat",
     "description": "Tooltip"
   },
+  "speedInfo": {
+    "message": "Pelankan lagu untuk mempelajarinya, atau percepat untuk tantangan. Nadanya tetap sama.",
+    "description": "Tooltip of the (i) by Speed"
+  },
   "key": {
     "message": "Nada",
     "description": "Label: the musical key (pitch) of the song"
@@ -119,6 +123,26 @@
     "message": "Naikkan nada",
     "description": "Tooltip: raise the song's musical key"
   },
+  "keyInfo": {
+    "message": "Naikkan atau turunkan lagu per semiton agar pas dengan suaramu. Kecepatannya tetap sama.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Tunda",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Kalau lirik muncul terlalu cepat, tekan + untuk menahannya. Kalau terlambat, tekan − untuk menahan musiknya.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Lirik lebih awal",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Lirik lebih lambat",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
   "keyChange": {
     "message": "Nada $KEY$",
     "description": "In a queued song's details: its key change",
@@ -126,6 +150,16 @@
       "key": {
         "content": "$1",
         "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Tunda $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
       }
     }
   },
@@ -185,14 +219,6 @@
     "message": "Karaoke",
     "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
   },
-  "headerRefresh": {
-    "message": "Muat ulang",
-    "description": "Button in YouTube's header after the extension was updated. Keep it short."
-  },
-  "headerRefreshTitle": {
-    "message": "Muat ulang halaman untuk memakai Karaoke Night",
-    "description": "Tooltip of headerRefresh"
-  },
   "menuAddToKaraoke": {
     "message": "Tambah ke karaoke",
     "description": "Item in a YouTube video's ⋮ menu"
@@ -244,6 +270,22 @@
   "kioskEndTitle": {
     "message": "Akhiri sesi karaoke",
     "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Akhiri sesi karaoke?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Masih ada lagu yang diputar.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Masih ada lagu di antrean.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "Player akan ditutup. Antreannya akan tetap ada untuk lain kali.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -515,9 +557,17 @@
     "message": "Tampilkan siapa yang berikutnya di layar",
     "description": "Setting: show the next singers on the Player"
   },
+  "settingUpNextInfo": {
+    "message": "Bilah di bagian atas Player menampilkan beberapa penyanyi berikutnya dan kira-kira berapa lama lagi giliran mereka, supaya tidak ada yang ketinggalan.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
   "settingIntro": {
-    "message": "Intro sebelum tiap lagu",
+    "message": "Mode Pembawa Acara Karaoke",
     "description": "Setting"
+  },
+  "settingIntroInfo": {
+    "message": "Seperti ada pembawa acara: sebelum tiap lagu, Player menampilkan kartu judul dengan fanfare yang menyebut siapa giliran berikutnya. Dengan \"Kartu + suara\", juga diumumkan dengan suara.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
   },
   "introOff": {
     "message": "Mati",
@@ -617,6 +667,14 @@
   },
   "keyUnavailable": {
     "message": "Nada tidak bisa diubah di player ini",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Klik Player untuk memajukan lirik",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "Lirik tidak bisa dimajukan di player ini",
     "description": "Warning"
   },
   "statsThisSession": {
@@ -845,6 +903,10 @@
   },
   "playerKeyPrompt": {
     "message": "Klik di mana saja untuk mengubah nada",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Klik di mana saja untuk menggeser lirik",
     "description": "On the big screen"
   },
   "upNextNext": {
@@ -1742,5 +1804,17 @@
   "voiceEveryoneCheer3": {
     "message": "Tepuk tangan untuk kalian semua! Siapa mau pegang mic sekarang?",
     "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night telah dimatikan",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Nyalakan lagi di ekstensi browser-mu, lalu halaman ini akan kembali dengan sendirinya.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Muat ulang halaman",
+    "description": "Button under turnedOffBody"
   }
 }
