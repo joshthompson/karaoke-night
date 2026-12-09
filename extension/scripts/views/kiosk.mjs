@@ -669,10 +669,11 @@ function bindTabs(element) {
         }, 3000)
       }
     }
+    // Ask who's singing it this time: it needn't be the same people
     if (action === 'requeue') {
       const history = await History.load()
       const entry = sortedHistory(history)[index]
-      if (entry) await Queue.add({ name: entry.item.name, speed: entry.item.speed, pitch: entry.item.pitch, lyrics: entry.item.lyrics, video: entry.item.video })
+      if (entry) addToQueue(entry.item.video)
     }
     if (action === 'remove-history') {
       const history = await History.load()
