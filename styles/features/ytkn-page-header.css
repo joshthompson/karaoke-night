@@ -1,5 +1,40 @@
 .ytkn-page-header {
   display: flex;
+  align-items: center;
   gap: var(--ytkn-spacing-small);
   margin: 0 var(--ytkn-spacing-small);
+
+  /* The same size as YouTube's own buttons beside it, such as Create */
+  .ytkn-btn {
+    height: 40px;
+    padding: 0 16px;
+    gap: 6px;
+    border-radius: 20px;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 40px;
+    white-space: nowrap;
+
+    svg {
+      flex: none;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  /* Not enough room beside YouTube's search box: just the icon (see page-header.mjs) */
+  &.ytkn-page-header-compact .ytkn-btn {
+    width: 40px;
+    padding: 0;
+
+    span {
+      display: none;
+    }
+  }
+
+  /* Not even room for the icon (see page-header.mjs) */
+  &.ytkn-page-header-hidden {
+    display: none;
+  }
 }

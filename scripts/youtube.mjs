@@ -11,6 +11,7 @@ import { AddItemModal } from './views/add-item-modal.mjs'
 import { VideoCards } from './video-cards.mjs'
 import { Kiosk } from './views/kiosk.mjs'
 import { VideoMenu } from './video-menu.mjs'
+import { PageHeader } from './page-header.mjs'
 
 let runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
 let disconnectInterval;
@@ -68,12 +69,12 @@ function runDisconnect() {
   Dom.cleanup()
   document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
-    headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
-      <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload">
+    addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
+      <button class="ytkn-btn ytkn-btn-white" ytkn-action="reload" title="Refresh the page to use Karaoke Night">
         ${WarningSvg()}
         <span>Refresh</span>
       </button>
-    </div>`))
+    </div>`)
     headerEndElement.querySelector('[ytkn-action=reload]').addEventListener('click', () => window.location.reload())
   })
 }
@@ -88,12 +89,12 @@ async function run() {
   if (!state.on) {
     document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
       headerEndElement.classList.add(Dom.classes.processed)
-      headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header ytkn-state-off">
-        <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session">
+      addHeader(headerEndElement, `<div class="ytkn-page-header ytkn-state-off">
+        <button class="ytkn-btn ytkn-btn-white" ytkn-action="start-session" title="Start karaoke">
           ${LogoSvg()}
           <span>Karaoke</span>
         </button>
-      </div>`))
+      </div>`)
       headerEndElement.querySelector('[ytkn-action=start-session]').addEventListener('click', () => startSession())
     })
     return
@@ -103,14 +104,26 @@ async function run() {
   document.querySelectorAll(`ytd-masthead #end:not(.${Dom.classes.processed})`).forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
-    headerEndElement.prepend(Utils.stringToDOM(`<div class="ytkn-page-header">
+    addHeader(headerEndElement, `<div class="ytkn-page-header">
       <button class="ytkn-btn ytkn-btn-white" ytkn-action="open-kiosk" title="Open Karaoke Controls">
         ${LogoSvg()}
         <span>Karaoke</span>
       </button>
-    </div>`))
+    </div>`)
     headerEndElement.querySelector('[ytkn-action=open-kiosk]').addEventListener('click', () => Kiosk.openInTab())
   })
+}
+
+/**
+ * Puts our button at the start of YouTube's header buttons, shrinking it to
+ * just the icon whenever it would run into the search box
+ * @param {HTMLElement} headerEndElement YouTube's ytd-masthead #end
+ * @param {string} html
+ */
+function addHeader(headerEndElement, html) {
+  const header = Utils.stringToDOM(html)
+  headerEndElement.prepend(header)
+  PageHeader.watch(header)
 }
 
 /**
