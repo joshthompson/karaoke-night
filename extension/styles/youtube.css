@@ -70,20 +70,9 @@ html.ytkn-player-stage {
     text-shadow: 0 0 1cqh var(--ytkn-magenta);
   }
 
-  .ytkn-title-card-countdown,
   .ytkn-title-card-presenting {
     color: var(--ytkn-yellow);
     text-shadow: 0 0 1cqh var(--ytkn-orange);
-  }
-
-  .ytkn-title-card-countdown {
-    opacity: 0;
-    scale: 2;
-    transition: all 1s ease-in-out;
-    &.ytkn-title-card-countdown-active {
-      opacity: 1;
-      scale: 1;
-    }
   }
 
   .ytkn-title-card-presenting {
@@ -114,7 +103,7 @@ html.ytkn-player-stage {
 .ytkn-menu-item {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   min-height: 36px;
   padding: 0 36px 0 16px;
   color: var(--yt-spec-text-primary, #0f0f0f);
@@ -126,9 +115,21 @@ html.ytkn-player-stage {
   cursor: pointer;
   outline: none;
 
+  /* YouTube's own hover and focus (its colours are in variables with
+     made-up names that change, so they're copied here) */
   &:hover,
   &:focus-visible {
-    background: var(--yt-spec-10-percent-layer, rgb(0 0 0 / 0.1));
+    background: rgb(0 0 0 / 0.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: -2px;
+  }
+
+  html[dark] &:hover,
+  html[dark] &:focus-visible {
+    background: rgb(255 255 255 / 0.1);
   }
 
   [ytkn-menu-icon] {

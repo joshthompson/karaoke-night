@@ -87,6 +87,10 @@
     "message": "Stäng Spelaren",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – Spelaren",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "Spola",
     "description": "Screen reader label of the song's progress bar"
@@ -268,6 +272,10 @@
   "kioskExitTitle": {
     "message": "Tillbaka till YouTube",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Hjälp",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "Ljust",
@@ -574,7 +582,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "Visa ett titelkort med nedräkning före varje låt",
+    "message": "Visa ett titelkort före varje låt",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -960,16 +968,6 @@
   "titleCardPerformedBy": {
     "message": "Framförs av",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "Om $NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "Så här ställer du in",

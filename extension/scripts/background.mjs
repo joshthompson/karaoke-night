@@ -1,6 +1,6 @@
 /**
- * The extension's background service worker. It does two things that a
- * YouTube tab can't do for itself:
+ * The extension's background service worker. It does what a YouTube tab
+ * can't do for itself:
  *
  * 1. Speaks the intro title card's announcements, with chrome.tts. A page's
  *    own speechSynthesis is blocked in a window nobody has clicked in yet,
@@ -10,6 +10,8 @@
  *    switching to it if it's open in a tab already, turning the tab that
  *    asked into it if that's just YouTube's home page, or else opening it
  *    in a new tab.
+ * 3. Opens the setup guide, an extension page, for the Kiosk's Help button,
+ *    and closes the Player's window for its close button.
  *
  * Messages:
  * - { type: 'ytkn-speak', text, voiceName?, lang?, volume? } answers with how it
@@ -19,6 +21,10 @@
  * - { type: 'ytkn-open-kiosk', tabId? } opens the Kiosk (see openKiosk),
  *   answering 'switched', 'here' or 'opened'
  * - { type: 'ytkn-kiosk-here' } from an open Kiosk, when asked where it is
+ * - { type: 'ytkn-open-setup' } opens the setup guide in a new tab, next to
+ *   the one asking (the Kiosk's Help button)
+ * - { type: 'ytkn-close-tab' } closes the tab asking (the Player's close
+ *   button), and with it its window if it's the only tab
  */
 import { Config } from './config.mjs'
 
@@ -44,6 +50,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     case 'ytkn-kiosk-here':
       if (sender.tab) kioskFound?.(sender.tab)
       return
+    case 'ytkn-close-tab':
+      if (sender.tab?.id === undefined) return
+      chrome.tabs.remove(sender.tab.id).then(() => sendResponse(true), () => sendResponse(false))
+      return true
+    case 'ytkn-open-setup':
+      chrome.tabs.create({
+        url: chrome.runtime.getURL('setup.html'),
+        ...(sender.tab && { index: sender.tab.index + 1, windowId: sender.tab.windowId }),
+      }).then(() => sendResponse(true))
+      return true
   }
 })
 

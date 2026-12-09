@@ -48,7 +48,7 @@ async function init() {
   VideoMenu.init({
     isSessionOn: async () => (await State.load()).on,
     onAdd: ({ card, watchPage }) => addVideoFromMenu(card, watchPage),
-    onStart: () => startSession(),
+    onStart: ({ card, watchPage }) => addVideoFromMenu(card, watchPage, { start: true }),
   })
 }
 
@@ -66,17 +66,23 @@ async function startSession() {
 }
 
 /**
+ * Adding a video from its ⋮ menu: who's singing it, and so on (see
+ * AddItemModal). With no session on, it's the first song of a new one.
  * @param {HTMLElement | null} card
  * @param {boolean} watchPage The menu under the video on a watch page
+ * @param {{ start?: boolean }=} options start: start a session with it
  */
-async function addVideoFromMenu(card, watchPage) {
-  if (watchPage) return AddItemModal(Utils.currentVideo(), listItem => Queue.add(listItem))
-  if (!card?.isConnected) return Alert(t('couldNotReadVideo'))
-  const blockReason = VideoCards.blockReason(card)
+async function addVideoFromMenu(card, watchPage, { start = false } = {}) {
+  if (!watchPage && !card?.isConnected) return Alert(t('couldNotReadVideo'))
+  const blockReason = watchPage ? null : VideoCards.blockReason(card)
   if (blockReason) return Alert(blockReason)
-  const video = await VideoCards.details(card)
+  const video = watchPage ? Utils.currentVideo() : await VideoCards.details(card)
   if (!video) return Alert(t('couldNotReadVideo'))
-  AddItemModal(video, listItem => Queue.add(listItem))
+  if (!start) return AddItemModal(video, listItem => Queue.add(listItem))
+  AddItemModal(video, async listItem => {
+    await Queue.add(listItem, { first: true })
+    await startSession()
+  }, { submitLabel: t('startKaraoke') })
 }
 
 function runDisconnect() {

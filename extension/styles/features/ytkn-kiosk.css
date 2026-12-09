@@ -222,17 +222,19 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 }
 
 /*
- * One column: one panel at a time, picked from tabs in a bar along the
- * bottom (the rail, turned on its side)
+ * One column: one panel at a time, picked from tabs along the top, with the
+ * rail's other buttons in a bar along the bottom (the rail, taken apart and
+ * turned on its side). Keep the width in step with oneColumn in kiosk.mjs.
  */
 @media (max-width: 720px) {
   .ytkn-kiosk {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-top: 0;
     padding-bottom: 0;
   }
 
-  .ytkn-kiosk .ytkn-kiosk-panel { grid-column: 1; grid-row: 1; }
+  .ytkn-kiosk .ytkn-kiosk-panel { grid-column: 1; grid-row: 2; }
 
   .ytkn-kiosk:not([ytkn-view="search"]) .ytkn-kiosk-search,
   .ytkn-kiosk:not([ytkn-view="queue"]) .ytkn-kiosk-queue,
@@ -245,11 +247,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 
   .ytkn-kiosk .ytkn-kiosk-rail {
-    grid-column: 1;
-    grid-row: 2;
-    flex-direction: row;
-    gap: 0;
-    padding: 2px 0 calc(2px + env(safe-area-inset-bottom));
+    display: contents;
   }
 
   .ytkn-kiosk-logo,
@@ -258,11 +256,18 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 
   .ytkn-kiosk .ytkn-kiosk-views {
+    grid-column: 1;
+    grid-row: 1;
     display: flex;
-    flex: 3;
-    margin-right: 4px;
-    padding-right: 4px;
-    border-right: 1px solid var(--c-border);
+    padding: calc(2px + env(safe-area-inset-top)) 0 0;
+  }
+
+  .ytkn-kiosk .ytkn-kiosk-actions {
+    grid-column: 1;
+    grid-row: 3;
+    flex-direction: row;
+    gap: 0;
+    padding: 0 0 calc(2px + env(safe-area-inset-bottom));
   }
 
   .ytkn-kiosk .ytkn-kiosk-rail-btn {
@@ -274,6 +279,11 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
   .ytkn-kiosk .ytkn-kiosk-views .ytkn-kiosk-rail-btn[aria-selected="true"] {
     color: var(--c-accent) !important;
+  }
+
+  /* Tabs, not buttons: hovering one only lights up its colour */
+  .ytkn-kiosk .ytkn-kiosk-views .ytkn-kiosk-rail-btn:hover {
+    background: none;
   }
 }
 
@@ -299,6 +309,14 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
 .ytkn-kiosk-rail-spacer {
   flex: 1;
+}
+
+/* Help, light or dark, end and back to YouTube, at the bottom of the rail */
+.ytkn-kiosk-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Tabs for the panels: only on narrow screens (see below) */
@@ -468,12 +486,27 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     opacity: 0.4;
   }
 
-  &.ytkn-kiosk-drop-before {
-    box-shadow: inset 0 2px 0 var(--c-accent);
+  /* Where a dragged song will go: a straight line on the edge between two
+     rows, the same whether it's after the one above or before the one below */
+  &.ytkn-kiosk-drop-before::before,
+  &.ytkn-kiosk-drop-after::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    z-index: 1;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--c-accent);
+    pointer-events: none;
   }
 
-  &.ytkn-kiosk-drop-after {
-    box-shadow: inset 0 -2px 0 var(--c-accent);
+  &.ytkn-kiosk-drop-before::before {
+    top: -2px;
+  }
+
+  &.ytkn-kiosk-drop-after::after {
+    bottom: -1px;
   }
 }
 

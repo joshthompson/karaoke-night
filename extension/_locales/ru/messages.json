@@ -87,6 +87,10 @@
     "message": "Закрыть Плеер",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – Плеер",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "Перемотка",
     "description": "Screen reader label of the song's progress bar"
@@ -308,6 +312,10 @@
   "kioskExitTitle": {
     "message": "Назад на YouTube",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Справка",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "Светлая",
@@ -674,7 +682,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "Показывать титульную карточку с обратным отсчётом перед каждой песней",
+    "message": "Показывать титульную карточку перед каждой песней",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -1180,16 +1188,6 @@
   "titleCardPerformedBy": {
     "message": "Исполняет",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "Через $NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "Как настроить",

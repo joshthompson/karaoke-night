@@ -87,6 +87,10 @@
     "message": "플레이어 닫기",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – 플레이어",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "재생 위치",
     "description": "Screen reader label of the song's progress bar"
@@ -248,6 +252,10 @@
   "kioskExitTitle": {
     "message": "YouTube로 돌아가기",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "도움말",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "라이트",
@@ -524,7 +532,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "곡 시작 전에 카운트다운이 있는 타이틀 카드 보여주기",
+    "message": "곡 시작 전에 타이틀 카드 보여주기",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -850,16 +858,6 @@
   "titleCardPerformedBy": {
     "message": "노래",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "$NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "설정 방법",

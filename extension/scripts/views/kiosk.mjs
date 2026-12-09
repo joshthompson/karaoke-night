@@ -13,6 +13,7 @@ import { Voice } from '../voice.mjs'
 import { ViewMode } from '../view-mode.mjs'
 import { Theme } from '../theme.mjs'
 import { AddItemModal } from './add-item-modal.mjs'
+import { TabTitle } from '../tab-title.mjs'
 import { KioskPreview } from './kiosk-preview.mjs'
 import { KioskStats } from './kiosk-stats.mjs'
 import { StorageMethod } from '../storage.mjs'
@@ -66,6 +67,7 @@ export const Kiosk = {
       return
     }
     if (!Kiosk.element || !Kiosk.element.isConnected) build()
+    TabTitle.keep('kiosk', `🎤 ${t('karaokeControls')}`)
     updateLive()
 
     // The Kiosk is silent: nothing on the page behind it plays, apart from
@@ -120,9 +122,12 @@ function build() {
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="player">${Icon('play')}<span>${t('kioskViewPlaying')}</span></button>
         </div>
         <div class="ytkn-kiosk-rail-spacer"></div>
-        <button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
-        <button class="ytkn-kiosk-rail-btn" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('remove')}<span>${t('kioskEnd')}</span></button>
-        <button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>
+        <div class="ytkn-kiosk-actions">
+          <button class="ytkn-kiosk-rail-btn" ytkn-action="help" title="${t('popupSetupTitle')}">${Icon('help')}<span>${t('kioskHelp')}</span></button>
+          <button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
+          <button class="ytkn-kiosk-rail-btn" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('remove')}<span>${t('kioskEnd')}</span></button>
+          <button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>
+        </div>
       </nav>
 
       <section class="ytkn-kiosk-panel ytkn-kiosk-search">
@@ -255,6 +260,7 @@ function build() {
 }
 
 function destroy() {
+  TabTitle.release('kiosk')
   Kiosk.element?.remove()
   Kiosk.element = null
   document.documentElement.classList.remove('ytkn-kiosk-open')
@@ -313,22 +319,36 @@ function resolvedTheme(state) {
 
 /* Rail */
 
-function bindRail(element) {
-  const showView = view => {
-    ui.view = view
-    element.setAttribute('ytkn-view', view)
-    element.querySelectorAll('[ytkn-view]').forEach(button => {
-      if (button !== element) button.setAttribute('aria-selected', String(button.getAttribute('ytkn-view') === view))
-    })
-    // Move the preview with the player panel (or out of sight without it)
-    updateLive(true)
-  }
-  element.querySelectorAll('.ytkn-kiosk-views [ytkn-view]').forEach(button => {
-    button.addEventListener('click', () => showView(button.getAttribute('ytkn-view')))
+/** Narrow enough for one column, which shows one panel at a time (see ytkn-kiosk.css) */
+const oneColumn = window.matchMedia('(max-width: 720px)')
+
+/**
+ * Shows a panel, when there's only room for one
+ * @param {HTMLElement} element The Kiosk
+ * @param {'search' | 'queue' | 'player'} view
+ */
+function showView(element, view) {
+  ui.view = view
+  element.setAttribute('ytkn-view', view)
+  element.querySelectorAll('[ytkn-view]').forEach(button => {
+    if (button !== element) button.setAttribute('aria-selected', String(button.getAttribute('ytkn-view') === view))
   })
-  showView(ui.view)
+  // Move the preview with the player panel (or out of sight without it)
+  updateLive(true)
+}
+
+function bindRail(element) {
+  element.querySelectorAll('.ytkn-kiosk-views [ytkn-view]').forEach(button => {
+    button.addEventListener('click', () => showView(element, button.getAttribute('ytkn-view')))
+  })
+  showView(element, ui.view)
 
   element.querySelector('[ytkn-action=exit]').addEventListener('click', () => Kiosk.close())
+  // The setup guide, in a tab of its own (an extension page, which only the
+  // background script can open from here)
+  element.querySelector('[ytkn-action=help]').addEventListener('click', () => {
+    chrome.runtime.sendMessage({ type: 'ytkn-open-setup' }).catch(() => {})
+  })
   element.querySelector('[ytkn-action=theme]').addEventListener('click', async () => {
     const state = await State.load()
     State.update({ theme: resolvedTheme(state) === 'dark' ? 'light' : 'dark' })
@@ -477,6 +497,18 @@ function resultRow(video, index, source) {
 function addToQueue(video, row) {
   AddItemModal(video, async item => {
     await Queue.add(item)
+    // With one panel at a time, show where it went
+    if (oneColumn.matches && Kiosk.element) {
+      if (ui.tab !== 'queue') {
+        ui.tab = 'queue'
+        ui.confirmClearHistory = false
+        queueSignature = ''
+        renderTabs()
+        renderList()
+      }
+      showView(Kiosk.element, 'queue')
+      return
+    }
     if (row?.isConnected) {
       row.classList.add('ytkn-kiosk-added')
       setTimeout(() => row.classList.remove('ytkn-kiosk-added'), 1500)
@@ -1019,9 +1051,10 @@ function bindPlayer(element) {
     if (PlayerLink.live()) togglePlay()
     else openPlayer()
   })
-  element.querySelector('[ytkn-action=restart]').addEventListener('click', () => {
+  element.querySelector('[ytkn-action=restart]').addEventListener('click', async () => {
     PlayerLink.send('restart')
-    expect({ time: 0, paused: false })
+    // With the intro on, the song waits for its title card again
+    expect({ time: 0, paused: !!(await State.load()).titleCards })
   })
   element.querySelector('[ytkn-action=next]').addEventListener('click', () => Queue.removeItem(0))
   element.querySelector('[ytkn-action=stage]').addEventListener('click', () => openPlayer())

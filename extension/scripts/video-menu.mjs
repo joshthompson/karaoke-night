@@ -4,22 +4,31 @@ import { ViewMode } from './view-mode.mjs'
 import { t } from './i18n.mjs'
 
 /**
- * Adds an item to the top of YouTube's ⋮ menu on videos: "Add to karaoke"
- * during a session, or "Start a karaoke session" otherwise.
+ * Adds an item to YouTube's ⋮ menu on videos: "Add to karaoke" at the top
+ * during a session, or "Start a karaoke session" at the bottom otherwise
+ * (which starts one with that video first in the queue).
  *
  * YouTube builds its menus on the fly, in one shared popup, and has two kinds:
  * ytd-menu-popup-renderer (older cards) and yt-list-view-model (newer ones).
  * YouTube Music has a third, ytmusic-menu-popup-renderer.
  * So this watches for clicks on buttons in video cards, and if a menu opens
- * just after, puts an item of ours at the top.
+ * just after, puts an item of ours in it.
  *
- * In yt-list-view-model menus that's a copy of the first item, relabelled, so
+ * In yt-list-view-model menus that's a copy of YouTube's first item, relabelled, so
  * it looks just like YouTube's own. The older ytd-menu-* items (the ⋮ menu
  * under a video on its own page) are Polymer elements, which draw themselves
  * again from their data when copied, so a copy comes out blank. Those get a
  * plain item, styled to match (.ytkn-menu-item in youtube.css), as does any
  * copy that loses its label.
  */
+
+/**
+ * In yt-list-view-model menus, the class YouTube's script puts on an item's
+ * container while the pointer's over it (that's its hover). Our copy has to
+ * do this itself, as YouTube's script doesn't know it.
+ */
+const LIST_ITEM_CONTAINER = 'ytListItemViewModelContainer'
+const LIST_ITEM_HOVERED = 'ytListItemViewModelHovered'
 
 /** How long after a click to look for the menu it opened */
 const MENU_WAIT = 1500
@@ -43,7 +52,7 @@ const MENUS = [
  * @typedef {Object} YTKNVideoMenuOptions
  * @property {() => Promise<boolean>} isSessionOn
  * @property {(source: { card: HTMLElement | null, watchPage: boolean }) => void} onAdd
- * @property {() => void} onStart
+ * @property {(source: { card: HTMLElement | null, watchPage: boolean }) => void} onStart
  */
 
 /** @type {YTKNVideoMenuOptions | null} */
@@ -111,8 +120,10 @@ function watchForMenu(source) {
 }
 
 /**
- * Puts our item at the top of a menu, if it isn't there already. Keeps being
- * called while the menu opens, as YouTube may re-render its items.
+ * Puts our item in a menu, if it isn't there already: at the top during a
+ * session, when adding songs is what it's for, or else at the bottom, out of
+ * the way of YouTube's own. Keeps being called while the menu opens, as
+ * YouTube may re-render its items.
  * @param {HTMLElement} list
  * @param {{ card: HTMLElement | null, watchPage: boolean }} source
  * @param {boolean} sessionOn
@@ -122,24 +133,27 @@ function addItem(list, source, sessionOn) {
   const items = [...list.querySelectorAll(`:scope > ${itemSelector}, :scope > * > ${itemSelector}`)]
     .filter(item => !item.hasAttribute('ytkn-menu-item'))
   const first = items[0]
+  const last = items.at(-1)
   if (!first) return
 
   const label = sessionOn ? t('menuAddToKaraoke') : t('menuStartSession')
   const existing = list.querySelector('[ytkn-menu-item]')
-  if (existing && existing.nextElementSibling === first && existing.ytknSource === source) return
+  const inPlace = sessionOn ? existing?.nextElementSibling === first : existing?.previousElementSibling === last
+  if (existing && inPlace && existing.ytknSource === source) return
   existing?.remove()
 
   const onChoose = () => {
     closeMenu(list)
     if (sessionOn) options.onAdd(source)
-    else options.onStart()
+    else options.onStart(source)
   }
 
   // Polymer items can't be copied (see above)
   const polymer = first.localName.startsWith('ytd-') || first.localName.startsWith('ytmusic-')
   const item = polymer ? plainItem(label) : copiedItem(first, label)
   setUp(item, source, onChoose)
-  first.before(item)
+  if (sessionOn) first.before(item)
+  else last.after(item)
 
   requestAnimationFrame(() => {
     if (!item.isConnected) return
@@ -165,15 +179,14 @@ function hasIcon(item) {
 }
 
 /**
- * YouTube sizes its popup for the items it had, before ours went in: widen
- * it (and anything inside it holding it in) so our label fits, growing to
- * the left if there's no room on the right
+ * YouTube sizes its popup for the items it had, before ours went in, so ours
+ * can be cut short or scrolled out of sight. Make it wider (and anything in
+ * it holding it in) so our label fits, and taller so nothing scrolls, moving
+ * it left or up if that takes it off the screen.
  * @param {HTMLElement} list
  * @param {HTMLElement} item
  */
 function makeRoom(list, item) {
-  const extra = item.scrollWidth - item.clientWidth
-  if (extra <= 0) return
   const popup = list.closest('tp-yt-iron-dropdown') ?? list.closest(POPUP_SELECTOR)
   /** @type {HTMLElement[]} */
   const boxes = []
@@ -181,15 +194,34 @@ function makeRoom(list, item) {
     boxes.push(box)
     if (box === popup) break
   }
-  for (const box of boxes) {
-    const width = box.getBoundingClientRect().width
-    box.style.setProperty('min-width', `${Math.ceil(width + extra)}px`, 'important')
-    box.style.setProperty('max-width', 'none', 'important')
-  }
+
+  // Our label cut short inside the item (a copy, sized like YouTube's), or
+  // the whole list wider than a box it's in
+  const cut = item.scrollWidth - item.clientWidth
+  const sideways = boxes.findIndex(box => box.scrollWidth > box.clientWidth + 1)
+  const wider = cut > 0 ? cut : sideways === -1 ? 0 : boxes[sideways].scrollWidth - boxes[sideways].clientWidth
+  const widerFrom = cut > 0 ? 0 : sideways
+  const scroller = boxes.findIndex(box => box.scrollHeight > box.clientHeight + 1)
+  const taller = scroller === -1 ? 0 : boxes[scroller].scrollHeight - boxes[scroller].clientHeight
+
+  // Measured first, then set, so one box's change doesn't skew the next
+  const sizes = boxes.map(box => ({ width: box.getBoundingClientRect().width, maxHeight: parseFloat(getComputedStyle(box).maxHeight) }))
+  boxes.forEach((box, i) => {
+    if (wider > 0 && i >= widerFrom) {
+      box.style.setProperty('min-width', `${Math.ceil(sizes[i].width + wider)}px`, 'important')
+      box.style.setProperty('max-width', 'none', 'important')
+    }
+    if (taller > 0 && i >= scroller && !Number.isNaN(sizes[i].maxHeight)) {
+      box.style.setProperty('max-height', `${Math.ceil(sizes[i].maxHeight + taller)}px`, 'important')
+    }
+  })
+
   if (!popup) return
   const rect = popup.getBoundingClientRect()
-  const overflow = rect.right - (document.documentElement.clientWidth - 8)
-  if (overflow > 0) popup.style.setProperty('left', `${Math.max(8, rect.left - overflow)}px`, 'important')
+  const overflowRight = rect.right - (document.documentElement.clientWidth - 8)
+  if (overflowRight > 0) popup.style.setProperty('left', `${Math.max(8, rect.left - overflowRight)}px`, 'important')
+  const overflowBottom = rect.bottom - (window.innerHeight - 8)
+  if (overflowBottom > 0) popup.style.setProperty('top', `${Math.max(8, rect.top - overflowBottom)}px`, 'important')
 }
 
 /**
@@ -203,6 +235,12 @@ function copiedItem(first, label) {
   item.removeAttribute('focused')
   item.removeAttribute('aria-selected')
   item.classList.remove('iron-selected')
+  item.querySelectorAll(`.${LIST_ITEM_HOVERED}`).forEach(element => element.classList.remove(LIST_ITEM_HOVERED))
+  for (const [type, hovered] of [['pointerenter', true], ['pointerleave', false]]) {
+    item.addEventListener(type, () => {
+      item.querySelectorAll(`.${LIST_ITEM_CONTAINER}`).forEach(element => element.classList.toggle(LIST_ITEM_HOVERED, hovered))
+    })
+  }
   setLabel(item, label)
   setIcon(item, first)
   return item

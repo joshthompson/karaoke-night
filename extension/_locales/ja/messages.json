@@ -87,6 +87,10 @@
     "message": "プレーヤーを閉じる",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – プレーヤー",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "再生位置",
     "description": "Screen reader label of the song's progress bar"
@@ -248,6 +252,10 @@
   "kioskExitTitle": {
     "message": "YouTubeに戻る",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "ヘルプ",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "ライト",
@@ -524,7 +532,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "曲の前にカウントダウン付きのタイトルカードを出す",
+    "message": "曲の前にタイトルカードを出す",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -850,16 +858,6 @@
   "titleCardPerformedBy": {
     "message": "歌",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "あと$NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "セットアップ方法",

@@ -87,6 +87,10 @@
     "message": "Cau'r Chwaraeydd",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – Chwaraeydd",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "Chwilio",
     "description": "Screen reader label of the song's progress bar"
@@ -348,6 +352,10 @@
   "kioskExitTitle": {
     "message": "Yn ôl i YouTube",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Cymorth",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "Golau",
@@ -774,7 +782,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "Dangos cerdyn teitl gyda chyfrif i lawr cyn pob cân",
+    "message": "Dangos cerdyn teitl cyn pob cân",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -1400,16 +1408,6 @@
   "titleCardPerformedBy": {
     "message": "Perfformiwyd gan",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "Ymhen $NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "Sut i'w osod",

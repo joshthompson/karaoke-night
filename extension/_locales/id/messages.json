@@ -87,6 +87,10 @@
     "message": "Tutup Player",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – Player",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "Geser posisi lagu",
     "description": "Screen reader label of the song's progress bar"
@@ -248,6 +252,10 @@
   "kioskExitTitle": {
     "message": "Kembali ke YouTube",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Bantuan",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "Terang",
@@ -524,7 +532,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "Tampilkan kartu judul dengan hitung mundur sebelum tiap lagu",
+    "message": "Tampilkan kartu judul sebelum tiap lagu",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -850,16 +858,6 @@
   "titleCardPerformedBy": {
     "message": "Dinyanyikan oleh",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "Dalam $NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "Cara memulai",

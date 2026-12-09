@@ -20,9 +20,10 @@ const SPEED_STEP = 0.05
  *
  * @param {YTKNVideo} video
  * @param {YTKNQueueItemCallback=} success
+ * @param {{ submitLabel?: string }=} options submitLabel: in place of "Add to queue"
  * @returns {Promise<HTMLDialogElement>}
  */
-export async function AddItemModal(video, success) {
+export async function AddItemModal(video, success, { submitLabel = t('addToQueue') } = {}) {
   const [state, roster, avatars] = await Promise.all([State.load(), Singers.list(), Singers.avatars()])
 
   /** Names on offer, in order: the roster, then anyone typed in */
@@ -76,7 +77,7 @@ export async function AddItemModal(video, success) {
         </a>
         <span class="ytkn-add-spacer"></span>
         <button type="button" class="ytkn-add-btn" ytkn-action="dismiss">${t('cancel')}</button>
-        <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${t('addToQueue')}</button>
+        <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${Utils.safeText(submitLabel)}</button>
       </footer>
     </form>
   `, 'ytkn-add-modal')

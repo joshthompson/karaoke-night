@@ -11,6 +11,7 @@ import { Singers } from './singers.mjs'
 import { Jingle } from './jingle.mjs'
 import { Voice } from './voice.mjs'
 import { onLanguageChange, t, tn } from './i18n.mjs'
+import { TabTitle } from './tab-title.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -100,10 +101,14 @@ export const Player = {
     else video.pause()
   },
 
-  restart() {
-    if (!Player.videoElement || Player.titleCardActive) return
+  /** Back to the start of the song, with its intro again if that's on */
+  async restart() {
+    if (!Player.videoElement || !Player.item || Player.titleCardActive) return
+    const state = await State.load()
+    if (!Player.item || Player.titleCardActive) return
     Player.videoElement.currentTime = 0.01
-    Player.videoElement.play()
+    if (state.titleCards) showTitleCard(Player.item, state)
+    else Player.videoElement.play()
   },
 
   /**
@@ -126,6 +131,20 @@ export const Player = {
   toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
     else document.documentElement.requestFullscreen?.().catch(() => {})
+  },
+
+  /**
+   * Close the Player's window (or its tab, if it's in a window with others).
+   * Only the background script can be sure to: a page can only close a
+   * window it opened itself, or one that hasn't been anywhere else yet.
+   */
+  async close() {
+    try {
+      await chrome.runtime.sendMessage({ type: 'ytkn-close-tab' })
+    } catch {
+      // The extension's been reloaded under this page: leave it as YouTube instead
+      Player.exit()
+    }
   },
 
   /** Leave the Player and go back to YouTube */
@@ -175,9 +194,11 @@ async function tick() {
     // Back to normal YouTube: original key
     syncPitch(null)
     removeLayout()
+    TabTitle.release('player')
     return
   }
 
+  TabTitle.keep('player', `🎤 ${t('playerTitle')}`)
   let queue = await Queue.load()
 
   // Opened on a video with an empty queue: queue that video
@@ -534,7 +555,7 @@ function createOverlay() {
   overlay.querySelector('[ytkn-action=play]').addEventListener('click', () => Player.togglePlay())
   overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => Player.skip())
   overlay.querySelector('[ytkn-action=fullscreen]').addEventListener('click', () => Player.toggleFullscreen())
-  overlay.querySelector('[ytkn-action=exit]').addEventListener('click', () => Player.exit())
+  overlay.querySelector('[ytkn-action=exit]').addEventListener('click', () => Player.close())
 
   // Show the toolbar and cursor only while the mouse moves
   let idleTimer
@@ -633,6 +654,15 @@ function updateKeyPrompt(show) {
 
 /* Title card */
 
+/** When the voice starts, after the card and its fanfare (ms) */
+const TITLE_CARD_VOICE_AT = 1000
+/** The pause between the voice and the song (ms) */
+const TITLE_CARD_PAUSE = 700
+/** The longest the voice can take before the song starts anyway (ms) */
+const TITLE_CARD_VOICE_LIMIT = 8000
+/** How long the card shows with the voice off: long enough for the fanfare (ms) */
+const TITLE_CARD_SILENT = 3000
+
 /**
  * @param {YTKNQueueItem} item
  * @param {YTKNState} state
@@ -649,55 +679,35 @@ function showTitleCard(item, state) {
         <div class="ytkn-title-card-presenting">― ${t('titleCardPresenting')} ―</div>
         <div class="ytkn-title-card-song">${Utils.safeText(item.video.title)}</div>
         <div class="ytkn-title-card-name"><small>${t('titleCardPerformedBy')}</small> ${Utils.safeText(Singers.label(item.name))}</div>
-        <div class="ytkn-title-card-countdown">
-          ${t('titleCardIn', '<span class="ytkn-title-card-countdown-number">5</span>')}
-        </div>
       </div>
     </div>
   `)
   Player.overlayElement.append(titleCardElement)
   Jingle.play(state.volume ?? 1)
 
-  const counterContainer = titleCardElement.querySelector('.ytkn-title-card-countdown')
-  const counter = titleCardElement.querySelector('.ytkn-title-card-countdown-number')
   // Stop if the song changes (e.g. skipped) while the card is up
   const stillCurrent = () => Player.item?.id === item.id && titleCardElement.isConnected
 
+  let started = false
+  const startSong = () => {
+    if (started || !stillCurrent()) return
+    started = true
+    hideTitleCard()
+    Player.videoElement.currentTime = 0.01
+    Player.videoElement.play()
+  }
+
+  // Who's up, out loud too unless that's turned off in the Kiosk, once the
+  // fanfare's got going. The song starts just after: straight after the
+  // voice, or once the fanfare's done without it.
   setTimeout(() => {
     if (!stillCurrent()) return
-    counter.innerHTML = '4'
-    // Who's up, out loud too unless that's turned off in the Kiosk. The countdown waits for it.
-    const intro = state.voice
-      ? Voice.say(Voice.announcement(item.name, item.video.title), state)
-      : new Promise(resolve => setTimeout(resolve, 1500))
-
-    let counted = false
-    const countdown = () => {
-      if (counted || !stillCurrent()) return
-      counted = true
-      counterContainer.classList.add('ytkn-title-card-countdown-active')
-      counter.innerHTML = '3'
-      setTimeout(() => {
-        if (!stillCurrent()) return
-        counterContainer.innerHTML = '2'
-        counterContainer.animate([{ opacity: 0, scale: 3 }, { opacity: 1, scale: 1 }], { duration: 500 })
-      }, 1000)
-      setTimeout(() => {
-        if (!stillCurrent()) return
-        counterContainer.innerHTML = '1!'
-        counterContainer.animate([{ opacity: 0, scale: 5 }, { opacity: 1, scale: 1 }], { duration: 500 })
-      }, 2000)
-      setTimeout(() => {
-        if (!stillCurrent()) return
-        hideTitleCard()
-        Player.videoElement.currentTime = 0.01
-        Player.videoElement.play()
-      }, 3000)
-    }
-    intro.then(countdown)
+    if (!state.voice) return setTimeout(startSong, TITLE_CARD_SILENT - TITLE_CARD_VOICE_AT)
+    Voice.say(Voice.announcement(item.name, item.video.title), state)
+      .then(() => setTimeout(startSong, TITLE_CARD_PAUSE))
     // In case the voice never finishes
-    setTimeout(countdown, 8000)
-  }, 1000)
+    setTimeout(startSong, TITLE_CARD_VOICE_LIMIT)
+  }, TITLE_CARD_VOICE_AT)
 }
 
 function hideTitleCard() {

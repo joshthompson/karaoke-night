@@ -24,17 +24,21 @@ export const Queue = {
 
   /**
    * @param {Partial<YTKNQueueItem>} item
+   * @param {{ first?: boolean }=} options first: next up (after the song
+   *   that's playing, if one is), rather than at the end
    * @return {YTKNQueue} The queue
    */
-  async add(item) {
+  async add(item, { first = false } = {}) {
     const queue = await Queue.load()
-    queue.items.push({
+    const entry = {
       id: Utils.generateID(),
       active: false,
       position: 0,
       name: 'Everyone',
       ...item,
-    })
+    }
+    if (first) queue.items.splice(queue.items[0]?.active ? 1 : 0, 0, entry)
+    else queue.items.push(entry)
     await Queue.save(queue)
     await Queue.updateSingers(item.name)
     return queue

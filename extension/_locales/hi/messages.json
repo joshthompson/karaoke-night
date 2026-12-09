@@ -87,6 +87,10 @@
     "message": "प्लेयर बंद करें",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – प्लेयर",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "गाने की प्रगति",
     "description": "Screen reader label of the song's progress bar"
@@ -268,6 +272,10 @@
   "kioskExitTitle": {
     "message": "YouTube पर वापस जाएँ",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "सहायता",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "लाइट",
@@ -574,7 +582,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "हर गाने से पहले काउंटडाउन के साथ टाइटल कार्ड दिखाएँ",
+    "message": "हर गाने से पहले टाइटल कार्ड दिखाएँ",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -960,16 +968,6 @@
   "titleCardPerformedBy": {
     "message": "प्रस्तुति",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "शुरू होने में $NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "सेटअप कैसे करें",

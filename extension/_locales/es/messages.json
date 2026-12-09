@@ -87,6 +87,10 @@
     "message": "Cerrar el Reproductor",
     "description": "Tooltip of the Player's close button"
   },
+  "playerTitle": {
+    "message": "Karaoke Night – Reproductor",
+    "description": "The Player window's title, after a 🎤. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
   "seek": {
     "message": "Buscar",
     "description": "Screen reader label of the song's progress bar"
@@ -288,6 +292,10 @@
   "kioskExitTitle": {
     "message": "Volver a YouTube",
     "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Ayuda",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
   },
   "themeLight": {
     "message": "Claro",
@@ -624,7 +632,7 @@
     "description": "Intro setting choice: a title card. Keep it short."
   },
   "introCardTitle": {
-    "message": "Mostrar una tarjeta de título con cuenta atrás antes de cada canción",
+    "message": "Mostrar una tarjeta de título antes de cada canción",
     "description": "Tooltip of introCard"
   },
   "introVoice": {
@@ -1070,16 +1078,6 @@
   "titleCardPerformedBy": {
     "message": "Interpretada por",
     "description": "On the intro title card, before the singer's name"
-  },
-  "titleCardIn": {
-    "message": "En $NUMBER$...",
-    "description": "Countdown on the title card, e.g. \"In 5...\"",
-    "placeholders": {
-      "number": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
   },
   "popupSetupTitle": {
     "message": "Cómo configurarlo",
