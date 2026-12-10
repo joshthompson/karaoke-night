@@ -964,6 +964,414 @@
     "message": "Başlık kartını göster ve kimin söylediğini yüksek sesle duyur",
     "description": "Tooltip of introVoice"
   },
+  "voiceMilestone1": {
+    "message": "Bu gecenin $COUNT$ numaralı şarkısı! Sahneye davet ediyoruz: $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's a round number of the night (10th, 25th, 50th, then every 50th). $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$), $COUNT$ the song's number tonight. Write it to be spoken: lively, like a karaoke host, kind. Avoid plural forms that depend on $COUNT$ (\"song number $COUNT$\" rather than \"$COUNT$ songs\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceMilestone2": {
+    "message": "Büyük an: bu, gecenin $COUNT$ numaralı şarkısı! Mikrofon şimdi $NAME$ için!",
+    "description": "See voiceMilestone1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceMilestone3": {
+    "message": "$COUNT$ numaralı şarkıya geldik! Sırada: $NAME$!",
+    "description": "See voiceMilestone1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceFirstEver1": {
+    "message": "Yepyeni bir sesi karşılayalım: $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's someone's very first song with Karaoke Night, after others have sung tonight. $NAME$ is who's singing (one person). Welcoming, never mocking. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstEver2": {
+    "message": "Sahnemizde ilk kez: $NAME$! Herkes nazik olsun!",
+    "description": "See voiceFirstEver1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstEver3": {
+    "message": "Bu gece bir ilk var! Büyük alkış $NAME$ için!",
+    "description": "See voiceFirstEver1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight1": {
+    "message": "Sonunda! Bu gecenin ilk şarkısı $NAME$ için!",
+    "description": "Said out loud before a song, now and then, when it's someone's first song tonight, after others have sung (they've sung on other nights). $NAME$ is who's singing (one person). Playful. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight2": {
+    "message": "Bakın bu gece mikrofona kim geldi: $NAME$!",
+    "description": "See voiceFirstTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight3": {
+    "message": "Seni bekliyorduk, $NAME$. Bu gece ilk şarkın!",
+    "description": "See voiceFirstTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain1": {
+    "message": "$NAME$ daha fazlası için geri döndü!",
+    "description": "Said out loud before a song, now and then, when it's someone's second song tonight. $NAME$ is who's singing (one person). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain2": {
+    "message": "İkinci raunt: $NAME$!",
+    "description": "See voiceBackAgain1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain3": {
+    "message": "Uzak duramadın, değil mi $NAME$?",
+    "description": "See voiceBackAgain1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSongCount1": {
+    "message": "Yine $NAME$! Bu gece $COUNT$ numaralı şarkı.",
+    "description": "Said out loud before a song, now and then, when it's someone's third song tonight or more. $NAME$ is who's singing (one person), $COUNT$ which of their songs tonight it is (3 or more). Teasing but kind. Avoid plural forms that depend on $COUNT$ (\"song number $COUNT$\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSongCount2": {
+    "message": "Bu gece $COUNT$ numaralı şarkı, yine $NAME$ için. Biri kupa getirsin!",
+    "description": "See voiceSongCount1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSongCount3": {
+    "message": "Bu gece kimin gecesi? $NAME$! $COUNT$ numaralı şarkı!",
+    "description": "See voiceSongCount1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSungTonight1": {
+    "message": "Bu şarkıyı bu gece bir kez dinledik, $OTHER$ söyledi. Şimdi sırada: $NAME$!",
+    "description": "Said out loud before a song, now and then, when someone else sang the same song earlier tonight. $NAME$ is who's singing now, $OTHER$ who sang it before (each one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Never compare how well they sing. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungTonight2": {
+    "message": "Yine bu şarkı! Önce $OTHER$, şimdi $NAME$!",
+    "description": "See voiceSungTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungTonight3": {
+    "message": "Bu şarkı bu gece ikinci kez! Az önce $OTHER$, şimdi $NAME$!",
+    "description": "See voiceSungTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungBefore1": {
+    "message": "$NAME$ bu şarkıyı daha önce de söyledi. Bu, $COUNT$ numaralı deneme!",
+    "description": "Said out loud before a song, now and then, when someone has sung this same song on earlier nights. $NAME$ is who's singing (one person), $COUNT$ which time this is (2 or more). Avoid plural forms that depend on $COUNT$ (\"time number $COUNT$\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceSungBefore2": {
+    "message": "Bu şarkıyı $NAME$ çok iyi biliyor. $COUNT$ numaralı deneme!",
+    "description": "See voiceSungBefore1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceSungBefore3": {
+    "message": "Yine başlıyoruz! $NAME$ ve bu şarkı, $COUNT$ numaralı deneme.",
+    "description": "See voiceSungBefore1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceKeyUp1": {
+    "message": "$NAME$ için bir ton yukarı. Cesurca!",
+    "description": "Said out loud before a song, now and then, when it's been put in a higher key. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyUp2": {
+    "message": "Bardaklarınızı sıkı tutun: $NAME$ için ton yükseliyor!",
+    "description": "See voiceKeyUp1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyUp3": {
+    "message": "$NAME$ için biraz daha yüksek. Haydi!",
+    "description": "See voiceKeyUp1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown1": {
+    "message": "$NAME$ için bir ton aşağı. Rahat rahat.",
+    "description": "Said out loud before a song, now and then, when it's been put in a lower key. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Never suggest they can't sing it. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown2": {
+    "message": "$NAME$ için biraz daha alçak. Akıllıca!",
+    "description": "See voiceKeyDown1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown3": {
+    "message": "$NAME$ için tonu bir kademe düşürüyoruz!",
+    "description": "See voiceKeyDown1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster1": {
+    "message": "$NAME$ için daha hızlı. Sıkı tutunun!",
+    "description": "Said out loud before a song, now and then, when it's been sped up. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster2": {
+    "message": "$NAME$ için hızlanıyoruz!",
+    "description": "See voiceFaster1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster3": {
+    "message": "$NAME$ için turbo mod!",
+    "description": "See voiceFaster1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower1": {
+    "message": "$NAME$ için yavaş ve sakin.",
+    "description": "Said out loud before a song, now and then, when it's been slowed down. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower2": {
+    "message": "Acele yok! $NAME$ için biraz daha yavaş.",
+    "description": "See voiceSlower1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower3": {
+    "message": "$NAME$ için tempoyu düşürüyoruz!",
+    "description": "See voiceSlower1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceDuet1": {
+    "message": "Bir düet! Büyük alkış $NAME$ için!",
+    "description": "Said out loud before a song, now and then, when two people are singing it together. $NAME$ is both of them, e.g. \"Sam and Priya\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceDuet2": {
+    "message": "İki ses, bir şarkı: $NAME$!",
+    "description": "See voiceDuet1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceDuet3": {
+    "message": "Çifte eğlence! Karşınızda $NAME$!",
+    "description": "See voiceDuet1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
   "settingVoice": {
     "message": "Ses",
     "description": "Setting: which text-to-speech voice announces the singers"

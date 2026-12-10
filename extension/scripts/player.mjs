@@ -11,6 +11,9 @@ import { Icon } from './svg.mjs'
 import { Singers } from './singers.mjs'
 import { Jingle } from './jingle.mjs'
 import { Voice } from './voice.mjs'
+import { History } from './history.mjs'
+import { HostMemory } from './host-memory.mjs'
+import { Stats } from './stats.mjs'
 import { localize, onLanguageChange, t } from './i18n.mjs'
 import { TabTitle } from './tab-title.mjs'
 import { VideoDelay } from './video-delay.mjs'
@@ -980,11 +983,35 @@ function showTitleCard(item, state) {
   setTimeout(() => {
     if (!stillCurrent()) return
     if (!state.voice) return setTimeout(startSong, TITLE_CARD_SILENT - TITLE_CARD_VOICE_AT)
-    Voice.say(Voice.announcement(item.name, item.video.title), state)
-      .then(() => setTimeout(startSong, TITLE_CARD_PAUSE))
     // In case the voice never finishes
     setTimeout(startSong, TITLE_CARD_VOICE_LIMIT)
+    rememberTonight(item, state).then(fact => {
+      if (!stillCurrent()) return
+      Voice.say(Voice.announcement(item.name, item.video.title, fact), state)
+        .then(() => setTimeout(startSong, TITLE_CARD_PAUSE))
+    })
   }, TITLE_CARD_VOICE_AT)
+}
+
+/** What the host last said about tonight, so it isn't the same again next song (see HostMemory) */
+let lastFact = null
+
+/**
+ * Now and then, something about tonight for the announcement (see HostMemory)
+ * @param {YTKNQueueItem} item
+ * @param {YTKNState} state
+ * @returns {Promise<YTKNFact | null>}
+ */
+async function rememberTonight(item, state) {
+  try {
+    const goes = Stats.goes(await History.load())
+    const fact = HostMemory.fact(item, goes, { sessionStart: state.sessionStart, last: lastFact })
+    lastFact = fact?.key ?? null
+    return fact
+  } catch (error) {
+    console.debug('YTKN HostMemory', error)
+    return null
+  }
 }
 
 function hideTitleCard() {

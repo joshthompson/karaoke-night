@@ -23,7 +23,7 @@
 /** @type {Promise<YTKNVoice[]> | null} */
 let voicesPromise = null
 
-import { baseLanguage, formatList, lang, onLanguageChange, tList } from './i18n.mjs'
+import { baseLanguage, formatList, formatNumber, lang, onLanguageChange, tList } from './i18n.mjs'
 import { Singers } from './singers.mjs'
 
 export const Voice = {
@@ -90,12 +90,18 @@ export const Voice = {
 
   /**
    * What's said before each song: a different line each time, and now and
-   * then the song too, when its name is short enough to say
+   * then the song too, when its name is short enough to say. Or something
+   * the host remembers about tonight (see HostMemory.fact).
    * @param {string=} nameString The singers, e.g. "Sam + Priya"
    * @param {string=} videoTitle e.g. "Queen - Bohemian Rhapsody (Karaoke Version)"
+   * @param {YTKNFact | null=} fact
    */
-  announcement(nameString, videoTitle) {
+  announcement(nameString, videoTitle, fact = null) {
     const names = formatNames(nameString)
+    if (fact && names) {
+      const line = pickFresh(fact.key, names, fact.other ? formatNames(fact.other) : formatNumber(fact.count ?? 0))
+      if (line) return line
+    }
     const song = sayableSong(videoTitle)
     // The whole room's singing: lines of its own
     if (isEveryone(nameString)) {
