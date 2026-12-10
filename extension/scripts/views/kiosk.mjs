@@ -600,7 +600,7 @@ function bindSearch(element) {
   })
 
   const results = element.querySelector('.ytkn-kiosk-results')
-  // A playlist's picture that won't load (gone stale, see Utils.lastingImage):
+  // A playlist's picture that won't load (its signed address gone stale):
   // taken away, and the playlist's page fetched again for a new one, just once
   results.addEventListener('error', event => {
     const image = /** @type {HTMLElement} */ (event.target)

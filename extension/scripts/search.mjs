@@ -203,15 +203,16 @@ export const Search = {
     const parts = rows.flatMap(row => row.metadataParts ?? []).map(part => text(part.text))
     const thumbnails = data.microformat?.microformatDataRenderer?.thumbnail?.thumbnails ?? []
     const videos = parseResults(data)
-    const image = Utils.lastingImage(thumbnails.at(-1)?.url)
     return {
       info: {
         id,
         title,
         // "372 videos" (next to "6,711,543 views", which comes after)
         count: parts.find(part => /\d/.test(part)),
-        // (A picture of its own may not last: its first song's does)
-        image: image?.startsWith('https://i.ytimg.com/vi/') || !videos.length ? image : Utils.videoImage(videos[0].id, 'mqdefault'),
+        // Its own picture, if it has one. YouTube signs the address for a
+        // day or so: when it stops loading, the page is fetched again for
+        // a new one (see Playlists.refresh)
+        image: thumbnails.at(-1)?.url,
       },
       page: { videos, more: firstContinuation(data.contents) },
     }
@@ -407,7 +408,7 @@ function parsePlaylists(data) {
         title: text(renderer.title),
         channel: text(renderer.shortBylineText) || undefined,
         count: text(renderer.videoCountText) || (renderer.videoCount ? String(renderer.videoCount) : undefined),
-        image: Utils.lastingImage((renderer.thumbnails?.[0] ?? renderer.thumbnail)?.thumbnails?.at(-1)?.url),
+        image: (renderer.thumbnails?.[0] ?? renderer.thumbnail)?.thumbnails?.at(-1)?.url,
       })
     }
     Object.values(node).forEach(visit)
@@ -432,7 +433,7 @@ function fromPlaylistLockup(lockup) {
     channel: text(rows[0]?.metadataParts?.[0]?.text) || undefined,
     // "3,023 videos", on the thumbnail
     count: badges.match(/"thumbnailBadgeViewModel":\{[^{}]*?"text":"([^"]+)"/)?.[1] ?? badges.match(/"text":"([^"]*\d[^"]*)"/)?.[1],
-    image: Utils.lastingImage(primary?.image?.sources?.[0]?.url),
+    image: primary?.image?.sources?.[0]?.url,
   }
 }
 

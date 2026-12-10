@@ -3,7 +3,6 @@ import { baseLanguage, lang } from './i18n.mjs'
 import { Search } from './search.mjs'
 import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
-import { Utils } from './utils.mjs'
 
 /**
  * The playlists in the Kiosk's search panel, to explore and sing from.
@@ -73,6 +72,8 @@ const SEASONAL = [
 const INFO_FOR = 7 * 24 * 60 * 60 * 1000
 /** After failing to fetch them, how long before trying again */
 const RETRY_AFTER = 5 * 60 * 1000
+/** A video's plain picture, unsigned: YouTube never gives a playlist's like this, only we did (see loadInfos) */
+const SWAPPED_PICTURE = /^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/mqdefault\.jpg$/
 
 /**
  * @typedef {Object} YTKNShownPlaylist
@@ -206,7 +207,8 @@ export const Playlists = {
 
   /**
    * Fetches a playlist's title and picture again, now: its picture didn't
-   * load (see Utils.lastingImage)
+   * load. YouTube signs its address for a day or so, and the page has a
+   * new one
    * @param {string} id
    */
   refresh(id) {
@@ -252,8 +254,11 @@ let loading = null
 function loadInfos() {
   loading ??= Storage.get(Config.PLAYLIST_INFO_STORAGE_KEY).then(storage => {
     infos = storage?.[Config.PLAYLIST_INFO_STORAGE_KEY] ?? {}
-    // Kept before pictures were kept so they'd last (see Utils.lastingImage)
-    for (const info of Object.values(infos)) info.image = Utils.lastingImage(info.image)
+    // Kept while a playlist's picture was swapped for its first song's
+    // (10 December 2026): fetched again, when next shown, for its own
+    for (const info of Object.values(infos)) {
+      if (SWAPPED_PICTURE.test(info.image ?? '')) info.savedAt = 0
+    }
     infoListeners.forEach(listener => listener())
   })
   return loading

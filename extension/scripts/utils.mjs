@@ -41,19 +41,6 @@ export const Utils = {
   },
 
   /**
-   * A picture's address that lasts. YouTube's addresses for a video's
-   * picture often come signed, for a day (…&rs=…&days_since_epoch=…), and
-   * don't work after: no good for one kept for a week (a playlist's). The
-   * video's plain picture does last.
-   * @param {string=} url
-   * @returns {string | undefined} The video's plain picture (16:9), or the address as it was if it isn't a video's
-   */
-  lastingImage(url) {
-    const id = url?.match(/\.ytimg\.com\/vi(?:_webp)?\/([\w-]{11})\//)?.[1]
-    return id ? Utils.videoImage(id, 'mqdefault') : url
-  },
-
-  /**
    * @param {string} durationString
    * @returns {number}
    */
