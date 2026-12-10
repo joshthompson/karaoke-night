@@ -8,36 +8,42 @@ import { Playlists } from '../playlists.mjs'
 
 /**
  * The Kiosk's settings, behind the rail's Settings button. Each switch
- * saves as it's flipped.
+ * saves as it's flipped. Experiments (new things still being tried out) go
+ * in a section of their own at the bottom.
  *
  * @param {() => void=} onPlaylistsChange Called when the default playlists are restored
  */
 const SETTINGS = [
   { key: 'rememberOffsets', label: 'settingRememberOffset', info: 'settingRememberOffsetInfo' },
+  { key: 'skipQuietEnds', label: 'settingSkipQuietEnds', info: 'settingSkipQuietEndsInfo' },
   // Made on the user's YouTube account, so only when they're signed in
   { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true },
+  { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', experiment: true },
 ]
 
 export async function SettingsModal(onPlaylistsChange) {
   const [state, signedIn] = await Promise.all([State.load(), NightPlaylist.signedIn()])
   /** @param {{ needsSignIn?: boolean }} setting */
   const unavailable = setting => !!setting.needsSignIn && !signedIn
+  /** @param {typeof SETTINGS[number]} setting */
+  const switchRow = setting => `
+    <label class="ytkn-settings-row ${unavailable(setting) ? 'ytkn-settings-unavailable' : ''}">
+      <span class="ytkn-settings-text">
+        <span class="ytkn-settings-name">
+          <span>${t(setting.label)}</span>
+          ${InfoButton(t(setting.info), { inline: true })}
+        </span>
+        ${unavailable(setting) ? `<span class="ytkn-settings-note">${t('settingNeedsSignIn')}</span>` : ''}
+      </span>
+      <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="${setting.key}"
+        ${state[setting.key] && !unavailable(setting) ? 'checked' : ''} ${unavailable(setting) ? 'disabled' : ''} />
+    </label>
+  `
+  const experiments = SETTINGS.filter(setting => setting.experiment)
   const modal = Modal(`
     <form class="ytkn-add ytkn-settings">
       <h2 class="ytkn-confirm-title">${t('kioskSettings')}</h2>
-      ${SETTINGS.map(setting => `
-        <label class="ytkn-settings-row ${unavailable(setting) ? 'ytkn-settings-unavailable' : ''}">
-          <span class="ytkn-settings-text">
-            <span class="ytkn-settings-name">
-              <span>${t(setting.label)}</span>
-              ${InfoButton(t(setting.info), { inline: true })}
-            </span>
-            ${unavailable(setting) ? `<span class="ytkn-settings-note">${t('settingNeedsSignIn')}</span>` : ''}
-          </span>
-          <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="${setting.key}"
-            ${state[setting.key] && !unavailable(setting) ? 'checked' : ''} ${unavailable(setting) ? 'disabled' : ''} />
-        </label>
-      `).join('')}
+      ${SETTINGS.filter(setting => !setting.experiment).map(switchRow).join('')}
       <div class="ytkn-settings-row">
         <span class="ytkn-settings-text">
           <span class="ytkn-settings-name">
@@ -49,6 +55,7 @@ export async function SettingsModal(onPlaylistsChange) {
           ${t('settingRestore')}
         </button>
       </div>
+      ${experiments.length ? `<h3 class="ytkn-settings-heading">${t('settingsExperiments')}</h3>${experiments.map(switchRow).join('')}` : ''}
       <footer class="ytkn-add-actions">
         <span class="ytkn-add-spacer"></span>
         <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${t('done')}</button>

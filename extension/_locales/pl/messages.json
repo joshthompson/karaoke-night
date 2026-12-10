@@ -535,6 +535,14 @@
     "message": "Zachowuj opóźnienie każdego utworu na następny raz, gdy trafi do kolejki.",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
+  "settingSkipQuietEnds": {
+    "message": "Pomijaj ciche zakończenia",
+    "description": "Setting (a switch): when a song goes silent near the end of its video, end it there and move on. Keep it short."
+  },
+  "settingSkipQuietEndsInfo": {
+    "message": "Gdy piosenka pod koniec filmu cichnie i pozostaje cicha, od razu przejdź do następnej. Po wyłączeniu każdy film gra do samego końca.",
+    "description": "Explains settingSkipQuietEnds (an (i) tip)"
+  },
   "settingAutoPlaylist": {
     "message": "Twórz playlistę automatycznie",
     "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
@@ -1014,6 +1022,15 @@
   "settingUpNextInfo": {
     "message": "Pasek u góry Odtwarzacza pokazuje kilku następnych śpiewających i mniej więcej, ile czasu zostało do ich kolejki, żeby nikt jej nie przegapił.",
     "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingStageAnimals": {
+    "message": "Zwierzątka na scenie"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Gdy zaczyna się piosenka, zwierzątka śpiewających wchodzą z mikrofonami w dolne rogi Odtwarzacza i kołyszą się w rytm muzyki (przy Wszyscy do 8 śpiewających). Na koniec wiwatują. Są małe i nie zasłaniają tekstu."
+  },
+  "settingsExperiments": {
+    "message": "Eksperymenty"
   },
   "settingIntro": {
     "message": "Tryb prowadzącego karaoke",

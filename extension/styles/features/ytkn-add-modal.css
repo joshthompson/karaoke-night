@@ -361,6 +361,18 @@ div.ytkn-settings-row {
   }
 }
 
+/* A section of its own: Experiments, at the bottom */
+.ytkn-settings-heading {
+  margin: 12px 0 0;
+  padding: 12px 4px 4px;
+  border-top: 1px solid var(--c-border);
+  color: var(--c-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Can't be turned on right now (e.g. signed out of YouTube): says why */
 .ytkn-settings-note {
   color: var(--c-muted);

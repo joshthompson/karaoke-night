@@ -475,6 +475,14 @@
     "message": "เก็บดีเลย์ของแต่ละเพลงไว้ใช้ครั้งหน้าที่เพิ่มเพลงนั้นลงคิว",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
+  "settingSkipQuietEnds": {
+    "message": "ข้ามช่วงท้ายที่เงียบ",
+    "description": "Setting (a switch): when a song goes silent near the end of its video, end it there and move on. Keep it short."
+  },
+  "settingSkipQuietEndsInfo": {
+    "message": "เมื่อเพลงเงียบลงใกล้จบวิดีโอและเงียบต่อไป ให้ข้ามไปเพลงถัดไปทันที ถ้าปิดไว้ วิดีโอจะเล่นจนจบ",
+    "description": "Explains settingSkipQuietEnds (an (i) tip)"
+  },
   "settingAutoPlaylist": {
     "message": "สร้างเพลย์ลิสต์อัตโนมัติ",
     "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
@@ -864,6 +872,15 @@
   "settingUpNextInfo": {
     "message": "แถบด้านบนของเพลเยอร์จะแสดงคนร้องสองสามคนถัดไป และอีกประมาณนานแค่ไหนจะถึงตา จะได้ไม่มีใครพลาดคิวตัวเอง",
     "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingStageAnimals": {
+    "message": "สัตว์บนเวที"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "เมื่อเพลงเริ่ม สัตว์ของคนที่กำลังร้องจะเดินถือไมค์เข้ามาที่มุมล่างของเพลเยอร์และโยกตามจังหวะ (สำหรับทุกคน สูงสุด 8 คน) เมื่อเพลงจบจะส่งเสียงเชียร์ ตัวเล็กและไม่บังเนื้อเพลง"
+  },
+  "settingsExperiments": {
+    "message": "ฟีเจอร์ทดลอง"
   },
   "settingIntro": {
     "message": "โหมดพิธีกรคาราโอเกะ",

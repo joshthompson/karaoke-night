@@ -20,6 +20,7 @@ import { bindTips } from './info-tip.mjs'
 import { upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
 import { NightAwards } from './night-awards.mjs'
+import { StageAnimals } from './stage-animals.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -345,8 +346,17 @@ async function tick() {
   Levels.follow(Player.videoElement, onSong ? Player.item.id : null)
   // A song's playing: YouTube's fine, whatever went wrong before
   if (onSong && !Player.videoElement.paused && Player.videoElement.currentTime > 2) failsInARow = 0
+  // Gone quiet near the end: it's over (unless that's turned off in the Kiosk's settings)
+  if (onSong && state.skipQuietEnds && songOver()) songEnded()
 
   updateOverlay(queue, state, onQueuedSong)
+  StageAnimals.update(Player.overlayElement, state, {
+    item: onSong ? Player.item : null,
+    playing: onSong && !Player.videoElement.paused,
+    finishing: onSong && songFinishing(),
+    // (Or the end of the queue: the empty stage has its own audience)
+    covered: Player.titleCardActive || isAdShowing() || !current,
+  })
   publishStatus()
 }
 
@@ -619,11 +629,6 @@ function attachVideo(video) {
   video.addEventListener('timeupdate', async () => {
     if (!Player.item || Player.ended || Player.titleCardActive || isAdShowing()) return
 
-    if (video.currentTime > video.duration - Config.VIDEO_END_BUFFER) {
-      songEnded()
-      return
-    }
-
     // Save the position now and again so a reload can resume the song. This
     // is kept out of the queue, which the Kiosk is editing at the same time.
     if (Date.now() - lastSaved > 2000) {
@@ -656,6 +661,58 @@ function attachVideo(video) {
   for (const type of ['play', 'pause', 'seeking', 'seeked', 'ratechange', 'waiting', 'playing', 'canplay']) {
     video.addEventListener(type, () => publishStatus(true))
   }
+}
+
+/* The end of a song */
+
+/**
+ * A song plays to the end of its video, unless it goes quiet before then
+ * and stays quiet (an outro of silence, or the channel's logo), and that's
+ * not turned off (state.skipQuietEnds): in its last this many seconds of video
+ */
+const QUIET_END_WITHIN = 30
+/** As good as silent for this long (ms): it's over. (Longer than levels.mjs's SILENT_FOR, so a copy of the sound that's gone dead has been captured afresh first.) */
+const QUIET_END_AFTER = 4000
+/** Before it can end that way, it's sounded for this long (ms), so the sound's being measured at all */
+const QUIET_END_SOUNDED = 10000
+/** Its sound fading out (or quiet) for this long (ms), near the end: it's finishing */
+const FADING_FOR = 1000
+/** Without its sound to go by: finishing for its last seconds (s) */
+const FINISHING_FOR = 3
+
+/**
+ * How long's left of the video (s), at the speed it's playing at
+ */
+function songLeft() {
+  const video = Player.videoElement
+  return (video.duration - video.currentTime) / (video.playbackRate || 1)
+}
+
+/** Near enough the end of the video for its sound to say it's finishing (see QUIET_END_WITHIN) */
+function nearTheEnd() {
+  const video = Player.videoElement
+  return video.duration - video.currentTime < QUIET_END_WITHIN
+}
+
+/**
+ * The song's over: it's gone quiet near the end and stayed that way (see
+ * the tick, and state.skipQuietEnds). Or the video's ended: see attachVideo.
+ */
+function songOver() {
+  const heard = Player.item && Levels.heard(Player.item.id)
+  return !!heard && nearTheEnd() && heard.soundedFor > QUIET_END_SOUNDED && heard.quietFor > QUIET_END_AFTER
+}
+
+/**
+ * The song's finishing (the animals on stage cheer): it's fading out or
+ * gone quiet near the end, or without its sound to go by, it's in the last
+ * few seconds of the video
+ */
+function songFinishing() {
+  const heard = Levels.heard(Player.item.id)
+  // (For a second at least, so a pause between notes isn't the end)
+  if (heard && nearTheEnd() && (heard.fadingFor > FADING_FOR || heard.quietFor > FADING_FOR)) return true
+  return songLeft() < FINISHING_FOR
 }
 
 async function songEnded() {
@@ -812,9 +869,7 @@ function updateOverlay(queue, state, onSong) {
   if (!state.upNextBanner) return
   const banner = Player.overlayElement.querySelector('.ytkn-up-next')
   const video = Player.videoElement
-  const remaining = video && Player.item
-    ? (video.duration - video.currentTime - Config.VIDEO_END_BUFFER) / (video.playbackRate || 1)
-    : undefined
+  const remaining = video && Player.item ? songLeft() : undefined
   const html = upNextHtml(queue, state, remaining)
   if (banner.innerHTML !== html) banner.innerHTML = html
 }

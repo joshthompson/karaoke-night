@@ -380,6 +380,122 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   pointer-events: none;
 }
 
+/* Animals on stage (see stage-animals.mjs): the singers standing along the
+   bottom, half in each corner, microphones in hand, swaying. Small, and in
+   the corners, so they're never over the lyrics, and under the Player's
+   buttons. */
+.ytkn-stage-animals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  img {
+    display: block;
+    /* 20 by 32 art pixels, at 0.34cqh a pixel */
+    width: auto;
+    height: 10.9cqh;
+    image-rendering: pixelated;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 0 0.5cqh rgb(0 0 0 / 0.6));
+    animation: ytkn-stage-sway 1.1s ease-in-out infinite alternate;
+    animation-delay: calc(var(--ytkn-i) * -0.37s);
+  }
+}
+
+/* Each corner, from the edge in, feet on the bottom of the screen */
+.ytkn-stage-corner {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+
+  /* (The pictures have a little space either side, so they just touch) */
+  img + img {
+    margin-inline-start: -1.2cqh;
+  }
+}
+
+.ytkn-stage-start {
+  inset-inline-start: 1.2cqh;
+}
+
+.ytkn-stage-end {
+  inset-inline-end: 1.2cqh;
+  flex-direction: row-reverse;
+
+  img + img {
+    margin-inline: 0 -1.2cqh;
+  }
+}
+
+@keyframes ytkn-stage-sway {
+  from { rotate: -2.5deg; }
+  to { rotate: 2.5deg; }
+}
+
+/* A song's starting: each corner walks on from its own side of the screen,
+   and up a little, hopping as they go, then sways as before */
+.ytkn-stage-start {
+  --ytkn-side: -1;
+}
+
+.ytkn-stage-end {
+  --ytkn-side: 1;
+}
+
+:dir(rtl) .ytkn-stage-start {
+  --ytkn-side: 1;
+}
+
+:dir(rtl) .ytkn-stage-end {
+  --ytkn-side: -1;
+}
+
+.ytkn-stage-animals-entering {
+  .ytkn-stage-corner {
+    animation: ytkn-stage-enter 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  img {
+    animation: ytkn-stage-walk 0.2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--ytkn-i) * -0.1s);
+  }
+}
+
+@keyframes ytkn-stage-enter {
+  from { translate: calc(var(--ytkn-side) * (100% + 2cqh)) 18%; }
+  to { translate: 0 0; }
+}
+
+@keyframes ytkn-stage-walk {
+  from { translate: 0 0; rotate: -4deg; }
+  to { translate: 0 -5%; rotate: 4deg; }
+}
+
+/* The song's paused */
+.ytkn-stage-animals-still img {
+  animation-play-state: paused;
+}
+
+/* A song's ended: they all jump for joy */
+.ytkn-stage-animals-cheering img {
+  animation: ytkn-stage-cheer 0.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--ytkn-i) * -0.13s);
+}
+
+@keyframes ytkn-stage-cheer {
+  from { translate: 0 0; }
+  to { translate: 0 -12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytkn-stage-animals img,
+  .ytkn-stage-corner {
+    animation: none !important;
+  }
+}
+
 /* Stage controls: appear while the mouse moves */
 .ytkn-stage-toolbar {
   position: absolute;
