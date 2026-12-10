@@ -771,6 +771,414 @@
     "message": "แสดงการ์ดชื่อเพลง และประกาศออกเสียงว่าใครร้อง",
     "description": "Tooltip of introVoice"
   },
+  "voiceMilestone1": {
+    "message": "เพลงที่ $COUNT$ ของคืนนี้แล้ว! เวทีเป็นของ $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's a round number of the night (10th, 25th, 50th, then every 50th). $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$), $COUNT$ the song's number tonight. Write it to be spoken: lively, like a karaoke host, kind. Avoid plural forms that depend on $COUNT$ (\"song number $COUNT$\" rather than \"$COUNT$ songs\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceMilestone2": {
+    "message": "ช่วงเวลาสำคัญ นี่คือเพลงที่ $COUNT$ ของคืนนี้! เชิญ $NAME$ เลย!",
+    "description": "See voiceMilestone1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceMilestone3": {
+    "message": "เรามาถึงเพลงที่ $COUNT$ แล้ว! และคนที่ได้ร้องคือ $NAME$!",
+    "description": "See voiceMilestone1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceFirstEver1": {
+    "message": "ขอต้อนรับเสียงใหม่ล่าสุดของเรา $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's someone's very first song with Karaoke Night, after others have sung tonight. $NAME$ is who's singing (one person). Welcoming, never mocking. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstEver2": {
+    "message": "ขึ้นเวทีเราเป็นครั้งแรก $NAME$! ทุกคนช่วยเชียร์หน่อยนะ!",
+    "description": "See voiceFirstEver1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstEver3": {
+    "message": "คืนนี้มีเดบิวต์! ขอเสียงปรบมือให้ $NAME$!",
+    "description": "See voiceFirstEver1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight1": {
+    "message": "ในที่สุด! เพลงแรกของคืนนี้ของ $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's someone's first song tonight, after others have sung (they've sung on other nights). $NAME$ is who's singing (one person). Playful. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight2": {
+    "message": "ดูสิใครมาจับไมค์คืนนี้ $NAME$!",
+    "description": "See voiceFirstTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight3": {
+    "message": "รออยู่เลย $NAME$ เพลงแรกของคืนนี้!",
+    "description": "See voiceFirstTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain1": {
+    "message": "$NAME$ กลับมาอีกแล้ว!",
+    "description": "Said out loud before a song, now and then, when it's someone's second song tonight. $NAME$ is who's singing (one person). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain2": {
+    "message": "ยกที่สองของ $NAME$!",
+    "description": "See voiceBackAgain1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain3": {
+    "message": "ห่างไมค์ไม่ได้เลยใช่ไหม $NAME$?",
+    "description": "See voiceBackAgain1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSongCount1": {
+    "message": "$NAME$ อีกแล้ว! นี่เป็นเพลงที่ $COUNT$ ของคืนนี้",
+    "description": "Said out loud before a song, now and then, when it's someone's third song tonight or more. $NAME$ is who's singing (one person), $COUNT$ which of their songs tonight it is (3 or more). Teasing but kind. Avoid plural forms that depend on $COUNT$ (\"song number $COUNT$\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSongCount2": {
+    "message": "เพลงที่ $COUNT$ ของ $NAME$ คืนนี้ ใครก็ได้ช่วยเอาถ้วยรางวัลมาที!",
+    "description": "See voiceSongCount1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSongCount3": {
+    "message": "คืนนี้เป็นคืนของ $NAME$ จริงๆ! เพลงที่ $COUNT$!",
+    "description": "See voiceSongCount1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSungTonight1": {
+    "message": "เพลงนี้เราได้ฟังไปแล้วคืนนี้จาก $OTHER$ ตอนนี้ถึงตา $NAME$!",
+    "description": "Said out loud before a song, now and then, when someone else sang the same song earlier tonight. $NAME$ is who's singing now, $OTHER$ who sang it before (each one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Never compare how well they sing. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungTonight2": {
+    "message": "เพลงนี้อีกแล้ว! เมื่อกี้ $OTHER$ ตอนนี้ $NAME$!",
+    "description": "See voiceSungTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungTonight3": {
+    "message": "เพลงเดิมมาอีกรอบ! ก่อนหน้านี้ $OTHER$ ตอนนี้ตาของ $NAME$!",
+    "description": "See voiceSungTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungBefore1": {
+    "message": "$NAME$ เคยร้องเพลงนี้มาก่อน นี่เป็นครั้งที่ $COUNT$!",
+    "description": "Said out loud before a song, now and then, when someone has sung this same song on earlier nights. $NAME$ is who's singing (one person), $COUNT$ which time this is (2 or more). Avoid plural forms that depend on $COUNT$ (\"time number $COUNT$\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceSungBefore2": {
+    "message": "เพลงนี้ $NAME$ คุ้นเคยดี ครั้งที่ $COUNT$!",
+    "description": "See voiceSungBefore1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceSungBefore3": {
+    "message": "มาอีกแล้ว! $NAME$ กับเพลงนี้ ครั้งที่ $COUNT$",
+    "description": "See voiceSungBefore1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceKeyUp1": {
+    "message": "ขึ้นคีย์ให้ $NAME$ กล้ามาก!",
+    "description": "Said out loud before a song, now and then, when it's been put in a higher key. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyUp2": {
+    "message": "จับแก้วไว้ให้ดี ขึ้นคีย์ให้ $NAME$!",
+    "description": "See voiceKeyUp1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyUp3": {
+    "message": "สูงขึ้นอีกนิดให้ $NAME$ ไปกันเลย!",
+    "description": "See voiceKeyUp1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown1": {
+    "message": "ลดคีย์ให้ $NAME$ สบายๆ",
+    "description": "Said out loud before a song, now and then, when it's been put in a lower key. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Never suggest they can't sing it. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown2": {
+    "message": "ต่ำลงอีกนิดให้ $NAME$ ฉลาดมาก!",
+    "description": "See voiceKeyDown1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown3": {
+    "message": "ลดคีย์ลงหน่อยให้ $NAME$!",
+    "description": "See voiceKeyDown1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster1": {
+    "message": "เร็วขึ้นให้ $NAME$ จับไว้แน่นๆ!",
+    "description": "Said out loud before a song, now and then, when it's been sped up. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster2": {
+    "message": "เร่งความเร็วให้ $NAME$!",
+    "description": "See voiceFaster1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster3": {
+    "message": "โหมดเทอร์โบให้ $NAME$!",
+    "description": "See voiceFaster1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower1": {
+    "message": "ช้าๆ สบายๆ ให้ $NAME$",
+    "description": "Said out loud before a song, now and then, when it's been slowed down. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower2": {
+    "message": "ไม่ต้องรีบ! ช้าลงหน่อยให้ $NAME$",
+    "description": "See voiceSlower1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower3": {
+    "message": "ลดจังหวะลงให้ $NAME$!",
+    "description": "See voiceSlower1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceDuet1": {
+    "message": "ร้องคู่! ขอเสียงปรบมือให้ $NAME$!",
+    "description": "Said out loud before a song, now and then, when two people are singing it together. $NAME$ is both of them, e.g. \"Sam and Priya\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceDuet2": {
+    "message": "สองเสียง หนึ่งเพลง $NAME$!",
+    "description": "See voiceDuet1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceDuet3": {
+    "message": "สนุกคูณสอง! ขอต้อนรับ $NAME$!",
+    "description": "See voiceDuet1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
   "settingVoice": {
     "message": "เสียงพูด",
     "description": "Setting: which text-to-speech voice announces the singers"

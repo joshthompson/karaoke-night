@@ -1021,6 +1021,414 @@
     "message": "عرض بطاقة العنوان، والإعلان عن المغنّي بصوت عالٍ",
     "description": "Tooltip of introVoice"
   },
+  "voiceMilestone1": {
+    "message": "الأغنية رقم $COUNT$ الليلة! والدور الآن على $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's a round number of the night (10th, 25th, 50th, then every 50th). $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$), $COUNT$ the song's number tonight. Write it to be spoken: lively, like a karaoke host, kind. Avoid plural forms that depend on $COUNT$ (\"song number $COUNT$\" rather than \"$COUNT$ songs\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceMilestone2": {
+    "message": "لحظة مميزة: هذه الأغنية رقم $COUNT$ في سهرتنا! تحية كبيرة إلى $NAME$!",
+    "description": "See voiceMilestone1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceMilestone3": {
+    "message": "وصلنا إلى الأغنية رقم $COUNT$! والمسرح الآن من نصيب $NAME$!",
+    "description": "See voiceMilestone1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "25"
+      }
+    }
+  },
+  "voiceFirstEver1": {
+    "message": "رحّبوا معنا بصوت جديد تمامًا: $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's someone's very first song with Karaoke Night, after others have sung tonight. $NAME$ is who's singing (one person). Welcoming, never mocking. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstEver2": {
+    "message": "لأول مرة على مسرحنا: $NAME$! كونوا لطفاء!",
+    "description": "See voiceFirstEver1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstEver3": {
+    "message": "الليلة عندنا ظهور أول! تحية كبيرة إلى $NAME$!",
+    "description": "See voiceFirstEver1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight1": {
+    "message": "أخيرًا! أول أغنية الليلة من نصيب $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's someone's first song tonight, after others have sung (they've sung on other nights). $NAME$ is who's singing (one person). Playful. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight2": {
+    "message": "انظروا من وصل إلى الميكروفون الليلة: $NAME$!",
+    "description": "See voiceFirstTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFirstTonight3": {
+    "message": "كنا بانتظارك يا $NAME$. هذه أول أغنية لك الليلة!",
+    "description": "See voiceFirstTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain1": {
+    "message": "جولة أخرى مع $NAME$!",
+    "description": "Said out loud before a song, now and then, when it's someone's second song tonight. $NAME$ is who's singing (one person). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain2": {
+    "message": "الجولة الثانية مع $NAME$!",
+    "description": "See voiceBackAgain1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceBackAgain3": {
+    "message": "لا يمكن الابتعاد عن الميكروفون، أليس كذلك يا $NAME$؟",
+    "description": "See voiceBackAgain1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSongCount1": {
+    "message": "$NAME$ مرة أخرى! هذه الأغنية رقم $COUNT$ الليلة.",
+    "description": "Said out loud before a song, now and then, when it's someone's third song tonight or more. $NAME$ is who's singing (one person), $COUNT$ which of their songs tonight it is (3 or more). Teasing but kind. Avoid plural forms that depend on $COUNT$ (\"song number $COUNT$\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSongCount2": {
+    "message": "الأغنية رقم $COUNT$ الليلة مع $NAME$. هل من أحد يحضر كأس البطولة؟",
+    "description": "See voiceSongCount1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSongCount3": {
+    "message": "ليلة لا تُنسى! $NAME$ مع الأغنية رقم $COUNT$!",
+    "description": "See voiceSongCount1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "voiceSungTonight1": {
+    "message": "سمعنا هذه الأغنية الليلة من $OTHER$. والآن الدور على $NAME$!",
+    "description": "Said out loud before a song, now and then, when someone else sang the same song earlier tonight. $NAME$ is who's singing now, $OTHER$ who sang it before (each one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Never compare how well they sing. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungTonight2": {
+    "message": "هذه الأغنية مرة أخرى! أولًا $OTHER$، والآن $NAME$!",
+    "description": "See voiceSungTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungTonight3": {
+    "message": "الأغنية نفسها من جديد! بعد $OTHER$، حان دور $NAME$!",
+    "description": "See voiceSungTonight1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "other": {
+        "content": "$2",
+        "example": "Priya"
+      }
+    }
+  },
+  "voiceSungBefore1": {
+    "message": "أغنية مألوفة عند $NAME$! هذه المرة رقم $COUNT$!",
+    "description": "Said out loud before a song, now and then, when someone has sung this same song on earlier nights. $NAME$ is who's singing (one person), $COUNT$ which time this is (2 or more). Avoid plural forms that depend on $COUNT$ (\"time number $COUNT$\"). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceSungBefore2": {
+    "message": "ليست المرة الأولى مع هذه الأغنية: $NAME$، والمرة رقم $COUNT$!",
+    "description": "See voiceSungBefore1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceSungBefore3": {
+    "message": "ها نحن من جديد! $NAME$ وهذه الأغنية، المرة رقم $COUNT$.",
+    "description": "See voiceSungBefore1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      },
+      "count": {
+        "content": "$2",
+        "example": "2"
+      }
+    }
+  },
+  "voiceKeyUp1": {
+    "message": "طبقة أعلى مع $NAME$. يا للشجاعة!",
+    "description": "Said out loud before a song, now and then, when it's been put in a higher key. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyUp2": {
+    "message": "أمسكوا أكوابكم: الطبقة ترتفع مع $NAME$!",
+    "description": "See voiceKeyUp1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyUp3": {
+    "message": "أعلى قليلًا مع $NAME$. هيا بنا!",
+    "description": "See voiceKeyUp1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown1": {
+    "message": "طبقة أخفض مع $NAME$. براحة تامة.",
+    "description": "Said out loud before a song, now and then, when it's been put in a lower key. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Never suggest they can't sing it. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown2": {
+    "message": "أخفض قليلًا مع $NAME$. خطوة ذكية!",
+    "description": "See voiceKeyDown1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceKeyDown3": {
+    "message": "نخفض الطبقة قليلًا من أجل $NAME$!",
+    "description": "See voiceKeyDown1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster1": {
+    "message": "أسرع مع $NAME$. تمسّكوا جيدًا!",
+    "description": "Said out loud before a song, now and then, when it's been sped up. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster2": {
+    "message": "نزيد السرعة من أجل $NAME$!",
+    "description": "See voiceFaster1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceFaster3": {
+    "message": "وضع التوربو مع $NAME$!",
+    "description": "See voiceFaster1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower1": {
+    "message": "على مهل مع $NAME$.",
+    "description": "Said out loud before a song, now and then, when it's been slowed down. $NAME$ is who's singing (one person, or two as \"Sam and Priya\": so don't make a verb agree with $NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower2": {
+    "message": "لا داعي للعجلة! أبطأ قليلًا من أجل $NAME$.",
+    "description": "See voiceSlower1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceSlower3": {
+    "message": "نخفف الإيقاع من أجل $NAME$!",
+    "description": "See voiceSlower1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "voiceDuet1": {
+    "message": "ثنائي! تحية كبيرة إلى $NAME$!",
+    "description": "Said out loud before a song, now and then, when two people are singing it together. $NAME$ is both of them, e.g. \"Sam and Priya\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceDuet2": {
+    "message": "صوتان وأغنية واحدة: $NAME$!",
+    "description": "See voiceDuet1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceDuet3": {
+    "message": "متعة مضاعفة! على المسرح الآن: $NAME$!",
+    "description": "See voiceDuet1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
   "settingVoice": {
     "message": "الصوت",
     "description": "Setting: which text-to-speech voice announces the singers"

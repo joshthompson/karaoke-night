@@ -55,6 +55,14 @@
  */
 
 /**
+ * Something the host remembers about tonight, to say before a song (see host-memory.mjs)
+ * @typedef {Object} YTKNFact
+ * @property {string} key - Its list of lines, e.g. voiceSongCount
+ * @property {number=} count - For $COUNT$
+ * @property {string=} other - For $OTHER$: who sang the song earlier, as a queue item's name (e.g. "Sam + Priya")
+ */
+
+/**
  * Video data
  * @typedef {Object} YTKNVideo
  * @property {string} id - The YouTube video ID
