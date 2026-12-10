@@ -155,7 +155,7 @@ export const Queue = {
     let total = 0
     return queue.items.map((item, i) => {
       const wait = total
-      const duration = (item.video.duration || Config.DEFAULT_DURATION) - Config.VIDEO_END_BUFFER
+      const duration = item.video.duration || Config.DEFAULT_DURATION
       total += i === 0 && currentRemaining !== undefined
         ? currentRemaining
         : duration / (item.speed || 1)

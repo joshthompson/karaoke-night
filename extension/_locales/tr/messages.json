@@ -369,6 +369,14 @@
     "message": "Her şarkının Gecikme ayarını, bir dahaki sıraya eklenişi için sakla.",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
+  "settingSkipQuietEnds": {
+    "message": "Sessiz bitişleri atla",
+    "description": "Setting (a switch): when a song goes silent near the end of its video, end it there and move on. Keep it short."
+  },
+  "settingSkipQuietEndsInfo": {
+    "message": "Bir şarkı videonun sonuna doğru sessizleşip öyle kalırsa doğrudan sıradakine geç. Kapalıyken her video sonuna kadar oynar.",
+    "description": "Explains settingSkipQuietEnds (an (i) tip)"
+  },
   "settingAutoPlaylist": {
     "message": "Otomatik oynatma listesi",
     "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."

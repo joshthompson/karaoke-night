@@ -198,7 +198,7 @@ test('A karaoke night: from search to the end of the queue', async ({ karaoke })
   await test.step('at the end of the last song, the queue moves on and the stage waits for more', async () => {
     await kiosk.locator('.ytkn-kiosk-controls [ytkn-action=next]').click()
     await untilPlaying(last)
-    // It finishes by itself (VIDEO_END_BUFFER before the very end)
+    // It finishes by itself (at the end of the video, or once it has gone quiet near the end)
     await expect.poll(async () => {
       await failOnPlayerError()
       return (await queue()).length

@@ -369,6 +369,14 @@
     "message": "अगली बार कतार में लगाने के लिए हर गाने की देरी याद रखें।",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
+  "settingSkipQuietEnds": {
+    "message": "खामोश अंत छोड़ें",
+    "description": "Setting (a switch): when a song goes silent near the end of its video, end it there and move on. Keep it short."
+  },
+  "settingSkipQuietEndsInfo": {
+    "message": "जब कोई गाना वीडियो के आखिर में खामोश हो जाए और खामोश ही रहे, तो सीधे अगले गाने पर जाएँ। बंद होने पर हर वीडियो पूरा अंत तक चलता है।",
+    "description": "Explains settingSkipQuietEnds (an (i) tip)"
+  },
   "settingAutoPlaylist": {
     "message": "प्लेलिस्ट अपने आप बनाएं",
     "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."

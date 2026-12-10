@@ -349,6 +349,14 @@
     "message": "下次再點同一首歌時，沿用它的延遲設定。",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
+  "settingSkipQuietEnds": {
+    "message": "略過無聲的結尾",
+    "description": "Setting (a switch): when a song goes silent near the end of its video, end it there and move on. Keep it short."
+  },
+  "settingSkipQuietEndsInfo": {
+    "message": "歌曲在影片接近結尾時變得無聲並持續無聲時，直接跳到下一首。關閉時，每部影片都會播到最後。",
+    "description": "Explains settingSkipQuietEnds (an (i) tip)"
+  },
   "settingAutoPlaylist": {
     "message": "自動建立播放清單",
     "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
