@@ -5,6 +5,8 @@ import { t } from '../i18n.mjs'
 import { InfoButton } from '../info-tip.mjs'
 import { NightPlaylist } from '../night-playlist.mjs'
 import { Playlists } from '../playlists.mjs'
+import { Requests } from '../requests.mjs'
+import { Utils } from '../utils.mjs'
 
 /**
  * The Kiosk's settings, behind the rail's Settings button. Each switch
@@ -18,8 +20,26 @@ const SETTINGS = [
   { key: 'skipQuietEnds', label: 'settingSkipQuietEnds', info: 'settingSkipQuietEndsInfo' },
   // Made on the user's YouTube account, so only when they're signed in
   { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true },
+  // With the playlist to take them in, under it once it's on (see requestsHtml)
+  { key: 'requests', label: 'settingRequests', info: 'settingRequestsInfo' },
   { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', experiment: true },
 ]
+
+/**
+ * Song requests' playlist: how to make one guests can add to, and where its
+ * invite link goes
+ * @param {YTKNState} state
+ */
+function requestsHtml(state) {
+  return `
+    <div class="ytkn-settings-requests" ${state.requests ? '' : 'hidden'}>
+      <p class="ytkn-settings-note">${t('settingRequestsHow')}</p>
+      <input class="ytkn-add-input" name="requestsLink" type="text" inputmode="url" value="${Utils.safeText(state.requestsLink ?? '')}"
+        placeholder="${t('settingRequestsLink')}" aria-label="${t('settingRequestsLink')}" autocomplete="off" spellcheck="false" />
+      <p class="ytkn-settings-note ytkn-settings-problem" role="alert" hidden>${t('settingRequestsBadLink')}</p>
+    </div>
+  `
+}
 
 export async function SettingsModal(onPlaylistsChange) {
   const [state, signedIn] = await Promise.all([State.load(), NightPlaylist.signedIn()])
@@ -43,7 +63,10 @@ export async function SettingsModal(onPlaylistsChange) {
   const modal = Modal(`
     <form class="ytkn-add ytkn-settings">
       <h2 class="ytkn-confirm-title">${t('kioskSettings')}</h2>
-      ${SETTINGS.filter(setting => !setting.experiment).map(switchRow).join('')}
+      ${SETTINGS.filter(setting => !setting.experiment).map(setting => `
+        ${switchRow(setting)}
+        ${setting.key === 'requests' ? requestsHtml(state) : ''}
+      `).join('')}
       <div class="ytkn-settings-row">
         <span class="ytkn-settings-text">
           <span class="ytkn-settings-name">
@@ -65,9 +88,31 @@ export async function SettingsModal(onPlaylistsChange) {
   modal.classList.add('ytkn-themed')
   modal.setAttribute('ytkn-theme', Theme.resolve(state))
 
+  const requests = /** @type {HTMLElement} */ (modal.querySelector('.ytkn-settings-requests'))
   modal.querySelectorAll('[ytkn-setting]').forEach(input => input.addEventListener('change', () => {
     State.update({ [input.getAttribute('ytkn-setting')]: input.checked })
+    if (input.getAttribute('ytkn-setting') === 'requests') {
+      requests.hidden = !input.checked
+      if (input.checked) requests.querySelector('input').focus()
+    }
   }))
+
+  // The invite link: kept once it's a playlist's link (or taken away, emptied)
+  const link = /** @type {HTMLInputElement} */ (requests.querySelector('input'))
+  const problem = /** @type {HTMLElement} */ (requests.querySelector('.ytkn-settings-problem'))
+  /** @returns {boolean} Whether what's there is all right */
+  const saveLink = () => {
+    const text = link.value.trim()
+    const parsed = text ? Requests.parseLink(text) : null
+    problem.hidden = !text || !!parsed
+    link.setAttribute('aria-invalid', String(!problem.hidden))
+    if (text && !parsed) return false
+    State.update({ requestsLink: parsed?.link ?? '', requestsPlaylist: parsed?.id ?? '' })
+    return true
+  }
+  link.addEventListener('change', saveLink)
+  // (Typing's fine: it's only a problem once it's done)
+  link.addEventListener('input', () => { if (!problem.hidden && Requests.parseLink(link.value)) saveLink() })
   const restore = /** @type {HTMLButtonElement} */ (modal.querySelector('[ytkn-restore-playlists]'))
   restore.addEventListener('click', async () => {
     restore.disabled = true
@@ -78,6 +123,7 @@ export async function SettingsModal(onPlaylistsChange) {
   // (YouTube's content security policy blocks inline handlers like onsubmit)
   modal.querySelector('form').addEventListener('submit', event => {
     event.preventDefault()
+    if (!requests.hidden && !saveLink()) return link.focus()
     modal.remove()
   })
   modal.querySelector('[type=submit]').focus()

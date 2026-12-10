@@ -496,6 +496,55 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   }
 }
 
+/* Song requests' QR code (updateRequestsCode in player.mjs): a white card in
+   the top corner, over the stage and the intro's title card. Its size says
+   how much else is on screen. */
+.ytkn-stage-requests {
+  --ytkn-code-size: 34cqh;
+  position: absolute;
+  inset-block-start: 4cqh;
+  inset-inline-end: 4cqh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqh;
+  width: var(--ytkn-code-size);
+  padding: 1.6cqh 1.6cqh 1.4cqh;
+  border-radius: 2.4cqh;
+  background: var(--ytkn-white);
+  box-shadow: 0 1cqh 4cqh rgb(0 0 0 / 0.45);
+  color: #1a1024;
+  text-align: center;
+  pointer-events: none;
+
+  &[ytkn-size="medium"] {
+    --ytkn-code-size: 24cqh;
+  }
+
+  &[ytkn-size="small"] {
+    --ytkn-code-size: 17cqh;
+    inset-block-start: 2cqh;
+    inset-inline-end: 2cqh;
+  }
+}
+
+.ytkn-stage-requests-code {
+  width: 100%;
+
+  .ytkn-qr {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.ytkn-stage-requests-text {
+  font-size: max(12px, var(--ytkn-code-size) * 0.085);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 /* Stage controls: appear while the mouse moves */
 .ytkn-stage-toolbar {
   position: absolute;

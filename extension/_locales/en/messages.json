@@ -531,6 +531,54 @@
     "message": "Restored",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Song requests",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Guests scan a QR code on the Player and add songs to a YouTube playlist from their phones. Their songs show at the top of the search panel, for you to queue or remove.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "In YouTube, open a public or unlisted playlist, choose Share › Collaborate and turn on “Collaborators can add videos”. Then paste its invite link here.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Paste the playlist's invite link",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "That isn't a link to a YouTube playlist. Copy the invite link from the playlist's Collaborate menu.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Requests",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Check for new requests",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Remove request",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "No requests yet. Guests scan the code on the Player to add songs.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "The requests playlist can't be opened. Check it's public or unlisted, and that the link in Settings is right.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Couldn't check for new requests.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Scan to request a song",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Light",
     "description": "Short button label: light colours"

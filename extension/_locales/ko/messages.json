@@ -511,6 +511,54 @@
     "message": "복원됨",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "노래 신청",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "손님이 플레이어의 QR 코드를 스캔해 휴대폰으로 YouTube 재생목록에 노래를 추가합니다. 신청곡은 검색 맨 위에 표시되며, 대기열에 넣거나 지울 수 있습니다.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "YouTube에서 공개 또는 일부 공개 재생목록을 열고 공유 › 공동작업을 선택한 다음 '공동작업자가 동영상을 추가할 수 있음'을 켜세요. 그런 다음 초대 링크를 여기에 붙여넣으세요.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "재생목록 초대 링크 붙여넣기",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "YouTube 재생목록 링크가 아닙니다. 재생목록의 공동작업 메뉴에서 초대 링크를 복사하세요.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "신청곡",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "새 신청곡 확인",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "신청곡 지우기",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "아직 신청곡이 없습니다. 손님은 플레이어의 코드를 스캔해 노래를 추가합니다.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "신청곡 재생목록을 열 수 없습니다. 공개 또는 일부 공개인지, 설정의 링크가 맞는지 확인하세요.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "새 신청곡을 확인하지 못했습니다.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "스캔해서 노래 신청",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "라이트",
     "description": "Short button label: light colours"

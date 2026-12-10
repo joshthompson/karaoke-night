@@ -611,6 +611,54 @@
     "message": "Wedi adfer",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Ceisiadau am ganeuon",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Mae gwesteion yn sganio cod QR ar y Chwaraeydd ac yn ychwanegu caneuon at restr chwarae YouTube o'u ffonau. Mae eu caneuon yn ymddangos ar frig y chwilio, i chi eu rhoi yn y ciw neu eu tynnu.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "Yn YouTube, agorwch restr chwarae gyhoeddus neu heb ei rhestru, dewiswch Rhannu › Cydweithio a throwch “Gall cydweithwyr ychwanegu fideos” ymlaen. Yna gludwch y ddolen wahodd yma.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Gludwch ddolen wahodd y rhestr chwarae",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Nid dolen i restr chwarae YouTube yw honno. Copïwch y ddolen wahodd o ddewislen Cydweithio'r rhestr chwarae.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Ceisiadau",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Chwilio am geisiadau newydd",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Tynnu'r cais",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Dim ceisiadau eto. Mae gwesteion yn sganio'r cod ar y Chwaraeydd i ychwanegu caneuon.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "Does dim modd agor rhestr chwarae'r ceisiadau. Gwiriwch ei bod yn gyhoeddus neu heb ei rhestru, a bod y ddolen yn y Gosodiadau'n gywir.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Methu chwilio am geisiadau newydd.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Sganiwch i ofyn am gân",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Golau",
     "description": "Short button label: light colours"

@@ -531,6 +531,54 @@
     "message": "Återställda",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Önskelåtar",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Gästerna skannar en QR-kod på Spelaren och lägger till låtar i en YouTube-spellista från mobilen. Deras låtar visas högst upp i sökningen, så att du kan lägga dem i kön eller ta bort dem.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "Öppna en offentlig eller olistad spellista i YouTube, välj Dela › Samarbeta och slå på ”Medarbetare kan lägga till videor”. Klistra sedan in inbjudningslänken här.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Klistra in spellistans inbjudningslänk",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Det där är ingen länk till en YouTube-spellista. Kopiera inbjudningslänken från spellistans Samarbeta-meny.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Önskningar",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Leta efter nya önskningar",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Ta bort önskning",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Inga önskningar än. Gästerna skannar koden på Spelaren för att lägga till låtar.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "Spellistan med önskningar går inte att öppna. Kolla att den är offentlig eller olistad och att länken i Inställningar stämmer.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Kunde inte leta efter nya önskningar.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Skanna för att önska en låt",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Ljust",
     "description": "Short button label: light colours"

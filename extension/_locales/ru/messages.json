@@ -571,6 +571,54 @@
     "message": "Восстановлено",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Заявки на песни",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Гости сканируют QR-код на Плеере и добавляют песни в плейлист YouTube со своих телефонов. Их песни появляются вверху поиска, а вы ставите их в очередь или убираете.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "В YouTube откройте открытый плейлист или плейлист с доступом по ссылке, выберите Поделиться › Совместный доступ и включите «Соавторы могут добавлять видео». Затем вставьте сюда ссылку-приглашение.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Вставьте ссылку-приглашение в плейлист",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Это не ссылка на плейлист YouTube. Скопируйте ссылку-приглашение в меню совместного доступа плейлиста.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Заявки",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Проверить новые заявки",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Убрать заявку",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Заявок пока нет. Гости сканируют код на Плеере, чтобы добавить песни.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "Не удаётся открыть плейлист с заявками. Проверьте, что он открытый или доступен по ссылке и что ссылка в Настройках верна.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Не удалось проверить новые заявки.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Отсканируйте, чтобы заказать песню",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Светлая",
     "description": "Short button label: light colours"

@@ -511,6 +511,54 @@
     "message": "Đã khôi phục",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Yêu cầu bài hát",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Khách quét mã QR trên Trình phát và thêm bài hát vào danh sách phát YouTube bằng điện thoại. Bài của họ hiện ở đầu phần tìm kiếm, để bạn thêm vào hàng chờ hoặc xóa đi.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "Trong YouTube, mở một danh sách phát công khai hoặc không công khai, chọn Chia sẻ › Cộng tác và bật “Cộng tác viên có thể thêm video”. Rồi dán đường liên kết mời vào đây.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Dán đường liên kết mời của danh sách phát",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Đây không phải đường liên kết đến danh sách phát YouTube. Hãy sao chép đường liên kết mời từ trình đơn Cộng tác của danh sách phát.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Yêu cầu",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Xem yêu cầu mới",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Xóa yêu cầu",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Chưa có yêu cầu nào. Khách quét mã trên Trình phát để thêm bài hát.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "Không mở được danh sách phát yêu cầu. Hãy kiểm tra danh sách là công khai hoặc không công khai, và đường liên kết trong Cài đặt là đúng.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Không xem được yêu cầu mới.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Quét để yêu cầu bài hát",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Sáng",
     "description": "Short button label: light colours"

@@ -19,6 +19,7 @@ import { titleCardHtml } from '../title-card.mjs'
 import { SettingsModal } from './settings-modal.mjs'
 import { AddPlaylistModal } from './add-playlist-modal.mjs'
 import { Playlists } from '../playlists.mjs'
+import { Requests } from '../requests.mjs'
 import { AddItemModal } from './add-item-modal.mjs'
 import { Confirm } from '../modal.mjs'
 import { TabTitle } from '../tab-title.mjs'
@@ -108,7 +109,7 @@ export const Kiosk = {
   },
 }
 
-/** @typedef {'again' | 'playlists' | 'popular'} YTKNSearchList A list on the search panel's Home */
+/** @typedef {'requests' | 'again' | 'playlists' | 'popular'} YTKNSearchList A list on the search panel's Home */
 /** @typedef {YTKNSearchKind | 'playlists'} YTKNSearchFor What the search finds: a kind of video, or playlists */
 
 /** @type {{ tab: 'queue' | 'history' | 'singers' | 'stats', statsScope: 'session' | 'all' | null, confirmClearHistory: boolean, editingSinger: string | null, kind: YTKNSearchFor, query: string, results: YTKNVideo[] | null, loading: boolean, error: string | null, searchController: AbortController | null }} */
@@ -350,10 +351,15 @@ function build() {
   bindPlayer(element)
 
   PlayerLink.load()
-  listeners.queue = Queue.addChangeListener(() => updateLive(true))
-  listeners.state = State.addChangeListener(() => {
+  listeners.queue = Queue.addChangeListener((queue, old) => {
+    updateLive(true)
+    // A song's finished (or another's started): guests may have asked for more
+    if (queue.items?.[0]?.id !== old.items?.[0]?.id) loadRequests()
+  })
+  listeners.state = State.addChangeListener((state, old) => {
     renderSettings()
     if (ui.tab === 'singers') renderList()
+    if (state.requests !== old.requests || state.requestsPlaylist !== old.requestsPlaylist) loadRequests({ asked: true })
   })
   colourScheme.addEventListener('change', renderSettings)
 
@@ -363,6 +369,7 @@ function build() {
   renderSettings()
   if (ui.results === null) runSearch(popularQuery(lang), { initial: true })
   else renderResults()
+  loadRequests()
 }
 
 /**
@@ -618,9 +625,10 @@ function bindSearch(element) {
     if (!row) return
     const source = row.getAttribute('ytkn-source')
     const index = Number(row.getAttribute('ytkn-result'))
-    const list = source === 'again' ? recentSongs : source === 'playlist' ? ui.playlist?.videos : ui.results
+    const list = source === 'again' ? recentSongs : source === 'playlist' ? ui.playlist?.videos : source === 'requests' ? requests.videos : ui.results
     const video = list?.[index]
-    if (video) addToQueue(video, row)
+    // (A request's answered once it's queued: it doesn't come back)
+    if (video) addToQueue(video, row, source === 'requests' ? () => answerRequest(video.id) : undefined)
   })
   results.addEventListener('scroll', () => maybeLoadMore(results), { passive: true })
   // Home shares out the room it has, so fits again when that changes
@@ -702,6 +710,7 @@ const LOAD_MORE_WITHIN = 400
 
 /** @type {Record<YTKNSearchList, () => string>} */
 const LIST_NAMES = {
+  requests: () => t('requests'),
   again: () => t('singAgain'),
   playlists: () => t('playlists'),
   popular: () => t('popularKaraoke'),
@@ -761,7 +770,9 @@ async function renderResults() {
     container.innerHTML = homeHtml(state)
     return fitHome(container)
   }
-  if (list === 'again') {
+  if (list === 'requests') {
+    container.innerHTML = crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons() }) + requestRowsHtml()
+  } else if (list === 'again') {
     container.innerHTML = crumbsHtml(LIST_NAMES.again()) + (
       recentSongs.map((video, i) => resultRow(video, i, 'again')).join('') ||
       `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
@@ -776,13 +787,15 @@ async function renderResults() {
 }
 
 /**
- * Home: Playlists, "Sing again" (if there's any) and Popular karaoke. Each
- * has every row it might show; fitHome then hides those there's no room for.
+ * Home: song requests (when they're on), Playlists, "Sing again" (if there's
+ * any) and Popular karaoke. Each has every row it might show; fitHome then
+ * hides those there's no room for.
  * @param {YTKNState} state
  */
 function homeHtml(state) {
   const add = `<button class="ytkn-kiosk-icon-btn" ytkn-results-action="add-playlist" title="${t('playlistAdd')}" aria-label="${t('playlistAdd')}">${Icon('add')}</button>`
-  let html = sectionHtml('playlists', playlistRowsHtml(state), false, add)
+  let html = Requests.isOn(state) ? sectionHtml('requests', requestRowsHtml(), false, requestsButtons()) : ''
+  html += sectionHtml('playlists', playlistRowsHtml(state), false, add)
   if (recentSongs.length) {
     const rows = recentSongs.slice(0, HOME_MAX_ROWS).map((video, i) => resultRow(video, i, 'again')).join('')
     html += sectionHtml('again', rows, recentSongs.length > HOME_MAX_ROWS)
@@ -1062,6 +1075,8 @@ async function resultsAction(action, id, container) {
   if (action === 'add-playlist') {
     AddPlaylistModal(() => renderResults())
   }
+  if (action === 'refresh-requests') return loadRequests({ asked: true })
+  if (action === 'dismiss-request' && id) return answerRequest(id)
 }
 
 /** Back to the search panel's Home: out of any list or playlist, and the search cleared */
@@ -1218,10 +1233,12 @@ function resultRow(video, index, source) {
 /**
  * @param {YTKNVideo} video
  * @param {HTMLElement=} row
+ * @param {() => void=} onAdded Once it's queued
  */
-function addToQueue(video, row) {
+function addToQueue(video, row, onAdded) {
   AddItemModal(video, async item => {
     await Queue.add(item)
+    onAdded?.()
     // With one panel at a time, show where it went
     if (oneColumn.matches && Kiosk.element) {
       if (ui.tab !== 'queue') {
@@ -1239,6 +1256,124 @@ function addToQueue(video, row) {
       setTimeout(() => row.classList.remove('ytkn-kiosk-added'), 1500)
     }
   })
+}
+
+/* Song requests (see requests.mjs) */
+
+/**
+ * Checking for new requests on its own (not from the refresh button):
+ * no more often than this, however quickly songs are skipped
+ */
+const REQUESTS_AT_MOST_EVERY = 30 * 1000
+
+/**
+ * What's waiting, for the playlist that's set: the songs (null until
+ * they've been fetched), and anything that's stopped them being fetched
+ * @type {{ playlist: string, videos: YTKNVideo[] | null, loading: boolean, problem: 'unavailable' | 'failed' | 'checking' | null, at: number }}
+ */
+let requests = { playlist: '', videos: null, loading: false, problem: null, at: 0 }
+
+/**
+ * Fetches the requests playlist again: when the Kiosk opens, when a song
+ * finishes, and when the host asks. One at a time, never on a timer, and
+ * not while YouTube wants to check it's a person (see YouTubeCheckError),
+ * unless the host asks.
+ * @param {{ asked?: boolean }=} options asked: from the refresh button (or the settings)
+ */
+async function loadRequests({ asked = false } = {}) {
+  const state = await State.load()
+  if (!Requests.isOn(state)) {
+    requests = { playlist: '', videos: null, loading: false, problem: null, at: 0 }
+    return renderRequests()
+  }
+  const playlist = state.requestsPlaylist
+  const same = requests.playlist === playlist
+  if (same && requests.loading) return
+  if (!asked && ui.checking) {
+    requests = { playlist, videos: same ? requests.videos : null, loading: false, problem: 'checking', at: requests.at }
+    return renderRequests()
+  }
+  if (!asked && same && Date.now() - requests.at < REQUESTS_AT_MOST_EVERY) return
+  requests ={ playlist, videos: same ? requests.videos : null, loading: true, problem: null, at: Date.now() }
+  renderRequests()
+  try {
+    const videos = await Requests.load(playlist)
+    if (requests.playlist !== playlist) return
+    ui.checking = false
+    requests = { ...requests, videos: videos ?? [], loading: false, problem: videos ? null : 'unavailable' }
+  } catch (error) {
+    if (requests.playlist !== playlist) return
+    const checking = error instanceof YouTubeCheckError
+    if (checking) ui.checking = true
+    else console.log('YTKN Requests', error)
+    requests = { ...requests, loading: false, problem: checking ? 'checking' : 'failed' }
+  }
+  renderRequests()
+}
+
+/** Shows the requests again, wherever they are: on Home, or open in full */
+function renderRequests() {
+  if (Kiosk.element && !ui.query && !ui.playlist && (ui.list === null || ui.list === 'requests')) renderResults()
+}
+
+/**
+ * A request's been queued or turned down: it goes, and doesn't come back
+ * @param {string} videoId
+ */
+async function answerRequest(videoId) {
+  if (!requests.playlist) return
+  requests = { ...requests, videos: requests.videos?.filter(video => video.id !== videoId) ?? null }
+  renderRequests()
+  await Requests.answer(requests.playlist, videoId)
+}
+
+/** The requests heading's buttons: how many are waiting, and check for more */
+function requestsButtons() {
+  const count = requests.videos?.length
+    ? `<span class="ytkn-kiosk-count">${formatNumber(requests.videos.length)}</span>`
+    : ''
+  return `
+    ${count}
+    <button class="ytkn-kiosk-icon-btn ${requests.loading ? 'ytkn-kiosk-refreshing' : ''}" ytkn-results-action="refresh-requests"
+      title="${t('requestsRefresh')}" aria-label="${t('requestsRefresh')}" ${requests.loading ? 'disabled' : ''}>${Icon('restart')}</button>
+  `
+}
+
+/** The requests waiting, or why there aren't any */
+function requestRowsHtml() {
+  const empty = text => `<div class="ytkn-kiosk-empty">${text}</div>`
+  if (requests.problem === 'unavailable') return empty(t('requestsUnavailable'))
+  if (requests.problem === 'checking') return empty(t('youtubeCheckTitle'))
+  if (requests.problem === 'failed' && !requests.videos?.length) return empty(t('requestsFailed'))
+  if (!requests.videos) return empty(t('loading'))
+  if (!requests.videos.length) return empty(t('requestsNone'))
+  return requests.videos.map((video, i) => requestRowHtml(video, i)).join('')
+}
+
+/**
+ * A song a guest's asked for: the row queues it (asking who's singing, as
+ * guests aren't known), and its × turns it down
+ * @param {YTKNVideo} video
+ * @param {number} index
+ */
+function requestRowHtml(video, index) {
+  return `
+    <div class="ytkn-kiosk-row ytkn-kiosk-request">
+      <button class="ytkn-kiosk-request-add ytkn-kiosk-result" ytkn-result="${index}" ytkn-source="requests" title="${t('addToQueue')}">
+        <span class="ytkn-kiosk-thumb">
+          <img src="${Utils.videoImage(video.id, 'mqdefault')}" alt="" loading="lazy" />
+          ${video.duration ? `<span class="ytkn-kiosk-thumb-badge">${Utils.clockString(video.duration)}</span>` : ''}
+        </span>
+        <span class="ytkn-kiosk-row-text">
+          <span class="ytkn-kiosk-row-title">${Utils.safeText(video.title)}</span>
+          ${video.channel ? `<span class="ytkn-kiosk-row-sub">${Utils.safeText(video.channel)}</span>` : ''}
+        </span>
+        <span class="ytkn-kiosk-row-add">${Icon('add')}</span>
+      </button>
+      <button class="ytkn-kiosk-icon-btn ytkn-kiosk-request-dismiss" ytkn-results-action="dismiss-request" ytkn-id="${Utils.safeText(video.id)}"
+        title="${t('requestsDismiss')}" aria-label="${t('requestsDismiss')}">${Icon('close')}</button>
+    </div>
+  `
 }
 
 /* Queue / history (middle panel) */

@@ -531,6 +531,54 @@
     "message": "वापस आ गईं",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "गानों की फ़रमाइश",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "मेहमान प्लेयर पर QR कोड स्कैन करके अपने फ़ोन से YouTube प्लेलिस्ट में गाने जोड़ते हैं। उनके गाने खोज में सबसे ऊपर दिखते हैं, ताकि आप उन्हें क्यू में डालें या हटा दें।",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "YouTube में कोई सार्वजनिक या असूचीबद्ध प्लेलिस्ट खोलें, शेयर करें › साथ मिलकर काम करें चुनें और “सहयोगी वीडियो जोड़ सकते हैं” चालू करें। फिर उसका आमंत्रण लिंक यहां चिपकाएं।",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "प्लेलिस्ट का आमंत्रण लिंक चिपकाएं",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "यह YouTube प्लेलिस्ट का लिंक नहीं है। प्लेलिस्ट के साथ मिलकर काम करें मेन्यू से आमंत्रण लिंक कॉपी करें।",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "फ़रमाइशें",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "नई फ़रमाइशें देखें",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "फ़रमाइश हटाएं",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "अभी कोई फ़रमाइश नहीं। मेहमान गाने जोड़ने के लिए प्लेयर पर कोड स्कैन करते हैं।",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "फ़रमाइशों की प्लेलिस्ट नहीं खुल रही। देखें कि वह सार्वजनिक या असूचीबद्ध है और सेटिंग में लिंक सही है।",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "नई फ़रमाइशें नहीं देख पाए।",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "गाना मांगने के लिए स्कैन करें",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "लाइट",
     "description": "Short button label: light colours"

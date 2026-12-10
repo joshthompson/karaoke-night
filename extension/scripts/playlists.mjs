@@ -216,6 +216,18 @@ export const Playlists = {
   },
 
   /**
+   * A playlist's page (see Search.playlist), fetched in turn with the others
+   * (see fetchingInTurn)
+   * @param {string} id
+   * @returns {ReturnType<typeof Search.playlist>}
+   */
+  page(id) {
+    const turn = fetchingInTurn.then(() => Search.playlist(id))
+    fetchingInTurn = turn.catch(() => {})
+    return turn
+  },
+
+  /**
    * Keeps a playlist's title and picture, e.g. from a search
    * @param {import('./search.mjs').YTKNPlaylistInfo} info
    */
@@ -278,10 +290,8 @@ let fetchingInTurn = Promise.resolve()
 async function fetchInfo(id) {
   if (Date.now() - (fetching.get(id) ?? 0) < RETRY_AFTER) return
   fetching.set(id, Date.now())
-  const turn = fetchingInTurn.then(() => Search.playlist(id))
-  fetchingInTurn = turn.catch(() => {})
   try {
-    const found = await turn
+    const found = await Playlists.page(id)
     if (!found) {
       gone.add(id)
       infoListeners.forEach(listener => listener())

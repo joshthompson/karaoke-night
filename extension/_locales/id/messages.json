@@ -511,6 +511,54 @@
     "message": "Dipulihkan",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Permintaan lagu",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Tamu memindai kode QR di Player dan menambahkan lagu ke playlist YouTube dari ponsel. Lagu mereka muncul di bagian atas pencarian, untuk Anda antrekan atau hapus.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "Di YouTube, buka playlist publik atau tidak publik, pilih Bagikan › Kolaborasi, lalu aktifkan “Kolaborator dapat menambahkan video”. Lalu tempel link undangannya di sini.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Tempel link undangan playlist",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Itu bukan link ke playlist YouTube. Salin link undangan dari menu Kolaborasi di playlist.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Permintaan",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Cek permintaan baru",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Hapus permintaan",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Belum ada permintaan. Tamu memindai kode di Player untuk menambahkan lagu.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "Playlist permintaan tidak bisa dibuka. Pastikan playlist publik atau tidak publik, dan link di Setelan sudah benar.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Tidak bisa mengecek permintaan baru.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Pindai untuk minta lagu",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Terang",
     "description": "Short button label: light colours"

@@ -531,6 +531,54 @@
     "message": "Hersteld",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Verzoeknummers",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Gasten scannen een QR-code op de Speler en zetten met hun telefoon nummers in een YouTube-playlist. Hun nummers staan bovenaan bij het zoeken, zodat jij ze in de wachtrij kunt zetten of weghalen.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "Open in YouTube een openbare of verborgen playlist, kies Delen › Samenwerken en zet ‘Bijdragers kunnen video's toevoegen’ aan. Plak daarna hier de uitnodigingslink.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Plak de uitnodigingslink van de playlist",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Dat is geen link naar een YouTube-playlist. Kopieer de uitnodigingslink uit het menu Samenwerken van de playlist.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Verzoekjes",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Zoeken naar nieuwe verzoekjes",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Verzoekje weghalen",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Nog geen verzoekjes. Gasten scannen de code op de Speler om nummers toe te voegen.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "De playlist met verzoekjes kan niet worden geopend. Controleer of hij openbaar of verborgen is en of de link in Instellingen klopt.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Kon niet zoeken naar nieuwe verzoekjes.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Scan om een nummer aan te vragen",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Licht",
     "description": "Short button label: light colours"

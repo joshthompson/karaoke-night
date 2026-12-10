@@ -551,6 +551,54 @@
     "message": "Restauradas",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Peticiones de canciones",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Los invitados escanean un código QR en el Reproductor y añaden canciones a una lista de YouTube desde el móvil. Sus canciones aparecen arriba en la búsqueda, para que las pongas en cola o las quites.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "En YouTube, abre una lista pública o no listada, elige Compartir › Colaborar y activa «Los colaboradores pueden añadir vídeos». Después pega aquí el enlace de invitación.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Pega el enlace de invitación de la lista",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Eso no es un enlace a una lista de YouTube. Copia el enlace de invitación desde el menú Colaborar de la lista.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "Peticiones",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Buscar peticiones nuevas",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Quitar petición",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Aún no hay peticiones. Los invitados escanean el código del Reproductor para añadir canciones.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "No se puede abrir la lista de peticiones. Comprueba que sea pública o no listada y que el enlace de Ajustes sea correcto.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "No se han podido buscar peticiones nuevas.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Escanea para pedir una canción",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Claro",
     "description": "Short button label: light colours"

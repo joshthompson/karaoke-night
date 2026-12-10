@@ -511,6 +511,54 @@
     "message": "คืนค่าแล้ว",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "ขอเพลง",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "แขกสแกนคิวอาร์โค้ดบนเพลเยอร์แล้วเพิ่มเพลงลงเพลย์ลิสต์ YouTube จากมือถือ เพลงของพวกเขาจะขึ้นบนสุดของการค้นหา ให้คุณเพิ่มลงคิวหรือลบออก",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "ใน YouTube เปิดเพลย์ลิสต์สาธารณะหรือไม่เป็นสาธารณะ เลือก แชร์ › ทำงานร่วมกัน แล้วเปิด “ผู้ทำงานร่วมกันเพิ่มวิดีโอได้” จากนั้นวางลิงก์คำเชิญที่นี่",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "วางลิงก์คำเชิญของเพลย์ลิสต์",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "นี่ไม่ใช่ลิงก์เพลย์ลิสต์ YouTube คัดลอกลิงก์คำเชิญจากเมนูทำงานร่วมกันของเพลย์ลิสต์",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "เพลงที่ขอ",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "ดูเพลงที่ขอใหม่",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "ลบเพลงที่ขอ",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "ยังไม่มีใครขอเพลง แขกสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "เปิดเพลย์ลิสต์เพลงที่ขอไม่ได้ ตรวจดูว่าเป็นสาธารณะหรือไม่เป็นสาธารณะ และลิงก์ในการตั้งค่าถูกต้อง",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "ดูเพลงที่ขอใหม่ไม่ได้",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "สแกนเพื่อขอเพลง",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "สว่าง",
     "description": "Short button label: light colours"

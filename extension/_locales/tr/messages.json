@@ -531,6 +531,54 @@
     "message": "Geri yüklendi",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "Şarkı istekleri",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Konuklar Oynatıcıdaki QR kodu okutup telefonlarından bir YouTube oynatma listesine şarkı ekler. Şarkıları aramanın en üstünde görünür; sıraya eklemek ya da kaldırmak size kalır.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "YouTube'da herkese açık ya da liste dışı bir oynatma listesi açın, Paylaş › Ortak çalış'ı seçin ve “Ortak çalışanlar video ekleyebilir” seçeneğini açın. Ardından davet bağlantısını buraya yapıştırın.",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "Listenin davet bağlantısını yapıştırın",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "Bu bir YouTube oynatma listesi bağlantısı değil. Davet bağlantısını listenin Ortak çalış menüsünden kopyalayın.",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "İstekler",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Yeni istekleri denetle",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "İsteği kaldır",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Henüz istek yok. Konuklar şarkı eklemek için Oynatıcıdaki kodu okutur.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "İstek listesi açılamıyor. Herkese açık ya da liste dışı olduğunu ve Ayarlar'daki bağlantının doğru olduğunu denetleyin.",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "Yeni istekler denetlenemedi.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "Şarkı istemek için okutun",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "Açık",
     "description": "Short button label: light colours"

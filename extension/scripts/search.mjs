@@ -195,8 +195,8 @@ export const Search = {
    * @returns {Promise<{ info: YTKNPlaylistInfo, page: YTKNVideoPage } | null>} null if there's no such playlist
    */
   async playlist(id, { signal } = {}) {
-    const response = await fetch(`/playlist?list=${encodeURIComponent(id)}`, { credentials: 'include', signal })
-    const data = extractInitialData(await response.text())
+    // (Like a search: YouTube can stop it to check it's a person)
+    const data = extractInitialData(await searchPage(`/playlist?list=${encodeURIComponent(id)}`, signal))
     const title = data?.metadata?.playlistMetadataRenderer?.title
     if (!title) return null
     const rows = data.header?.pageHeaderRenderer?.content?.pageHeaderViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? []

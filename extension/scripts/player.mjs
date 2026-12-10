@@ -24,6 +24,8 @@ import { upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
 import { NightAwards } from './night-awards.mjs'
 import { StageAnimals } from './stage-animals.mjs'
+import { Requests } from './requests.mjs'
+import { qrSvg } from './qr.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -816,6 +818,10 @@ function createOverlay() {
           <span class="ytkn-stage-error-next"></span>
         </div>
       </div>
+      <div class="ytkn-stage-requests ytkn-hidden">
+        <div class="ytkn-stage-requests-code"></div>
+        <span class="ytkn-stage-requests-text">${t('requestsScan')}</span>
+      </div>
       <div class="ytkn-up-next"></div>
       <div class="ytkn-stage-key-prompt ytkn-hidden">${t('playerKeyPrompt')}</div>
       <div class="ytkn-stage-toolbar">
@@ -888,6 +894,7 @@ function updateOverlay(queue, state, onSong) {
 function updateStage(queue, state, onSong) {
   const current = queue.items[0]
   updateErrorCard(current)
+  updateRequestsCode(state, onSong, !!current)
   Player.overlayElement.querySelector('.ytkn-stage-waiting').classList.toggle('ytkn-hidden', onSong || !!current)
   const loading = Player.overlayElement.querySelector('.ytkn-stage-loading:not(.ytkn-stage-error)')
   loading.classList.toggle('ytkn-hidden', onSong || !current)
@@ -903,6 +910,31 @@ function updateStage(queue, state, onSong) {
   loading.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
   loading.querySelector('.ytkn-stage-loading-singer img').src = Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
   loading.querySelector('.ytkn-stage-loading-singer span').textContent = Singers.label(current.name)
+}
+
+/**
+ * Song requests' QR code (see requests.mjs), for guests to scan from their
+ * seats: big on the empty stage, smaller while the next song loads, and
+ * small in a corner of the intro's title card. Never over a song, nor over
+ * a song YouTube can't play (which says what's happening itself).
+ * @param {YTKNState} state
+ * @param {boolean} onSong Is a song's video on screen
+ * @param {boolean} queued Is there a song to come
+ */
+function updateRequestsCode(state, onSong, queued) {
+  const code = Player.overlayElement.querySelector('.ytkn-stage-requests')
+  const failing = !Player.overlayElement.querySelector('.ytkn-stage-error').classList.contains('ytkn-hidden')
+  const size = !Requests.isOn(state) || failing ? null
+    : Player.titleCardActive ? 'small'
+    : onSong ? null
+    : queued ? 'medium' : 'big'
+  code.classList.toggle('ytkn-hidden', !size)
+  if (!size) return
+  if (code.getAttribute('ytkn-size') !== size) code.setAttribute('ytkn-size', size)
+  if (code.getAttribute('ytkn-link') !== state.requestsLink) {
+    code.setAttribute('ytkn-link', state.requestsLink)
+    code.querySelector('.ytkn-stage-requests-code').innerHTML = qrSvg(state.requestsLink)
+  }
 }
 
 /**

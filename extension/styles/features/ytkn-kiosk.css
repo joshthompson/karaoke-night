@@ -715,8 +715,10 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   flex: 1;
 }
 
-/* A playlist to open: the row's a box, so its remove button can sit beside the button that opens it */
-.ytkn-kiosk-playlist-open {
+/* A playlist to open: the row's a box, so its remove button can sit beside the button that opens it.
+   A song request's the same: the row queues it, and its × turns it down. */
+.ytkn-kiosk-playlist-open,
+.ytkn-kiosk-request-add {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -736,6 +738,20 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 .ytkn-kiosk-playlist:hover .ytkn-kiosk-row-open {
   background: var(--c-text);
   color: var(--c-bg);
+}
+
+/* A song request's ×: quieter than its add, which is what's usually wanted */
+.ytkn-kiosk-request-dismiss {
+  color: var(--c-muted);
+}
+
+/* Checking for song requests: the refresh button turns until it's done */
+.ytkn-kiosk-refreshing .ytkn-icon {
+  animation: ytkn-kiosk-refresh 1s linear infinite;
+}
+
+@keyframes ytkn-kiosk-refresh {
+  to { rotate: 1turn; }
 }
 
 /* Says a found playlist opens (its Save button's after it) */

@@ -511,6 +511,54 @@
     "message": "元に戻しました",
     "description": "The Restore button, once it has brought them back. Keep it short."
   },
+  "settingRequests": {
+    "message": "曲のリクエスト",
+    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "ゲストはプレーヤーの QR コードを読み取り、スマホから YouTube のプレイリストに曲を追加します。追加された曲は検索の一番上に表示され、キューに入れるか削除するかを選べます。",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+  },
+  "settingRequestsHow": {
+    "message": "YouTube で公開または限定公開のプレイリストを開き、共有 › 共同編集 を選んで「共同編集者は動画を追加できます」をオンにします。その招待リンクをここに貼り付けてください。",
+    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  },
+  "settingRequestsLink": {
+    "message": "プレイリストの招待リンクを貼り付け",
+    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
+  },
+  "settingRequestsBadLink": {
+    "message": "YouTube のプレイリストへのリンクではありません。プレイリストの共同編集メニューから招待リンクをコピーしてください。",
+    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  },
+  "requests": {
+    "message": "リクエスト",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "新しいリクエストを確認",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "リクエストを削除",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "リクエストはまだありません。ゲストはプレーヤーのコードを読み取って曲を追加します。",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsUnavailable": {
+    "message": "リクエストのプレイリストを開けません。公開または限定公開になっているか、設定のリンクが正しいかを確認してください。",
+    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  },
+  "requestsFailed": {
+    "message": "新しいリクエストを確認できませんでした。",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsScan": {
+    "message": "読み取って曲をリクエスト",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+  },
   "themeLight": {
     "message": "ライト",
     "description": "Short button label: light colours"
