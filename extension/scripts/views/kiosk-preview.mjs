@@ -106,6 +106,8 @@ export const KioskPreview = {
       KioskPreview.lastRect = ''
       KioskPreview.position(slot)
     }
+    // For the styles that lift it out of YouTube's layout (see ytkn-kiosk.css)
+    Utils.markAncestors(player, 'ytkn-around-preview')
     KioskPreview.video = video
     video.muted = true
 
@@ -135,6 +137,7 @@ export const KioskPreview = {
     if (!KioskPreview.player) return
     KioskPreview.player.classList.remove('ytkn-preview-player')
     document.documentElement.classList.remove('ytkn-kiosk-previewing')
+    Utils.markAncestors(null, 'ytkn-around-preview')
     KioskPreview.video?.pause()
     KioskPreview.player = null
     KioskPreview.video = null

@@ -6,7 +6,7 @@ export const History = {
    * @returns {YTKNHistory} The history
    */
   async load() {
-    const historyStringStorage = await Storage.get()
+    const historyStringStorage = await Storage.get(Config.HISTORY_STORAGE_KEY)
     const historyString = historyStringStorage?.[Config.HISTORY_STORAGE_KEY]
     try {
       return JSON.parse(historyString)

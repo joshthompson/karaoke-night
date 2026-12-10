@@ -299,6 +299,28 @@
     "message": "Player akan ditutup. Antreannya akan tetap ada untuk lain kali.",
     "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
+  "sessionAskTitle": {
+    "message": "Mulai sesi baru?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "Lagu terakhir diputar $WHEN$. Sesi baru mengosongkan antrean dan daftar penyanyi, dan hitungan lagu setiap orang mulai lagi dari nol. Lagu yang sudah dinyanyikan tetap ada di Riwayat.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "Mulai sesi baru",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "Lanjutkan sesi terakhir",
+    "description": "Button: carry on with the last session as it was"
+  },
   "kioskExit": {
     "message": "YouTube",
     "description": "Short button label: leave Karaoke Controls for YouTube"
@@ -414,6 +436,22 @@
   "searchFailed": {
     "message": "Pencarian gagal. Periksa koneksimu lalu coba lagi.",
     "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube menjeda pencarian",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "YouTube ingin memastikan yang mencari adalah manusia. Buka YouTube, selesaikan pemeriksaannya, lalu coba lagi.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "Buka YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "Coba lagi",
+    "description": "Button: searches again, once YouTube's check is done"
   },
   "searching": {
     "message": "Mencari…",
@@ -1036,6 +1074,36 @@
   "playerNextUp": {
     "message": "Berikutnya",
     "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube tidak dapat memutar lagu ini",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "Lanjut ke lagu berikutnya…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube sedang tidak memutar lagu apa pun. Tekan Berikutnya untuk mencoba lagu berikutnya.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube sedang tidak memutar lagu apa pun. Periksa Pemutar, atau tekan Berikutnya untuk mencoba lagu berikutnya.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "Lagu tidak mulai diputar",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "$TITLE$ dilewati: YouTube tidak dapat memutarnya",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
   },
   "playerKeyPrompt": {
     "message": "Klik di mana saja untuk mengubah nada",

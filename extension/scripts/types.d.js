@@ -16,6 +16,8 @@
  * @property {string[] | null} playlists - The playlists in the search panel, by ID, or null for the defaults (see playlists.mjs)
  * @property {string[]} hiddenPlaylists - Seasonal playlists that have been removed, so they don't come back each year
  * @property {Record<string, number>} playlistsOpened - When each playlist was last opened in the search panel (the most recent first in Playlists)
+ * @property {number} sessionStart - When this session started, if the host started one or carried one on (see session.mjs), or 0: songs sung before don't count tonight
+ * @property {number} sessionKeptAt - When the host last chose to carry on with the session after a break (see session.mjs), or 0
  */
 
 /**

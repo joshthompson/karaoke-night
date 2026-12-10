@@ -1,0 +1,2024 @@
+{
+  "locale": {
+    "message": "vi",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (cho YouTube)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "Tổ chức karaoke tại nhà với YouTube: xếp bài và người hát trên một màn hình, cả nhà cùng hát theo trên màn hình lớn.",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "Điều khiển Karaoke",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "Bắt đầu karaoke",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "Mở Điều khiển Karaoke",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "Mở Trình phát",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "Mở Trình phát",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "Mở Trình phát cho khán giả",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "Mọi người",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "Ai đó",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "OK",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "Hủy",
+    "description": "Button"
+  },
+  "save": {
+    "message": "Lưu",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "Xóa",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "Bỏ qua",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "Phát / tạm dừng",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "Bài tiếp theo",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "skipIntro": {
+    "message": "Bỏ qua phần giới thiệu",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
+  "restartSong": {
+    "message": "Phát lại từ đầu",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "Toàn màn hình",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "Đóng Trình phát",
+    "description": "Tooltip of the Player's close button"
+  },
+  "playerTitle": {
+    "message": "Karaoke Night – Trình phát",
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
+  "seek": {
+    "message": "Tua",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "Tốc độ",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "Chậm hơn",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "Nhanh hơn",
+    "description": "Tooltip"
+  },
+  "speedInfo": {
+    "message": "Hát chậm lại để tập, hoặc tăng tốc để thử thách bản thân. Tông vẫn giữ nguyên.",
+    "description": "Tooltip of the (i) by Speed"
+  },
+  "key": {
+    "message": "Tông",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "Hạ tông",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "Nâng tông",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyInfo": {
+    "message": "Nâng hoặc hạ tông bài hát theo từng nửa cung cho hợp giọng bạn. Tốc độ vẫn giữ nguyên.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Độ trễ",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Nếu lời hiện quá sớm, bấm + để giữ lời lại. Nếu lời hiện quá muộn, bấm − để giữ nhạc lại.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Lời sớm hơn",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Lời muộn hơn",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
+  "keyChange": {
+    "message": "Tông $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Độ trễ $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
+      }
+    }
+  },
+  "volume": {
+    "message": "Âm lượng",
+    "description": "Label"
+  },
+  "mute": {
+    "message": "Tắt tiếng",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "Bật tiếng",
+    "description": "The same tooltip while the Player is muted: turns it back up"
+  },
+  "addToQueue": {
+    "message": "Thêm vào hàng chờ",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "Tiếp theo",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "Chưa có bài nào",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "Chưa có bài nào tiếp theo",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "Video không xác định",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 phút",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "Vừa xong",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_other": {
+    "message": "$COUNT$ bài",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ nữa",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "Karaoke",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "menuAddToKaraoke": {
+    "message": "Thêm vào karaoke",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "Bắt đầu buổi karaoke",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "Rất tiếc, không đọc được video này!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night không hỗ trợ video trực tiếp",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "Ai sẽ hát?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "Người khác? Nhập tên rồi nhấn Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "Xem trước",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "Xem trên YouTube, trong thẻ mới",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "Tìm kiếm",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "Hàng chờ",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "Đang phát",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "Kết thúc",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "Kết thúc buổi karaoke",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Kết thúc buổi karaoke?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Vẫn còn một bài đang phát.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Vẫn còn bài trong hàng chờ.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "Trình phát sẽ đóng lại. Hàng chờ vẫn được giữ cho lần sau.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+  },
+  "sessionAskTitle": {
+    "message": "Bắt đầu buổi mới?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "Bài cuối cùng được hát $WHEN$. Buổi mới sẽ xoá hàng chờ và danh sách người hát, và số bài đã hát của mọi người được tính lại từ đầu. Các bài đã hát vẫn còn trong Lịch sử.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "Bắt đầu buổi mới",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "Tiếp tục buổi trước",
+    "description": "Button: carry on with the last session as it was"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "Quay lại YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Trợ giúp",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
+  },
+  "kioskSettings": {
+    "message": "Cài đặt",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "Xong",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "Nhớ độ trễ của bài",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "Giữ Độ trễ của mỗi bài cho lần sau bài đó được thêm vào hàng chờ.",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "Tự tạo danh sách phát",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "Thêm mỗi bài bạn xếp vào một danh sách phát riêng tư trên tài khoản YouTube của bạn, tên là “Karaoke Night” kèm ngày. Mỗi tối một danh sách mới.",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "Đăng nhập YouTube để dùng tính năng này",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "Danh sách phát mặc định",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "Khôi phục những danh sách phát có sẵn của Karaoke Night mà bạn đã xóa, kể cả danh sách Giáng sinh và Halloween. Danh sách phát bạn tự thêm vẫn được giữ nguyên.",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "Khôi phục",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "Đã khôi phục",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "themeLight": {
+    "message": "Sáng",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "Tối",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "Chuyển sang chế độ sáng",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "Chuyển sang chế độ tối",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "Tìm kiếm hoặc dán link",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
+  },
+  "kioskSearchKind": {
+    "message": "Loại video",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
+    "message": "Karaoke",
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
+  },
+  "kioskSearchAny": {
+    "message": "Mọi video",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "Video có lời",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "Không lời",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
+  },
+  "kioskTabQueue": {
+    "message": "Hàng chờ",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "Lịch sử",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "Người hát",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "Thống kê",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "Tìm kiếm thất bại. Kiểm tra kết nối rồi thử lại.",
+    "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube đã tạm dừng tìm kiếm",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "YouTube muốn xác minh rằng người đang tìm kiếm là người thật. Hãy mở YouTube, hoàn tất bước xác minh rồi thử lại.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "Mở YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "Thử lại",
+    "description": "Button: searches again, once YouTube's check is done"
+  },
+  "searching": {
+    "message": "Đang tìm…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "Hát lại",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "Karaoke phổ biến",
+    "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "Thêm",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "Đang tải…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "Trang chủ",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "Danh sách phát",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "Thêm danh sách",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "Thêm danh sách phát",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "Tìm danh sách phát hoặc dán link",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "Danh sách phát YouTube của bạn",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "Không tìm thấy danh sách phát nào",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "Tìm một danh sách phát hoặc dán link. Đăng nhập YouTube để chọn từ danh sách của riêng bạn.",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "Xóa danh sách phát",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "Mở trên YouTube",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "Lưu danh sách",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "Đã lưu",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "Không tải được danh sách phát này",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "Giáng sinh",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "Halloween",
+    "description": "Label on a playlist that only shows around Halloween"
+  },
+  "searchResults": {
+    "message": "Kết quả",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "Không tìm thấy bài nào",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "Hàng chờ đang trống",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "Tìm một bài ở bên trái để khuấy động bữa tiệc nào",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "Xóa hết",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "Xóa tất cả?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "Chưa có bài nào khác trong hàng chờ",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "Đang phát",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "Mở màn",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_other": {
+    "message": "$COUNT$ trong hàng chờ",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "Phát tiếp theo",
+    "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "Sửa",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
+  },
+  "moveUp": {
+    "message": "Lên trên",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "Xuống dưới",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "Kéo để sắp xếp lại",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "Xen kẽ người hát",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "Sắp xếp lại danh sách tiếp theo để ai cũng được hát một lượt trước khi có người hát lần nữa",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "Thêm vài bài nữa để xen kẽ thứ tự",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "Mọi người đã hát xen kẽ rồi",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "Các bài đã hát sẽ hiện ở đây",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "Đã hát",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "Xóa lịch sử",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "Xóa toàn bộ lịch sử?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "Mọi bài đã hát sẽ bị xóa. Thống kê bắt đầu lại từ đầu, và số bài đã hát của mọi người trở về 0. Không thể hoàn tác.",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "Thêm lại vào hàng chờ",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "Xóa khỏi lịch sử",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "Thêm người hát…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "Tên người hát mới",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "Thêm",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "Người hát tối nay",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "Chưa có người hát nào. Thêm tất cả những ai sẽ hát tối nay nhé.",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "Cũng có trong hàng chờ",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "Người hát sẽ hiện thành lựa chọn nhanh khi bạn thêm bài. Đổi tên ai đó cũng sẽ cập nhật các bài họ đang chờ hát.",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "Đang hát",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$ đang chờ",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "Đã hát $COUNT$",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "Xóa số bài $NAME$ đã hát",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "Tên người hát",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "Con vật mới cho $NAME$",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "Đổi tên",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "Xóa khỏi danh sách người hát (bài của họ vẫn ở trong hàng chờ)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "Thêm vào danh sách người hát",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "Hiện người hát tiếp theo trên màn hình",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingUpNextInfo": {
+    "message": "Một thanh ở phía trên Trình phát hiện vài người hát tiếp theo và khoảng bao lâu nữa đến lượt họ, để không ai lỡ lượt.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingIntro": {
+    "message": "Chế độ MC karaoke",
+    "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."
+  },
+  "settingIntroInfo": {
+    "message": "Như có một MC thật: trước mỗi bài, Trình phát hiện thẻ tiêu đề cùng tiếng kèn giới thiệu ai hát tiếp theo. Với Thẻ + giọng, tên còn được đọc to lên.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "introOff": {
+    "message": "Tắt",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "Vào thẳng từng bài",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "Thẻ",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "Hiện thẻ tiêu đề trước mỗi bài",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "Thẻ + giọng",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "Hiện thẻ tiêu đề và đọc to tên người hát",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "Giọng đọc",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "Tự động",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "Tự động: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "Thử",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "Nghe lời giới thiệu bằng giọng này",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "Sẵn sàng khi bạn muốn",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "Thêm bài vào hàng chờ, rồi mở Trình phát cho khán giả",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "Hàng chờ đang trống. Thêm bài để tiếp tục nào.",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "Đang phát quảng cáo trên Trình phát…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "Đang tải $TITLE$…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewPaused": {
+    "message": "Đã tạm dừng",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "Đang tải trên Trình phát",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "Đang phát trên Trình phát",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "Bấm vào Trình phát để nghe tông mới",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "Không thể đổi tông trên trình phát này",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Bấm vào Trình phát để đưa lời lên sớm hơn",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "Không thể đưa lời lên sớm hơn trên trình phát này",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "Buổi này",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "Tất cả",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "Buổi này chưa có bài nào",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "Thống kê sẽ hiện ở đây khi bài đầu tiên bắt đầu",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "Chưa hát bài nào",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "Mỗi bài được hát sẽ được tính vào thống kê ở đây",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "Bắt đầu lúc $TIME$ · đã hát karaoke được $DURATION$",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "Từ $DATE$",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "Bài hát",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "Trên sân khấu",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "Người hát",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "Bài mỗi giờ",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "Song ca",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "Số đêm",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "Ai hát nhiều nhất",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "Các bài trong suốt buổi tối",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "Hát hơn một lần",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "Bài được hát nhiều nhất",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "Khi micro nóng lên",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "Những đêm sôi động nhất",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "Giải thưởng",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "$DURATION$ trên sân khấu",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "Số bài bắt đầu trong mỗi giờ của buổi tối, tính từ trước đến nay",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_other": {
+    "message": "Số bài bắt đầu mỗi $COUNT$ phút trong suốt buổi",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "Số bài đã hát trong mỗi đêm của $COUNT$ đêm gần nhất",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "Đêm sôi động nhất",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "Marathon",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "Lên cao vút",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "Xuống thật trầm",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "Thần tốc",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "Đồng đội",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "số bài có người hát cùng: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "Đổi tông",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "hát ở tông khác",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_other": {
+    "message": "Lên $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "Xuống $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ bài song ca",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ bài hát chung",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "Đang chờ bài được thêm vào hàng chờ",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "Tiếp theo",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube không phát được bài hát này",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "Đang chuyển sang bài tiếp theo…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube hiện không phát được bài hát nào. Nhấn Tiếp theo để thử bài kế tiếp.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube hiện không phát được bài hát nào. Hãy kiểm tra Trình phát, hoặc nhấn Tiếp theo để thử bài kế tiếp.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "Bài hát không bắt đầu phát",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "Đã bỏ qua $TITLE$: YouTube không phát được bài này",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "playerKeyPrompt": {
+    "message": "Bấm vào bất kỳ đâu để đổi tông",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Bấm vào bất kỳ đâu để dịch lời",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "Kế tiếp",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "Xin giới thiệu",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "Trình bày",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "popupSetupTitle": {
+    "message": "Cách thiết lập",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "Một màn hình để điều khiển, một màn hình để mọi người cùng hát",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "Giới thiệu",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (cho YouTube) là một tiện ích mã nguồn mở do Josh Thompson tạo ra.",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "Truy cập trang web",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "Vui không? Mời mình một ly cà phê để cảm ơn nhé!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "Mời mình một ly cà phê",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "Quay lại",
+    "description": "Link"
+  },
+  "popupSessionRunning_other": {
+    "message": "Đang có buổi karaoke · $COUNT$ bài đang chờ",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "Không có buổi karaoke nào đang diễn ra",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "Kết thúc buổi",
+    "description": "Button"
+  },
+  "language": {
+    "message": "Ngôn ngữ",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "Tự động",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Ngôn ngữ của Karaoke Night. Tự động sẽ theo ngôn ngữ của Chrome.",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "Cách thiết lập · Karaoke Night (cho YouTube)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "Các con vật pixel tổ chức đêm karaoke tại nhà. Một chú mèo lo phần Điều khiển Karaoke trên laptop, máy chiếu chiếu bài hát lên tường, một chú gấu đang hát, còn những con khác hát theo từ ghế sofa.",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "Cách thiết lập đêm karaoke",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "Hai màn hình, một máy tính và tất cả mọi người cùng hát. Đây là cách để khuấy động bữa tiệc.",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "Hai màn hình: một để điều khiển, một để hát theo",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night chia công việc làm hai, để người dẫn có thể chọn bài mà không bị cả phòng nhìn lúc đang tìm.",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "Laptop hiển thị Điều khiển Karaoke: tìm kiếm, hàng chờ và các nút điều khiển",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "Màn hình 1 · Điều khiển",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "Trên màn hình của người dẫn: laptop hoặc máy tính của bạn.",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "Tìm bài hát và thêm vào hàng chờ",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "Chọn người hát, tốc độ và tông",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "Phát, tạm dừng, bỏ qua và chỉnh âm lượng",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "Theo dõi màn hình lớn qua khung xem trước nhỏ",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "Điều khiển Karaoke không phát ra tiếng. Mọi âm thanh đều đến từ Trình phát.",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "TV đang chiếu một bài karaoke với lời chạy ở phía dưới",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "Màn hình 2 · Hiển thị",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "Trình phát",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "Trên màn hình lớn: máy chiếu, TV hoặc màn hình thứ hai.",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "Chiếu từng bài toàn màn hình, kèm lời",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "Phát nhạc qua loa của màn hình đó",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "Hiện ai hát tiếp theo và phần giới thiệu cho từng người hát",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "Tự chuyển sang bài tiếp theo",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "Khi đã chạy thì không ai cần đụng vào nữa.",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "Bạn cần gì",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>Một máy tính</strong> có Chrome và tiện ích này. Cả hai màn hình đều chạy từ máy này.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>Một màn hình thứ hai</strong>: máy chiếu, TV hoặc màn hình rời, cắm bằng cáp HDMI (hoặc bộ chuyển USB-C).",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>Loa</strong>: loa của TV, hoặc bất kỳ loa nào cắm được vào máy tính. Mở to lên!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>Micro</strong> thì tùy bạn. Tiện ích chỉ phát bài hát và không dùng micro.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "Thiết lập",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "Cắm màn hình lớn",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "Kết nối máy chiếu hoặc TV với máy tính. Sau đó đặt chế độ <strong>mở rộng</strong> màn hình thay vì nhân bản, để màn hình lớn chỉ hiện bài hát:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: Cài đặt hệ thống › Màn hình, chọn TV hoặc máy chiếu, rồi chọn <em>Sử dụng làm: Màn hình mở rộng</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: nhấn <kbd>Windows</kbd> + <kbd>P</kbd> rồi chọn <em>Mở rộng</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "Mở Điều khiển Karaoke",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Bấm biểu tượng Karaoke Night trên thanh công cụ của Chrome (ghim nó từ menu hình mảnh ghép để dễ tìm) rồi chọn <strong>Bắt đầu karaoke</strong> hoặc <strong>Mở Điều khiển Karaoke</strong>. Điều khiển Karaoke sẽ mở trong một thẻ trên màn hình của bạn.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "Đưa Trình phát lên màn hình lớn",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "Trong Điều khiển Karaoke, nhấn <strong>Mở Trình phát</strong>. Trình phát mở trong cửa sổ riêng: kéo cửa sổ đó sang máy chiếu hoặc TV, rồi di chuột lên nó và nhấn nút <strong>toàn màn hình</strong> ở góc dưới.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "Bấm một lần vào bất kỳ đâu trên Trình phát. Trình duyệt có thể chặn âm thanh và việc đổi tông cho đến khi trang được bấm vào.",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "Thêm người hát",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "Mở thẻ <strong>Người hát</strong> trong Điều khiển Karaoke và thêm tên mọi người. Mỗi người hát có một con vật pixel riêng. <strong>Mọi người</strong> luôn có sẵn cho những bài cả phòng cùng hát.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "Xếp bài và hát thôi!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "Tìm ở bên trái (nút <strong>Karaoke</strong> sẽ tìm các bản karaoke), chọn bài, chọn người hát rồi thêm vào hàng chờ. Các bài sẽ phát lần lượt. Dùng <strong>Xen kẽ người hát</strong> để ai cũng có lượt.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "Mẹo",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "Cao quá? Nhanh quá?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "Đổi <strong>tông</strong> và <strong>tốc độ</strong> của bài khi thêm vào, hoặc khi đang phát, từ Điều khiển Karaoke.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "Thêm từ bất cứ đâu",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "Gặp bài hay khi đang lướt YouTube? Chọn <strong>Thêm vào karaoke</strong> từ menu <strong>⋮</strong> của video.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "Một máy tính",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "Điều khiển Karaoke và Trình phát liên lạc với nhau bên trong Chrome, nên hãy để cả hai trên cùng một máy tính.",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "Cứ để mở",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "Để cửa sổ Trình phát mở suốt buổi tối. Nếu lỡ đóng, nhấn <strong>Mở Trình phát</strong> lần nữa và nó sẽ tiếp tục hàng chờ.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "Ai là ngôi sao?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "Thẻ <strong>Thống kê</strong> cho thấy ai hát nhiều nhất, những lúc sôi động nhất trong đêm và vài giải thưởng.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "Chỉ có một màn hình?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "Vẫn được. Mở Trình phát toàn màn hình, rồi chuyển sang Điều khiển Karaoke khi cần thêm bài.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "Một quảng cáo trên màn hình lớn, với hai con vật pixel đang chờ nó kết thúc",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "Quảng cáo và YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night phát bài hát từ YouTube, nên nếu không có YouTube Premium, YouTube có thể chiếu quảng cáo trên Trình phát, thường là lúc mỗi bài bắt đầu. Có quảng cáo thì mọi thứ không được suôn sẻ lắm:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "Phải có người đi tới và nhấn <strong>Bỏ qua</strong> trên màn hình lớn. Điều khiển Karaoke không bỏ qua quảng cáo được.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "Bài hát và phần giới thiệu phải chờ quảng cáo chạy xong.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "Thời gian chờ trong hàng chờ không tính đến quảng cáo, nên sẽ bị trễ.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "Khung xem trước trong Điều khiển Karaoke có thể hiện quảng cáo riêng trong chốc lát.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "Để có một đêm suôn sẻ không bị gián đoạn, chúng tôi khuyên dùng <strong>YouTube Premium</strong>, vì không có quảng cáo.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "Sẵn sàng chưa?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>Chỉ dành cho sử dụng tại nhà.</strong> Karaoke Night được làm cho những bữa tiệc tại nhà với bạn bè và gia đình. Karaoke ở quán bar, địa điểm kinh doanh hay sự kiện có thu phí cần giấy phép phát nhạc nơi công cộng, và điều khoản của YouTube chỉ cho phép sử dụng cá nhân.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (cho YouTube) là một dự án độc lập, không do YouTube hay Google tạo ra hoặc bảo trợ.",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "Tiếp theo, xin mời $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "Xin chào mừng $NAME$ lên sân khấu!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "Một tràng pháo tay cho $NAME$ nào!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "Hò reo thật to cho $NAME$ nào!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "Vỗ tay thật lớn chào đón $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "Cầm mic lên nào, $NAME$. Đến lượt bạn rồi!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "Sân khấu là của bạn, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "Người tiếp theo cầm mic chính là $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "Cả nhà ơi, cổ vũ cho $NAME$ nào!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "Nào, cùng chào đón $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "Kính thưa quý vị và các bạn, xin giới thiệu $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "Đèn sân khấu bật lên cho $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "Quẩy lên thật to cho $NAME$ nào!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "Và giờ là khoảnh khắc mà cả nhà đều mong chờ. $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "Đến giờ diễn rồi, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "Siêu sao tiếp theo của chúng ta, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "Xin mời $NAME$ bước lên!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "Khởi động giọng đi nào, $NAME$. Đến lượt bạn rồi!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "Tiếp theo là $NAME$, với $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "$NAME$ đây rồi, với ca khúc $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "Một tràng pháo tay cho $NAME$, trình bày $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "Sẵn sàng nào: $SONG$, do $NAME$ thể hiện!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "Xin mời $NAME$, với $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "Sắp tới là $SONG$, do $NAME$ thể hiện!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "Hò reo thật to cho $NAME$, với $SONG$ nào!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$ ơi, sân khấu là của bạn với $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "Cả nhà cùng chào đón $NAME$, với $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "$SONG$ đến rồi, và $NAME$ cầm mic!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "Ai hát tiếp đây? Cầm mic lên nào!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "Tiếp theo là một ca sĩ bí ẩn!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "Ai đó cầm mic đi. Đến giờ diễn rồi!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "Micro đang chờ. Ai đủ can đảm nào?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "Sân khấu đang trống! Ai muốn lên nào?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "Ca sĩ tiếp theo, mời lên đây!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "Tiếp theo là $SONG$! Ai hát đây?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "Sẵn sàng cho $SONG$! Cầm mic lên nào!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "Đến lúc hát $SONG$ rồi!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "$SONG$ đến rồi! Ai cầm mic đây?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "Sắp tới là $SONG$! Mời lên sân khấu!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "Ai sẽ chinh phục $SONG$ đây?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "Hết hàng chờ rồi. Ai tiếp theo nào?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "Sân khấu đang trống! Thêm bài để bữa tiệc tiếp tục nào.",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "Ai đủ can đảm hát tiếp? Chọn bài đi nào!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "Đừng ngại. Micro đang chờ bạn đó!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "Hàng chờ trống rồi. Đến lúc chọn bài của bạn!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "Ai muốn cầm mic tiếp? Thêm bài đi nào!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "Chưa có bài nào. Đúng lúc để hát bài bạn luôn muốn hát!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "Chưa có bài nào. Phải chăng đã đến lúc chọn bài hát kỳ quặc mà chẳng ai thích?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "Một tràng pháo tay cho $NAME$! Giờ thì ai tiếp theo?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "Màn trình diễn tuyệt vời, $NAME$! Ai hát tiếp đây?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "Vỗ tay thật lớn cho $NAME$! Hàng chờ trống rồi, chọn bài đi nào!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "Đỉnh quá, $NAME$! Ai dám hát tiếp đây?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "Quá xuất sắc, $NAME$! Ai muốn hát tiếp nào?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "Tất cả đứng dậy! Bài này dành cho cả phòng!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "Hát tập thể! Mọi người cầm mic lên nào!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "Không ai thoát được bài này đâu. Cả nhà cùng hát!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "Nào, tất cả cùng hát!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "Bài này dành cho tất cả mọi người. Hát thật to lên!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "Tất cả đứng dậy hát $SONG$ nào!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "Hát tập thể! $SONG$ đây, và ai cũng phải hát!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "Tất cả cùng hát nào: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "Không ai được ngồi yên đâu. $SONG$ đây rồi!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "Hợp ca hay quá! Ai hát tiếp đây?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "Hòa giọng tuyệt vời lắm, cả nhà! Giờ ai tiếp theo?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "Tự thưởng cho mình một tràng pháo tay nào! Ai muốn cầm mic tiếp?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night đã bị tắt",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Bật lại trong trang tiện ích của trình duyệt và trang này sẽ tự quay lại.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Tải lại trang",
+    "description": "Button under turnedOffBody"
+  }
+}

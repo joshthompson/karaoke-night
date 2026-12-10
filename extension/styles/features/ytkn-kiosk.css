@@ -177,17 +177,18 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     .ytkn-kiosk-setting {
       gap: 8px;
       min-height: 40px;
-      padding: 0 6px 0 12px;
+      padding-block: 0;
+      padding-inline: 12px 6px;
       border-radius: 10px;
       font-size: 13px;
     }
 
-    .ytkn-kiosk-setting:has(input[type="range"]),
-    .ytkn-kiosk-setting:has(.ytkn-kiosk-switch) {
-      padding-right: 12px;
+    .ytkn-kiosk-setting-range,
+    .ytkn-kiosk-setting-switch {
+      padding-inline-end: 12px;
     }
 
-    .ytkn-kiosk .ytkn-kiosk-setting:has(.ytkn-kiosk-stepper) {
+    .ytkn-kiosk .ytkn-kiosk-setting-stepper {
       justify-content: center;
       gap: 0;
       padding: 4px;
@@ -206,13 +207,14 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       height: 20px;
       border-radius: 10px;
 
-      &::after { top: 3px; left: 3px; width: 14px; height: 14px; }
+      &::after { top: 3px; inset-inline-start: 3px; width: 14px; height: 14px; }
       &:checked::after { translate: 16px 0; }
+      &:checked:dir(rtl)::after { translate: -16px 0; }
     }
 
     .ytkn-kiosk-suboption {
       min-height: 36px;
-      margin-left: 16px;
+      margin-inline-start: 16px;
       font-size: 13px;
     }
 
@@ -454,6 +456,25 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     font-weight: 500;
     font-size: 16px;
   }
+
+  /* YouTube's check (see checkHtml): open YouTube, try again */
+  .ytkn-kiosk-check-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .ytkn-kiosk-check-actions .ytkn-kiosk-text-btn {
+    background: var(--c-hover);
+    color: var(--c-text) !important;
+  }
+
+  a.ytkn-kiosk-text-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
 }
 
 /* Search: one pill, split by a line into the search box and, at its end,
@@ -482,7 +503,8 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  padding: 0 12px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 12px;
   color: var(--c-muted);
 
   input {
@@ -516,7 +538,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     position: absolute;
     top: 10px;
     bottom: 10px;
-    left: 0;
+    inset-inline-start: 0;
     width: 1px;
     background: var(--c-border);
     pointer-events: none;
@@ -525,9 +547,12 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   select {
     width: auto;
     height: 100%;
-    padding: 0 38px 0 14px;
+    padding-block: 0;
+    padding-inline: 14px 38px;
     border: none;
-    border-radius: 0 23px 23px 0;
+    border-radius: 0;
+    border-start-end-radius: 23px;
+    border-end-end-radius: 23px;
     background: none;
     outline: none;
     font-size: 14px;
@@ -538,7 +563,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 
   .ytkn-icon {
-    right: 14px;
+    inset-inline-end: 14px;
   }
 }
 
@@ -554,7 +579,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   border: none;
   border-radius: 10px;
   background: none;
-  text-align: left;
+  text-align: start;
 
   &:hover {
     background: var(--c-raised);
@@ -648,7 +673,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -673,7 +698,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
 /* A found playlist's Save: its own button, round as a song's add is */
 .ytkn-kiosk-row-save {
-  margin-left: 8px;
+  margin-inline-start: 8px;
   border: none;
   color: var(--c-text) !important;
   cursor: pointer;
@@ -698,7 +723,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 /* Marks a thumbnail as a playlist's, as YouTube does */
 .ytkn-kiosk-thumb-playlist {
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   bottom: 4px;
   display: grid;
   place-items: center;
@@ -750,7 +775,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   /* (So a heading's as tall with More as without) */
   .ytkn-kiosk-heading {
     min-height: 32px;
-    margin-right: 0;
+    margin-inline-end: 0;
   }
 
   .ytkn-kiosk-empty {
@@ -761,7 +786,8 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 /* Opens a list on Home in full */
 .ytkn-kiosk-see-more {
   gap: 0;
-  padding: 0 4px 0 12px;
+  padding-block: 0;
+  padding-inline: 12px 4px;
 
   .ytkn-icon {
     width: 18px;
@@ -839,6 +865,8 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* Its own direction (an English title, right to left, is cut short at its end, not its start) */
+  unicode-bidi: plaintext;
 }
 
 /* A playlist's owner and count, under its path, with its Save button */
@@ -847,7 +875,8 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 0 0 10px;
+  padding-block: 0;
+  padding-inline: 10px 0;
   font-size: 12px;
   color: var(--c-muted);
 
@@ -886,7 +915,7 @@ a.ytkn-kiosk-icon-btn {
 
 .ytkn-kiosk-thumb-badge {
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   bottom: 4px;
   padding: 1px 4px;
   border-radius: 4px;
@@ -1014,10 +1043,10 @@ a.ytkn-kiosk-icon-btn {
 .ytkn-kiosk-row-actions {
   position: absolute;
   /* (Inside the row's padding, as its other buttons are) */
-  right: 8px;
+  inset-inline-end: 8px;
   display: flex;
   gap: 2px;
-  padding-left: 8px;
+  padding-inline-start: 8px;
   opacity: 0;
   pointer-events: none;
   background: var(--c-raised);
@@ -1068,7 +1097,8 @@ a.ytkn-kiosk-icon-btn {
 
 .ytkn-kiosk-drag {
   display: grid;
-  margin: 0 -8px 0 -4px;
+  margin-block: 0;
+  margin-inline: -4px -8px;
   color: var(--c-dim);
   cursor: grab;
 }
@@ -1250,7 +1280,8 @@ a.ytkn-kiosk-icon-btn {
   align-items: center;
   gap: 8px;
   height: 48px;
-  padding: 0 24px 0 18px;
+  padding-block: 0;
+  padding-inline: 18px 24px;
   border: none;
   border-radius: 24px;
   background: var(--c-accent);
@@ -1279,6 +1310,33 @@ a.ytkn-kiosk-icon-btn {
   text-overflow: ellipsis;
 }
 
+/* A song just skipped because YouTube couldn't play it */
+.ytkn-kiosk-now-notice {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--c-danger-border);
+  border-radius: 8px;
+  background: var(--c-danger-soft);
+  color: var(--c-text);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* Over the preview: YouTube can't play the song */
+.ytkn-kiosk-preview-problem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffc24b;
+  font-weight: 500;
+
+  .ytkn-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
 .ytkn-kiosk-now-singer {
   display: flex;
   align-items: center;
@@ -1301,14 +1359,20 @@ a.ytkn-kiosk-icon-btn {
 
   input {
     --ytkn-progress: 0%;
+    /* (The way it fills: from the start, which right to left is the right) */
+    --ytkn-along: to right;
     flex: 1;
     min-width: 0;
     height: 4px;
     margin: 0;
     appearance: none;
     border-radius: 2px;
-    background: linear-gradient(to right, var(--c-accent) var(--ytkn-progress), var(--c-hover) var(--ytkn-progress));
+    background: linear-gradient(var(--ytkn-along), var(--c-accent) var(--ytkn-progress), var(--c-hover) var(--ytkn-progress));
     cursor: pointer;
+
+    &:dir(rtl) {
+      --ytkn-along: to left;
+    }
 
     &::-webkit-slider-thumb {
       appearance: none;
@@ -1328,7 +1392,7 @@ a.ytkn-kiosk-icon-btn {
 
     /* The Player's closed: where the song will start, in grey */
     &.ytkn-kiosk-seek-waiting {
-      background: linear-gradient(to right, var(--c-dim) var(--ytkn-progress), var(--c-hover) var(--ytkn-progress));
+      background: linear-gradient(var(--ytkn-along), var(--c-dim) var(--ytkn-progress), var(--c-hover) var(--ytkn-progress));
 
       &::-webkit-slider-thumb {
         background: var(--c-muted);
@@ -1344,7 +1408,7 @@ a.ytkn-kiosk-icon-btn {
   color: var(--c-muted);
 
   &:last-child {
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -1410,7 +1474,7 @@ a.ytkn-kiosk-icon-btn {
   font-size: 15px;
   cursor: default;
 
-  &:has(input[type="range"]) {
+  &.ytkn-kiosk-setting-range {
     grid-column: 1 / -1;
 
     span {
@@ -1427,13 +1491,13 @@ a.ytkn-kiosk-icon-btn {
     }
   }
 
-  &:has(.ytkn-kiosk-switch) {
+  &.ytkn-kiosk-setting-switch {
     grid-column: 1 / -1;
     cursor: pointer;
   }
 
   /* Speed, key and delay, side by side: each its name over its − value + */
-  &:has(.ytkn-kiosk-stepper) {
+  &.ytkn-kiosk-setting-stepper {
     position: relative;
     flex-direction: column;
     justify-content: center;
@@ -1542,7 +1606,8 @@ a.ytkn-kiosk-icon-btn {
     appearance: none;
     width: 100%;
     height: 32px;
-    padding: 0 36px 0 10px;
+    padding-block: 0;
+    padding-inline: 10px 36px;
     border: 1px solid var(--c-border);
     border-radius: 8px;
     background: var(--c-bg);
@@ -1555,7 +1620,7 @@ a.ytkn-kiosk-icon-btn {
   .ytkn-icon {
     position: absolute;
     top: 50%;
-    right: 10px;
+    inset-inline-end: 10px;
     width: 18px;
     height: 18px;
     translate: 0 -50%;
@@ -1601,7 +1666,7 @@ a.ytkn-kiosk-icon-btn {
 .ytkn-kiosk-suboption {
   grid-column: 1 / -1;
   min-height: 48px;
-  margin-left: 24px;
+  margin-inline-start: 24px;
   font-size: 14px;
 }
 
@@ -1648,7 +1713,7 @@ a.ytkn-kiosk-icon-btn {
     content: '';
     position: absolute;
     top: 3px;
-    left: 3px;
+    inset-inline-start: 3px;
     width: 18px;
     height: 18px;
     border-radius: 50%;
@@ -1662,6 +1727,10 @@ a.ytkn-kiosk-icon-btn {
     &::after {
       translate: 20px 0;
       background: #fff;
+    }
+
+    &:dir(rtl)::after {
+      translate: -20px 0;
     }
   }
 }
@@ -1835,9 +1904,11 @@ a.ytkn-kiosk-icon-btn {
   }
 }
 
-/* Lift the pinned player out of YouTube's layout */
+/* Lift the pinned player out of YouTube's layout. Marked by kiosk-preview.mjs:
+   :has(.ytkn-preview-player) would test every element of YouTube's page, and
+   then Chrome sometimes lost the settings' layout (see Utils.markAncestors) */
 html.ytkn-kiosk-previewing {
-  :has(.ytkn-preview-player) {
+  [ytkn-around-preview] {
     view-transition-name: none !important;
     transform: none !important;
     filter: none !important;
@@ -1918,7 +1989,7 @@ html.ytkn-kiosk-previewing {
 }
 
 /* A small label in the corner, so the video stays visible */
-.ytkn-kiosk-preview-placeholder:has(.ytkn-kiosk-preview-pill) {
+.ytkn-kiosk-preview-placeholder.ytkn-kiosk-preview-with-pill {
   place-items: end start;
   padding: 12px;
   pointer-events: none;
@@ -1928,7 +1999,8 @@ html.ytkn-kiosk-previewing {
   flex-direction: row;
   gap: 6px;
   max-width: none;
-  padding: 4px 10px 4px 8px;
+  padding-block: 4px;
+  padding-inline: 8px 10px;
   border-radius: 14px;
   background: rgb(0 0 0 / 0.7);
   font-size: 13px;
@@ -2023,7 +2095,8 @@ html.ytkn-kiosk-previewing {
   .ytkn-kiosk-start {
     height: 34px;
     gap: 6px;
-    padding: 0 14px 0 10px;
+    padding-block: 0;
+    padding-inline: 10px 14px;
     font-size: 13px !important;
     white-space: nowrap;
 
@@ -2050,7 +2123,8 @@ html.ytkn-kiosk-previewing {
   .ytkn-kiosk-start {
     height: 28px;
     gap: 4px;
-    padding: 0 10px 0 8px;
+    padding-block: 0;
+    padding-inline: 8px 10px;
     font-size: 12px !important;
 
     .ytkn-icon {
@@ -2212,14 +2286,16 @@ html.ytkn-kiosk-previewing {
 
 .ytkn-stats-bar {
   height: 100%;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
   background: var(--c-accent);
 }
 
 .ytkn-stats-bar-value {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  text-align: right;
+  text-align: end;
 }
 
 /* Column charts */

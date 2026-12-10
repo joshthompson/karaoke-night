@@ -319,6 +319,28 @@
     "message": "The Player will close. The queue will still be here next time.",
     "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
+  "sessionAskTitle": {
+    "message": "Start a new session?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "The last song was $WHEN$. A new session clears the queue and the singers, and everyone's sung count starts again. Songs already sung stay in History.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "Start new session",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "Continue last session",
+    "description": "Button: carry on with the last session as it was"
+  },
   "kioskExit": {
     "message": "YouTube",
     "description": "Short button label: leave Karaoke Controls for YouTube"
@@ -434,6 +456,22 @@
   "searchFailed": {
     "message": "Search failed. Check your connection and try again.",
     "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube has paused searching",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "It wants to check a person is searching. Open YouTube and do its check, then try again.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "Open YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "Try again",
+    "description": "Button: searches again, once YouTube's check is done"
   },
   "searching": {
     "message": "Searching…",
@@ -1146,6 +1184,36 @@
   "playerNextUp": {
     "message": "Next up",
     "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube can't play this song",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "Skipping to the next song…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube isn't playing any songs right now. Press Next to try the next one.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube isn't playing any songs right now. Check the Player, or press Next to try the next song.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "It didn't start playing",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "Skipped $TITLE$: YouTube couldn't play it",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
   },
   "playerKeyPrompt": {
     "message": "Click anywhere to change the key",

@@ -1,0 +1,2144 @@
+{
+  "locale": {
+    "message": "tr",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (YouTube için)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "YouTube ile evde karaoke yap: şarkıları ve şarkıcıları tek ekrandan sırala, herkes büyük ekranda birlikte söylesin.",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "Karaoke Kontrolleri",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "Karaokeyi başlat",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "Karaoke Kontrollerini aç",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "Oynatıcıyı aç",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "Oynatıcıyı aç",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "Seyirciler için Oynatıcıyı aç",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "Herkes",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "Biri",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "Tamam",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "İptal",
+    "description": "Button"
+  },
+  "save": {
+    "message": "Kaydet",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "Kaldır",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "Atla",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "Oynat / duraklat",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "Sonraki şarkı",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "skipIntro": {
+    "message": "Girişi atla",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
+  "restartSong": {
+    "message": "Şarkıyı baştan başlat",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "Tam ekran",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "Oynatıcıyı kapat",
+    "description": "Tooltip of the Player's close button"
+  },
+  "playerTitle": {
+    "message": "Karaoke Night – Oynatıcı",
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
+  "seek": {
+    "message": "Şarkıda ilerle",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "Hız",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "Daha yavaş",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "Daha hızlı",
+    "description": "Tooltip"
+  },
+  "speedInfo": {
+    "message": "Öğrenmek için şarkıyı yavaşlat, meydan okumak için hızlandır. Ton aynı kalır.",
+    "description": "Tooltip of the (i) by Speed"
+  },
+  "key": {
+    "message": "Ton",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "Tonu düşür",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "Tonu yükselt",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyInfo": {
+    "message": "Şarkıyı sesine uyacak şekilde yarım ton yarım ton yükselt ya da düşür. Hız aynı kalır.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "Gecikme",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "Sözler çok erken geliyorsa onları geciktirmek için + tuşuna bas. Çok geç geliyorsa müziği geciktirmek için − tuşuna bas.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "Sözleri öne al",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "Sözleri geciktir",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
+  "keyChange": {
+    "message": "Ton $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "Gecikme $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
+      }
+    }
+  },
+  "volume": {
+    "message": "Ses",
+    "description": "Label"
+  },
+  "mute": {
+    "message": "Sesi kapat",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "Sesi aç",
+    "description": "The same tooltip while the Player is muted: turns it back up"
+  },
+  "addToQueue": {
+    "message": "Sıraya ekle",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "Sıradakiler",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "Sırada şarkı yok",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "Henüz sırada şarkı yok",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "Bilinmeyen video",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 dk",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "Az önce",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_one": {
+    "message": "$COUNT$ şarkı",
+    "description": "A number of songs (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_other": {
+    "message": "$COUNT$ şarkı",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_one": {
+    "message": "+$COUNT$ daha",
+    "description": "More items not shown, e.g. singers in a list (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ daha",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "Karaoke",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "menuAddToKaraoke": {
+    "message": "Karaokeye ekle",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "Karaoke oturumu başlat",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "Üzgünüz, bu video okunamadı!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night canlı yayınları desteklemiyor",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "Kim söylüyor?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "Başka biri mi? Adını yaz ve Enter tuşuna bas",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "Önizle",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "YouTube’da yeni sekmede izle",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "Ara",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "Sıra",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "Çalıyor",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "Bitir",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "Karaoke oturumunu bitir",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "Karaoke oturumu bitirilsin mi?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "Hâlâ bir şarkı çalıyor.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "Sırada hâlâ şarkılar var.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "Oynatıcı kapanacak. Sıra bir dahaki sefere yine burada olacak.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+  },
+  "sessionAskTitle": {
+    "message": "Yeni oturum başlatılsın mı?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "Son şarkı $WHEN$ çalındı. Yeni oturum sırayı ve şarkıcıları temizler, herkesin söylediği şarkı sayısı sıfırdan başlar. Söylenen şarkılar Geçmiş'te kalır.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "Yeni oturum başlat",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "Son oturuma devam et",
+    "description": "Button: carry on with the last session as it was"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "YouTube’a dön",
+    "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "Yardım",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
+  },
+  "kioskSettings": {
+    "message": "Ayarlar",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "Bitti",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "Gecikmeyi hatırla",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "Her şarkının Gecikme ayarını, bir dahaki sıraya eklenişi için sakla.",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "Otomatik oynatma listesi",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "Sıraya eklediğin her şarkıyı YouTube hesabındaki “Karaoke Night” ve tarih adlı gizli bir oynatma listesine ekle. Her gece yeni bir liste.",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "Bunu kullanmak için YouTube’da oturum aç",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "Varsayılan oynatma listeleri",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "Karaoke Night ile gelen ve kaldırdığın oynatma listelerini, Noel ve Cadılar Bayramı listeleri dahil, geri getirir. Kendi eklediğin listeler kalır.",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "Geri yükle",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "Geri yüklendi",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "themeLight": {
+    "message": "Açık",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "Koyu",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "Açık moda geç",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "Koyu moda geç",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "Ara veya link yapıştır",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
+  },
+  "kioskSearchKind": {
+    "message": "Video türü",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
+    "message": "Karaoke",
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
+  },
+  "kioskSearchAny": {
+    "message": "Her video",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "Sözlü video",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "Enstrümantal",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
+  },
+  "kioskTabQueue": {
+    "message": "Sıra",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "Geçmiş",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "Şarkıcılar",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "İstatistik",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "Arama başarısız oldu. Bağlantını kontrol edip tekrar dene.",
+    "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube aramayı duraklattı",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "Arama yapanın bir insan olduğunu doğrulamak istiyor. YouTube'u aç, doğrulamayı tamamla, sonra tekrar dene.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "YouTube'u aç",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "Tekrar dene",
+    "description": "Button: searches again, once YouTube's check is done"
+  },
+  "searching": {
+    "message": "Aranıyor…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "Yine söyle",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "Popüler karaoke",
+    "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "Daha fazla",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "Yükleniyor…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "Ana sayfa",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "Oynatma listeleri",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "Liste ekle",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "Oynatma listesi ekle",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "Liste ara veya link yapıştır",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "YouTube oynatma listelerin",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "Oynatma listesi bulunamadı",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "Bir oynatma listesi ara ya da bağlantısını yapıştır. Kendi listelerinden seçmek için YouTube’da oturum aç.",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "Oynatma listesini kaldır",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "YouTube’da aç",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "Listeyi kaydet",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "Kaydedildi",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "Bu oynatma listesi yüklenemedi",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "Noel",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "Cadılar Bayramı",
+    "description": "Label on a playlist that only shows around Halloween"
+  },
+  "searchResults": {
+    "message": "Sonuçlar",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "Şarkı bulunamadı",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "Sıra boş",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "Partiyi başlatmak için soldan bir şarkı ara",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "Temizle",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "Hepsi silinsin mi?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "Henüz sırada başka şarkı yok",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "Şimdi",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "İlk şarkı",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_one": {
+    "message": "$COUNT$ sırada",
+    "description": "How many songs a singer has in the queue (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_other": {
+    "message": "$COUNT$ sırada",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "Sıradaki yap",
+    "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "Düzenle",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
+  },
+  "moveUp": {
+    "message": "Yukarı taşı",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "Aşağı taşı",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "Sıralamak için sürükle",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "Şarkıcıları karıştır",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "Sıradakileri, kimse ikinci kez söylemeden önce herkese sıra gelecek şekilde yeniden dizer",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "Sırayı karıştırmak için birkaç şarkı daha ekle",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "Herkes zaten sırayla söylüyor",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "Söylenen şarkılar burada görünecek",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "Söylenen",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "Geçmişi temizle",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "Tüm geçmiş silinsin mi?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "Şimdiye kadar söylenen her şarkı silinir. İstatistikler sıfırdan başlar ve herkesin söylediği şarkı sayısı sıfırlanır. Bu işlem geri alınamaz.",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "Yeniden sıraya ekle",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "Geçmişten kaldır",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "Şarkıcı ekle…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "Yeni şarkıcının adı",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "Ekle",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "Bu gecenin şarkıcıları",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "Henüz şarkıcı yok. Bu gece söyleyecek herkesi ekle.",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "Sırada olan diğerleri",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "Şarkı eklerken şarkıcılar hızlı seçim olarak görünür. Birinin adını değiştirirsen sıradaki şarkıları da güncellenir.",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "Şimdi sahnede",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_one": {
+    "message": "$COUNT$ sırada",
+    "description": "How many songs a singer has queued (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$ sırada",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_one": {
+    "message": "$COUNT$ söylendi",
+    "description": "How many songs a singer has sung (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "$COUNT$ söylendi",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "Söylenen şarkı sayısını sıfırla: $NAME$",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "Şarkıcı adı",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "$NAME$ için yeni hayvan",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "Yeniden adlandır",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "Şarkıcılardan kaldır (şarkıları sırada kalır)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "Şarkıcılara ekle",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "Sıradakini ekranda göster",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingUpNextInfo": {
+    "message": "Oynatıcının üstündeki bir şerit, sıradaki birkaç şarkıcıyı ve sıralarının yaklaşık ne zaman geleceğini gösterir; böylece kimse sırasını kaçırmaz.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingIntro": {
+    "message": "Karaoke Sunucu Modu",
+    "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."
+  },
+  "settingIntroInfo": {
+    "message": "Bir sunucun varmış gibi: her şarkıdan önce Oynatıcı, sırada kimin olduğunu söyleyen bir başlık kartını fanfarla gösterir. Kart + ses seçeneğiyle bu, yüksek sesle de duyurulur.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "introOff": {
+    "message": "Kapalı",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "Doğrudan şarkıya geç",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "Kart",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "Her şarkıdan önce başlık kartı göster",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "Kart + ses",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "Başlık kartını göster ve kimin söylediğini yüksek sesle duyur",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "Ses",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "Otomatik",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "Otomatik: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "Dene",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "Duyuruyu bu sesle dinle",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "Sen hazır olduğunda",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "Sıraya şarkı ekle, sonra seyirciler için Oynatıcıyı aç",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "Sıra boş. Devam etmek için şarkı ekle.",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "Oynatıcıda reklam oynuyor…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "Yükleniyor: $TITLE$…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewPaused": {
+    "message": "Duraklatıldı",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "Oynatıcıda yükleniyor",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "Oynatıcıda çalıyor",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "Yeni tonu duymak için Oynatıcıya tıkla",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "Bu oynatıcıda ton değiştirilemiyor",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "Sözleri öne almak için Oynatıcıya tıkla",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "Bu oynatıcıda sözler öne alınamıyor",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "Bu oturum",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "Tüm zamanlar",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "Bu oturumda henüz şarkı yok",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "İlk şarkı başlayınca istatistikler burada görünür",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "Henüz şarkı söylenmedi",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "Söylenen her şarkı buradaki istatistiklere eklenir",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "Başlangıç: $TIME$ · Şimdiye kadar $DURATION$ karaoke",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "$DATE$ tarihinden beri",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "Şarkılar",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "Sahnede",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "Şarkıcılar",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "Saatte şarkı",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "Düetler",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "Geceler",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "En çok kim söyledi",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "Gece boyunca şarkılar",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "Birden fazla kez söylenenler",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "En çok söylenen şarkılar",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "Mikrofonun canlandığı saatler",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "En büyük geceler",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "Ödüller",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "Sahnede $DURATION$",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "Akşamın her saatinde başlayan şarkılar, tüm zamanlar",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_one": {
+    "message": "Oturum boyunca her $COUNT$ dakikada başlayan şarkılar",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_other": {
+    "message": "Oturum boyunca her $COUNT$ dakikada başlayan şarkılar",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_one": {
+    "message": "Son $COUNT$ gecede söylenen şarkılar",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "Son $COUNT$ gecenin her birinde söylenen şarkılar",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "En büyük gece",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "Maraton",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "Zirvede",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "Derinlerde",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "Hız canavarı",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "Takım çalışması",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "şarkı birlikte söylendi: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "Ton değişiklikleri",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "farklı tonda söylendi",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_one": {
+    "message": "$COUNT$ yukarı",
+    "description": "A key raised by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_other": {
+    "message": "$COUNT$ yukarı",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_one": {
+    "message": "$COUNT$ aşağı",
+    "description": "A key lowered by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "$COUNT$ aşağı",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_one": {
+    "message": "$COUNT$ düet",
+    "description": "A number of duets (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ düet",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_one": {
+    "message": "$COUNT$ hep birlikte",
+    "description": "A number of songs sung by everyone together (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ hep birlikte",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "Sıraya şarkı eklenmesi bekleniyor",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "Sırada",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube bu şarkıyı oynatamıyor",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "Sonraki şarkıya geçiliyor…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube şu anda hiçbir şarkıyı oynatmıyor. Sonrakini denemek için Sonraki'ye basın.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube şu anda hiçbir şarkıyı oynatmıyor. Oynatıcıyı kontrol edin veya sonraki şarkıyı denemek için Sonraki'ye basın.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "Oynatılmaya başlamadı",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "$TITLE$ atlandı: YouTube bunu oynatamadı",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "playerKeyPrompt": {
+    "message": "Tonu değiştirmek için herhangi bir yere tıkla",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "Sözleri kaydırmak için herhangi bir yere tıkla",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "Sırada",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "Karşınızda",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "Seslendiren",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "popupSetupTitle": {
+    "message": "Nasıl kurulur",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "Bir ekran kontrol için, bir ekran herkesin birlikte söylemesi için",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "Hakkında",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (YouTube için), Josh Thompson tarafından yapılmış açık kaynaklı bir uzantıdır.",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "Web sitesini ziyaret et",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "Eğleniyor musun? Teşekkür etmek için bana bir kahve ısmarla!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "Bana bir kahve ısmarla",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "Geri",
+    "description": "Link"
+  },
+  "popupSessionRunning_one": {
+    "message": "Oturum devam ediyor · Sırada $COUNT$ şarkı",
+    "description": "Status (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_other": {
+    "message": "Oturum devam ediyor · Sırada $COUNT$ şarkı",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "Devam eden karaoke oturumu yok",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "Oturumu bitir",
+    "description": "Button"
+  },
+  "language": {
+    "message": "Dil",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "Otomatik",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Karaoke Night’ın dili. Otomatik, Chrome’un dilini kullanır.",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "Nasıl kurulur · Karaoke Night (YouTube için)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "Evde karaoke gecesi yapan piksel hayvanlar. Bir kedi dizüstü bilgisayarda Karaoke Kontrollerini yönetiyor, bir projektör şarkıyı duvara yansıtıyor, bir ayı şarkı söylüyor, diğerleri de kanepeden eşlik ediyor.",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "Karaoke gecesi nasıl kurulur",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "İki ekran, bir bilgisayar ve şarkı söyleyen herkes. Partiyi şöyle başlatırsın.",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "İki ekran: biri kontrol için, biri birlikte söylemek için",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night işi ikiye böler; böylece ev sahibi, herkes aramasını izlemeden şarkı seçebilir.",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "Karaoke Kontrollerini gösteren bir dizüstü bilgisayar: arama, sıra ve kontroller",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "Ekran 1 · Kontrol",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "Ev sahibinin ekranında: dizüstü ya da masaüstü bilgisayarın.",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "Şarkı ara ve sıraya ekle",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "Kimin söyleyeceğini, hızı ve tonu seç",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "Oynat, duraklat, atla ve sesi ayarla",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "Küçük önizlemeden büyük ekranı takip et",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "Karaoke Kontrolleri sessizdir. Tüm ses Oynatıcıdan gelir.",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "Altta sözleriyle bir karaoke şarkısı gösteren bir TV",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "Ekran 2 · Görüntü",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "Oynatıcı",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "Büyük ekranda: projektör, TV ya da ikinci monitör.",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "Her şarkıyı sözleriyle birlikte tam ekran gösterir",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "Müziği kendi hoparlörlerinden çalar",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "Sırada kimin olduğunu ve her şarkıcı için bir giriş gösterir",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "Kendiliğinden sonraki şarkıya geçer",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "Bir kez başladı mı, kimsenin ona dokunması gerekmez.",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "Neler gerekli",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "Chrome ve bu uzantının yüklü olduğu <strong>bir bilgisayar</strong>. İki ekran da onunla çalışır.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>İkinci bir ekran</strong>: HDMI kablosuyla (veya USB-C adaptörüyle) bağlanmış bir projektör, TV ya da monitör.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>Hoparlörler</strong>: TV’nin kendi hoparlörleri ya da bilgisayara takabileceğin herhangi biri. Sesi aç!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>Mikrofonlar</strong> sana kalmış. Uzantı şarkıları çalar, mikrofon kullanmaz.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "Kurulum",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "Büyük ekranı bağla",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "Projektörü ya da TV’yi bilgisayara bağla. Sonra masaüstünü yansıtmak yerine <strong>genişletecek</strong> şekilde ayarla; böylece büyük ekranda yalnızca şarkılar görünür:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: Sistem Ayarları › Ekranlar’dan TV’yi ya da projektörü seç ve <em>Kullanım: Genişletilmiş ekran</em> seçeneğini belirle.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: <kbd>Windows</kbd> + <kbd>P</kbd> tuşlarına bas ve <em>Genişlet</em> seçeneğini seç.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "Karaoke Kontrollerini aç",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "Chrome araç çubuğundaki Karaoke Night simgesine tıkla (kolayca bulmak için yapboz parçası menüsünden sabitle) ve <strong>Karaokeyi başlat</strong> ya da <strong>Karaoke Kontrollerini aç</strong> seçeneğini seç. Kontroller, ekranında bir sekmede açılır.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "Oynatıcıyı büyük ekrana gönder",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "Karaoke Kontrollerinde <strong>Oynatıcıyı aç</strong> düğmesine bas. Oynatıcı kendi penceresinde açılır: Bu pencereyi projektöre ya da TV’ye sürükle, sonra fareyi üzerine getir ve alt köşedeki <strong>tam ekran</strong> düğmesine bas.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "Oynatıcıda herhangi bir yere bir kez tıkla. Tarayıcılar, sayfaya tıklanana kadar sesi ve ton değiştirmeyi engelleyebilir.",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "Şarkıcılarını ekle",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "Karaoke Kontrollerinde <strong>Şarkıcılar</strong> sekmesini aç ve herkesin adını ekle. Her şarkıcıya kendi piksel hayvanı verilir. Tüm odanın birlikte söylediği şarkılar için <strong>Herkes</strong> her zaman oradadır.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "Şarkıları sıraya ekle ve söyle!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "Soldan ara (<strong>Karaoke</strong> seçeneği karaoke versiyonlarını bulur), bir şarkı seç, kimin söyleyeceğini belirle ve sıraya ekle. Şarkılar art arda çalar. Herkese sıra gelsin diye <strong>Şarkıcıları karıştır</strong> düğmesini kullan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "İpuçları",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "Çok mu yüksek? Çok mu hızlı?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "Bir şarkının <strong>tonunu</strong> ve <strong>hızını</strong>, eklerken ya da çalarken Karaoke Kontrollerinden değiştir.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "Her yerden ekle",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "YouTube’da gezinirken bir şarkı mı buldun? Videonun <strong>⋮</strong> menüsünden <strong>Karaokeye ekle</strong> seçeneğini seç.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "Tek bilgisayar",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "Karaoke Kontrolleri ve Oynatıcı, Chrome içinde birbiriyle konuşur; bu yüzden ikisini de aynı bilgisayarda tut.",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "Açık bırak",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "Oynatıcının penceresini bütün gece açık tut. Kapanırsa yeniden <strong>Oynatıcıyı aç</strong> düğmesine bas; sıradan devam eder.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "Yıldız kim?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "<strong>İstatistik</strong> sekmesi en çok kimin söylediğini, gecenin en hareketli anlarını ve birkaç ödülü gösterir.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "Tek ekran mı var?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "O da olur. Oynatıcıyı tam ekran aç, şarkı eklemen gerektiğinde Karaoke Kontrollerine geç.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "Büyük ekranda bir reklam ve bitmesini bekleyen iki piksel hayvan",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "Reklamlar ve YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night şarkıları YouTube’dan çalar; bu yüzden YouTube Premium olmadan YouTube, Oynatıcıda genellikle her şarkının başında reklam gösterebilir. Reklamlarla pek iyi çalışmaz:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "Birinin büyük ekrana gidip <strong>Atla</strong> düğmesine basması gerekir. Karaoke Kontrolleri reklamları atlayamaz.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "Şarkı ve girişi, reklam bitene kadar bekler.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "Sıradaki bekleme süreleri reklamları hesaba katmaz, bu yüzden gecikir.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "Karaoke Kontrollerindeki önizleme de bir an kendi reklamlarını gösterebilir.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "Kesintisiz, sorunsuz bir gece için reklamsız <strong>YouTube Premium</strong> aboneliğini öneririz.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "Hazır mısın?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>Yalnızca ev kullanımı içindir.</strong> Karaoke Night, evde arkadaşlarla ve aileyle yapılan partiler için yapıldı. Barda, bir mekânda ya da ücretli bir etkinlikte karaoke yapmak için müziği halka açık çalma lisansları gerekir ve YouTube’un şartları yalnızca kişisel kullanıma izin verir.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (YouTube için) bağımsız bir projedir. YouTube ya da Google tarafından yapılmamış veya onaylanmamıştır.",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "Sırada kim var? $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "Sahneye davet ediyoruz: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "Büyük bir alkış $NAME$ için!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "Biraz gürültü yapalım, $NAME$ geliyor!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "Ellerinizi birleştirin, karşınızda $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "Mikrofonu kap, $NAME$. Sıra sende!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "Sahne senin, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "Şimdi mikrofona geliyor: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "Herkes $NAME$ için tezahürat yapsın!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "Hadi bakalım, alkışlar $NAME$ için!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "Bayanlar baylar, karşınızda $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "Işıklar yansın, sahnede $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "Sesinizi duyalım, sahnede $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "Ve şimdi, hepinizin beklediği an. $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "Gösteri zamanı, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "Sıradaki süperstarımız: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "Buyur sahneye, $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "Ses tellerini ısıt, $NAME$. Sıra sende!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "Sırada $NAME$ var, şarkı $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "İşte $NAME$, $SONG$ ile karşınızda!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "Büyük bir alkış $NAME$ için, şarkımız $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "Hazır olun: $SONG$, söyleyen $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "Karşınızda $NAME$, $SONG$ ile!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "Birazdan $SONG$, söyleyen $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "Biraz gürültü yapalım! $NAME$ sahnede, şarkı $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$, sahne senin! Şarkı $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "Herkes alkışlasın: $NAME$, $SONG$ ile geliyor!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "Sırada $SONG$ var, mikrofonda $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "Sırada kim var? Mikrofonu kap!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "Sırada gizemli bir şarkıcı var!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "Biri mikrofonu alsın. Gösteri zamanı!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "Mikrofon açık. Kim cesaret edecek?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "Sahne boş! Kim ister?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "Sıradaki şarkıcı, buyur sahneye!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "Sırada $SONG$ var! Kim söylüyor?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "Hazır olun, şarkı $SONG$! Mikrofonu kapın!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "Şimdi sıra geldi: $SONG$!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "İşte geliyor: $SONG$! Mikrofonda kim var?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "Birazdan $SONG$! Buyurun sahneye!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "Sıradaki şarkı $SONG$! Kim üstlenecek?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "Sıranın sonuna geldik. Sırada kim var?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "Sahne boş! Parti devam etsin diye bir şarkı ekleyin.",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "Sıradaki olmaya kim cesaret edecek? Bir şarkı seçin!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "Utanmayın. Mikrofon sizi bekliyor!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "Sıra boş. Şarkınızı seçme zamanı!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "Mikrofonu sırada kim istiyor? Bir şarkı ekleyin!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "Sırada şarkı yok. Hep söylemek istediğiniz o şarkı için tam zamanı!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "Sırada şarkı yok. Acaba kimsenin sevmediği o tuhaf şarkıyı seçmenin zamanı nihayet geldi mi?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "Büyük bir alkış $NAME$ için! Peki, sırada kim var?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "Ne performanstı ama, $NAME$! Sırada kim var?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "Kocaman bir alkış $NAME$ için! Sıra boş, hadi bir şarkı seçin!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "Döktürdün, $NAME$! Bunun üstüne kim çıkabilir?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "Harikaydı, $NAME$! Arkasından kim gelmek ister?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "Herkes ayağa! Bu şarkı bütün oda için!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "Hep birlikte şarkı zamanı! Herkes bir mikrofon kapsın!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "Bundan kimse kaçamaz. Herkes söylüyor!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "Hep beraber!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "Bu şarkı herkes için. Avazınız çıktığı kadar söyleyin!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "Herkes ayağa, şarkı $SONG$!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "Hep birlikte! Şarkı $SONG$, herkes söylüyor!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "Hep beraber: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "Bunda kimse oturmuyor. Şarkı $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "Ne koro ama! Sırada kim var?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "Muhteşem armoniler, millet! Peki, sırada kim var?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "Kendinizi bir alkışlayın! Mikrofonu sırada kim istiyor?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night kapatıldı",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "Tarayıcının uzantılar sayfasından yeniden aç; bu sayfa kendiliğinden geri gelecek.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "Sayfayı yeniden yükle",
+    "description": "Button under turnedOffBody"
+  }
+}

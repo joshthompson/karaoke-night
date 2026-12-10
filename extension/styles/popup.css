@@ -70,7 +70,7 @@ h1 {
     display: inline-block;
     width: 8px;
     height: 8px;
-    margin-right: 6px;
+    margin-inline-end: 6px;
     border-radius: 50%;
     background: #2ba640;
     vertical-align: 1px;
@@ -95,13 +95,14 @@ h1 {
   display: flex;
   align-items: center;
   gap: var(--ytkn-spacing-small);
-  padding: 6px var(--ytkn-spacing) 6px 6px;
+  padding-block: 6px;
+  padding-inline: 6px var(--ytkn-spacing);
   border: none;
   border-radius: var(--ytkn-border-radius-small);
   background: #21133b;
   color: #c3b6dd;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 
   &:hover {
@@ -161,7 +162,8 @@ footer {
   align-items: center;
   gap: 2px;
   max-width: 100%;
-  padding: 2px 4px 2px 2px;
+  padding-block: 2px;
+  padding-inline: 2px 4px;
   border-radius: 6px;
   color: var(--ytkn-grey-600);
   cursor: pointer;

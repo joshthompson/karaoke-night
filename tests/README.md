@@ -25,13 +25,15 @@ npx playwright test --project=en-US youtube/pages.spec.mjs   # just some checks
 | Checks | In | What of YouTube's it depends on |
 |---|---|---|
 | Search finds songs with titles, channels and lengths; pasted links; **Show more** | `data.spec.mjs` | `ytInitialData` in the results page, `ytInitialPlayerResponse` in a watch page, YouTube's internal API (`youtubei/v1/search`) |
-| The built-in and seasonal playlists still exist; searching for playlists; long playlists load more | `data.spec.mjs` | The playlist page's data, `youtubei/v1/browse`. (Also catches a playlist's owner deleting it) |
+| The built-in, seasonal and each language's playlists still exist, with titles, pictures and songs; searching for playlists; long playlists load more | `data.spec.mjs` | The playlist page's data, `youtubei/v1/browse`. (Also catches a playlist's owner deleting it, or making it private) |
 | The settings YouTube's API needs can be read | `data.spec.mjs` | `INNERTUBE_CLIENT_VERSION` and friends in the page |
 | The Karaoke button sits in YouTube's header and opens Karaoke Controls | `pages.spec.mjs` | `ytd-masthead #end` |
 | Videos are read from search results, a video's suggestions and a playlist's page; the video on its own page; live videos are refused | `pages.spec.mjs` | Card elements (`yt-lockup-view-model`…), `ytd-watch-metadata`, live badges |
 | **Add to karaoke** / **Start a karaoke session** in the ⋮ menus, at the bottom (or top in a session), fully visible, opening the right video | `pages.spec.mjs` | YouTube's menus (`yt-list-view-model`, `ytd-menu-popup-renderer`) |
 | Moving to another video without a reload | `pages.spec.mjs` | YouTube's `yt-navigate` event |
 | A whole night: search and queue in Karaoke Controls, open the Player, the intro card holds YouTube's autoplay back, adverts are waited out, the song fills the screen with **nothing of YouTube's on top**, the preview follows, pause, speed, key, skip, and the queue moving on at the end of a song | `karaoke-night.spec.mjs` | `ytd-watch-flexy`, `#movie_player`, its `<video>`, `.ad-showing`, the `ytp-*` overlays |
+| A song YouTube can't play is shown as such on the Player and in Karaoke Controls, then skipped; after two in a row the Player waits for the host | `karaoke-night.spec.mjs` | YouTube's error in its player (`.ytp-error`) or in place of it (`ytd-watch-flexy[player-unavailable]`) |
+| Karaoke Controls keep their layout (Speed, Key and Delay side by side and clickable, the full-width rows) while YouTube's watch page plays behind them for the preview, through pause, play and moving to the next song | `kiosk-layout.spec.mjs` | YouTube's watch page and its styles, in the same document as Karaoke Controls |
 
 The overlay check doesn't use a list of YouTube's class names: it looks for anything inside YouTube's player that draws on screen. So it catches new overlays YouTube adds that `ytkn-player.css` doesn't hide yet, and names them.
 
@@ -48,6 +50,9 @@ Each run writes `reports/summary.md`: what passed and what didn't, in words. Eve
 Every check records which YouTube it got: the web client's version, the player's build, and the experiments that visitor was in (`youtube-experiments.txt` and `youtube-flags.txt` in the HTML report). To find the experiment behind an intermittent failure, compare the flags of a failing run with a passing one: the flags' names usually say what they change.
 
 ## When something breaks
+
+What to do about YouTube changing beyond fixing what broke is in [plan/hardening.md](../plan/hardening.md).
+
 
 1. Open the report (`pnpm test:youtube:report`, or the **reports** artifact of the GitHub run). Each failure has screenshots of every tab, a Playwright trace you can step through, and, for the data checks, YouTube's raw data from that moment (`ytInitialData.json`, `page.html`), or the card or menu the extension couldn't read.
 2. The error says what the extension didn't find, in its words: "A menu opened, but Karaoke Night didn't add its item to it… Open elements: …".
@@ -85,7 +90,7 @@ Then `launchctl load ~/Library/LaunchAgents/io.karaoke-night.youtube-check.plist
 
 ## Adding a check
 
-Use the `karaoke` fixture from `support/fixtures.mjs`. It gives each test a new browser with the extension and a new profile (a new visitor to YouTube):
+Use the `karaoke` fixture from `support/fixtures.mjs` (and, for checks of Karaoke Controls and the Player, `Night` from `support/night.mjs`). It gives each test a new browser with the extension and a new profile (a new visitor to YouTube):
 
 ```js
 import { test, expect } from '../support/fixtures.mjs'
@@ -105,7 +110,7 @@ test('something the extension does', async ({ karaoke }) => {
 
 Some things to keep in mind:
 
-- Pick videos and playlists that won't disappear, or find them by searching. The fixed ones in use are Rick Astley's *Never Gonna Give You Up* and *Me at the zoo*, the first video on YouTube.
+- Pick videos and playlists that won't disappear, or find them by searching. The fixed ones in use are Rick Astley's *Never Gonna Give You Up*, *Me at the zoo* (the first video on YouTube), and two IDs one letter off Rick Astley's, which don't exist (`VIDEOS` in `support/night.mjs`).
 - Assert what people would notice ("nearly every result has a title"), not YouTube's exact markup, so YouTube's harmless changes don't fail the check.
 - Call `openYouTube` (or `checkNotBlocked`) after loading a page, so being blocked is reported as "couldn't be checked" rather than a failure.
 - When a check can fail because of YouTube's data, attach that data (`attachEvidence`). Whoever fixes it will need it, and by then YouTube may be serving something else.

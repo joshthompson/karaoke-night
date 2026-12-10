@@ -20,32 +20,61 @@ import { bindTips } from './info-tip.mjs'
 /** Where the Karaoke button goes: the buttons on the right of YouTube's header, or YouTube Music's */
 const HEADER_ENDS = ['ytd-masthead #end', 'ytmusic-nav-bar #right-content']
 
+/** The headers those are in (see PageHeader) */
+const HEADER_BARS = 'ytd-masthead, ytmusic-nav-bar'
+
+/** How long to wait after YouTube changes its header before looking at it, in ms */
+const HEADER_DELAY = 50
+
+/** How long after the page loads to keep looking for a header on a page that has none (an embed, a chat popout…) */
+const HEADER_SEARCH_TIME = 10000
+
 /** @returns {HTMLElement[]} The headers that haven't had the button put in yet */
 function newHeaderEnds() {
   return [...document.querySelectorAll(HEADER_ENDS.map(selector => `${selector}:not(.${Dom.classes.processed})`).join(', '))]
 }
 
-let runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
-let disconnectInterval;
+/** @type {number | null} See updateLoop */
+let runInterval = null
+/** The extension's gone from under this page (see runDisconnect) */
+let stopped = false
 
-async function init() {
+/**
+ * Only the Kiosk and the Player run all the time, following the queue, the
+ * song and each other. An ordinary YouTube tab runs no timers: it puts the
+ * button in the header when the header appears (see watchHeaders), and
+ * changes it when a session starts or ends.
+ */
+function updateLoop() {
+  const loop = !stopped && (ViewMode.isKiosk() || ViewMode.isPlayer())
+  if (loop && runInterval === null) runInterval = setInterval(run, Config.ON_INTERVAL)
+  if (!loop && runInterval !== null) {
+    clearInterval(runInterval)
+    runInterval = null
+  }
+}
+
+function init() {
   State.addChangeListener((newState, oldState) => {
-    if (newState.on !== oldState.on) {
-      clearInterval(runInterval)
-      Dom.cleanup()
-
-      if (newState.on) {
-        runInterval = setInterval(async () => run(), Config.ON_INTERVAL)
-      } else {
-        run() // If it's not on, it just needs to run once
-      }
-    }
+    if (newState.on === oldState.on) return
+    Dom.cleanup()
+    run()
   })
 
+  // Opened as the Kiosk from the extension's menu, the Kiosk closed, the
+  // Player shut… (see ViewMode.onChange)
+  ViewMode.onChange(() => {
+    updateLoop()
+    run()
+  })
 
-  disconnectInterval = setInterval(async () => {
-    if (await hasDisconnected()) runDisconnect()
-  }, Config.ALIVE_INTERVAL)
+  // Has the extension been turned off, reloaded or updated under this page?
+  // The Kiosk and Player check every time they run. Ordinary YouTube checks
+  // whenever something happens, rather than every so often.
+  document.addEventListener('visibilitychange', checkConnected)
+  document.addEventListener('pointerdown', checkConnected, true)
+  document.addEventListener('yt-navigate-finish', checkConnected)
+  window.addEventListener('focus', checkConnected)
 
   // "Add to karaoke" / "Start a karaoke session" in YouTube's ⋮ menus
   VideoMenu.init({
@@ -53,13 +82,63 @@ async function init() {
     onAdd: ({ card, watchPage }) => addVideoFromMenu(card, watchPage),
     onStart: ({ card, watchPage }) => addVideoFromMenu(card, watchPage, { start: true }),
   })
+
+  watchHeaders()
+  // Changing page can mean a new header
+  document.addEventListener('yt-navigate-finish', placeHeadersSoon)
+  // (This often starts after the page has loaded)
+  if (document.readyState === 'complete') setTimeout(stopSearchingForHeaders, HEADER_SEARCH_TIME)
+  else window.addEventListener('load', () => setTimeout(stopSearchingForHeaders, HEADER_SEARCH_TIME), { once: true })
+  updateLoop()
+  run()
 }
 
-// A new language picked in the popup: the header button again, in that (the
-// next run puts it back). Menu items and dialogs use it the next time they open.
+/** @type {MutationObserver | null} See watchHeaders */
+let headerObserver = null
+/** @type {Element[]} What headerObserver's watching */
+let watched = []
+let headerTimer = 0
+
+/**
+ * Puts the button in the header as soon as YouTube adds the header, and
+ * again whenever YouTube redraws it. Watches the whole page only until the
+ * header's there, then just the header.
+ */
+function watchHeaders() {
+  if (stopped) return
+  const bars = [...document.querySelectorAll(HEADER_BARS)]
+  const targets = bars.length ? bars : [document.documentElement]
+  if (targets.length === watched.length && targets.every((target, i) => target === watched[i])) return
+  headerObserver ??= new MutationObserver(placeHeadersSoon)
+  headerObserver.disconnect()
+  targets.forEach(target => headerObserver.observe(target, { childList: true, subtree: true }))
+  watched = targets
+}
+
+/** A page with no header (see HEADER_SEARCH_TIME): stop watching all of it */
+function stopSearchingForHeaders() {
+  if (watched[0] !== document.documentElement) return
+  headerObserver?.disconnect()
+  watched = []
+}
+
+/** A moment later, once: YouTube changes a lot at once. (Not on the next frame: background tabs have none.) */
+function placeHeadersSoon() {
+  if (headerTimer || stopped) return
+  headerTimer = setTimeout(async () => {
+    headerTimer = 0
+    if (checkConnected()) return
+    watchHeaders()
+    placeHeaders(await State.load())
+  }, HEADER_DELAY)
+}
+
+// A new language picked in the popup: the header button again, in that.
+// Menu items and dialogs use it the next time they open.
 onLanguageChange(() => {
   document.querySelectorAll('.ytkn-page-header').forEach(header => header.remove())
   document.querySelectorAll(HEADER_ENDS.join(', ')).forEach(end => end.classList.remove(Dom.classes.processed))
+  placeHeadersSoon()
 })
 
 /** Starts a karaoke session in the Kiosk's own tab, from the header button or a video's menu */
@@ -95,8 +174,11 @@ async function addVideoFromMenu(card, watchPage, { start = false } = {}) {
  * themselves when the extension's back.
  */
 function runDisconnect() {
-  clearInterval(runInterval)
-  clearInterval(disconnectInterval)
+  if (stopped) return
+  stopped = true
+  updateLoop()
+  headerObserver?.disconnect()
+  clearTimeout(headerTimer)
   const karaokeTab = ViewMode.isKiosk() || ViewMode.isPlayer()
   for (const stop of [() => VideoMenu.stop(), () => Kiosk.shutdown(), () => Player.shutdown()]) {
     try { stop() } catch (error) { console.debug('YTKN shutdown', error) }
@@ -106,13 +188,31 @@ function runDisconnect() {
   if (karaokeTab) TurnedOff.show()
 }
 
-async function run() {
-  if (await hasDisconnected()) return runDisconnect()
+/**
+ * Shuts down if the extension's gone (see runDisconnect)
+ * @returns {boolean} Whether it has
+ */
+function checkConnected() {
+  if (!stopped && !isExtensionAlive()) runDisconnect()
+  return stopped
+}
 
+async function run() {
+  if (checkConnected()) return
   const state = await State.load()
+  if (stopped) return
   Player.run()
   Kiosk.run(state)
+  placeHeaders(state)
+}
 
+/**
+ * The Karaoke button in each header that hasn't got one: Start karaoke, or
+ * with a session on, open the Kiosk. YouTube stays as it is apart from that.
+ * @param {YTKNState} state
+ */
+function placeHeaders(state) {
+  if (stopped) return
   if (!state.on) {
     newHeaderEnds().forEach(headerEndElement => {
       headerEndElement.classList.add(Dom.classes.processed)
@@ -127,7 +227,6 @@ async function run() {
     return
   }
 
-  // YouTube stays as it is, apart from a button for the Kiosk
   newHeaderEnds().forEach(headerEndElement => {
     headerEndElement.classList.add(Dom.classes.processed)
     headerEndElement.querySelector('.ytkn-state-off')?.remove()
@@ -152,14 +251,6 @@ function addHeader(headerEndElement, html) {
   headerEndElement.prepend(header)
   bindTips(header)
   PageHeader.watch(header)
-}
-
-/**
- * True once the extension has been reloaded/updated and this content script
- * has been orphaned (see isExtensionAlive)
- */
-async function hasDisconnected() {
-  return !isExtensionAlive()
 }
 
 // Initalise extension

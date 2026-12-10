@@ -233,13 +233,14 @@ export const Singers = {
    * @param {YTKNQueue} queue
    * @param {YTKNHistory} history
    * @param {Record<string, number>=} sungResets Only count songs sung after these times
+   * @param {number=} sessionStart Only count songs sung since this session started (see session.mjs)
    * @returns {Map<string, { queued: number, sung: number }>}
    */
-  stats(queue, history, sungResets = {}) {
+  stats(queue, history, sungResets = {}, sessionStart = 0) {
     /** @type {Map<string, { queued: number, sung: number }>} */
     const stats = new Map()
     const count = (nameString, key, when = Infinity) => Singers.split(nameString).forEach(name => {
-      if (key === 'sung' && when <= (sungResets[name.toLowerCase()] ?? 0)) return
+      if (key === 'sung' && (when <= (sungResets[name.toLowerCase()] ?? 0) || when < sessionStart)) return
       const entry = stats.get(name.toLowerCase()) ?? { queued: 0, sung: 0 }
       entry[key] += 1
       stats.set(name.toLowerCase(), entry)

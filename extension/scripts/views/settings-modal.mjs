@@ -7,9 +7,8 @@ import { NightPlaylist } from '../night-playlist.mjs'
 import { Playlists } from '../playlists.mjs'
 
 /**
- * The Kiosk's settings, behind the rail's Settings button. Experimental:
- * only in dev builds for now (Config.DEV). Each switch saves as it's
- * flipped.
+ * The Kiosk's settings, behind the rail's Settings button. Each switch
+ * saves as it's flipped.
  *
  * @param {() => void=} onPlaylistsChange Called when the default playlists are restored
  */
@@ -25,7 +24,7 @@ export async function SettingsModal(onPlaylistsChange) {
   const unavailable = setting => !!setting.needsSignIn && !signedIn
   const modal = Modal(`
     <form class="ytkn-add ytkn-settings">
-      <h2 class="ytkn-confirm-title">${t('kioskSettings')} <span class="ytkn-settings-dev">Dev</span></h2>
+      <h2 class="ytkn-confirm-title">${t('kioskSettings')}</h2>
       ${SETTINGS.map(setting => `
         <label class="ytkn-settings-row ${unavailable(setting) ? 'ytkn-settings-unavailable' : ''}">
           <span class="ytkn-settings-text">

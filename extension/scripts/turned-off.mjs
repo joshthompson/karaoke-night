@@ -1,4 +1,4 @@
-import { onLanguageChange, t } from './i18n.mjs'
+import { localize, onLanguageChange, t } from './i18n.mjs'
 import { LogoColourSvg } from './svg.mjs'
 
 /**
@@ -53,7 +53,7 @@ export const TurnedOff = {
     const button = page.querySelector('button')
     button.textContent = words.reload
     button.addEventListener('click', () => location.reload())
-    document.documentElement.append(page)
+    document.documentElement.append(localize(page))
     // Nothing behind it scrolls or plays
     document.documentElement.style.setProperty('overflow', 'hidden', 'important')
     document.querySelectorAll('video').forEach(video => video.pause())

@@ -1,3 +1,4 @@
+import { localize } from './i18n.mjs'
 import { Icon } from './svg.mjs'
 import { Utils } from './utils.mjs'
 
@@ -12,7 +13,8 @@ import { Utils } from './utils.mjs'
  * - InfoButton(): an (i) that explains a setting. Its tooltip shows straight
  *   away, and opens when it's tapped too.
  *
- * Down the side of the Kiosk (the rail) they open to the right; anywhere
+ * Down the side of the Kiosk (the rail) they open beside it, to the right
+ * (to the left, right to left, where the rail's on the right); anywhere
  * else above, or below if there's no room. (The Kiosk's stats have tooltips
  * of their own: see KioskStats.bindTips.)
  */
@@ -37,7 +39,7 @@ export function InfoButton(text, { inline = false } = {}) {
  * @param {HTMLElement} root The Kiosk, a dialog or the Player's overlay
  */
 export function bindTips(root) {
-  const tip = document.createElement('div')
+  const tip = localize(document.createElement('div'))
   tip.className = 'ytkn-info-tip ytkn-themed'
   tip.setAttribute('role', 'tooltip')
   /** @type {Element | null} */
@@ -172,7 +174,7 @@ function place(tip, target) {
   const clampY = y => Math.min(Math.max(EDGE, y), window.innerHeight - height - EDGE)
   // Down the Kiosk's rail: beside it
   if (target.closest('.ytkn-kiosk-rail') && target.parentElement && getComputedStyle(target.parentElement).flexDirection === 'column') {
-    tip.style.left = `${box.right + GAP}px`
+    tip.style.left = `${getComputedStyle(target).direction === 'rtl' ? box.left - GAP - width : box.right + GAP}px`
     tip.style.top = `${clampY(box.top + box.height / 2 - height / 2)}px`
     return
   }

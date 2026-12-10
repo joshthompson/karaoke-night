@@ -11,13 +11,14 @@ import { Icon } from './svg.mjs'
 import { Singers } from './singers.mjs'
 import { Jingle } from './jingle.mjs'
 import { Voice } from './voice.mjs'
-import { onLanguageChange, t } from './i18n.mjs'
+import { localize, onLanguageChange, t } from './i18n.mjs'
 import { TabTitle } from './tab-title.mjs'
 import { VideoDelay } from './video-delay.mjs'
 import { clampLyrics, LyricsMemory } from './lyrics.mjs'
 import { Levels } from './levels.mjs'
 import { bindTips } from './info-tip.mjs'
 import { upNextHtml } from './up-next.mjs'
+import { PlayerErrors } from './player-errors.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -306,10 +307,12 @@ async function tick() {
       hold(video)
     }
   }
+  // A song YouTube can't play: say so, then skip it
+  checkSongError(current, watchId)
   if (onQueuedSong && video) {
     // Start the song once YouTube has loaded it and any ads have finished
     const loadedId = document.querySelector('ytd-watch-flexy')?.getAttribute('video-id')
-    if (current && !Player.item && loadedId === current.video.id && !isAdShowing() && video.readyState >= 1) {
+    if (current && !Player.item && !songError && loadedId === current.video.id && !isAdShowing() && video.readyState >= 1) {
       startSong(current, video, state)
     }
   }
@@ -328,6 +331,8 @@ async function tick() {
   // The Kiosk's equaliser for the song (not its title card or an advert)
   const onSong = !!Player.item && current?.id === Player.item.id && !isAdShowing() && !Player.titleCardActive
   Levels.follow(Player.videoElement, onSong ? Player.item.id : null)
+  // A song's playing: YouTube's fine, whatever went wrong before
+  if (onSong && !Player.videoElement.paused && Player.videoElement.currentTime > 2) failsInARow = 0
 
   updateOverlay(queue, state, onQueuedSong)
   publishStatus()
@@ -357,7 +362,109 @@ function publishStatus(now = false) {
     ad: isAdShowing(),
     keyProblem: Player.item?.pitch ? Pitch.problem : null,
     lyricsProblem: clampLyrics(Player.item?.lyrics) < 0 ? Pitch.problem : null,
+    songError: songError?.counted
+      ? { itemId: songError.itemId, title: songError.title, reason: songError.reason, skipAt: songError.skipAt, waiting: songError.waiting }
+      : null,
+    skipped: lastSkipped && Date.now() - lastSkipped.at < SKIPPED_NOTICE_FOR ? lastSkipped : null,
   })
+}
+
+/* Songs YouTube can't play */
+
+/** How long YouTube has to keep showing an error before it counts, so a flash of one while it changes videos doesn't (ms) */
+const ERROR_AFTER = 2500
+/** How long the Player says it can't play a song before skipping it (ms) */
+const SKIP_AFTER = 6000
+/**
+ * A song that hasn't started this long after its page opened, with no
+ * advert on, is one YouTube can't play, however YouTube shows that (or if
+ * it shows nothing, or shows it in a way PlayerErrors doesn't know yet) (ms)
+ */
+const STUCK_AFTER = 45000
+/**
+ * After this many songs in a row YouTube can't play, the Player stops
+ * skipping them and waits for the host: by then it's probably YouTube
+ * (signed out, offline, its robot check) rather than the songs, and
+ * skipping would empty the whole queue in a minute
+ */
+const FAILS_BEFORE_WAITING = 2
+/** How long Karaoke Controls say a song was skipped, after it was (ms) */
+const SKIPPED_NOTICE_FOR = 30000
+
+/**
+ * A song YouTube can't play (see checkSongError)
+ * @typedef {Object} YTKNSongError
+ * @property {string} itemId
+ * @property {string} title
+ * @property {string} reason What YouTube says is wrong, in its words, or ours if it says nothing
+ * @property {number} since When it was first seen
+ * @property {boolean} counted It's been there long enough to count: it's shown, and the song's stopped
+ * @property {number | null} skipAt When it'll be skipped (null until it counts, and while waiting)
+ * @property {boolean} waiting Too many in a row: not skipping it, waiting for the host to
+ */
+
+/** @type {YTKNSongError | null} */
+let songError = null
+/** Songs in a row YouTube couldn't play, until one plays */
+let failsInARow = 0
+/** @type {{ title: string, reason: string, at: number } | null} The last song skipped, for Karaoke Controls to say so */
+let lastSkipped = null
+/** @type {{ itemId: string, at: number } | null} Since when the first song has been on its page without starting */
+let waitingToStart = null
+
+/**
+ * Notices when YouTube can't play the first song in the queue (at its start
+ * or partway through), shows that on the stage and in Karaoke Controls,
+ * and skips it after SKIP_AFTER, unless too many have failed in a row.
+ * @param {YTKNQueueItem | null} current
+ * @param {string | null} watchId The video this page is showing
+ */
+function checkSongError(current, watchId) {
+  const now = Date.now()
+  if (songError && songError.itemId !== current?.id) songError = null
+  if (!current || watchId !== current.video.id) {
+    waitingToStart = null
+    return
+  }
+
+  const ad = isAdShowing()
+  if (Player.item?.id === current.id || ad || waitingToStart?.itemId !== current.id) {
+    waitingToStart = { itemId: current.id, at: now }
+  }
+  const stuck = now - waitingToStart.at > STUCK_AFTER
+  const found = ad ? null : PlayerErrors.reason()
+  if (found === null && !stuck) {
+    // None, or it went away (YouTube recovered by itself)
+    songError = null
+    return
+  }
+
+  const reason = found || t('songDidntStart')
+  songError ??= { itemId: current.id, title: current.video.title, reason, since: now, counted: false, skipAt: null, waiting: false }
+  songError.reason = reason
+  if (!songError.counted && now - songError.since >= ERROR_AFTER) {
+    console.log('YTKN YouTube can\'t play', current.video.title, reason)
+    failsInARow++
+    songError.counted = true
+    songError.waiting = failsInARow >= FAILS_BEFORE_WAITING
+    songError.skipAt = songError.waiting ? null : now + SKIP_AFTER
+    // Partway through: stop it, and hold whatever YouTube tries next
+    if (Player.item) stopSong()
+    Player.videoElement?.pause()
+    publishStatus(true)
+  }
+  if (songError.skipAt && now >= songError.skipAt) skipSongError(songError)
+}
+
+/**
+ * @param {YTKNSongError} error
+ */
+async function skipSongError(error) {
+  error.skipAt = null // Once
+  const queue = await Queue.load()
+  if (queue.items[0]?.id !== error.itemId) return
+  lastSkipped = { title: error.title, reason: error.reason, at: Date.now() }
+  await Queue.removeItem(0)
 }
 
 /**
@@ -561,6 +668,8 @@ function applyLayout(container, state) {
     Player.containerElement = container
     container.classList.add('ytkn-player-container')
   }
+  // For the styles that lift it out of YouTube's layout (see ytkn-player.css)
+  Utils.markAncestors(container, 'ytkn-around-player')
 
   const rectKey = `${window.innerWidth},${window.innerHeight},${!!container}`
   if (rectKey !== lastRect) {
@@ -574,9 +683,10 @@ function applyLayout(container, state) {
   }
 
   if (!Player.overlayElement?.isConnected) createOverlay()
-  // Not on the empty stage between songs: it says what's happening itself
+  // Not on the empty stage between songs, nor over a song YouTube can't
+  // play: they say what's happening themselves
   Player.overlayElement.querySelector('.ytkn-up-next')
-    .classList.toggle('ytkn-hidden', !state.upNextBanner || !container)
+    .classList.toggle('ytkn-hidden', !state.upNextBanner || !container || !!songError?.counted)
 }
 
 function removeLayout() {
@@ -585,6 +695,7 @@ function removeLayout() {
   root.classList.remove('ytkn-player-active', 'ytkn-player-stage')
   Player.containerElement?.classList.remove('ytkn-player-container')
   Player.containerElement = null
+  Utils.markAncestors(null, 'ytkn-around-player')
   Player.overlayElement?.remove()
   Player.overlayElement = null
   Player.titleCardActive = false
@@ -610,6 +721,16 @@ function createOverlay() {
           <span class="ytkn-stage-loading-singer"><img alt="" /><span></span></span>
         </div>
       </div>
+      <div class="ytkn-stage-loading ytkn-stage-error ytkn-hidden">
+        <img class="ytkn-stage-loading-bg" alt="" />
+        <div class="ytkn-stage-loading-card">
+          <span class="ytkn-stage-error-icon">${Icon('warning')}</span>
+          <span class="ytkn-stage-loading-label">${t('playerCantPlay')}</span>
+          <span class="ytkn-stage-loading-title"></span>
+          <span class="ytkn-stage-error-reason"></span>
+          <span class="ytkn-stage-error-next"></span>
+        </div>
+      </div>
       <div class="ytkn-up-next"></div>
       <div class="ytkn-stage-key-prompt ytkn-hidden">${t('playerKeyPrompt')}</div>
       <div class="ytkn-stage-toolbar">
@@ -620,7 +741,7 @@ function createOverlay() {
       </div>
     </div>
   `)
-  document.body.append(overlay)
+  document.body.append(localize(overlay))
   Player.overlayElement = overlay
   bindTips(overlay)
 
@@ -683,8 +804,9 @@ function updateOverlay(queue, state, onSong) {
  */
 function updateStage(queue, state, onSong) {
   const current = queue.items[0]
+  updateErrorCard(current)
   Player.overlayElement.querySelector('.ytkn-stage-waiting').classList.toggle('ytkn-hidden', onSong || !!current)
-  const loading = Player.overlayElement.querySelector('.ytkn-stage-loading')
+  const loading = Player.overlayElement.querySelector('.ytkn-stage-loading:not(.ytkn-stage-error)')
   loading.classList.toggle('ytkn-hidden', onSong || !current)
   if (!current) return
 
@@ -698,6 +820,26 @@ function updateStage(queue, state, onSong) {
   loading.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
   loading.querySelector('.ytkn-stage-loading-singer img').src = Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
   loading.querySelector('.ytkn-stage-loading-singer span').textContent = Singers.label(current.name)
+}
+
+/**
+ * Over everything while YouTube can't play the song: which song, what
+ * YouTube says, and that it's being skipped (or, after too many in a row,
+ * that the Player's waiting for the host)
+ * @param {YTKNQueueItem | undefined} current
+ */
+function updateErrorCard(current) {
+  const card = Player.overlayElement.querySelector('.ytkn-stage-error')
+  const error = songError?.counted && songError.itemId === current?.id ? songError : null
+  card.classList.toggle('ytkn-hidden', !error)
+  if (!error) return
+  const key = `${error.itemId}|${error.reason}|${error.waiting}`
+  if (card.getAttribute('ytkn-error') === key) return
+  card.setAttribute('ytkn-error', key)
+  card.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id, 'mqdefault')
+  card.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
+  card.querySelector('.ytkn-stage-error-reason').textContent = error.reason
+  card.querySelector('.ytkn-stage-error-next').textContent = error.waiting ? t('playerSongsFailing') : t('playerSkippingSong')
 }
 
 /**

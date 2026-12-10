@@ -67,6 +67,7 @@ Without YouTube Premium, YouTube may play adverts on the Player, usually as each
 
 - **The key won't change, or there's no sound.** Click once anywhere on the Player. Browsers can hold back sound and audio effects until a page has been clicked.
 - **A Refresh button appears at the top of YouTube.** The extension was reloaded or updated. Refresh the tab.
+- **A song was skipped, saying YouTube can't play it.** The video's been deleted or made private, or it's blocked where you are, or YouTube's player gave up on it. If two songs in a row won't play, the Player stops skipping and waits for you: it's probably YouTube itself (check the Player window, and that you're online), so press **Next** to try the next song.
 - **The Player got closed.** Press **Open Player** in Karaoke Controls again. It carries on with the queue.
 - **The preview in Karaoke Controls shows something different from the big screen.** Give it a moment: it catches up by itself (adverts can put it out for a few seconds).
 

@@ -1,0 +1,2034 @@
+{
+  "locale": {
+    "message": "th",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (สำหรับ YouTube)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "ร้องคาราโอเกะที่บ้านด้วย YouTube: จัดคิวเพลงและคนร้องบนจอเดียว ส่วนทุกคนร้องตามบนจอใหญ่",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "แผงควบคุมคาราโอเกะ",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "เริ่มคาราโอเกะ",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "เปิดแผงควบคุมคาราโอเกะ",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "เปิดเพลเยอร์",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "เปิดเพลเยอร์",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "เปิดเพลเยอร์ให้ทุกคนดู",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "ทุกคน",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "ใครสักคน",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "ตกลง",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "ยกเลิก",
+    "description": "Button"
+  },
+  "save": {
+    "message": "บันทึก",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "นำออก",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "ข้าม",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "เล่น / หยุดชั่วคราว",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "เพลงถัดไป",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "skipIntro": {
+    "message": "ข้ามอินโทร",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
+  "restartSong": {
+    "message": "เริ่มเพลงใหม่",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "เต็มจอ",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "ปิดเพลเยอร์",
+    "description": "Tooltip of the Player's close button"
+  },
+  "playerTitle": {
+    "message": "Karaoke Night – เพลเยอร์",
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
+  "seek": {
+    "message": "ตำแหน่งเพลง",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "ความเร็ว",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "ช้าลง",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "เร็วขึ้น",
+    "description": "Tooltip"
+  },
+  "speedInfo": {
+    "message": "ทำให้เพลงช้าลงเพื่อฝึกร้อง หรือเร่งให้เร็วขึ้นเพื่อความท้าทาย คีย์ยังเหมือนเดิม",
+    "description": "Tooltip of the (i) by Speed"
+  },
+  "key": {
+    "message": "คีย์",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "ลดคีย์",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "เพิ่มคีย์",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyInfo": {
+    "message": "ปรับเพลงให้สูงขึ้นหรือต่ำลงทีละครึ่งเสียง ให้เข้ากับเสียงของคุณ ความเร็วยังเหมือนเดิม",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "ดีเลย์",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "ถ้าเนื้อเพลงขึ้นเร็วไป กด + เพื่อหน่วงเนื้อเพลง ถ้าเนื้อเพลงขึ้นช้าไป กด − เพื่อหน่วงเพลง",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "เนื้อเพลงเร็วขึ้น",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "เนื้อเพลงช้าลง",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
+  "keyChange": {
+    "message": "คีย์ $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "ดีเลย์ $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
+      }
+    }
+  },
+  "volume": {
+    "message": "ระดับเสียง",
+    "description": "Label"
+  },
+  "mute": {
+    "message": "ปิดเสียง",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "เปิดเสียง",
+    "description": "The same tooltip while the Player is muted: turns it back up"
+  },
+  "addToQueue": {
+    "message": "เพิ่มลงในคิว",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "ถัดไป",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "ไม่มีเพลงในคิว",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "ยังไม่มีเพลงในคิว",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "วิดีโอที่ไม่รู้จัก",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 นาที",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "เมื่อสักครู่",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_other": {
+    "message": "$COUNT$ เพลง",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+อีก $COUNT$",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "คาราโอเกะ",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "menuAddToKaraoke": {
+    "message": "เพิ่มลงคาราโอเกะ",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "เริ่มปาร์ตี้คาราโอเกะ",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "ขอโทษนะ อ่านวิดีโอนี้ไม่ได้!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night ไม่รองรับวิดีโอสด",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "ใครร้อง?",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "คนอื่นเหรอ? พิมพ์ชื่อแล้วกด Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "ดูตัวอย่าง",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "ดูบน YouTube ในแท็บใหม่",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "ค้นหา",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "คิว",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "กำลังเล่น",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "จบ",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "จบปาร์ตี้คาราโอเกะ",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "จบปาร์ตี้คาราโอเกะเลยไหม?",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "ยังมีเพลงเล่นอยู่",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "ยังมีเพลงอยู่ในคิว",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "เพลเยอร์จะปิดลง คิวจะยังอยู่สำหรับครั้งหน้า",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+  },
+  "sessionAskTitle": {
+    "message": "เริ่มปาร์ตี้ใหม่ไหม",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "เพลงล่าสุด: $WHEN$ การเริ่มปาร์ตี้ใหม่จะล้างคิวและรายชื่อคนร้อง และนับจำนวนเพลงที่ร้องของทุกคนใหม่ตั้งแต่ศูนย์ เพลงที่ร้องไปแล้วยังอยู่ในประวัติ",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "เริ่มปาร์ตี้ใหม่",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "ต่อจากครั้งก่อน",
+    "description": "Button: carry on with the last session as it was"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "กลับไปที่ YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "ช่วยเหลือ",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
+  },
+  "kioskSettings": {
+    "message": "การตั้งค่า",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "เสร็จ",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "จำดีเลย์ของแต่ละเพลง",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "เก็บดีเลย์ของแต่ละเพลงไว้ใช้ครั้งหน้าที่เพิ่มเพลงนั้นลงคิว",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "สร้างเพลย์ลิสต์อัตโนมัติ",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "เพิ่มทุกเพลงที่คุณใส่คิวลงในเพลย์ลิสต์ส่วนตัวในบัญชี YouTube ของคุณ ชื่อ “Karaoke Night” ตามด้วยวันที่ คืนละเพลย์ลิสต์ใหม่",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "ลงชื่อเข้าใช้ YouTube เพื่อใช้ตัวเลือกนี้",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "เพลย์ลิสต์เริ่มต้น",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "นำเพลย์ลิสต์ที่มากับ Karaoke Night ที่คุณลบไปกลับมา รวมถึงเพลย์ลิสต์คริสต์มาสและฮาโลวีน เพลย์ลิสต์ที่คุณเพิ่มเองจะยังอยู่",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "คืนค่า",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "คืนค่าแล้ว",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "themeLight": {
+    "message": "สว่าง",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "มืด",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "เปลี่ยนเป็นโหมดสว่าง",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "เปลี่ยนเป็นโหมดมืด",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "ค้นหาหรือวางลิงก์",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
+  },
+  "kioskSearchKind": {
+    "message": "ประเภทวิดีโอ",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
+    "message": "คาราโอเกะ",
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
+  },
+  "kioskSearchAny": {
+    "message": "วิดีโอทั้งหมด",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "วิดีโอเนื้อเพลง",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "ดนตรีล้วน",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
+  },
+  "kioskTabQueue": {
+    "message": "คิว",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "ประวัติ",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "คนร้อง",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "สถิติ",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube หยุดการค้นหาชั่วคราว",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "YouTube ต้องการยืนยันว่าเป็นคนค้นหา เปิด YouTube ทำการยืนยันให้เสร็จ แล้วลองอีกครั้ง",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "เปิด YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "ลองอีกครั้ง",
+    "description": "Button: searches again, once YouTube's check is done"
+  },
+  "searching": {
+    "message": "กำลังค้นหา…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "ร้องอีกครั้ง",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "คาราโอเกะยอดนิยม",
+    "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "เพิ่มเติม",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "กำลังโหลด…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "หน้าแรก",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "เพลย์ลิสต์",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "เพิ่มเพลย์ลิสต์",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "เพิ่มเพลย์ลิสต์",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "ค้นหาเพลย์ลิสต์หรือวางลิงก์",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "เพลย์ลิสต์ YouTube ของคุณ",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "ไม่พบเพลย์ลิสต์",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "ค้นหาเพลย์ลิสต์ หรือวางลิงก์ของเพลย์ลิสต์ ลงชื่อเข้าใช้ YouTube เพื่อเลือกจากเพลย์ลิสต์ของคุณเอง",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "นำเพลย์ลิสต์ออก",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "เปิดบน YouTube",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "บันทึกเพลย์ลิสต์",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "บันทึกแล้ว",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "โหลดเพลย์ลิสต์นี้ไม่ได้",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "คริสต์มาส",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "ฮาโลวีน",
+    "description": "Label on a playlist that only shows around Halloween"
+  },
+  "searchResults": {
+    "message": "ผลการค้นหา",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "ไม่พบเพลง",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "คิวว่างอยู่",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "ค้นหาเพลงทางซ้ายเพื่อเริ่มปาร์ตี้กันเลย",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "ล้าง",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "ล้างทั้งหมด?",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "ยังไม่มีเพลงอื่นในคิว",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "ตอนนี้",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "เพลงแรก",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_other": {
+    "message": "$COUNT$ เพลงในคิว",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "เล่นต่อจากนี้",
+    "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "แก้ไข",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
+  },
+  "moveUp": {
+    "message": "เลื่อนขึ้น",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "เลื่อนลง",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "ลากเพื่อจัดลำดับ",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "สลับคนร้อง",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "จัดลำดับเพลงถัดไปใหม่ ให้ทุกคนได้ร้องก่อนที่ใครจะได้ร้องซ้ำ",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "เพิ่มเพลงลงคิวอีกสักหน่อยเพื่อสลับลำดับ",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "ทุกคนผลัดกันร้องอยู่แล้ว",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "เพลงที่ร้องไปแล้วจะแสดงที่นี่",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "ร้องแล้ว",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "ล้างประวัติ",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "ล้างประวัติทั้งหมดเลยไหม?",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "เพลงทั้งหมดที่ร้องไปแล้วจะถูกลบ สถิติจะเริ่มนับใหม่ตั้งแต่ศูนย์ และจำนวนเพลงที่ทุกคนร้องจะกลับเป็นศูนย์ ย้อนกลับไม่ได้นะ",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "เพิ่มลงคิวอีกครั้ง",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "นำออกจากประวัติ",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "เพิ่มคนร้อง…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "ชื่อคนร้องใหม่",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "เพิ่ม",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "คนร้องคืนนี้",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "ยังไม่มีคนร้อง เพิ่มทุกคนที่จะร้องคืนนี้เลย",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "มีเพลงในคิวด้วย",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "คนร้องจะขึ้นเป็นตัวเลือกด่วนตอนเพิ่มเพลง ถ้าเปลี่ยนชื่อใคร เพลงในคิวของคนนั้นจะเปลี่ยนตามด้วย",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "ถึงตาแล้ว",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_other": {
+    "message": "รอคิว $COUNT$",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "ร้องแล้ว $COUNT$",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "ล้างจำนวนเพลงที่ $NAME$ ร้องไปแล้ว",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "ชื่อคนร้อง",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "เปลี่ยนสัตว์ให้ $NAME$",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "เปลี่ยนชื่อ",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "นำออกจากรายชื่อคนร้อง (เพลงของเขายังอยู่ในคิว)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "เพิ่มเป็นคนร้อง",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "แสดงคนร้องคนถัดไปบนจอ",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingUpNextInfo": {
+    "message": "แถบด้านบนของเพลเยอร์จะแสดงคนร้องสองสามคนถัดไป และอีกประมาณนานแค่ไหนจะถึงตา จะได้ไม่มีใครพลาดคิวตัวเอง",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingIntro": {
+    "message": "โหมดพิธีกรคาราโอเกะ",
+    "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."
+  },
+  "settingIntroInfo": {
+    "message": "เหมือนมีพิธีกร: ก่อนแต่ละเพลง เพลเยอร์จะแสดงการ์ดชื่อเพลงพร้อมเสียงแตรบอกว่าใครร้องต่อ ถ้าเลือก “การ์ด + เสียง” จะประกาศออกเสียงด้วย",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "introOff": {
+    "message": "ปิด",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "เข้าเพลงเลยทันที",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "การ์ด",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "แสดงการ์ดชื่อเพลงก่อนแต่ละเพลง",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "การ์ด + เสียง",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "แสดงการ์ดชื่อเพลง และประกาศออกเสียงว่าใครร้อง",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "เสียงพูด",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "อัตโนมัติ",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "อัตโนมัติ: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "ลองฟัง",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "ฟังเสียงประกาศด้วยเสียงนี้",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "พร้อมเมื่อคุณพร้อม",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "เพิ่มเพลงลงคิว แล้วเปิดเพลเยอร์ให้ทุกคนดู",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "คิวว่างแล้ว เพิ่มเพลงอีกเพื่อร้องต่อ",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "กำลังเล่นโฆษณาบนเพลเยอร์…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "กำลังโหลด $TITLE$…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewPaused": {
+    "message": "หยุดชั่วคราว",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "กำลังโหลดบนเพลเยอร์",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "กำลังเล่นบนเพลเยอร์",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "คลิกที่เพลเยอร์เพื่อฟังคีย์ใหม่",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "เปลี่ยนคีย์บนเพลเยอร์นี้ไม่ได้",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "คลิกที่เพลเยอร์เพื่อเลื่อนเนื้อเพลงให้เร็วขึ้น",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "เลื่อนเนื้อเพลงให้เร็วขึ้นบนเพลเยอร์นี้ไม่ได้",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "คืนนี้",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "ทั้งหมด",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "คืนนี้ยังไม่มีเพลง",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "สถิติจะแสดงที่นี่เมื่อเพลงแรกเริ่ม",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "ยังไม่มีใครร้อง",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "ทุกเพลงที่ร้องจะเพิ่มเข้าสถิติที่นี่",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "เริ่มเมื่อ $TIME$ · ร้องคาราโอเกะไปแล้ว $DURATION$",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "ตั้งแต่ $DATE$",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "เพลง",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "เวลาบนเวที",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "คนร้อง",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "เพลงต่อชั่วโมง",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "ดูเอ็ต",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "คืน",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "ใครร้องเยอะสุด",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "เพลงตลอดคืน",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "ร้องมากกว่าหนึ่งครั้ง",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "เพลงที่ร้องบ่อยที่สุด",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "ช่วงที่ไมค์ร้อนแรง",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "คืนที่มันส์ที่สุด",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "รางวัล",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "บนเวที $DURATION$",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "จำนวนเพลงที่เริ่มในแต่ละชั่วโมงของค่ำคืน ตลอดทั้งหมด",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_other": {
+    "message": "จำนวนเพลงที่เริ่มในทุก $COUNT$ นาทีตลอดปาร์ตี้",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "จำนวนเพลงที่ร้องในแต่ละคืนของ $COUNT$ คืนล่าสุด",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "คืนที่มันส์ที่สุด",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "มาราธอน",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "เสียงสูงสุดใจ",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "เสียงต่ำสุดลึก",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "สายสปีด",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "ทีมเวิร์ก",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "ของเพลงมีคนร้องด้วย: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "เปลี่ยนคีย์",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "เพลงที่ร้องในคีย์อื่น",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_other": {
+    "message": "ขึ้น $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "ลง $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "ดูเอ็ต $COUNT$ เพลง",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "ร้องพร้อมกัน $COUNT$ เพลง",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "รอเพลงเข้าคิวอยู่",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "ต่อไป",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube เล่นเพลงนี้ไม่ได้",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "กำลังข้ามไปเพลงถัดไป…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "ตอนนี้ YouTube ไม่ได้เล่นเพลงใดเลย กด ถัดไป เพื่อลองเพลงต่อไป",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "ตอนนี้ YouTube ไม่ได้เล่นเพลงใดเลย ตรวจสอบเพลเยอร์ หรือกด ถัดไป เพื่อลองเพลงต่อไป",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "เพลงไม่เริ่มเล่น",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "ข้าม $TITLE$ แล้ว: YouTube เล่นเพลงนี้ไม่ได้",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "playerKeyPrompt": {
+    "message": "คลิกที่ไหนก็ได้เพื่อเปลี่ยนคีย์",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "คลิกที่ไหนก็ได้เพื่อเลื่อนเนื้อเพลง",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "ต่อไป",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "ขอนำเสนอ",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "ขับร้องโดย",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "popupSetupTitle": {
+    "message": "วิธีตั้งค่า",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "จอหนึ่งไว้ควบคุม อีกจอไว้ให้ทุกคนร้องตาม",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "เกี่ยวกับ",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (สำหรับ YouTube) เป็นส่วนขยายโอเพนซอร์สที่สร้างโดย Josh Thompson",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "ไปที่เว็บไซต์",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "สนุกไหม? เลี้ยงกาแฟผมสักแก้วเป็นการขอบคุณสิ!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "เลี้ยงกาแฟผมสักแก้ว",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "กลับ",
+    "description": "Link"
+  },
+  "popupSessionRunning_other": {
+    "message": "ปาร์ตี้กำลังดำเนินอยู่ · $COUNT$ เพลงในคิว",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "ไม่มีปาร์ตี้คาราโอเกะที่กำลังดำเนินอยู่",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "จบปาร์ตี้",
+    "description": "Button"
+  },
+  "language": {
+    "message": "ภาษา",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "อัตโนมัติ",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "ภาษาของ Karaoke Night แบบอัตโนมัติจะใช้ภาษาเดียวกับ Chrome",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "วิธีตั้งค่า · Karaoke Night (สำหรับ YouTube)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "สัตว์พิกเซลกำลังจัดคืนคาราโอเกะที่บ้าน แมวคุมแผงควบคุมคาราโอเกะบนแล็ปท็อป โปรเจกเตอร์ฉายเพลงขึ้นผนัง หมีกำลังร้อง ส่วนที่เหลือร้องตามจากโซฟา",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "วิธีตั้งค่าคืนคาราโอเกะ",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "สองจอ คอมพิวเตอร์เครื่องเดียว และทุกคนร้องเพลง มาดูวิธีเริ่มปาร์ตี้กัน",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "สองจอ: จอหนึ่งไว้ควบคุม อีกจอไว้ร้องตาม",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night แบ่งงานเป็นสองส่วน คนที่เป็นเจ้าภาพจะได้เลือกเพลงโดยไม่ต้องให้ทุกคนมาดูตอนค้นหา",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "แล็ปท็อปที่เปิดแผงควบคุมคาราโอเกะ: ช่องค้นหา คิว และปุ่มควบคุม",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "จอที่ 1 · ควบคุม",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "บนจอของเจ้าภาพ: แล็ปท็อปหรือคอมพิวเตอร์ของคุณ",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "ค้นหาเพลงแล้วเพิ่มลงคิว",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "เลือกคนร้อง ความเร็ว และคีย์",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "เล่น หยุดชั่วคราว ข้าม และปรับระดับเสียง",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "ดูว่าจอใหญ่กำลังแสดงอะไรผ่านหน้าต่างตัวอย่างเล็กๆ",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "แผงควบคุมคาราโอเกะไม่มีเสียง เสียงทั้งหมดออกจากเพลเยอร์",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "ทีวีที่กำลังเล่นเพลงคาราโอเกะ มีเนื้อเพลงอยู่ด้านล่าง",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "จอที่ 2 · แสดงผล",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "เพลเยอร์",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "บนจอใหญ่: โปรเจกเตอร์ ทีวี หรือจอที่สอง",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "แสดงแต่ละเพลงแบบเต็มจอพร้อมเนื้อเพลง",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "เล่นเพลงผ่านลำโพงของจอนั้น",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "แสดงว่าใครร้องต่อ และอินโทรของคนร้องแต่ละคน",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "ไปเพลงถัดไปเองอัตโนมัติ",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "พอเริ่มแล้วก็ไม่ต้องมีใครไปแตะมันอีก",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "สิ่งที่ต้องมี",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>คอมพิวเตอร์</strong> ที่มี Chrome และส่วนขยายนี้ ทั้งสองจอทำงานจากเครื่องนี้",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>จอที่สอง</strong>: โปรเจกเตอร์ ทีวี หรือจอมอนิเตอร์ ต่อด้วยสาย HDMI (หรืออะแดปเตอร์ USB-C)",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>ลำโพง</strong>: ลำโพงของทีวีเอง หรือลำโพงอะไรก็ได้ที่ต่อกับคอมพิวเตอร์ เปิดดังๆ เลย!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>ไมโครโฟน</strong> แล้วแต่คุณเลย ส่วนขยายนี้แค่เล่นเพลง ไม่ได้ใช้ไมโครโฟน",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "เริ่มตั้งค่า",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "ต่อจอใหญ่",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "ต่อโปรเจกเตอร์หรือทีวีเข้ากับคอมพิวเตอร์ แล้วตั้งค่าให้<strong>ขยาย</strong>เดสก์ท็อปแทนการแสดงภาพซ้ำ จอใหญ่จะได้แสดงแค่เพลง:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: การตั้งค่าระบบ › จอภาพ เลือกทีวีหรือโปรเจกเตอร์ แล้วเลือก <em>ใช้เป็น: จอภาพแบบขยาย</em>",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: กด <kbd>Windows</kbd> + <kbd>P</kbd> แล้วเลือก <em>ขยาย</em>",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "เปิดแผงควบคุมคาราโอเกะ",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "คลิกไอคอน Karaoke Night ในแถบเครื่องมือของ Chrome (ปักหมุดไว้จากเมนูรูปจิ๊กซอว์จะได้หาง่าย) แล้วเลือก <strong>เริ่มคาราโอเกะ</strong> หรือ <strong>เปิดแผงควบคุมคาราโอเกะ</strong> แผงควบคุมจะเปิดในแท็บบนจอของคุณ",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "ส่งเพลเยอร์ไปที่จอใหญ่",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "ในแผงควบคุมคาราโอเกะ กด <strong>เปิดเพลเยอร์</strong> เพลเยอร์จะเปิดในหน้าต่างของตัวเอง: ลากหน้าต่างนั้นไปที่โปรเจกเตอร์หรือทีวี แล้วเลื่อนเมาส์ไปบนหน้าต่าง และกดปุ่ม <strong>เต็มจอ</strong> ที่มุมล่าง",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "คลิกที่ไหนก็ได้บนเพลเยอร์หนึ่งครั้ง เบราว์เซอร์อาจกันเสียงและการเปลี่ยนคีย์ไว้จนกว่าจะมีการคลิกหน้าเว็บ",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "เพิ่มคนร้อง",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "เปิดแท็บ <strong>คนร้อง</strong> ในแผงควบคุมคาราโอเกะ แล้วเพิ่มชื่อทุกคน คนร้องแต่ละคนจะได้สัตว์พิกเซลของตัวเอง และมี <strong>ทุกคน</strong> ไว้เสมอสำหรับเพลงที่ทั้งห้องร้องด้วยกัน",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "ใส่คิวเพลงแล้วร้องเลย!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "ค้นหาทางซ้าย (ปุ่ม <strong>คาราโอเกะ</strong> จะหาเวอร์ชันคาราโอเกะให้) เลือกเพลง เลือกคนร้อง แล้วเพิ่มลงคิว เพลงจะเล่นต่อกันไปเรื่อยๆ ใช้ <strong>สลับคนร้อง</strong> เพื่อให้ทุกคนได้ร้อง",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "เคล็ดลับ",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "สูงไป? เร็วไป?",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "เปลี่ยน<strong>คีย์</strong>และ<strong>ความเร็ว</strong>ของเพลงได้ตอนเพิ่มเพลง หรือระหว่างที่เพลงกำลังเล่น จากแผงควบคุมคาราโอเกะ",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "เพิ่มจากที่ไหนก็ได้",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "เจอเพลงตอนดู YouTube อยู่เหรอ? เลือก <strong>เพิ่มลงคาราโอเกะ</strong> จากเมนู <strong>⋮</strong> ของวิดีโอได้เลย",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "คอมพิวเตอร์เครื่องเดียว",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "แผงควบคุมคาราโอเกะกับเพลเยอร์คุยกันภายใน Chrome จึงต้องเปิดทั้งคู่บนคอมพิวเตอร์เครื่องเดียวกัน",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "เปิดทิ้งไว้",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "เปิดหน้าต่างเพลเยอร์ทิ้งไว้ทั้งคืน ถ้าเผลอปิดไป กด <strong>เปิดเพลเยอร์</strong> อีกครั้ง แล้วคิวจะเล่นต่อจากเดิม",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "ใครคือดาวเด่น?",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "แท็บ <strong>สถิติ</strong> จะบอกว่าใครร้องเยอะที่สุด ช่วงที่คึกคักที่สุดของคืนนั้น และรางวัลเล็กๆ น้อยๆ",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "มีจอเดียว?",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "แบบนั้นก็ได้ เปิดเพลเยอร์แบบเต็มจอ แล้วสลับไปที่แผงควบคุมคาราโอเกะเมื่อต้องการเพิ่มเพลง",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "โฆษณาบนจอใหญ่ มีสัตว์พิกเซลสองตัวรอให้โฆษณาจบ",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "โฆษณาและ YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night เล่นเพลงจาก YouTube ถ้าไม่มี YouTube Premium ทาง YouTube อาจเล่นโฆษณาบนเพลเยอร์ ส่วนใหญ่ตอนเริ่มแต่ละเพลง และพอมีโฆษณาก็จะใช้งานได้ไม่ค่อยลื่น:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "ต้องมีคนเดินไปกด <strong>ข้าม</strong> ที่จอใหญ่ แผงควบคุมคาราโอเกะข้ามโฆษณาไม่ได้",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "เพลงและอินโทรของเพลงจะรอจนกว่าโฆษณาจะจบ",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "เวลารอในคิวไม่ได้นับรวมโฆษณา เลยจะช้ากว่าที่บอก",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "หน้าต่างตัวอย่างในแผงควบคุมคาราโอเกะอาจแสดงโฆษณาของตัวเองแวบหนึ่ง",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "ถ้าอยากให้ทั้งคืนลื่นไหลไม่มีสะดุด เราแนะนำ <strong>YouTube Premium</strong> ซึ่งไม่มีโฆษณา",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "พร้อมยัง?",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>สำหรับใช้ที่บ้านเท่านั้น</strong> Karaoke Night ทำขึ้นสำหรับปาร์ตี้ที่บ้านกับเพื่อนและครอบครัว การร้องคาราโอเกะในบาร์ สถานที่จัดงาน หรืองานที่เก็บเงิน ต้องมีใบอนุญาตเผยแพร่เพลงต่อสาธารณะ และข้อกำหนดของ YouTube อนุญาตให้ใช้งานส่วนตัวเท่านั้น",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (สำหรับ YouTube) เป็นโปรเจกต์อิสระ ไม่ได้สร้างหรือรับรองโดย YouTube หรือ Google",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "คนต่อไปของเรา $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "เชิญ $NAME$ ขึ้นเวทีเลย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "ขอเสียงปรบมือให้ $NAME$ หน่อย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "ขอเสียงกรี๊ดให้ $NAME$ ดังๆ เลย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "ปรบมือต้อนรับ $NAME$ กันเลย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "หยิบไมค์เลย $NAME$ ถึงตาแล้ว!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "เวทีนี้เป็นของ $NAME$ แล้ว!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "คนที่จะมาจับไมค์ต่อไปคือ $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "ทุกคน ส่งเสียงเชียร์ $NAME$ หน่อย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "ขอเสียงต้อนรับ $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "ท่านผู้ชมทุกท่าน ขอต้อนรับ $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "เปิดไฟส่อง $NAME$ เลย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "เสียงดังๆ ให้ $NAME$ หน่อย!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "และแล้ว ช่วงเวลาที่ทุกคนรอคอยก็มาถึง $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "ได้เวลาโชว์แล้ว $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "ซูเปอร์สตาร์คนต่อไปของเรา $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "เชิญออกมาเลย $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "วอร์มเสียงให้พร้อม $NAME$ ถึงคิวแล้ว!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed19": {
+    "message": "เตรียมตัวให้พร้อม เพราะคนต่อไปคือ $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "ต่อไป $NAME$ กับเพลง $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "นี่คือ $NAME$ ร้องเพลง $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "ขอเสียงปรบมือให้ $NAME$ กับเพลง $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "เตรียมพบกับเพลง $SONG$ ขับร้องโดย $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "มาแล้ว $NAME$ กับเพลง $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "ต่อจากนี้ เพลง $SONG$ ขับร้องโดย $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "ส่งเสียงเชียร์ $NAME$ กับเพลง $SONG$ เลย!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$ เวทีเป็นของคุณแล้ว กับเพลง $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "ทุกคน ต้อนรับ $NAME$ ที่จะมาร้องเพลง $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "เพลง $SONG$ มาแล้ว โดยมี $NAME$ จับไมค์!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "ใครคนต่อไป? หยิบไมค์เลย!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "ต่อไป นักร้องปริศนา!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "ใครก็ได้หยิบไมค์ที ได้เวลาโชว์แล้ว!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "ไมค์ว่างอยู่นะ ใครกล้าบ้าง?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "เวทีว่างแล้ว! ใครอยากขึ้นบ้าง?",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "นักร้องคนต่อไป เชิญขึ้นมาเลย!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "ต่อไป เพลง $SONG$! ใครร้องเอ่ย?",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "เตรียมพบกับเพลง $SONG$! หยิบไมค์เลย!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "ได้เวลาเพลง $SONG$ แล้ว!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "เพลง $SONG$ มาแล้ว! ใครจับไมค์?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "ต่อจากนี้ เพลง $SONG$! เชิญออกมาเลย!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "ใครจะมาลุยเพลง $SONG$ บ้าง?",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "คิวหมดแล้ว ใครต่อดี?",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "เวทีว่างแล้ว! เพิ่มเพลงหน่อย ปาร์ตี้จะได้ไม่สะดุด",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "ใครกล้าเป็นคนต่อไป? เลือกเพลงเลย!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "ไม่ต้องอาย ไมค์รออยู่นะ!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "คิวว่างแล้ว ได้เวลาเลือกเพลงของคุณ!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "ใครอยากจับไมค์ต่อ? เพิ่มเพลงเลย!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "ไม่มีเพลงในคิวเลย เหมาะมากกับเพลงที่คุณอยากร้องมานาน!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "ไม่มีเพลงในคิวเลย ถึงเวลาเลือกเพลงแปลกๆ ที่ไม่มีใครชอบนอกจากคุณแล้วหรือยัง?",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "ขอเสียงปรบมือให้ $NAME$! แล้วใครต่อดี?",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "โชว์สุดยอดมาก $NAME$! ใครคนต่อไป?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "ปรบมือดังๆ ให้ $NAME$! คิวว่างแล้ว เลือกเพลงกันเลย!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "เป๊ะมาก $NAME$! ใครจะต่อได้บ้าง?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "เยี่ยมไปเลย $NAME$! ใครอยากร้องต่อ?",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "ลุกขึ้นมาทุกคน! เพลงนี้ร้องกันทั้งห้อง!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "เพลงหมู่! ทุกคนหยิบไมค์เลย!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "เพลงนี้ไม่มีใครรอด ทุกคนร้องเลย!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "ร้องพร้อมกันเลย!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "เพลงนี้สำหรับทุกคน ร้องดังๆ เลย!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "ลุกขึ้นมาทุกคน กับเพลง $SONG$!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "เพลงหมู่! เพลง $SONG$ ทุกคนร้องด้วยกัน!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "ร้องพร้อมกันเลย: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "เพลงนี้ไม่มีใครได้นั่งเฉยๆ เพลง $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "ประสานเสียงได้สุดยอด! ใครคนต่อไป?",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "เสียงประสานเพราะมากทุกคน! แล้วใครต่อดี?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "ปรบมือให้ตัวเองหน่อย! ใครอยากจับไมค์ต่อ?",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night ถูกปิดอยู่",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "เปิดกลับมาในหน้าส่วนขยายของเบราว์เซอร์ แล้วหน้านี้จะกลับมาเอง",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "โหลดหน้าใหม่",
+    "description": "Button under turnedOffBody"
+  }
+}

@@ -1,0 +1,2024 @@
+{
+  "locale": {
+    "message": "zh_TW",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night（適用於 YouTube）",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "用 YouTube 在家開唱：在一個螢幕上安排歌曲和歌手，大家一起看著大螢幕盡情歡唱。",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "點歌台",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "開始卡拉OK",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "開啟點歌台",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "開啟播放器",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "開啟播放器",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "為觀眾開啟播放器",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "大家",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "某人",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "好",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "取消",
+    "description": "Button"
+  },
+  "save": {
+    "message": "儲存",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "移除",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "跳過",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "播放/暫停",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "下一首",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "skipIntro": {
+    "message": "跳過開場",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
+  "restartSong": {
+    "message": "從頭播放",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "全螢幕",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "關閉播放器",
+    "description": "Tooltip of the Player's close button"
+  },
+  "playerTitle": {
+    "message": "Karaoke Night – 播放器",
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
+  "seek": {
+    "message": "播放進度",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "速度",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "慢一點",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "快一點",
+    "description": "Tooltip"
+  },
+  "speedInfo": {
+    "message": "把歌放慢來練唱，或加快來挑戰自己。音調不會改變。",
+    "description": "Tooltip of the (i) by Speed"
+  },
+  "key": {
+    "message": "音調",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "降低音調",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "提高音調",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyInfo": {
+    "message": "以半音為單位調高或調低，配合你的音域。速度不會改變。",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "延遲",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "如果歌詞出現得太早，按 + 讓歌詞晚一點出現；如果出現得太晚，按 − 讓音樂晚一點播放。",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "歌詞提早",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "歌詞延後",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
+  "keyChange": {
+    "message": "音調 $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "延遲 $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
+      }
+    }
+  },
+  "volume": {
+    "message": "音量",
+    "description": "Label"
+  },
+  "mute": {
+    "message": "靜音",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "取消靜音",
+    "description": "The same tooltip while the Player is muted: turns it back up"
+  },
+  "addToQueue": {
+    "message": "點歌",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "接下來",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "還沒有人點歌",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "還沒有人點下一首",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "不明影片",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "<1 分鐘",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "剛剛",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_other": {
+    "message": "$COUNT$ 首歌",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "還有 $COUNT$ 個",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "卡拉OK",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "menuAddToKaraoke": {
+    "message": "加入卡拉OK",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "開始卡拉OK",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "抱歉，無法讀取這部影片！",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "Karaoke Night 不支援直播影片",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "誰要唱？",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "其他人？輸入名字後按 Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "預覽",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "在新分頁開啟 YouTube 觀看",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "搜尋",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "已點",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "播放中",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "結束",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "結束卡拉OK",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "要結束這次卡拉OK嗎？",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "還有歌曲正在播放。",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "點歌清單裡還有歌。",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "播放器會關閉，點歌清單會保留到下次。",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+  },
+  "sessionAskTitle": {
+    "message": "要開始新的一場嗎？",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "上一首歌是在$WHEN$唱的。開始新的一場會清空已點歌曲和歌手，每個人唱過的歌數也從零開始算。唱過的歌仍會留在已唱歌曲中。",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "開始新的一場",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "繼續上一場",
+    "description": "Button: carry on with the last session as it was"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "回到 YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "說明",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
+  },
+  "kioskSettings": {
+    "message": "設定",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "完成",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "記住延遲設定",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "下次再點同一首歌時，沿用它的延遲設定。",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "自動建立播放清單",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "把你點的每首歌加入你 YouTube 帳戶中的私人播放清單，名稱是「Karaoke Night」加上日期。每晚都會建立新的清單。",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "登入 YouTube 才能使用",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "預設播放清單",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "找回 Karaoke Night 內建、但被你移除的播放清單，包括聖誕節和萬聖節清單。你自己新增的播放清單會保留。",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "還原",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "已還原",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "themeLight": {
+    "message": "淺色",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "深色",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "切換為淺色模式",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "切換為深色模式",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "搜尋或貼上連結",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
+  },
+  "kioskSearchKind": {
+    "message": "影片類型",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
+    "message": "卡拉OK",
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
+  },
+  "kioskSearchAny": {
+    "message": "所有影片",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "歌詞影片",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "伴奏",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
+  },
+  "kioskTabQueue": {
+    "message": "已點歌曲",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "已唱歌曲",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "歌手",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "統計",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "搜尋失敗，請檢查網路連線後再試一次。",
+    "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube 已暫停搜尋",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "YouTube 想確認是真人在搜尋。請開啟 YouTube 完成驗證，然後再試一次。",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "開啟 YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "再試一次",
+    "description": "Button: searches again, once YouTube's check is done"
+  },
+  "searching": {
+    "message": "搜尋中…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "再唱一次",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "熱門卡拉OK",
+    "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "更多",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "載入中…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "首頁",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "播放清單",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "新增播放清單",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "新增播放清單",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "搜尋播放清單或貼上連結",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "你的 YouTube 播放清單",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "找不到播放清單",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "搜尋播放清單，或貼上播放清單的連結。登入 YouTube 就能從你自己的清單中挑選。",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "移除播放清單",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "在 YouTube 上開啟",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "儲存播放清單",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "已儲存",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "無法載入這個播放清單",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "聖誕節",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "萬聖節",
+    "description": "Label on a playlist that only shows around Halloween"
+  },
+  "searchResults": {
+    "message": "搜尋結果",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "找不到歌曲",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "還沒有人點歌",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "在左邊搜尋歌曲，讓派對開始吧",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "清除",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "全部清除？",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "還沒有人點其他歌",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "現在",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "第一首",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_other": {
+    "message": "已點 $COUNT$ 首",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "插播",
+    "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "編輯",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
+  },
+  "moveUp": {
+    "message": "上移",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "下移",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "拖曳以調整順序",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "讓大家輪流唱",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "重新排列接下來的歌曲，讓每個人都唱過一輪，才會有人再唱",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "再多點幾首歌，才能調整順序",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "大家已經在輪流唱了",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "唱過的歌會顯示在這裡",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "已唱",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "清除紀錄",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "要清除所有紀錄嗎？",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "目前唱過的歌都會被移除。統計會從零開始，每個人的已唱歌曲數也會歸零。這個動作無法復原。",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "再點一次",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "從紀錄中移除",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "新增歌手…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "新歌手的名字",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "新增",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "今晚的歌手",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "還沒有歌手。把今晚要唱歌的人都加進來吧。",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "也在點歌清單中",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "點歌時，歌手會出現在快速選項中。幫某人改名時，他點的歌也會一起更新。",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "正在唱",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_other": {
+    "message": "已點 $COUNT$ 首",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "已唱 $COUNT$ 首",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "清除 $NAME$ 的已唱歌曲數",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "歌手名字",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "幫 $NAME$ 換一隻動物",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "重新命名",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "從歌手中移除（點的歌會保留）",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "加入歌手",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "在螢幕上顯示下一位歌手",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingUpNextInfo": {
+    "message": "播放器上方會出現一條橫幅，顯示接下來的幾位歌手，以及大約還要多久輪到他們，誰都不會錯過自己的回合。",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingIntro": {
+    "message": "卡拉OK主持人模式",
+    "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."
+  },
+  "settingIntroInfo": {
+    "message": "就像有位主持人：每首歌開始前，播放器會顯示標題卡並播放開場音效，介紹下一位歌手。選擇「標題卡 + 語音」時，還會大聲唸出來。",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "introOff": {
+    "message": "關閉",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "直接開始每首歌",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "標題卡",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "每首歌開始前顯示標題卡",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "標題卡 + 語音",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "顯示標題卡，並大聲宣布誰要唱",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "語音",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "自動",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "自動：$VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "試聽",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "用這個語音試聽介紹",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "隨時可以開始",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "先點幾首歌，再為觀眾開啟播放器",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "點歌清單空了，再點幾首歌繼續唱吧。",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "播放器正在播放廣告…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "正在載入「$TITLE$」…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewPaused": {
+    "message": "已暫停",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "播放器載入中",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "正在播放器上播放",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "點一下播放器，才能聽到新的音調",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "這個播放器無法變更音調",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "點一下播放器，才能讓歌詞提早",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "這個播放器無法讓歌詞提早",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "這一場",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "全部",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "這一場還沒有人唱歌",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "第一首歌開始後，統計就會出現在這裡",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "還沒有人唱過歌",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "每唱一首歌，都會計入這裡的統計",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "$TIME$ 開始 · 目前已唱 $DURATION$",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "自 $DATE$ 起",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "歌曲",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "上台時間",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "歌手",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "每小時歌曲數",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "合唱",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "場次",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "誰唱最多",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "整晚的歌曲",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "唱過不只一次",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "最常唱的歌",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "麥克風最熱鬧的時段",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "最嗨的夜晚",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "獎項",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "上台 $DURATION$",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "歷來每個時段開始的歌曲數",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_other": {
+    "message": "整場中每 $COUNT$ 分鐘開始的歌曲數",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "最近 $COUNT$ 晚每晚唱的歌曲數",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "最嗨之夜",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "馬拉松",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "挑戰高音",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "低音砲",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "飆速王",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "團隊合作",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "的歌曲有人一起唱：$LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "變調",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "首歌換了音調唱",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_other": {
+    "message": "升 $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "降 $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ 首合唱",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ 首大合唱",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "等待點歌中",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "下一首",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube 無法播放這首歌",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "正在跳到下一首歌…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube 目前無法播放任何歌曲。按「下一首」試試下一首歌。",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube 目前無法播放任何歌曲。請查看播放器，或按「下一首」試試下一首歌。",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "沒有開始播放",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "已略過 $TITLE$：YouTube 無法播放",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "playerKeyPrompt": {
+    "message": "點一下任何地方即可變更音調",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "點一下任何地方即可調整歌詞",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "下一位",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "隆重介紹",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "演唱者",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "popupSetupTitle": {
+    "message": "設定教學",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "一個螢幕負責操控，一個螢幕讓大家跟著唱",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "關於",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night（適用於 YouTube）是由 Josh Thompson 製作的開放原始碼擴充功能。",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "前往網站",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "玩得開心嗎？請我喝杯咖啡表達謝意吧！",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "請我喝杯咖啡",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "返回",
+    "description": "Link"
+  },
+  "popupSessionRunning_other": {
+    "message": "卡拉OK進行中 · 已點 $COUNT$ 首歌",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "目前沒有進行中的卡拉OK",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "結束卡拉OK",
+    "description": "Button"
+  },
+  "language": {
+    "message": "語言",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "自動",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "Karaoke Night 的語言。選擇「自動」會跟隨 Chrome 的語言。",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "設定教學 · Karaoke Night（適用於 YouTube）",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "像素動物們在家舉辦卡拉OK之夜。一隻貓用筆電操作點歌台，投影機把歌曲投在牆上，一隻熊在唱歌，其他動物在沙發上跟著唱。",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "如何設定卡拉OK之夜",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "兩個螢幕、一台電腦，大家一起唱。跟著以下步驟，讓派對嗨起來。",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "兩個螢幕：一個操控，一個跟著唱",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "Karaoke Night 把工作分成兩部分，主持人挑歌時，不必讓大家看著他搜尋。",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "筆電上顯示著點歌台：搜尋、點歌清單和控制按鈕",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "螢幕 1 · 操控",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "放在主持人的螢幕上：你的筆電或電腦。",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "搜尋歌曲並加入點歌清單",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "選擇誰要唱，以及速度和音調",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "播放、暫停、跳過和調整音量",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "透過小預覽畫面留意大螢幕",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "點歌台不會發出聲音，所有聲音都從播放器出來。",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "電視上播放著卡拉OK歌曲，下方顯示歌詞",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "螢幕 2 · 顯示",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "播放器",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "放在大螢幕上：投影機、電視或第二台螢幕。",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "以全螢幕顯示每首歌和歌詞",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "透過喇叭播放音樂",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "顯示下一位歌手，並為每位歌手播放開場介紹",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "自動接著播放下一首歌",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "開始播放後，就不用再碰它了。",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "你需要準備",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>一台電腦</strong>，裝好 Chrome 和這個擴充功能。兩個螢幕都由它來執行。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>第二個螢幕</strong>：投影機、電視或螢幕，用 HDMI 線（或 USB-C 轉接器）連接。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>喇叭</strong>：電視內建的，或任何能接上電腦的喇叭都可以。音量開大！",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>麥克風</strong>就看你了。這個擴充功能只負責播放歌曲，不會用到麥克風。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "開始設定",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "接上大螢幕",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "把投影機或電視接到電腦上，然後設定為<strong>延伸</strong>桌面而不是鏡像，讓大螢幕只顯示歌曲：",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>：前往「系統設定」›「顯示器」，選擇電視或投影機，然後選擇<em>用作：延伸顯示器</em>。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>：按下 <kbd>Windows</kbd> + <kbd>P</kbd>，然後選擇<em>延伸</em>。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "開啟點歌台",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "按一下 Chrome 工具列上的 Karaoke Night 圖示（可以從拼圖選單把它固定起來，方便尋找），然後選擇<strong>開始卡拉OK</strong>或<strong>開啟點歌台</strong>。點歌台會在你螢幕上的分頁中開啟。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "把播放器移到大螢幕",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "在點歌台中按下<strong>開啟播放器</strong>。播放器會在獨立的視窗中開啟：把這個視窗拖到投影機或電視上，再把滑鼠移到上面，按下底部角落的<strong>全螢幕</strong>按鈕。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "在播放器上任一處點一下。網頁被點擊之前，瀏覽器可能會限制播放聲音和變更音調。",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "新增歌手",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "在點歌台中開啟<strong>歌手</strong>分頁，把每個人的名字加進去。每位歌手都會有專屬的像素動物。<strong>大家</strong>則一直都在，用於全場一起唱的歌。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "點歌開唱！",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "在左邊搜尋（<strong>卡拉OK</strong>按鈕會找卡拉OK版本），挑一首歌，選擇誰要唱，然後加入點歌清單。歌曲會一首接一首播放。使用<strong>讓大家輪流唱</strong>，每個人都能輪到。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "小提示",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "太高？太快？",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "點歌時或播放中，都可以在點歌台變更歌曲的<strong>音調</strong>和<strong>速度</strong>。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "隨時都能點歌",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "逛 YouTube 時發現想唱的歌？從影片的 <strong>⋮</strong> 選單中選擇<strong>加入卡拉OK</strong>。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "同一台電腦",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "點歌台和播放器是在 Chrome 裡互相溝通的，所以兩者要在同一台電腦上。",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "保持開啟",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "整晚都讓播放器的視窗開著。如果不小心關掉了，再按一次<strong>開啟播放器</strong>，就會接著播放點歌清單。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "誰是巨星？",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "<strong>統計</strong>分頁會顯示誰唱最多、當晚最熱鬧的時刻，還有一些獎項。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "只有一個螢幕？",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "也沒問題。用全螢幕開啟播放器，要點歌時再切換到點歌台就好。",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "大螢幕上正在播廣告，兩隻像素動物在等廣告結束",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "廣告與 YouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "Karaoke Night 播放的是 YouTube 上的歌曲，所以沒有 YouTube Premium 的話，YouTube 可能會在播放器上播放廣告，通常是在每首歌開始時。有廣告時，效果會打折扣：",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "必須有人走到大螢幕前按<strong>略過</strong>。點歌台無法略過廣告。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "歌曲和開場介紹會等廣告播完才開始。",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "點歌清單的等待時間沒有把廣告算進去，所以會延誤。",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "點歌台的預覽畫面也可能會短暫出現自己的廣告。",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "想要順暢不中斷的一晚，建議使用沒有廣告的 <strong>YouTube Premium</strong>。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "準備好了嗎？",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>僅限家庭使用。</strong>Karaoke Night 是為了在家和親朋好友同樂而設計的。在酒吧、場館或付費活動中唱卡拉OK，需要取得公開播放音樂的授權，而且 YouTube 的條款只允許個人使用。",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night（適用於 YouTube）是獨立專案，並非由 YouTube 或 Google 製作或認可。",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "接下來，歡迎 $NAME$！",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "掌聲歡迎 $NAME$ 上台！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "讓我們熱烈歡迎 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "大家尖叫起來，歡迎 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "請大家拍拍手，歡迎 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "$NAME$，麥克風拿好，輪到你囉！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "舞台交給你了，$NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "下一位要來開唱的是 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "大家一起為 $NAME$ 加油！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "有請 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "各位先生、各位女士，$NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "燈光打起來，$NAME$ 登場！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "再大聲一點，歡迎 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "大家期待已久的時刻到了，有請 $NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "表演時間到了，$NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "下一位超級巨星，$NAME$！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "$NAME$，快上來吧！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "$NAME$，開開嗓，換你上場囉！",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "接下來，$NAME$ 要為大家帶來 $SONG$！",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "$NAME$ 為我們帶來的是 $SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "掌聲歡迎 $NAME$，演唱 $SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "準備好了嗎？$NAME$ 要唱 $SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "有請 $NAME$，帶來 $SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "下一首是 $SONG$，由 $NAME$ 演唱！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "大家尖叫吧！$NAME$ 要唱 $SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "$NAME$，$SONG$ 的舞台交給你了！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "歡迎 $NAME$，為我們獻唱 $SONG$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "$SONG$ 來了，麥克風交給 $NAME$！",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "下一位是誰？快拿起麥克風！",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "下一位，神秘歌手！",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "誰來拿一下麥克風，表演時間到了！",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "麥克風空著，誰敢來挑戰？",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "舞台空空的！誰要上來？",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "下一位歌手，快上來吧！",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "下一首是 $SONG$！誰要唱？",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "準備好 $SONG$ 了嗎？快拿麥克風！",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "$SONG$ 的時間到了！",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "$SONG$ 來囉！誰拿麥克風？",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "接下來是 $SONG$！快上來吧！",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "誰要挑戰 $SONG$？",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "點的歌都唱完了，下一位是誰？",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "舞台空了！快點歌，讓派對繼續！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "誰敢當下一位？快點歌！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "別害羞，麥克風在等你喔！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "沒有歌了，快來點你想唱的歌！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "下一個誰要拿麥克風？快點歌！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "現在沒人點歌，正好唱那首你一直想唱的歌！",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "沒人點歌了。是不是終於可以點那首只有你喜歡的怪歌了？",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "掌聲送給 $NAME$！好，下一位是誰？",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "$NAME$ 唱得太精彩了！下一位是誰？",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "給 $NAME$ 熱烈的掌聲！現在沒人點歌，快來點一首吧！",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "$NAME$ 唱得太讚了！誰接得下去？",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "$NAME$ 太厲害了！誰要接著唱？",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "大家站起來！這首全場一起唱！",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "大合唱！每個人都拿起麥克風！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "這首誰都跑不掉，大家一起唱！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "大家一起來！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "這首獻給所有人，大聲唱出來！",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "大家一起來唱 $SONG$！",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "大合唱！$SONG$，每個人都要唱！",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "全場一起來：$SONG$！",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "這首誰都不能缺席，$SONG$！",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "好棒的大合唱！下一位是誰？",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "大家的和聲太美了！好，下一位是誰？",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "給自己一個掌聲吧！下一個誰要拿麥克風？",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "Karaoke Night 已關閉",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "在瀏覽器的擴充功能頁面重新開啟後，這個頁面會自動恢復。",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "重新載入頁面",
+    "description": "Button under turnedOffBody"
+  }
+}

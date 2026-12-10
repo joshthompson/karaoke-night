@@ -33,7 +33,18 @@ let closingChannel = null
  * @property {boolean} ad Is an advert playing
  * @property {null | 'needs-click' | 'failed'} keyProblem Why the song's key change can't be heard
  * @property {null | 'needs-click' | 'failed'} lyricsProblem Why its lyrics can't be moved earlier (which holds the audio back)
+ * @property {YTKNSongErrorStatus | null} songError YouTube can't play the first song in the queue (see checkSongError in player.mjs)
+ * @property {{ title: string, reason: string, at: number } | null} skipped A song skipped just now because YouTube couldn't play it
  * @property {number} at When this was published
+ */
+
+/**
+ * @typedef {Object} YTKNSongErrorStatus
+ * @property {string} itemId
+ * @property {string} title
+ * @property {string} reason What YouTube says is wrong, or the Player's own words if it says nothing
+ * @property {number | null} skipAt When the Player will skip it
+ * @property {boolean} waiting Too many songs have failed in a row: the Player's waiting for the host to skip it
  */
 
 /**

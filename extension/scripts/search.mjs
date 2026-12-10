@@ -1,5 +1,6 @@
 import { Utils } from './utils.mjs'
-import { t } from './i18n.mjs'
+import { lang, t } from './i18n.mjs'
+import { searchQuery } from './search-words.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
 
 /** What YouTube video IDs look like */
@@ -26,25 +27,82 @@ const PLAYLIST_ID = /^(?:PL|OLAK5uy_|UU|FL|RDCLAK5uy_)[\w-]{10,}$/
  */
 
 /**
- * The kinds of video the search can look for: the word added to what's
- * typed, unless what's typed already asks for that kind (or near enough)
- * @type {Record<YTKNSearchKind, { word: string, already: RegExp } | null>}
+ * YouTube (Google) stopped a search to check it's a person searching: too
+ * many searches from this connection, it thinks. Its search page then
+ * redirects to a page of Google's to do the check on (google.com/sorry/…),
+ * which can't be read from here. That's for the person to do, in a tab of
+ * their own (url).
+ *
+ * It must never come to that: anyone stopped is stopped on all of YouTube
+ * and Google, not just here. So everything here asks as little of YouTube
+ * as it can: one search at a time, for each thing typed (never several to
+ * merge), and none again that's just been done (see remembered). This is
+ * for if it happens anyway: to say so, rather than that searching failed,
+ * and for nothing more to be searched for until asked.
  */
-const KINDS = {
-  karaoke: { word: 'karaoke', already: /karaoke|instrumental|backing track/i },
-  lyrics: { word: 'lyrics', already: /lyric/i },
-  instrumental: { word: 'instrumental', already: /instrumental|backing track|karaoke/i },
-  any: null,
+export class YouTubeCheckError extends Error {
+  /** @param {string} url The search's page on YouTube, which shows the check */
+  constructor(url) {
+    super('YouTube wants to check this is a person searching')
+    this.url = url
+  }
 }
 
 /**
- * What's typed, with the word for a kind of video added (unless it asks for it already)
- * @param {string} query
- * @param {YTKNSearchKind} kind
+ * Searches just done, by exactly what was searched for, kept for the tab
+ * (sessionStorage, so through the Kiosk being reloaded): going back to one
+ * (deleting what was typed, picking a kind of video again, reopening the
+ * Kiosk) doesn't search YouTube again. For RECENT_FOR, the latest RECENT_KEPT.
  */
-function withKind(query, kind) {
-  const extra = KINDS[kind]
-  return extra && !extra.already.test(query) ? `${query} ${extra.word}` : query
+const RECENT_KEY = 'ytkn-searches'
+const RECENT_FOR = 30 * 60 * 1000
+const RECENT_KEPT = 40
+
+/** @type {Map<string, { found: any, at: number }>} */
+const recent = (() => {
+  try {
+    return new Map(JSON.parse(sessionStorage.getItem(RECENT_KEY) ?? '[]'))
+  } catch {
+    return new Map()
+  }
+})()
+
+/**
+ * What a search found, from recent if it's just been done, or else from
+ * YouTube (and then kept in recent)
+ * @template T
+ * @param {string} key
+ * @param {() => Promise<T>} search
+ * @returns {Promise<T>}
+ */
+async function remembered(key, search) {
+  const kept = recent.get(key)
+  if (kept && Date.now() - kept.at < RECENT_FOR) return kept.found
+  const found = await search()
+  recent.delete(key)
+  recent.set(key, { found, at: Date.now() })
+  for (const [old, entry] of recent) {
+    if (recent.size > RECENT_KEPT || Date.now() - entry.at >= RECENT_FOR) recent.delete(old)
+  }
+  try {
+    sessionStorage.setItem(RECENT_KEY, JSON.stringify([...recent]))
+  } catch {
+    // Full: they're just kept for this page, then
+  }
+  return found
+}
+
+/**
+ * A YouTube search page's HTML. Searching never redirects, unless YouTube
+ * wants to check it's a person searching (see YouTubeCheckError).
+ * @param {string} url e.g. /results?search_query=…
+ * @param {AbortSignal=} signal
+ * @returns {Promise<string>}
+ */
+async function searchPage(url, signal) {
+  const response = await fetch(url, { credentials: 'include', signal, redirect: 'manual' })
+  if (response.type === 'opaqueredirect') throw new YouTubeCheckError(new URL(url, location.origin).href)
+  return response.text()
 }
 
 /**
@@ -63,7 +121,10 @@ export const Search = {
   },
 
   /**
-   * The first lot of results, and a token for more (see more)
+   * The first lot of results, and a token for more (see more). For a kind
+   * of video, a word for it is added to what's typed, in the language the
+   * song's probably in, or words in both if it could be either (see
+   * search-words.mjs).
    * @param {string} query
    * @param {{ kind?: YTKNSearchKind, signal?: AbortSignal }=} options
    * @returns {Promise<YTKNVideoPage>}
@@ -79,13 +140,13 @@ export const Search = {
       const found = await Search.video(query, { signal })
       if (found.length) return { videos: found, more: null }
     }
-    const fullQuery = withKind(query, kind)
-    // sp=EgIQAQ%3D%3D is YouTube's "Type: Video" filter, which removes
-    // playlists, channels and shorts shelves
-    const url = `/results?search_query=${encodeURIComponent(fullQuery)}&sp=EgIQAQ%253D%253D`
-    const response = await fetch(url, { credentials: 'include', signal })
-    const data = extractInitialData(await response.text())
-    return { videos: parseResults(data), more: firstContinuation(data?.contents) }
+    const full = searchQuery(query, kind, lang)
+    return remembered(`videos ${full}`, async () => {
+      // sp=EgIQAQ%3D%3D is YouTube's "Type: Video" filter, which removes
+      // playlists, channels and shorts shelves
+      const data = extractInitialData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAQ%253D%253D`, signal))
+      return { videos: parseResults(data), more: firstContinuation(data?.contents) }
+    })
   },
 
   /**
@@ -105,17 +166,16 @@ export const Search = {
   },
 
   /**
-   * Karaoke playlists on YouTube for what's typed ("karaoke" is added, as
-   * the Karaoke kind of video search does)
+   * Karaoke playlists on YouTube for what's typed: a word for karaoke is
+   * added, as the Karaoke kind of video search does (see search-words.mjs)
    * @param {string} query
    * @param {{ signal?: AbortSignal }=} options
    * @returns {Promise<YTKNPlaylistInfo[]>}
    */
   async playlists(query, { signal } = {}) {
+    const full = searchQuery(query.trim(), 'karaoke', lang)
     // sp=EgIQAw%3D%3D is YouTube's "Type: Playlist" filter
-    const url = `/results?search_query=${encodeURIComponent(withKind(query.trim(), 'karaoke'))}&sp=EgIQAw%253D%253D`
-    const response = await fetch(url, { credentials: 'include', signal })
-    return parsePlaylists(extractInitialData(await response.text()))
+    return remembered(`playlists ${full}`, async () => parsePlaylists(extractInitialData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAw%253D%253D`, signal))))
   },
 
   /**
@@ -142,15 +202,18 @@ export const Search = {
     const rows = data.header?.pageHeaderRenderer?.content?.pageHeaderViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? []
     const parts = rows.flatMap(row => row.metadataParts ?? []).map(part => text(part.text))
     const thumbnails = data.microformat?.microformatDataRenderer?.thumbnail?.thumbnails ?? []
+    const videos = parseResults(data)
+    const image = Utils.lastingImage(thumbnails.at(-1)?.url)
     return {
       info: {
         id,
         title,
         // "372 videos" (next to "6,711,543 views", which comes after)
         count: parts.find(part => /\d/.test(part)),
-        image: thumbnails.at(-1)?.url,
+        // (A picture of its own may not last: its first song's does)
+        image: image?.startsWith('https://i.ytimg.com/vi/') || !videos.length ? image : Utils.videoImage(videos[0].id, 'mqdefault'),
       },
-      page: { videos: parseResults(data), more: firstContinuation(data.contents) },
+      page: { videos, more: firstContinuation(data.contents) },
     }
   },
 
@@ -344,7 +407,7 @@ function parsePlaylists(data) {
         title: text(renderer.title),
         channel: text(renderer.shortBylineText) || undefined,
         count: text(renderer.videoCountText) || (renderer.videoCount ? String(renderer.videoCount) : undefined),
-        image: (renderer.thumbnails?.[0] ?? renderer.thumbnail)?.thumbnails?.at(-1)?.url,
+        image: Utils.lastingImage((renderer.thumbnails?.[0] ?? renderer.thumbnail)?.thumbnails?.at(-1)?.url),
       })
     }
     Object.values(node).forEach(visit)
@@ -369,7 +432,7 @@ function fromPlaylistLockup(lockup) {
     channel: text(rows[0]?.metadataParts?.[0]?.text) || undefined,
     // "3,023 videos", on the thumbnail
     count: badges.match(/"thumbnailBadgeViewModel":\{[^{}]*?"text":"([^"]+)"/)?.[1] ?? badges.match(/"text":"([^"]*\d[^"]*)"/)?.[1],
-    image: primary?.image?.sources?.[0]?.url,
+    image: Utils.lastingImage(primary?.image?.sources?.[0]?.url),
   }
 }
 

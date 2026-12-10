@@ -150,7 +150,7 @@ main {
 
   ul {
     margin: 12px 0 16px;
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
 
   .note {
@@ -202,14 +202,15 @@ main {
 
   > li {
     position: relative;
-    padding: 0 0 32px 64px;
+    padding-block: 0 32px;
+    padding-inline: 64px 0;
     counter-increment: step;
 
     &::before {
       content: counter(step);
       position: absolute;
       top: -4px;
-      left: 0;
+      inset-inline-start: 0;
       display: grid;
       place-items: center;
       width: 42px;
@@ -226,7 +227,7 @@ main {
       position: absolute;
       top: 44px;
       bottom: 4px;
-      left: 20px;
+      inset-inline-start: 20px;
       width: 2px;
       background: var(--line);
     }
@@ -244,7 +245,7 @@ main {
   }
 
   ul {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
 }
 
@@ -293,7 +294,7 @@ main {
   }
 
   ul {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
 
   p:last-child {

@@ -41,6 +41,19 @@ export const Utils = {
   },
 
   /**
+   * A picture's address that lasts. YouTube's addresses for a video's
+   * picture often come signed, for a day (…&rs=…&days_since_epoch=…), and
+   * don't work after: no good for one kept for a week (a playlist's). The
+   * video's plain picture does last.
+   * @param {string=} url
+   * @returns {string | undefined} The video's plain picture (16:9), or the address as it was if it isn't a video's
+   */
+  lastingImage(url) {
+    const id = url?.match(/\.ytimg\.com\/vi(?:_webp)?\/([\w-]{11})\//)?.[1]
+    return id ? Utils.videoImage(id, 'mqdefault') : url
+  },
+
+  /**
    * @param {string} durationString
    * @returns {number}
    */
@@ -197,5 +210,29 @@ export const Utils = {
       return part.value
     }).join('')
     return `${value > 0 ? '+' : value < 0 ? '−' : ''}${text}`
+  },
+
+  /**
+   * Marks every element around an element with an attribute, from its parent
+   * up to <body>, and unmarks any other element with it. For styles on the
+   * elements around YouTube's player: `:has(.its-class)` would do it, but it
+   * makes Chrome test every element of YouTube's page, and with YouTube's
+   * watch page loaded Chrome then sometimes lost the Kiosk's own `:has()`
+   * rules. YouTube moves its player (into theatre mode, for one), so call
+   * this again whenever it might have: it only changes what's changed.
+   * @param {Element | null} element Null unmarks everything
+   * @param {string} name The attribute
+   */
+  markAncestors(element, name) {
+    const around = new Set()
+    for (let node = element?.parentElement; node && node !== document.documentElement; node = node.parentElement) {
+      around.add(node)
+    }
+    for (const node of document.querySelectorAll(`[${name}]`)) {
+      if (!around.has(node)) node.removeAttribute(name)
+    }
+    for (const node of around) {
+      if (!node.hasAttribute(name)) node.setAttribute(name, '')
+    }
   },
 }

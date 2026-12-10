@@ -22,12 +22,13 @@ export const KioskStats = {
    * @param {Record<string, number>} data.avatars
    * @param {string[]} data.roster For Everyone's picture
    * @param {'session' | 'all' | null} data.scope null picks this session if it has songs
+   * @param {number} data.sessionStart When this session started, or 0 (see Stats.current)
    * @returns {{ html: string, scope: 'session' | 'all' }}
    */
-  render({ history, avatars, roster, scope }) {
+  render({ history, avatars, roster, scope, sessionStart }) {
     const now = Date.now()
     const goes = Stats.goes(history)
-    const session = Stats.current(goes, now)
+    const session = Stats.current(goes, now, sessionStart)
     scope ??= session.length ? 'session' : 'all'
 
     const picker = `

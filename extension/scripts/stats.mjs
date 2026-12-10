@@ -70,9 +70,11 @@ export const Stats = {
   /**
    * @param {YTKNHistoryItem[]} goes Oldest first
    * @param {number=} now
-   * @returns {YTKNHistoryItem[]} The songs of the session going on now (none if it's been a while)
+   * @param {number=} sessionStart When the session started, if the host said (see session.mjs), or 0
+   * @returns {YTKNHistoryItem[]} The songs of the session going on now: since it started, or else since the last long break (none if that's now)
    */
-  current(goes, now = Date.now()) {
+  current(goes, now = Date.now(), sessionStart = 0) {
+    if (sessionStart) return goes.filter(entry => entry.when >= sessionStart)
     const last = Stats.sessions(goes).at(-1) ?? []
     return last.length && now - last.at(-1).when <= SESSION_GAP ? last : []
   },

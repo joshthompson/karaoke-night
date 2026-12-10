@@ -1,6 +1,23 @@
 import { Config } from './config.mjs'
 import { Storage, StorageMethod } from './storage.mjs'
 
+/** The state as stored (a JSON string, or null when there's none), or undefined until it's first read */
+let stored = undefined
+/** Counts changes, so a read that's overtaken by one is dropped (see State.load) */
+let changes = 0
+
+/**
+ * @param {string | null | undefined} value
+ * @returns {YTKNState}
+ */
+function parse(value) {
+  try {
+    return { ...State.Default, ...JSON.parse(value) }
+  } catch {
+    return { ...State.Default }
+  }
+}
+
 export const State = {
   /**
    * @type {YTKNState}
@@ -21,38 +38,50 @@ export const State = {
     playlists: null,
     hiddenPlaylists: [],
     playlistsOpened: {},
+    sessionStart: 0,
+    sessionKeptAt: 0,
   },
 
   /**
+   * The state, from memory after the first time: the Kiosk and Player ask
+   * many times a second. Kept up to date by the listener at the bottom.
    * @return {YTKNState}
    */
   async load() {
-    const storage = await Storage.get()
-    try {
-      return {
-        ...State.Default,
-        ...JSON.parse(storage?.[Config.STATE_STORAGE_KEY]),
-      }
-    } catch {
-      return State.Default
+    if (stored === undefined) {
+      const changesBefore = changes
+      const value = await State.read()
+      // Unless it changed while being read: the change is newer
+      if (stored === undefined && changes === changesBefore) stored = value
     }
+    return parse(stored)
+  },
+
+  /**
+   * The state as stored right now, not from memory: for changing it, so
+   * another tab's change a moment ago isn't lost
+   * @returns {Promise<string | null>}
+   */
+  async read() {
+    return (await Storage.get(Config.STATE_STORAGE_KEY))?.[Config.STATE_STORAGE_KEY] ?? null
   },
 
   /**
    * @param {YTKNState} state
    */
   async save(state) {
-    await Storage.set({
-      [Config.STATE_STORAGE_KEY]: JSON.stringify(state),
-    })
+    const value = JSON.stringify(state)
+    // This tab has it straight away, before storage says it's changed
+    stored = value
+    changes++
+    await Storage.set({ [Config.STATE_STORAGE_KEY]: value })
   },
 
   /**
    * @param {Partial<YTKNState>} partialState
    */
   async update(partialState) {
-    const state = await State.load()
-    await State.save({ ...state, ...partialState })
+    await State.save({ ...parse(await State.read()), ...partialState })
   },
 
   changeListeners: [],
@@ -64,14 +93,15 @@ export const State = {
   },
 }
 
-chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === StorageMethod && changes[Config.STATE_STORAGE_KEY]) {
-    const parse = value => {
+chrome.storage.onChanged.addListener((changed, namespace) => {
+  if (namespace === StorageMethod && changed[Config.STATE_STORAGE_KEY]) {
+    const { newValue, oldValue } = changed[Config.STATE_STORAGE_KEY]
+    stored = newValue ?? null
+    changes++
+    const parseOnly = value => {
       try { return JSON.parse(value) } catch { return {} }
     }
-    const newValue = parse(changes[Config.STATE_STORAGE_KEY].newValue)
-    const oldValue = parse(changes[Config.STATE_STORAGE_KEY].oldValue)
-    State.changeListeners.filter(Boolean).forEach(listener => listener(newValue, oldValue))
+    State.changeListeners.filter(Boolean).forEach(listener => listener(parseOnly(newValue), parseOnly(oldValue)))
   }
 });
 

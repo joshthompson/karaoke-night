@@ -28,9 +28,9 @@ html.ytkn-player-active .ytkn-player-container {
 
 /* Anything like this on an element around the player would trap it in a
    stacking context below the Kiosk (YouTube sets view-transition-name on
-   #player-container) */
-html.ytkn-player-active :has(> .ytkn-player-container),
-html.ytkn-player-active :has(.ytkn-player-container) {
+   #player-container). Marked by player.mjs: :has(.ytkn-player-container)
+   would test every element of YouTube's page (see Utils.markAncestors) */
+html.ytkn-player-active [ytkn-around-player] {
   view-transition-name: none !important;
   transform: none !important;
   filter: none !important;
@@ -222,6 +222,31 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   animation: ytkn-stage-spin 0.9s linear infinite;
 }
 
+/* A song YouTube can't play: over everything, until it's skipped (see
+   checkSongError in player.mjs). The rest is the next up card's. */
+.ytkn-stage-error-icon {
+  margin-bottom: 1cqh;
+  color: #ffc24b;
+
+  svg {
+    display: block;
+    width: 8cqh;
+    height: 8cqh;
+  }
+}
+
+.ytkn-stage-error-reason {
+  max-width: 60cqw;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.8em;
+}
+
+.ytkn-stage-error-next {
+  margin-top: 2cqh;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.75em;
+}
+
 @keyframes ytkn-stage-spin {
   to { transform: rotate(360deg); }
 }
@@ -268,7 +293,8 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   align-items: center;
   gap: 0.9em;
   max-width: calc(100cqw - 32px);
-  padding: 0.35em 1em 0.35em 1.1em;
+  padding-block: 0.35em;
+  padding-inline: 1.1em 1em;
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 999px;
   background: rgb(12 8 22 / 0.72);
@@ -314,7 +340,7 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
       image-rendering: pixelated;
 
       & + img {
-        margin-left: -0.6em;
+        margin-inline-start: -0.6em;
       }
     }
   }
@@ -343,7 +369,7 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 /* Shown until the tab is clicked, which the browser needs before the key can change */
 .ytkn-stage-key-prompt {
   position: absolute;
-  left: 16px;
+  inset-inline-start: 16px;
   bottom: 16px;
   padding: 0.5em 1em;
   border-radius: 999px;
@@ -357,7 +383,7 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 /* Stage controls: appear while the mouse moves */
 .ytkn-stage-toolbar {
   position: absolute;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: 16px;
   display: flex;
   gap: 8px;

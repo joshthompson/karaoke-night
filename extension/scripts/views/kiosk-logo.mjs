@@ -12,6 +12,8 @@ const COLOURS = ['#ff5fa2', '#ffc83d', '#35d0ff', '#6ee07a']
 /** Clicks closer together than this count towards the encore */
 const COMBO_GAP = 700
 const ENCORE_AT = 5
+/** How far above level the notes fan out from, in radians (30°) */
+const ARC_UP = Math.PI / 6
 
 let combo = 0
 let lastClick = 0
@@ -38,8 +40,11 @@ export function celebrate(logo) {
   const x = box.left + box.width / 2
   const y = box.top + box.height / 2
   const count = encore ? 18 : 7
-  const colours = [getComputedStyle(logo).color, ...COLOURS]
-  for (let i = 0; i < count; i++) burst(x, y, i, count, encore, colours)
+  const style = getComputedStyle(logo)
+  const colours = [style.color, ...COLOURS]
+  // Away from the edge the logo sits against: the left, or in right to left the right
+  const side = style.direction === 'rtl' ? -1 : 1
+  for (let i = 0; i < count; i++) burst(x, y, i, count, encore, colours, side)
 }
 
 /** Squash, hop up, wiggle, land */
@@ -62,16 +67,18 @@ const SPIN = [
 ]
 
 /**
- * One note, flying out from the logo and fading away. They fan out to the
- * right and up and down, away from the edge of the window.
+ * One note, flying out from the logo and fading away. They fan out away from
+ * the edge of the window and mostly downwards, as the logo is at the top: up
+ * and they'd be gone off the top almost at once.
  * @param {number} x
  * @param {number} y
  * @param {number} index
  * @param {number} count
  * @param {boolean} encore
  * @param {string[]} colours
+ * @param {number} side 1 to fan out to the right, -1 to the left
  */
-function burst(x, y, index, count, encore, colours) {
+function burst(x, y, index, count, encore, colours, side) {
   const note = document.createElement('div')
   note.className = 'ytkn-kiosk-party'
   note.setAttribute('aria-hidden', 'true')
@@ -83,17 +90,17 @@ function burst(x, y, index, count, encore, colours) {
   note.style.scale = String(scale)
   document.body.append(note)
 
-  // From straight up, round to the right, to straight down
-  const angle = -Math.PI / 2 + (Math.PI * (index + Math.random() * 0.8)) / count
+  // From a little above level, round to the side, to straight down
+  const angle = -ARC_UP + ((ARC_UP + Math.PI / 2) * (index + Math.random() * 0.8)) / count
   const distance = (encore ? 90 : 55) + Math.random() * (encore ? 110 : 45)
-  const dx = Math.cos(angle) * distance
+  const dx = Math.cos(angle) * distance * side
   const dy = Math.sin(angle) * distance
   const spin = (Math.random() - 0.5) * 120
   const animation = note.animate([
     { transform: 'translate(0, 0) rotate(0)', opacity: 0 },
     { transform: `translate(${dx * 0.35}px, ${dy * 0.35}px) rotate(${spin * 0.3}deg)`, opacity: 1, offset: 0.15 },
     // Drifting up a little as it goes, like a balloon
-    { transform: `translate(${dx}px, ${dy - 24}px) rotate(${spin}deg)`, opacity: 0 },
+    { transform: `translate(${dx}px, ${dy - 12}px) rotate(${spin}deg)`, opacity: 0 },
   ], {
     duration: 800 + Math.random() * (encore ? 700 : 400),
     delay: Math.random() * (encore ? 200 : 80),

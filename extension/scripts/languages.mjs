@@ -6,6 +6,7 @@
  * matches the folders.
  */
 export const LANGUAGE_NAMES = {
+  ar: 'العربية',
   cy: 'Cymraeg',
   de: 'Deutsch',
   en_GB: 'English (British)',
@@ -14,6 +15,7 @@ export const LANGUAGE_NAMES = {
   fr: 'Français',
   hi: 'हिन्दी',
   id: 'Bahasa Indonesia',
+  it: 'Italiano',
   ja: '日本語',
   ko: '한국어',
   nl: 'Nederlands',
@@ -22,6 +24,10 @@ export const LANGUAGE_NAMES = {
   pt_PT: 'Português (Portugal)',
   ru: 'Русский',
   sv: 'Svenska',
+  th: 'ไทย',
+  tr: 'Türkçe',
+  vi: 'Tiếng Việt',
+  zh_TW: '繁體中文',
 }
 
 export const LANGUAGES = Object.keys(LANGUAGE_NAMES)

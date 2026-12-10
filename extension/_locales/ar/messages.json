@@ -1,0 +1,2624 @@
+{
+  "locale": {
+    "message": "ar",
+    "description": "This language's code, e.g. en, es, pt_BR. Used to format numbers and dates and to pick the voice. Don't translate: set it to the code of the _locales folder."
+  },
+  "extName": {
+    "message": "Karaoke Night (على YouTube)",
+    "description": "The extension's name, in the Chrome Web Store and Chrome. Keep \"Karaoke Night\" as it is; translate \"(for YouTube)\". 75 characters at most."
+  },
+  "extShortName": {
+    "message": "Karaoke Night",
+    "description": "Short name of the extension. Usually kept as it is. 12 characters at most if possible."
+  },
+  "extDescription": {
+    "message": "استضف حفلة كاريوكي في البيت مع YouTube: رتّب الأغاني والمغنّين على شاشة، بينما يغنّي الجميع معًا على الشاشة الكبيرة.",
+    "description": "Description in the Chrome Web Store and Chrome. 132 characters at most."
+  },
+  "karaokeControls": {
+    "message": "لوحة تحكم الكاريوكي",
+    "description": "Name of the host's screen, where songs are searched and queued. Used as a proper name."
+  },
+  "startKaraoke": {
+    "message": "بدء الكاريوكي",
+    "description": "Button that starts a karaoke session"
+  },
+  "openKaraokeControls": {
+    "message": "فتح لوحة تحكم الكاريوكي",
+    "description": "Button that opens the host's screen (see karaokeControls)"
+  },
+  "openPlayer": {
+    "message": "فتح المشغّل",
+    "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
+  },
+  "openPlayerShort": {
+    "message": "فتح المشغّل",
+    "description": "Tooltip of the play button when no Player is open yet"
+  },
+  "openPlayerTitle": {
+    "message": "فتح المشغّل للجمهور",
+    "description": "Tooltip of the button that opens the Player window"
+  },
+  "everyone": {
+    "message": "الجميع",
+    "description": "The singer used for songs the whole room sings together"
+  },
+  "somebody": {
+    "message": "شخص ما",
+    "description": "Shown as the singer when nobody was named"
+  },
+  "okay": {
+    "message": "حسنًا",
+    "description": "Button that closes a message"
+  },
+  "cancel": {
+    "message": "إلغاء",
+    "description": "Button"
+  },
+  "save": {
+    "message": "حفظ",
+    "description": "Button"
+  },
+  "remove": {
+    "message": "إزالة",
+    "description": "Tooltip: remove a song from the queue"
+  },
+  "skip": {
+    "message": "تخطّي",
+    "description": "Tooltip: skip the song that is playing"
+  },
+  "playPause": {
+    "message": "تشغيل / إيقاف مؤقت",
+    "description": "Tooltip of the play/pause button"
+  },
+  "nextSong": {
+    "message": "الأغنية التالية",
+    "description": "Tooltip of the button that skips to the next song"
+  },
+  "skipIntro": {
+    "message": "تخطّي المقدّمة",
+    "description": "Tooltip of the Player's skip button during a song's intro (its title card and announcement): it cuts the intro short and starts the song"
+  },
+  "restartSong": {
+    "message": "إعادة تشغيل الأغنية",
+    "description": "Tooltip"
+  },
+  "fullScreen": {
+    "message": "ملء الشاشة",
+    "description": "Tooltip"
+  },
+  "closePlayer": {
+    "message": "إغلاق المشغّل",
+    "description": "Tooltip of the Player's close button"
+  },
+  "playerTitle": {
+    "message": "Karaoke Night – المشغّل",
+    "description": "The Player window's title. Keep \"Karaoke Night\" as it is; the Player is what closePlayer and openPlayer call it."
+  },
+  "seek": {
+    "message": "شريط التقدّم",
+    "description": "Screen reader label of the song's progress bar"
+  },
+  "speed": {
+    "message": "السرعة",
+    "description": "Label: the song's playback speed"
+  },
+  "slower": {
+    "message": "أبطأ",
+    "description": "Tooltip"
+  },
+  "faster": {
+    "message": "أسرع",
+    "description": "Tooltip"
+  },
+  "speedInfo": {
+    "message": "أبطئ الأغنية لتتعلّمها، أو سرّعها لتتحدّى نفسك. تبقى الطبقة كما هي.",
+    "description": "Tooltip of the (i) by Speed"
+  },
+  "key": {
+    "message": "الطبقة",
+    "description": "Label: the musical key (pitch) of the song"
+  },
+  "lowerKey": {
+    "message": "طبقة أخفض",
+    "description": "Tooltip: lower the song's musical key"
+  },
+  "higherKey": {
+    "message": "طبقة أعلى",
+    "description": "Tooltip: raise the song's musical key"
+  },
+  "keyInfo": {
+    "message": "ارفع الأغنية أو اخفضها بأنصاف النغمات لتناسب صوتك. تبقى السرعة كما هي.",
+    "description": "Tooltip of the (i) by Key"
+  },
+  "lyrics": {
+    "message": "التأخير",
+    "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
+  },
+  "lyricsTitle": {
+    "message": "إذا ظهرت الكلمات مبكرًا جدًا، فاضغط + لتأخيرها. وإذا ظهرت متأخرة جدًا، فاضغط − لتأخير الموسيقى.",
+    "description": "Tooltip of the (i) by Delay (the lyrics message)"
+  },
+  "lyricsEarlier": {
+    "message": "تقديم الكلمات",
+    "description": "Tooltip: move the lyrics earlier (for lyrics that come up after they're sung)"
+  },
+  "lyricsLater": {
+    "message": "تأخير الكلمات",
+    "description": "Tooltip: move the lyrics later (for lyrics that come up before they're sung)"
+  },
+  "keyChange": {
+    "message": "الطبقة $KEY$",
+    "description": "In a queued song's details: its key change",
+    "placeholders": {
+      "key": {
+        "content": "$1",
+        "example": "+2"
+      }
+    }
+  },
+  "lyricsChange": {
+    "message": "التأخير $TIME$",
+    "description": "In a queued song's details: its delay (see lyrics)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "−0.3s"
+      }
+    }
+  },
+  "volume": {
+    "message": "مستوى الصوت",
+    "description": "Label"
+  },
+  "mute": {
+    "message": "كتم الصوت",
+    "description": "Tooltip of the speaker icon beside the Kiosk's volume slider: silences the Player"
+  },
+  "unmute": {
+    "message": "إلغاء كتم الصوت",
+    "description": "The same tooltip while the Player is muted: turns it back up"
+  },
+  "addToQueue": {
+    "message": "إضافة إلى قائمة الانتظار",
+    "description": "Button / tooltip that adds a song to the karaoke queue"
+  },
+  "upNext": {
+    "message": "التالي",
+    "description": "Heading of the songs queued after the current one"
+  },
+  "nothingQueued": {
+    "message": "لا شيء في قائمة الانتظار",
+    "description": "Shown when no songs are queued"
+  },
+  "nothingQueuedYet": {
+    "message": "لا شيء في قائمة الانتظار بعد",
+    "description": "Shown in the Player's up next bar when nothing is queued after this song"
+  },
+  "unknownVideo": {
+    "message": "فيديو غير معروف",
+    "description": "Title used when a video's title can't be read"
+  },
+  "lessThanAMinute": {
+    "message": "< دقيقة",
+    "description": "A wait of less than a minute, in a short space"
+  },
+  "justNow": {
+    "message": "الآن",
+    "description": "When a song was sung: less than a minute ago"
+  },
+  "songCount_zero": {
+    "message": "لا أغاني",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_one": {
+    "message": "أغنية واحدة",
+    "description": "A number of songs (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_two": {
+    "message": "أغنيتان",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_few": {
+    "message": "$COUNT$ أغانٍ",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_many": {
+    "message": "$COUNT$ أغنية",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "songCount_other": {
+    "message": "$COUNT$ أغنية",
+    "description": "A number of songs (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_zero": {
+    "message": "+$COUNT$",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_one": {
+    "message": "+$COUNT$ آخر",
+    "description": "More items not shown, e.g. singers in a list (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_two": {
+    "message": "+$COUNT$ آخران",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_few": {
+    "message": "+$COUNT$ آخرين",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_many": {
+    "message": "+$COUNT$ آخرين",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "moreCount_other": {
+    "message": "+$COUNT$ آخرين",
+    "description": "More items not shown, e.g. singers in a list (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "headerKaraoke": {
+    "message": "كاريوكي",
+    "description": "Button in YouTube's header that starts karaoke or opens Karaoke Controls. Keep it short."
+  },
+  "menuAddToKaraoke": {
+    "message": "إضافة إلى الكاريوكي",
+    "description": "Item in a YouTube video's ⋮ menu"
+  },
+  "menuStartSession": {
+    "message": "بدء جلسة كاريوكي",
+    "description": "Item in a YouTube video's ⋮ menu, when no session is running"
+  },
+  "couldNotReadVideo": {
+    "message": "تعذّرت قراءة هذا الفيديو، عذرًا!",
+    "description": "Error message"
+  },
+  "liveNotSupported": {
+    "message": "لا يدعم Karaoke Night فيديوهات البث المباشر",
+    "description": "Error message"
+  },
+  "addWhosSinging": {
+    "message": "من سيغنّي؟",
+    "description": "Heading in the dialog for adding a song"
+  },
+  "addSomeoneElse": {
+    "message": "شخص آخر؟ اكتب اسمه واضغط Enter",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "addPreview": {
+    "message": "معاينة",
+    "description": "Link that opens the song on YouTube"
+  },
+  "addPreviewTitle": {
+    "message": "المشاهدة على YouTube في علامة تبويب جديدة",
+    "description": "Tooltip of addPreview"
+  },
+  "kioskViewSearch": {
+    "message": "بحث",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewQueue": {
+    "message": "القائمة",
+    "description": "Tab on narrow screens"
+  },
+  "kioskViewPlaying": {
+    "message": "قيد التشغيل",
+    "description": "Tab on narrow screens: what's playing, and the controls"
+  },
+  "kioskEnd": {
+    "message": "إنهاء",
+    "description": "Short button label: end the karaoke session"
+  },
+  "kioskEndTitle": {
+    "message": "إنهاء جلسة الكاريوكي",
+    "description": "Tooltip of kioskEnd"
+  },
+  "kioskEndConfirmTitle": {
+    "message": "هل تريد إنهاء جلسة الكاريوكي؟",
+    "description": "The question before ending a karaoke session, when songs are playing or queued"
+  },
+  "kioskEndPlaying": {
+    "message": "لا تزال هناك أغنية قيد التشغيل.",
+    "description": "Before kioskEndKept, when a song is playing"
+  },
+  "kioskEndQueued": {
+    "message": "لا تزال هناك أغانٍ في قائمة الانتظار.",
+    "description": "Before kioskEndKept, when songs are queued but none is playing"
+  },
+  "kioskEndKept": {
+    "message": "سيُغلَق المشغّل. وستبقى قائمة الانتظار هنا في المرة القادمة.",
+    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+  },
+  "sessionAskTitle": {
+    "message": "بدء جلسة جديدة؟",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "آخر أغنية كانت $WHEN$. الجلسة الجديدة تُفرغ قائمة الانتظار وقائمة المغنّين، ويبدأ عدّ أغاني كل شخص من الصفر. تبقى الأغاني المغنّاة في السجلّ.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "بدء جلسة جديدة",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "متابعة الجلسة السابقة",
+    "description": "Button: carry on with the last session as it was"
+  },
+  "kioskExit": {
+    "message": "YouTube",
+    "description": "Short button label: leave Karaoke Controls for YouTube"
+  },
+  "kioskExitTitle": {
+    "message": "العودة إلى YouTube",
+    "description": "Tooltip of kioskExit"
+  },
+  "kioskHelp": {
+    "message": "مساعدة",
+    "description": "Short button label: opens the setup guide (its tooltip is popupSetupTitle)"
+  },
+  "kioskSettings": {
+    "message": "الإعدادات",
+    "description": "Button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
+  },
+  "done": {
+    "message": "تم",
+    "description": "Button that closes a dialog whose changes are already saved"
+  },
+  "settingRememberOffset": {
+    "message": "تذكّر تأخير الأغنية",
+    "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
+  },
+  "settingRememberOffsetInfo": {
+    "message": "الاحتفاظ بتأخير كل أغنية للمرة القادمة التي تُضاف فيها إلى قائمة الانتظار.",
+    "description": "Explains settingRememberOffset (an (i) tip)"
+  },
+  "settingAutoPlaylist": {
+    "message": "إنشاء قائمة تشغيل تلقائيًا",
+    "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."
+  },
+  "settingAutoPlaylistInfo": {
+    "message": "أضِف كل أغنية تضعها في قائمة الانتظار إلى قائمة تشغيل خاصة في حسابك على YouTube، باسم «Karaoke Night» والتاريخ. قائمة جديدة كل ليلة.",
+    "description": "Explains settingAutoPlaylist (an (i) tip). Keep \"Karaoke Night\" as it is: it's the playlist's name."
+  },
+  "settingNeedsSignIn": {
+    "message": "سجّل الدخول إلى YouTube لاستخدام هذا الخيار",
+    "description": "Under a setting that can't be turned on while signed out of YouTube (settingAutoPlaylist, which makes a playlist on the user's account)"
+  },
+  "settingDefaultPlaylists": {
+    "message": "قوائم التشغيل الافتراضية",
+    "description": "A setting: the playlists the search panel starts with (and the Christmas and Halloween ones), which the user may have removed"
+  },
+  "settingDefaultPlaylistsInfo": {
+    "message": "يعيد أي قوائم تشغيل أزلتها من القوائم المضمّنة في Karaoke Night، بما فيها قوائم عيد الميلاد والهالوين. تبقى قوائم التشغيل التي أضفتها كما هي.",
+    "description": "Tooltip of settingDefaultPlaylists"
+  },
+  "settingRestore": {
+    "message": "استعادة",
+    "description": "Button beside settingDefaultPlaylists that brings them back. Keep it short."
+  },
+  "settingRestored": {
+    "message": "تمت الاستعادة",
+    "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "themeLight": {
+    "message": "فاتح",
+    "description": "Short button label: light colours"
+  },
+  "themeDark": {
+    "message": "داكن",
+    "description": "Short button label: dark colours"
+  },
+  "themeLightTitle": {
+    "message": "التبديل إلى المظهر الفاتح",
+    "description": "Tooltip"
+  },
+  "themeDarkTitle": {
+    "message": "التبديل إلى المظهر الداكن",
+    "description": "Tooltip"
+  },
+  "kioskSearchPlaceholder": {
+    "message": "ابحث أو الصق رابطًا",
+    "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
+  },
+  "kioskSearchKind": {
+    "message": "نوع الفيديو",
+    "description": "Dropdown next to the search box (its tooltip and name for screen readers): what kind of video to find. The options are kioskSearchKaraoke, kioskSearchAny, kioskSearchLyrics and kioskSearchInstrumental."
+  },
+  "kioskSearchKaraoke": {
+    "message": "كاريوكي",
+    "description": "Option of kioskSearchKind, the default: karaoke versions. Keep it short."
+  },
+  "kioskSearchAny": {
+    "message": "أي فيديو",
+    "description": "Option of kioskSearchKind: any video, nothing added to the search. Keep it short."
+  },
+  "kioskSearchLyrics": {
+    "message": "فيديو بالكلمات",
+    "description": "Option of kioskSearchKind: videos showing the song's words (lyric videos). Keep it short."
+  },
+  "kioskSearchInstrumental": {
+    "message": "موسيقى فقط",
+    "description": "Option of kioskSearchKind: versions with no singing (instrumentals, backing tracks). Keep it short."
+  },
+  "kioskTabQueue": {
+    "message": "قائمة الانتظار",
+    "description": "Tab"
+  },
+  "kioskTabHistory": {
+    "message": "السجلّ",
+    "description": "Tab: songs sung so far"
+  },
+  "kioskTabSingers": {
+    "message": "المغنّون",
+    "description": "Tab"
+  },
+  "kioskTabStats": {
+    "message": "الإحصاءات",
+    "description": "Tab: statistics"
+  },
+  "searchFailed": {
+    "message": "تعذّر البحث. تحقّق من اتصالك وحاول مرة أخرى.",
+    "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "أوقف YouTube البحث مؤقتًا",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "يريد YouTube التأكد من أن من يبحث شخص حقيقي. افتح YouTube وأكمل التحقق، ثم حاول مرة أخرى.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "فتح YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "حاول مرة أخرى",
+    "description": "Button: searches again, once YouTube's check is done"
+  },
+  "searching": {
+    "message": "جارٍ البحث…",
+    "description": "Shown while searching"
+  },
+  "singAgain": {
+    "message": "غنّوها مجددًا",
+    "description": "Heading over songs sung before"
+  },
+  "popularKaraoke": {
+    "message": "كاريوكي رائج",
+    "description": "Heading over suggested songs"
+  },
+  "more": {
+    "message": "المزيد",
+    "description": "Button at the end of a list (in the search panel) that shows more of it. Keep it short."
+  },
+  "loading": {
+    "message": "جارٍ التحميل…",
+    "description": "While something loads"
+  },
+  "home": {
+    "message": "الرئيسية",
+    "description": "Tooltip of the home icon that starts the path at the top of the search panel (Home > Playlists > a playlist): back to its lists"
+  },
+  "playlists": {
+    "message": "قوائم التشغيل",
+    "description": "Heading in the search panel: playlists on YouTube to explore and sing from"
+  },
+  "playlistAdd": {
+    "message": "إضافة قائمة",
+    "description": "Button beside the Playlists heading, and tooltip of a playlist that can be added. Keep it short."
+  },
+  "playlistAddTitle": {
+    "message": "إضافة قائمة تشغيل",
+    "description": "Title of the dialog that adds a playlist"
+  },
+  "playlistSearchPlaceholder": {
+    "message": "ابحث عن قوائم تشغيل أو الصق رابطًا",
+    "description": "Placeholder of the box that finds a playlist to add: search YouTube for one, or paste a link to one. Keep it short."
+  },
+  "playlistYours": {
+    "message": "قوائم تشغيلك على YouTube",
+    "description": "Heading in the add playlist dialog: the signed-in user's own playlists on their YouTube account (not the playlists already saved in the extension's search panel)"
+  },
+  "playlistNoneFound": {
+    "message": "لم يتم العثور على قوائم تشغيل",
+    "description": "When a search for playlists finds none"
+  },
+  "playlistSignInHint": {
+    "message": "ابحث عن قائمة تشغيل أو الصق رابطًا لها. سجّل الدخول إلى YouTube لتختار من قوائمك.",
+    "description": "In the add playlist dialog when the user's not signed in to YouTube (so their own playlists can't be listed)"
+  },
+  "playlistRemove": {
+    "message": "إزالة قائمة التشغيل",
+    "description": "Tooltip of the button that takes a playlist off the search panel"
+  },
+  "playlistOpen": {
+    "message": "الفتح على YouTube",
+    "description": "Tooltip of the button beside an open playlist’s name that opens the playlist on YouTube, in a new tab"
+  },
+  "playlistSave": {
+    "message": "حفظ القائمة",
+    "description": "Button on a playlist that's open in the search panel (or found by searching) that adds it to the user's Playlists. Keep it short."
+  },
+  "playlistSaved": {
+    "message": "محفوظة",
+    "description": "The Save playlist button once the playlist is in the Playlists (pressing it again takes it off). Keep it short."
+  },
+  "playlistCouldNotLoad": {
+    "message": "تعذّر تحميل قائمة التشغيل هذه",
+    "description": "When a playlist can't be opened (gone, private, or no connection)"
+  },
+  "seasonChristmas": {
+    "message": "عيد الميلاد",
+    "description": "Label on a playlist that only shows in December"
+  },
+  "seasonHalloween": {
+    "message": "الهالوين",
+    "description": "Label on a playlist that only shows around Halloween"
+  },
+  "searchResults": {
+    "message": "النتائج",
+    "description": "Heading over search results"
+  },
+  "noSongsFound": {
+    "message": "لم يتم العثور على أغانٍ",
+    "description": "Shown when a search finds nothing"
+  },
+  "queueEmptyTitle": {
+    "message": "قائمة الانتظار فارغة",
+    "description": "Heading"
+  },
+  "queueEmptyText": {
+    "message": "ابحث عن أغنية لتبدأ الحفلة",
+    "description": "Shown under queueEmptyTitle"
+  },
+  "queueClear": {
+    "message": "مسح",
+    "description": "Button that empties the up next list"
+  },
+  "queueClearConfirm": {
+    "message": "مسح الكل؟",
+    "description": "The queueClear button, asking to be pressed again to confirm"
+  },
+  "queueNothingElse": {
+    "message": "لا شيء آخر في قائمة الانتظار بعد",
+    "description": "Shown when only the current song is queued"
+  },
+  "queueNow": {
+    "message": "الآن",
+    "description": "The song playing now"
+  },
+  "queueFirstUp": {
+    "message": "أولًا",
+    "description": "The first song, before it starts playing"
+  },
+  "inQueueCount_zero": {
+    "message": "لا شيء في الانتظار",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_one": {
+    "message": "أغنية واحدة في الانتظار",
+    "description": "How many songs a singer has in the queue (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_two": {
+    "message": "أغنيتان في الانتظار",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_few": {
+    "message": "$COUNT$ أغانٍ في الانتظار",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_many": {
+    "message": "$COUNT$ أغنية في الانتظار",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "inQueueCount_other": {
+    "message": "$COUNT$ أغنية في الانتظار",
+    "description": "How many songs a singer has in the queue (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playNext": {
+    "message": "تشغيل كالتالي",
+    "description": "Tooltip"
+  },
+  "queueEdit": {
+    "message": "تعديل",
+    "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
+  },
+  "moveUp": {
+    "message": "نقل لأعلى",
+    "description": "Tooltip"
+  },
+  "moveDown": {
+    "message": "نقل لأسفل",
+    "description": "Tooltip"
+  },
+  "dragToReorder": {
+    "message": "اسحب لإعادة الترتيب",
+    "description": "Tooltip"
+  },
+  "mixUpSingers": {
+    "message": "خلط المغنّين",
+    "description": "Button that reorders the queue so singers take turns"
+  },
+  "mixHint": {
+    "message": "يعيد ترتيب الأغاني التالية ليحصل الجميع على دور قبل أن يغنّي أي أحد مرة أخرى",
+    "description": "Hint under mixUpSingers"
+  },
+  "mixHintTooFew": {
+    "message": "أضِف بضع أغانٍ أخرى إلى قائمة الانتظار لخلط الترتيب",
+    "description": "Hint under mixUpSingers when it can't be used yet"
+  },
+  "mixHintAlready": {
+    "message": "الجميع يتناوبون بالفعل",
+    "description": "Hint under mixUpSingers when the order is already fair"
+  },
+  "historyEmpty": {
+    "message": "ستظهر هنا الأغاني التي غُنّيت",
+    "description": "Shown when the history is empty"
+  },
+  "historySung": {
+    "message": "مُغنّاة",
+    "description": "Heading over the songs sung, followed by how many"
+  },
+  "historyClear": {
+    "message": "مسح السجلّ",
+    "description": "Button"
+  },
+  "historyClearConfirmTitle": {
+    "message": "هل تريد مسح السجلّ كله؟",
+    "description": "Confirmation heading"
+  },
+  "historyClearConfirmText": {
+    "message": "ستُزال كل الأغاني التي غُنّيت حتى الآن. وستبدأ الإحصاءات من الصفر، ويعود عدد أغاني كل مغنٍّ إلى الصفر. لا يمكن التراجع عن ذلك.",
+    "description": "Confirmation text"
+  },
+  "historyQueueAgain": {
+    "message": "إضافة إلى قائمة الانتظار مجددًا",
+    "description": "Tooltip"
+  },
+  "historyRemove": {
+    "message": "إزالة من السجلّ",
+    "description": "Tooltip"
+  },
+  "singerAddPlaceholder": {
+    "message": "إضافة مغنٍّ…",
+    "description": "Placeholder of the box for a new singer's name"
+  },
+  "singerAddLabel": {
+    "message": "اسم المغنّي الجديد",
+    "description": "Screen reader label of the box for a new singer's name"
+  },
+  "singerAdd": {
+    "message": "إضافة",
+    "description": "Button that adds a singer"
+  },
+  "singersTonight": {
+    "message": "مغنّو الليلة",
+    "description": "Heading, followed by how many"
+  },
+  "singersEmpty": {
+    "message": "لا يوجد مغنّون بعد. أضِف كل من سيغنّي الليلة.",
+    "description": "Shown when there are no singers"
+  },
+  "singersAlsoInQueue": {
+    "message": "في قائمة الانتظار أيضًا",
+    "description": "Heading over singers with queued songs who aren't on the list"
+  },
+  "singersHint": {
+    "message": "يظهر المغنّون كخيارات سريعة عند إضافة أغنية. وتغيير اسم أحدهم يحدّث أغانيه في قائمة الانتظار أيضًا.",
+    "description": "Hint"
+  },
+  "singerUpNow": {
+    "message": "على المسرح الآن",
+    "description": "The singer is singing now"
+  },
+  "singerQueued_zero": {
+    "message": "لا شيء في الانتظار",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_one": {
+    "message": "أغنية واحدة في الانتظار",
+    "description": "How many songs a singer has queued (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_two": {
+    "message": "أغنيتان في الانتظار",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_few": {
+    "message": "$COUNT$ أغانٍ في الانتظار",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_many": {
+    "message": "$COUNT$ أغنية في الانتظار",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerQueued_other": {
+    "message": "$COUNT$ أغنية في الانتظار",
+    "description": "How many songs a singer has queued (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_zero": {
+    "message": "لا أغاني مُغنّاة",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_one": {
+    "message": "أغنية واحدة مُغنّاة",
+    "description": "How many songs a singer has sung (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_two": {
+    "message": "أغنيتان مُغنّاتان",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_few": {
+    "message": "$COUNT$ أغانٍ مُغنّاة",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_many": {
+    "message": "$COUNT$ أغنية مُغنّاة",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerSung_other": {
+    "message": "$COUNT$ أغنية مُغنّاة",
+    "description": "How many songs a singer has sung (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "singerResetSung": {
+    "message": "تصفير عدد الأغاني المُغنّاة لـ $NAME$",
+    "description": "Tooltip",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerName": {
+    "message": "اسم المغنّي",
+    "description": "Screen reader label"
+  },
+  "singerNewAnimal": {
+    "message": "حيوان جديد لـ $NAME$",
+    "description": "Tooltip: each singer has a pixel art animal; this picks a new one",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam"
+      }
+    }
+  },
+  "singerRename": {
+    "message": "إعادة التسمية",
+    "description": "Tooltip"
+  },
+  "singerRemove": {
+    "message": "إزالة من المغنّين (تبقى أغانيه في قائمة الانتظار)",
+    "description": "Tooltip"
+  },
+  "singerAddToSingers": {
+    "message": "إضافة إلى المغنّين",
+    "description": "Tooltip"
+  },
+  "settingUpNext": {
+    "message": "عرض المغنّين التالين على الشاشة",
+    "description": "Setting: show the next singers on the Player"
+  },
+  "settingUpNextInfo": {
+    "message": "يعرض شريط أعلى المشغّل المغنّين القلائل التالين والوقت التقريبي حتى يحين دورهم، حتى لا يفوّت أحد دوره.",
+    "description": "Tooltip of the (i) by settingUpNext"
+  },
+  "settingIntro": {
+    "message": "وضع مقدّم الكاريوكي",
+    "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."
+  },
+  "settingIntroInfo": {
+    "message": "كأن لديك مقدّم حفل: قبل كل أغنية، يعرض المشغّل بطاقة عنوان مع لحن افتتاحي تعلن صاحب الدور التالي. ومع «بطاقة + صوت» يُعلَن ذلك بصوت عالٍ أيضًا.",
+    "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "introOff": {
+    "message": "إيقاف",
+    "description": "Intro setting choice. Keep it short."
+  },
+  "introOffTitle": {
+    "message": "الانتقال مباشرة إلى كل أغنية",
+    "description": "Tooltip of introOff"
+  },
+  "introCard": {
+    "message": "بطاقة",
+    "description": "Intro setting choice: a title card. Keep it short."
+  },
+  "introCardTitle": {
+    "message": "عرض بطاقة عنوان قبل كل أغنية",
+    "description": "Tooltip of introCard"
+  },
+  "introVoice": {
+    "message": "بطاقة + صوت",
+    "description": "Intro setting choice: title card and a voice. Keep it short."
+  },
+  "introVoiceTitle": {
+    "message": "عرض بطاقة العنوان، والإعلان عن المغنّي بصوت عالٍ",
+    "description": "Tooltip of introVoice"
+  },
+  "settingVoice": {
+    "message": "الصوت",
+    "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "voiceAutomatic": {
+    "message": "تلقائي",
+    "description": "Voice choice: pick the best voice"
+  },
+  "voiceAutomaticWith": {
+    "message": "تلقائي: $VOICE$",
+    "description": "Voice choice: pick the best voice, and which that is",
+    "placeholders": {
+      "voice": {
+        "content": "$1",
+        "example": "Google UK English Female"
+      }
+    }
+  },
+  "voiceTest": {
+    "message": "تجربة",
+    "description": "Button: hear the voice. Keep it short."
+  },
+  "voiceTestTitle": {
+    "message": "الاستماع إلى الإعلان بهذا الصوت",
+    "description": "Tooltip of voiceTest"
+  },
+  "previewReady": {
+    "message": "جاهزون متى شئت",
+    "description": "Over the preview when no Player is open"
+  },
+  "previewAddSongs": {
+    "message": "أضِف أغاني إلى قائمة الانتظار، ثم افتح المشغّل للجمهور",
+    "description": "Over the preview when nothing is queued and no Player is open"
+  },
+  "previewQueueEmpty": {
+    "message": "قائمة الانتظار فارغة. أضِف المزيد من الأغاني للاستمرار.",
+    "description": "Over the preview"
+  },
+  "previewAdvert": {
+    "message": "يُعرض إعلان على المشغّل…",
+    "description": "Over the preview"
+  },
+  "previewLoading": {
+    "message": "جارٍ تحميل $TITLE$…",
+    "description": "Over the preview while a song loads",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "previewPaused": {
+    "message": "متوقّف مؤقتًا",
+    "description": "Over the preview"
+  },
+  "previewBuffering": {
+    "message": "جارٍ التحميل على المشغّل",
+    "description": "Tooltip of a loading spinner"
+  },
+  "previewPlaying": {
+    "message": "قيد التشغيل على المشغّل",
+    "description": "Over the preview"
+  },
+  "keyNeedsClick": {
+    "message": "انقر على المشغّل لسماع الطبقة الجديدة",
+    "description": "Browsers only change the key after the Player's page has been clicked"
+  },
+  "keyUnavailable": {
+    "message": "لا يمكن تغيير الطبقة في هذا المشغّل",
+    "description": "Warning"
+  },
+  "lyricsNeedsClick": {
+    "message": "انقر على المشغّل لتقديم الكلمات",
+    "description": "Browsers only hold the audio back (to move lyrics earlier) after the Player's page has been clicked"
+  },
+  "lyricsUnavailable": {
+    "message": "لا يمكن تقديم الكلمات في هذا المشغّل",
+    "description": "Warning"
+  },
+  "statsThisSession": {
+    "message": "هذه الجلسة",
+    "description": "Choice: stats for tonight"
+  },
+  "statsAllTime": {
+    "message": "كل الأوقات",
+    "description": "Choice: stats for every session"
+  },
+  "statsSessionEmptyTitle": {
+    "message": "لا أغاني بعد في هذه الجلسة",
+    "description": "Heading"
+  },
+  "statsSessionEmptyText": {
+    "message": "ستظهر الإحصاءات هنا عند بدء أول أغنية",
+    "description": "Text"
+  },
+  "statsAllEmptyTitle": {
+    "message": "لم يُغنَّ شيء بعد",
+    "description": "Heading"
+  },
+  "statsAllEmptyText": {
+    "message": "كل أغنية تُغنّى تُضاف إلى الإحصاءات هنا",
+    "description": "Text"
+  },
+  "statsSessionIntro": {
+    "message": "بدأت الساعة $TIME$ · $DURATION$ من الكاريوكي حتى الآن",
+    "description": "Intro to tonight's stats",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8:15 pm"
+      },
+      "duration": {
+        "content": "$2",
+        "example": "1 hr 12 min"
+      }
+    }
+  },
+  "statsSince": {
+    "message": "منذ $DATE$",
+    "description": "Intro to the all time stats",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "12 Mar"
+      }
+    }
+  },
+  "statsSongs": {
+    "message": "الأغاني",
+    "description": "Stat label"
+  },
+  "statsOnStage": {
+    "message": "على المسرح",
+    "description": "Stat label: total time singing"
+  },
+  "statsSingers": {
+    "message": "المغنّون",
+    "description": "Stat label"
+  },
+  "statsSongsAnHour": {
+    "message": "أغانٍ في الساعة",
+    "description": "Stat label"
+  },
+  "statsDuets": {
+    "message": "الثنائيات",
+    "description": "Stat label"
+  },
+  "statsNights": {
+    "message": "الليالي",
+    "description": "Stat label: karaoke sessions"
+  },
+  "statsWhoSangMost": {
+    "message": "من غنّى أكثر",
+    "description": "Chart heading"
+  },
+  "statsThroughTheNight": {
+    "message": "الأغاني على مدار الليلة",
+    "description": "Chart heading"
+  },
+  "statsSungMoreThanOnce": {
+    "message": "غُنّيت أكثر من مرة",
+    "description": "Heading"
+  },
+  "statsMostSung": {
+    "message": "الأغاني الأكثر غناءً",
+    "description": "Heading"
+  },
+  "statsMicComesAlive": {
+    "message": "متى ينبض الميكروفون بالحياة",
+    "description": "Chart heading: songs by hour of the day"
+  },
+  "statsBiggestNights": {
+    "message": "أكبر الليالي",
+    "description": "Chart heading"
+  },
+  "statsAwards": {
+    "message": "الجوائز",
+    "description": "Heading over fun facts"
+  },
+  "statsOnStageFor": {
+    "message": "$DURATION$ على المسرح",
+    "description": "Tooltip: how long someone sang for",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "42 min"
+      }
+    }
+  },
+  "statsHoursDescription": {
+    "message": "الأغاني التي بدأت في كل ساعة من المساء، في كل الأوقات",
+    "description": "Screen reader description of a chart"
+  },
+  "statsTimelineDescription_zero": {
+    "message": "الأغاني التي بدأت كل $COUNT$ دقيقة خلال الجلسة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_one": {
+    "message": "الأغاني التي بدأت كل دقيقة خلال الجلسة",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_two": {
+    "message": "الأغاني التي بدأت كل دقيقتين خلال الجلسة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_few": {
+    "message": "الأغاني التي بدأت كل $COUNT$ دقائق خلال الجلسة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_many": {
+    "message": "الأغاني التي بدأت كل $COUNT$ دقيقة خلال الجلسة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsTimelineDescription_other": {
+    "message": "الأغاني التي بدأت كل $COUNT$ دقيقة خلال الجلسة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_zero": {
+    "message": "الأغاني المُغنّاة في آخر $COUNT$ ليلة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_one": {
+    "message": "الأغاني المُغنّاة في الليلة الأخيرة",
+    "description": "Screen reader description of a chart (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_two": {
+    "message": "الأغاني المُغنّاة في كل من الليلتين الأخيرتين",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_few": {
+    "message": "الأغاني المُغنّاة في كل ليلة من آخر $COUNT$ ليالٍ",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_many": {
+    "message": "الأغاني المُغنّاة في كل ليلة من آخر $COUNT$ ليلة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "statsNightsDescription_other": {
+    "message": "الأغاني المُغنّاة في كل ليلة من آخر $COUNT$ ليلة",
+    "description": "Screen reader description of a chart (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardBiggestNight": {
+    "message": "أكبر ليلة",
+    "description": "Award"
+  },
+  "awardMarathon": {
+    "message": "ماراثون",
+    "description": "Award: the longest song"
+  },
+  "awardReachingHigh": {
+    "message": "إلى الأعالي",
+    "description": "Award: the song sung in the highest key"
+  },
+  "awardGoingDeep": {
+    "message": "إلى الأعماق",
+    "description": "Award: the song sung in the lowest key"
+  },
+  "awardSpeedDemon": {
+    "message": "شيطان السرعة",
+    "description": "Award: the song sung fastest"
+  },
+  "awardTeamwork": {
+    "message": "عمل جماعي",
+    "description": "Award: songs sung together"
+  },
+  "awardTeamworkDetail": {
+    "message": "من الأغاني لم تُغنَّ منفردة: $LIST$",
+    "description": "Under a percentage, e.g. \"40% of songs had company: 3 duets and 2 for everyone\"",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "3 duets and 2 for everyone"
+      }
+    }
+  },
+  "awardKeyChanges": {
+    "message": "تغييرات الطبقة",
+    "description": "Award"
+  },
+  "awardKeyChangesDetail": {
+    "message": "غُنّيت بطبقة مختلفة",
+    "description": "Under a number of songs"
+  },
+  "awardKeyUp_zero": {
+    "message": "أعلى بـ $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_one": {
+    "message": "أعلى بـ $COUNT$",
+    "description": "A key raised by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_two": {
+    "message": "أعلى بـ $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_few": {
+    "message": "أعلى بـ $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_many": {
+    "message": "أعلى بـ $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyUp_other": {
+    "message": "أعلى بـ $COUNT$",
+    "description": "A key raised by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_zero": {
+    "message": "أخفض بـ $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_one": {
+    "message": "أخفض بـ $COUNT$",
+    "description": "A key lowered by a number of semitones (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_two": {
+    "message": "أخفض بـ $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_few": {
+    "message": "أخفض بـ $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_many": {
+    "message": "أخفض بـ $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardKeyDown_other": {
+    "message": "أخفض بـ $COUNT$",
+    "description": "A key lowered by a number of semitones (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_zero": {
+    "message": "لا ثنائيات",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_one": {
+    "message": "ثنائي واحد",
+    "description": "A number of duets (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_two": {
+    "message": "ثنائيان",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_few": {
+    "message": "$COUNT$ ثنائيات",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_many": {
+    "message": "$COUNT$ ثنائيًا",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "duetCount_other": {
+    "message": "$COUNT$ ثنائي",
+    "description": "A number of duets (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_zero": {
+    "message": "لا شيء للجميع",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_one": {
+    "message": "أغنية واحدة للجميع",
+    "description": "A number of songs sung by everyone together (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_two": {
+    "message": "أغنيتان للجميع",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_few": {
+    "message": "$COUNT$ أغانٍ للجميع",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_many": {
+    "message": "$COUNT$ أغنية للجميع",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "forEveryoneCount_other": {
+    "message": "$COUNT$ أغنية للجميع",
+    "description": "A number of songs sung by everyone together (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "playerWaiting": {
+    "message": "بانتظار إضافة أغنية إلى قائمة الانتظار",
+    "description": "On the big screen when nothing is queued"
+  },
+  "playerNextUp": {
+    "message": "التالي",
+    "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "لا يستطيع YouTube تشغيل هذه الأغنية",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "جارٍ الانتقال إلى الأغنية التالية…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "لا يشغّل YouTube أي أغانٍ الآن. اضغط «التالي» لتجربة الأغنية التالية.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "لا يشغّل YouTube أي أغانٍ الآن. تحقّق من المشغّل، أو اضغط «التالي» لتجربة الأغنية التالية.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "لم تبدأ بالتشغيل",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "تم تخطي $TITLE$: لم يستطع YouTube تشغيلها",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "playerKeyPrompt": {
+    "message": "انقر في أي مكان لتغيير الطبقة",
+    "description": "On the big screen"
+  },
+  "playerLyricsPrompt": {
+    "message": "انقر في أي مكان لتحريك الكلمات",
+    "description": "On the big screen"
+  },
+  "upNextNext": {
+    "message": "التالي",
+    "description": "In the up next bar: this singer is next"
+  },
+  "titleCardPresenting": {
+    "message": "نقدّم لكم",
+    "description": "On the intro title card before each song"
+  },
+  "titleCardPerformedBy": {
+    "message": "بأداء",
+    "description": "On the intro title card, before the singer's name"
+  },
+  "popupSetupTitle": {
+    "message": "طريقة الإعداد",
+    "description": "Button"
+  },
+  "popupSetupText": {
+    "message": "شاشة للتحكم، وأخرى ليغنّي معها الجميع",
+    "description": "Under popupSetupTitle"
+  },
+  "popupAbout": {
+    "message": "حول",
+    "description": "Link"
+  },
+  "popupAboutText": {
+    "message": "Karaoke Night (على YouTube) إضافة مفتوحة المصدر من تطوير Josh Thompson.",
+    "description": "About text. Keep the name Josh Thompson."
+  },
+  "popupWebsite": {
+    "message": "زيارة الموقع الإلكتروني",
+    "description": "Link"
+  },
+  "popupCoffee": {
+    "message": "هل تستمتع بوقتك؟ ادعمني بفنجان قهوة كشكر!",
+    "description": "Text above a donation button"
+  },
+  "popupCoffeeButton": {
+    "message": "اشترِ لي قهوة",
+    "description": "Image description of the donation button"
+  },
+  "popupBack": {
+    "message": "رجوع",
+    "description": "Link"
+  },
+  "popupSessionRunning_zero": {
+    "message": "جلسة جارية · لا أغاني في الانتظار",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_one": {
+    "message": "جلسة جارية · أغنية واحدة في الانتظار",
+    "description": "Status (one)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_two": {
+    "message": "جلسة جارية · أغنيتان في الانتظار",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_few": {
+    "message": "جلسة جارية · $COUNT$ أغانٍ في الانتظار",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_many": {
+    "message": "جلسة جارية · $COUNT$ أغنية في الانتظار",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupSessionRunning_other": {
+    "message": "جلسة جارية · $COUNT$ أغنية في الانتظار",
+    "description": "Status (any other number)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "popupNoSession": {
+    "message": "لا توجد جلسة كاريوكي جارية",
+    "description": "Status"
+  },
+  "popupEndSession": {
+    "message": "إنهاء الجلسة",
+    "description": "Button"
+  },
+  "language": {
+    "message": "اللغة",
+    "description": "Label of the popup's language menu (for screen readers)"
+  },
+  "languageAutomatic": {
+    "message": "تلقائي",
+    "description": "Language menu choice: use Chrome's language"
+  },
+  "languageTitle": {
+    "message": "لغة Karaoke Night. الخيار «تلقائي» يتبع لغة Chrome.",
+    "description": "Tooltip of the popup's language menu"
+  },
+  "setupPageTitle": {
+    "message": "طريقة الإعداد · Karaoke Night (على YouTube)",
+    "description": "Browser tab title of the setup guide"
+  },
+  "setupHeroAlt": {
+    "message": "حيوانات بكسلية تقيم سهرة كاريوكي في البيت. قطة تدير لوحة تحكم الكاريوكي على حاسوب محمول، وجهاز عرض يعرض الأغنية على الحائط، ودبّ يغنّي، والباقون يغنّون معه من الأريكة.",
+    "description": "Image description"
+  },
+  "setupTitle": {
+    "message": "طريقة إعداد سهرة الكاريوكي",
+    "description": "Setup guide"
+  },
+  "setupIntro": {
+    "message": "شاشتان، وحاسوب واحد، والجميع يغنّي. إليك طريقة إطلاق الحفلة.",
+    "description": "Setup guide"
+  },
+  "setupScreensTitle": {
+    "message": "شاشتان: واحدة للتحكم، وأخرى للغناء معها",
+    "description": "Setup guide"
+  },
+  "setupScreensIntro": {
+    "message": "يقسم Karaoke Night المهمة إلى قسمين، ليتمكّن المضيف من اختيار الأغاني دون أن يشاهده الجميع وهو يبحث.",
+    "description": "Setup guide"
+  },
+  "setupControlsAlt": {
+    "message": "حاسوب محمول يعرض لوحة تحكم الكاريوكي: البحث وقائمة الانتظار وأدوات التحكم",
+    "description": "Image description"
+  },
+  "setupControlsTag": {
+    "message": "الشاشة 1 · التحكم",
+    "description": "Setup guide"
+  },
+  "setupControlsWhere": {
+    "message": "على شاشة المضيف: حاسوبك المحمول أو المكتبي.",
+    "description": "Setup guide"
+  },
+  "setupControls1": {
+    "message": "ابحث عن الأغاني وأضِفها إلى قائمة الانتظار",
+    "description": "Setup guide"
+  },
+  "setupControls2": {
+    "message": "اختر من سيغنّي، والسرعة والطبقة",
+    "description": "Setup guide"
+  },
+  "setupControls3": {
+    "message": "شغّل وأوقف مؤقتًا وتخطَّ وغيّر مستوى الصوت",
+    "description": "Setup guide"
+  },
+  "setupControls4": {
+    "message": "تابع الشاشة الكبيرة من خلال المعاينة الصغيرة",
+    "description": "Setup guide"
+  },
+  "setupControlsNote": {
+    "message": "لوحة تحكم الكاريوكي صامتة. كل الصوت يأتي من المشغّل.",
+    "description": "Setup guide"
+  },
+  "setupPlayerAlt": {
+    "message": "تلفزيون يعرض أغنية كاريوكي والكلمات في الأسفل",
+    "description": "Image description"
+  },
+  "setupPlayerTag": {
+    "message": "الشاشة 2 · العرض",
+    "description": "Setup guide"
+  },
+  "setupPlayerTitle": {
+    "message": "المشغّل",
+    "description": "Setup guide"
+  },
+  "setupPlayerWhere": {
+    "message": "على الشاشة الكبيرة: جهاز عرض أو تلفزيون أو شاشة ثانية.",
+    "description": "Setup guide"
+  },
+  "setupPlayer1": {
+    "message": "يعرض كل أغنية بملء الشاشة مع الكلمات",
+    "description": "Setup guide"
+  },
+  "setupPlayer2": {
+    "message": "يشغّل الموسيقى عبر سمّاعاته",
+    "description": "Setup guide"
+  },
+  "setupPlayer3": {
+    "message": "يعرض صاحب الدور التالي، ومقدّمة لكل مغنٍّ",
+    "description": "Setup guide"
+  },
+  "setupPlayer4": {
+    "message": "ينتقل إلى الأغنية التالية تلقائيًا",
+    "description": "Setup guide"
+  },
+  "setupPlayerNote": {
+    "message": "لا أحد يحتاج إلى لمسه بعد أن يبدأ.",
+    "description": "Setup guide"
+  },
+  "setupNeedsTitle": {
+    "message": "ما تحتاج إليه",
+    "description": "Setup guide"
+  },
+  "setupNeeds1": {
+    "message": "<strong>حاسوب</strong> عليه Chrome وهذه الإضافة. تعمل الشاشتان كلتاهما منه.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds2": {
+    "message": "<strong>شاشة ثانية</strong>: جهاز عرض أو تلفزيون أو شاشة، موصولة بكابل HDMI (أو محوّل USB-C).",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds3": {
+    "message": "<strong>سمّاعات</strong>: سمّاعات التلفزيون نفسه، أو أي سمّاعات يمكنك توصيلها بالحاسوب. ارفع الصوت!",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupNeeds4": {
+    "message": "<strong>الميكروفونات</strong> اختيارية. تشغّل الإضافة الأغاني ولا تستخدم ميكروفونًا.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStepsTitle": {
+    "message": "الإعداد",
+    "description": "Setup guide"
+  },
+  "setupStep1Title": {
+    "message": "وصّل الشاشة الكبيرة",
+    "description": "Setup guide"
+  },
+  "setupStep1Text": {
+    "message": "وصّل جهاز العرض أو التلفزيون بالحاسوب. ثم اضبطه على <strong>توسيع</strong> سطح المكتب بدلًا من نسخه، لتعرض الشاشة الكبيرة الأغاني فقط:",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Mac": {
+    "message": "<strong>Mac</strong>: إعدادات النظام › شاشات العرض، اختر التلفزيون أو جهاز العرض، ثم اختر <em>استخدام كـ: شاشة عرض ممتدة</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep1Windows": {
+    "message": "<strong>Windows</strong>: اضغط <kbd>Windows</kbd> + <kbd>P</kbd> واختر <em>توسيع</em>.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep2Title": {
+    "message": "افتح لوحة تحكم الكاريوكي",
+    "description": "Setup guide"
+  },
+  "setupStep2Text": {
+    "message": "انقر على أيقونة Karaoke Night في شريط أدوات Chrome (ثبّتها من قائمة قطعة الأحجية ليسهل العثور عليها) واختر <strong>بدء الكاريوكي</strong> أو <strong>فتح لوحة تحكم الكاريوكي</strong>. ستُفتح في علامة تبويب على شاشتك.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Title": {
+    "message": "أرسل المشغّل إلى الشاشة الكبيرة",
+    "description": "Setup guide"
+  },
+  "setupStep3Text": {
+    "message": "في لوحة تحكم الكاريوكي، اضغط <strong>فتح المشغّل</strong>. سيُفتح في نافذة خاصة به: اسحب تلك النافذة إلى جهاز العرض أو التلفزيون، ثم حرّك الماوس فوقها واضغط زر <strong>ملء الشاشة</strong> في الزاوية السفلية.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep3Click": {
+    "message": "انقر مرة واحدة في أي مكان على المشغّل. قد تحجب المتصفحات الصوت وتغيير الطبقة إلى أن يُنقر على الصفحة.",
+    "description": "Setup guide"
+  },
+  "setupStep4Title": {
+    "message": "أضِف المغنّين",
+    "description": "Setup guide"
+  },
+  "setupStep4Text": {
+    "message": "افتح علامة التبويب <strong>المغنّون</strong> في لوحة تحكم الكاريوكي وأضِف اسم كل شخص. يحصل كل مغنٍّ على حيوان بكسلي خاص به. ويبقى <strong>الجميع</strong> موجودًا دائمًا للأغاني التي يغنّيها كل الحاضرين معًا.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupStep5Title": {
+    "message": "أضِف الأغاني وابدأ الغناء!",
+    "description": "Setup guide"
+  },
+  "setupStep5Text": {
+    "message": "ابحث في لوحة البحث (زر <strong>كاريوكي</strong> يعثر على نسخ الكاريوكي)، واختر أغنية، وحدّد من سيغنّي، وأضِفها إلى قائمة الانتظار. تُشغَّل الأغاني واحدة تلو الأخرى. استخدم <strong>خلط المغنّين</strong> ليحصل الجميع على دور.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipsTitle": {
+    "message": "نصائح",
+    "description": "Setup guide"
+  },
+  "setupTipKeyTitle": {
+    "message": "عالية جدًا؟ سريعة جدًا؟",
+    "description": "Setup guide"
+  },
+  "setupTipKeyText": {
+    "message": "غيّر <strong>طبقة</strong> الأغنية و<strong>سرعتها</strong> عند إضافتها، أو أثناء تشغيلها، من لوحة تحكم الكاريوكي.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipAddTitle": {
+    "message": "أضِف من أي مكان",
+    "description": "Setup guide"
+  },
+  "setupTipAddText": {
+    "message": "وجدت أغنية أثناء تصفّح YouTube؟ اختر <strong>إضافة إلى الكاريوكي</strong> من قائمة <strong>⋮</strong> الخاصة بالفيديو.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipComputerTitle": {
+    "message": "حاسوب واحد",
+    "description": "Setup guide"
+  },
+  "setupTipComputerText": {
+    "message": "تتواصل لوحة تحكم الكاريوكي والمشغّل داخل Chrome، لذا أبقِهما على الحاسوب نفسه.",
+    "description": "Setup guide"
+  },
+  "setupTipOpenTitle": {
+    "message": "اتركه مفتوحًا",
+    "description": "Setup guide"
+  },
+  "setupTipOpenText": {
+    "message": "أبقِ نافذة المشغّل مفتوحة طوال الليل. وإذا أُغلقت، فاضغط <strong>فتح المشغّل</strong> مرة أخرى وسيكمل قائمة الانتظار من حيث توقّفت.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipStatsTitle": {
+    "message": "من النجم؟",
+    "description": "Setup guide"
+  },
+  "setupTipStatsText": {
+    "message": "تعرض علامة التبويب <strong>الإحصاءات</strong> من غنّى أكثر، وأكثر لحظات الليلة حماسًا، وبعض الجوائز.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupTipOneScreenTitle": {
+    "message": "شاشة واحدة فقط؟",
+    "description": "Setup guide"
+  },
+  "setupTipOneScreenText": {
+    "message": "لا بأس بذلك أيضًا. افتح المشغّل بملء الشاشة، وانتقل إلى لوحة تحكم الكاريوكي عندما تحتاج إلى إضافة أغانٍ.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsAlt": {
+    "message": "إعلان على الشاشة الكبيرة، وحيوانان بكسليان ينتظران انتهاءه",
+    "description": "Image description"
+  },
+  "setupAdvertsTitle": {
+    "message": "الإعلانات وYouTube Premium",
+    "description": "Setup guide"
+  },
+  "setupAdvertsIntro": {
+    "message": "يشغّل Karaoke Night الأغاني من YouTube، لذا قد يعرض YouTube إعلانات على المشغّل إذا لم يكن لديك YouTube Premium، عادةً عند بدء كل أغنية. ولا تسير الأمور بسلاسة مع الإعلانات:",
+    "description": "Setup guide"
+  },
+  "setupAdverts1": {
+    "message": "على أحدهم أن يذهب إلى الشاشة الكبيرة ويضغط <strong>تخطّي</strong>. لا يمكن للوحة تحكم الكاريوكي تخطّي الإعلانات.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupAdverts2": {
+    "message": "تنتظر الأغنية ومقدّمتها حتى ينتهي الإعلان.",
+    "description": "Setup guide"
+  },
+  "setupAdverts3": {
+    "message": "أوقات الانتظار في قائمة الانتظار لا تحتسب الإعلانات، لذا تتأخر.",
+    "description": "Setup guide"
+  },
+  "setupAdverts4": {
+    "message": "قد تعرض المعاينة في لوحة تحكم الكاريوكي إعلانات خاصة بها للحظات.",
+    "description": "Setup guide"
+  },
+  "setupAdvertsPremium": {
+    "message": "لسهرة سلسة بلا مقاطعات، ننصح بـ <strong>YouTube Premium</strong>، فهو بلا إعلانات.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupReady": {
+    "message": "جاهزون؟",
+    "description": "Setup guide"
+  },
+  "setupHomeUse": {
+    "message": "<strong>للاستخدام المنزلي فقط.</strong> صُمّم Karaoke Night لحفلات البيت مع الأصدقاء والعائلة. يحتاج الكاريوكي في حانة أو مكان عام أو فعالية مدفوعة إلى تراخيص لتشغيل الموسيقى علنًا، كما أن شروط YouTube لا تسمح إلا بالاستخدام الشخصي.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
+  },
+  "setupIndependent": {
+    "message": "Karaoke Night (على YouTube) مشروع مستقل، وليس من صنع YouTube أو Google ولا يحظى بتأييدهما.",
+    "description": "Setup guide"
+  },
+  "voiceNamed1": {
+    "message": "والآن، حان دور $NAME$!",
+    "description": "Said out loud before a song. $NAME$ is who's singing, e.g. \"Sam\" or \"Sam and Priya\". Write it to be spoken: lively, like a karaoke host. Each language can have as many of these lines as it likes (voiceNamed1, voiceNamed2…), as long as the numbers have no gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed2": {
+    "message": "أهلًا وسهلًا على المسرح: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed3": {
+    "message": "صفّقوا بحرارة من أجل $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed4": {
+    "message": "ارفعوا أصواتكم من أجل $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed5": {
+    "message": "تصفيقة حارّة من فضلكم، من أجل $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed6": {
+    "message": "الميكروفون جاهز، والدور الآن على $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed7": {
+    "message": "المسرح كله الآن من نصيب $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed8": {
+    "message": "يتقدّم الآن إلى الميكروفون: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed9": {
+    "message": "هيا يا جماعة، شجّعوا $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed10": {
+    "message": "لنسمع تصفيقكم من أجل $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed11": {
+    "message": "سيداتي وسادتي، $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed12": {
+    "message": "الأضواء الآن على $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed13": {
+    "message": "ارفعوا الصوت عاليًا من أجل $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed14": {
+    "message": "والآن، اللحظة التي ينتظرها الجميع. $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed15": {
+    "message": "حان وقت العرض مع $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed16": {
+    "message": "ونجم اللحظة: $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed17": {
+    "message": "الطريق إلى المسرح مفتوح أمام $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamed18": {
+    "message": "الحناجر جاهزة؟ الدور الآن على $NAME$!",
+    "description": "See voiceNamed1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceNamedSong1": {
+    "message": "والآن، $NAME$ مع أغنية $SONG$!",
+    "description": "Said out loud before a song: $NAME$ is who's singing, $SONG$ the song, e.g. \"Queen, Bohemian Rhapsody\". Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong2": {
+    "message": "إليكم $NAME$ في أداء $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong3": {
+    "message": "صفّقوا بحرارة من أجل $NAME$ في أداء $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong4": {
+    "message": "استعدّوا لأغنية $SONG$ بصوت $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong5": {
+    "message": "الدور الآن على $NAME$ مع $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong6": {
+    "message": "والآن: $SONG$ بصوت $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong7": {
+    "message": "ارفعوا أصواتكم من أجل $NAME$ مع $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong8": {
+    "message": "المسرح الآن من نصيب $NAME$ مع $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong9": {
+    "message": "تحية من الجميع إلى $NAME$ في أداء $SONG$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceNamedSong10": {
+    "message": "ها هي $SONG$، والميكروفون مع $NAME$!",
+    "description": "See voiceNamedSong1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      },
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamed1": {
+    "message": "من صاحب الدور التالي؟ الميكروفون بانتظاركم!",
+    "description": "Said out loud before a song when nobody's name was given. Any number of lines, numbered without gaps."
+  },
+  "voiceUnnamed2": {
+    "message": "والآن، مع مغنٍّ غامض!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed3": {
+    "message": "فليمسك أحدكم الميكروفون، حان وقت العرض!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed4": {
+    "message": "الميكروفون متاح. من لديه الشجاعة؟",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed5": {
+    "message": "المسرح فارغ! من يريده؟",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamed6": {
+    "message": "المغنّي التالي، تفضّل إلى المسرح!",
+    "description": "See voiceUnnamed1"
+  },
+  "voiceUnnamedSong1": {
+    "message": "والآن، $SONG$! من سيغنّي؟",
+    "description": "Said out loud before a song when nobody's name was given. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong2": {
+    "message": "استعدّوا لأغنية $SONG$! أمسكوا الميكروفون!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong3": {
+    "message": "حان وقت $SONG$!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong4": {
+    "message": "ها هي $SONG$! من على الميكروفون؟",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong5": {
+    "message": "والآن، $SONG$! تفضّلوا إلى المسرح!",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceUnnamedSong6": {
+    "message": "من سيتحدّى $SONG$؟",
+    "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceQueueEmpty1": {
+    "message": "انتهت قائمة الانتظار. من التالي؟",
+    "description": "Said out loud when the last song has finished and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceQueueEmpty2": {
+    "message": "المسرح فارغ! أضيفوا أغنية لتستمر الحفلة.",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty3": {
+    "message": "من لديه الشجاعة ليكون التالي؟ اختاروا أغنية!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty4": {
+    "message": "لا تخجلوا، الميكروفون بانتظاركم!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty5": {
+    "message": "قائمة الانتظار فارغة. حان وقت اختيار أغنيتكم!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty6": {
+    "message": "من يريد الميكروفون بعد ذلك؟ أضيفوا أغنية!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty7": {
+    "message": "لا شيء في قائمة الانتظار. إنها اللحظة المثالية لأغنية طالما حلمتم بغنائها!",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceQueueEmpty8": {
+    "message": "لا شيء في قائمة الانتظار. هل حان الوقت أخيرًا لتلك الأغنية الغريبة التي لا يحبها أحد غيركم؟",
+    "description": "See voiceQueueEmpty1"
+  },
+  "voiceCheer1": {
+    "message": "تحية كبيرة إلى $NAME$! والآن، من التالي؟",
+    "description": "Said out loud when the last song has finished and nothing else is queued, cheering whoever just sang ($NAME$). Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer2": {
+    "message": "يا له من أداء رائع من $NAME$! من صاحب الدور التالي؟",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer3": {
+    "message": "صفّقوا بحرارة من أجل $NAME$! قائمة الانتظار فارغة، فاختاروا أغنية!",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer4": {
+    "message": "أداء متقن من $NAME$! من يستطيع المنافسة بعد هذا؟",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceCheer5": {
+    "message": "عمل رائع من $NAME$! من يريد أن يكمل بعد هذا؟",
+    "description": "See voiceCheer1",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceEveryone1": {
+    "message": "قفوا جميعًا! هذه الأغنية لكل الحاضرين!",
+    "description": "Said out loud before a song the whole room sings together (the singer is \"Everyone\"). Any number of lines, numbered without gaps."
+  },
+  "voiceEveryone2": {
+    "message": "أغنية جماعية! الجميع، أمسكوا الميكروفونات!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone3": {
+    "message": "لا أحد ينجو من هذه. غنّوا جميعًا!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone4": {
+    "message": "كلنا معًا الآن!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryone5": {
+    "message": "هذه للجميع. غنّوها بصوت عالٍ!",
+    "description": "See voiceEveryone1"
+  },
+  "voiceEveryoneSong1": {
+    "message": "قفوا جميعًا من أجل $SONG$!",
+    "description": "Said out loud before a song the whole room sings together. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong2": {
+    "message": "أغنية جماعية! إنها $SONG$، والجميع يغنّي!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong3": {
+    "message": "كلنا معًا الآن: $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneSong4": {
+    "message": "لا أحد سيبقى جالسًا هذه المرة. إنها $SONG$!",
+    "description": "See voiceEveryoneSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceEveryoneCheer1": {
+    "message": "يا لها من جوقة رائعة! من التالي؟",
+    "description": "Said out loud when the last song has finished, the whole room sang it, and nothing else is queued. Any number of lines, numbered without gaps."
+  },
+  "voiceEveryoneCheer2": {
+    "message": "تناغم جميل يا جماعة! والآن، من التالي؟",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "voiceEveryoneCheer3": {
+    "message": "صفّقوا لأنفسكم! من يريد الميكروفون بعد ذلك؟",
+    "description": "See voiceEveryoneCheer1"
+  },
+  "turnedOffTitle": {
+    "message": "تم إيقاف Karaoke Night",
+    "description": "Heading of the page the Kiosk and Player show when the extension is turned off (or reloaded) under them. Keep \"Karaoke Night\" as it is."
+  },
+  "turnedOffBody": {
+    "message": "أعِد تفعيله من صفحة الإضافات في متصفحك، وستعود هذه الصفحة تلقائيًا.",
+    "description": "Under turnedOffTitle: turn it on again in the browser's extensions page, and the page reloads itself"
+  },
+  "turnedOffReload": {
+    "message": "إعادة تحميل الصفحة",
+    "description": "Button under turnedOffBody"
+  }
+}

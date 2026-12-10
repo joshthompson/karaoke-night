@@ -105,7 +105,8 @@ html.ytkn-player-stage {
   align-items: center;
   gap: 12px;
   min-height: 36px;
-  padding: 0 36px 0 16px;
+  padding-block: 0;
+  padding-inline: 16px 36px;
   color: var(--yt-spec-text-primary, #0f0f0f);
   font-family: "Roboto", "Arial", sans-serif;
   font-size: 1.4rem;
@@ -170,7 +171,7 @@ ytmusic-menu-popup-renderer .ytkn-menu-item {
   all: unset;
   position: absolute;
   top: 4px;
-  right: 4px;
+  inset-inline-end: 4px;
   display: grid;
   place-items: center;
   width: 20px;
@@ -197,11 +198,16 @@ ytmusic-menu-popup-renderer .ytkn-menu-item {
   &.ytkn-info-inline {
     position: relative;
     top: auto;
-    right: auto;
+    inset-inline-end: auto;
     display: inline-grid;
     flex-shrink: 0;
     vertical-align: middle;
   }
+}
+
+/* Icons that point along the line of text (see Icon) point the other way right to left */
+.ytkn-icon-mirrored:dir(rtl) {
+  scale: -1 1;
 }
 
 .ytkn-info-tip {
@@ -215,7 +221,7 @@ ytmusic-menu-popup-renderer .ytkn-menu-item {
   font-size: 12px;
   font-weight: 400;
   line-height: 1.4;
-  text-align: left;
+  text-align: start;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.1s;

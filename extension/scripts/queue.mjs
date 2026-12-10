@@ -11,7 +11,7 @@ export const Queue = {
    * @returns {YTKNQueue} A current queue
    */
   async load() {
-    const queueStringStorage = await Storage.get()
+    const queueStringStorage = await Storage.get(Config.QUEUE_STORAGE_KEY)
     const queueString = queueStringStorage?.[Config.QUEUE_STORAGE_KEY]
     try {
       return JSON.parse(queueString)

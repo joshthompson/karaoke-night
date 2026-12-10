@@ -59,6 +59,48 @@ async function explainEmpty(world, path) {
   await attachEvidence('page.html', html)
 }
 
+/**
+ * Fetches each playlist as the Kiosk's playlists panel does, and fails
+ * once, naming every one that's gone or can't be read
+ * @param {import('../support/extension-world.mjs').ExtensionWorld} world
+ * @param {{ id: string, label: string }[]} playlists label: whose it is (built-in, a season, a language)
+ */
+async function expectPlaylistsWork(world, playlists) {
+  const results = await world.run(async (mod, playlists, unknownTitle) => {
+    const { Search } = await mod('search.mjs')
+    const results = []
+    // A few at a time: all at once and YouTube gets suspicious
+    const queue = [...playlists]
+    await Promise.all([1, 2, 3, 4].map(async () => {
+      for (let playlist = queue.shift(); playlist; playlist = queue.shift()) {
+        const found = await Search.playlist(playlist.id).catch(error => ({ error: String(error) }))
+        const videos = found?.page?.videos ?? []
+        const problems = []
+        if (!found) problems.push('gone (deleted or made private by its owner), or YouTube\'s playlist page changed')
+        else if (found.error) problems.push(found.error)
+        else {
+          if (!found.info.title) problems.push('no title')
+          if (!/^https:\/\//.test(found.info.image ?? '')) problems.push('no picture')
+          if (!/\d/.test(found.info.count ?? '')) problems.push('no count ("372 videos")')
+          if (videos.length < 5) problems.push(`only ${videos.length} songs read`)
+          else {
+            if (videos.filter(video => video.title && video.title !== unknownTitle).length < videos.length * 0.9) problems.push('songs without titles')
+            if (videos.filter(video => video.duration > 0).length < videos.length * 0.9) problems.push('songs without lengths')
+          }
+        }
+        results.push({ ...playlist, title: found?.info?.title, songs: videos.length, problems })
+      }
+    }))
+    return results
+  }, playlists, unknownTitle)
+
+  await attachEvidence('playlists.json', results)
+  const broken = results.filter(result => result.problems.length)
+  if (broken.length) await explainEmpty(world, `/playlist?list=${broken[0].id}`).catch(() => {})
+  const list = broken.map(result => `${result.label} ${result.id}${result.title ? ` (${result.title})` : ''}: ${result.problems.join(', ')}`)
+  expect(list, `Playlists that don't work:\n${list.join('\n')}`).toEqual([])
+}
+
 test.describe('Search', () => {
   test('finds karaoke videos, with titles, channels and lengths', async ({ karaoke }) => {
     const world = await karaoke.world()
@@ -109,25 +151,27 @@ test.describe('Search', () => {
 test.describe('Playlists', () => {
   test('the built-in playlists still exist, with titles, pictures and songs', async ({ karaoke }) => {
     const world = await karaoke.world()
-    const results = await world.run(async mod => {
-      const { Search } = await mod('search.mjs')
+    const playlists = await world.run(async mod => {
       const { DEFAULT_PLAYLISTS } = await mod('playlists.mjs')
       // The seasonal ones too, whatever the time of year
       const source = await (await fetch(chrome.runtime.getURL('scripts/playlists.mjs'))).text()
-      const seasonal = [...source.matchAll(/id: '([\w-]+)', season:/g)].map(match => match[1])
-      const ids = [...new Set([...DEFAULT_PLAYLISTS, ...seasonal])]
-      return Promise.all(ids.map(async id => ({ id, found: await Search.playlist(id).catch(error => ({ error: String(error) })) })))
+      const seasonal = [...source.matchAll(/id: '([\w-]+)', season: '(\w+)'/g)].map(([, id, season]) => ({ id, label: season }))
+      return [...DEFAULT_PLAYLISTS.map(id => ({ id, label: 'built-in' })), ...seasonal]
     })
-    expect(results.length).toBeGreaterThanOrEqual(4)
-    for (const { id, found } of results) {
-      if (!found) await explainEmpty(world, `/playlist?list=${id}`)
-      expect(found, `playlist ${id} (deleted or made private by its owner, or YouTube's playlist page changed)`).toBeTruthy()
-      expect(found.error, `playlist ${id}`).toBeUndefined()
-      expect(found.info.title, `playlist ${id}'s title`).toBeTruthy()
-      expect(found.info.image, `playlist ${id}'s picture`).toMatch(/^https:\/\//)
-      expect(found.info.count, `playlist ${id}'s count ("372 videos")`).toMatch(/\d/)
-      await expectGoodVideos(found.page.videos, 5)
-    }
+    expect(playlists.length).toBeGreaterThanOrEqual(4)
+    await expectPlaylistsWork(world, playlists)
+  })
+
+  test('the playlist for each language still exists, with titles, pictures and songs', async ({ karaoke }) => {
+    const world = await karaoke.world()
+    const playlists = await world.run(async mod => {
+      const { LANGUAGE_PLAYLISTS } = await mod('playlists.mjs')
+      return Object.entries(LANGUAGE_PLAYLISTS).map(([language, id]) => ({ id, label: language }))
+    })
+    expect(playlists.length).toBeGreaterThanOrEqual(10)
+    // A language's that's gone is left out (see playlists.mjs), so people
+    // using the extension in that language quietly get none of their own
+    await expectPlaylistsWork(world, playlists)
   })
 
   test('a long playlist loads more songs (YouTube\'s internal API)', async ({ karaoke }) => {

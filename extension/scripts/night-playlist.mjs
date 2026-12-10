@@ -5,15 +5,14 @@ import { Storage } from './storage.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
 
 /**
- * Experimental, dev builds only (Config.DEV): each song queued goes into a
- * private playlist of the night on the YouTube account that's signed in,
- * called "Karaoke Night - 9 Dec 2026". Turned on in the Kiosk's settings
- * (autoPlaylist).
+ * Each song queued goes into a private playlist of the night on the YouTube
+ * account that's signed in, called "Karaoke Night - 9 Dec 2026". Turned on
+ * in the Kiosk's settings (autoPlaylist).
  *
  * YouTube has no API for this that an extension can use without its own
  * Google sign-in, so this does what YouTube's own "Save to playlist" does,
  * with YouTube's internal API (see youtube-api.mjs). That can break whenever
- * YouTube changes it, which is one reason this is experimental.
+ * YouTube changes it.
  *
  * One playlist a night: a song queued within REUSE_FOR of the playlist being
  * made goes in the same one, even after midnight. Each video goes in once.
@@ -43,7 +42,7 @@ export const NightPlaylist = {
    * @param {YTKNVideo} video
    */
   add(video) {
-    if (!Config.DEV || !video?.id) return
+    if (!video?.id) return
     chain = chain
       .then(() => addNow(video.id))
       .catch(error => console.log('YTKN Night playlist', error))

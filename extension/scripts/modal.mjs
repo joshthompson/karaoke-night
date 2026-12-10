@@ -1,5 +1,5 @@
 import { Utils } from './utils.mjs'
-import { t } from './i18n.mjs'
+import { localize, t } from './i18n.mjs'
 import { bindTips } from './info-tip.mjs'
 
 /**
@@ -15,7 +15,7 @@ export function Modal(html, className = undefined) {
       modalElement.closeModal()
     }
   })
-  document.body.appendChild(modalElement)
+  document.body.appendChild(localize(modalElement))
   bindTips(modalElement)
   modalElement.showModal()
   modalElement.closeModal = () => {
@@ -35,11 +35,12 @@ export function Alert(text) {
 
 /**
  * Asks before doing something that can't be undone, in the Kiosk's look
- * @param {{ title: string, text: string, confirm: string, theme: string }} options
- *   theme: the Kiosk's, 'light' or 'dark'
- * @returns {Promise<boolean>} Whether it was confirmed
+ * @param {{ title: string, text: string, confirm: string, cancel?: string, theme: string }} options
+ *   cancel: the other button (Cancel, unless it says something else); theme:
+ *   the Kiosk's, 'light' or 'dark'
+ * @returns {Promise<boolean>} Whether it was confirmed (not if it was closed)
  */
-export function Confirm({ title, text, confirm, theme }) {
+export function Confirm({ title, text, confirm, cancel = t('cancel'), theme }) {
   return new Promise(resolve => {
     const modal = Modal(`
       <form class="ytkn-add ytkn-confirm">
@@ -47,7 +48,7 @@ export function Confirm({ title, text, confirm, theme }) {
         <p class="ytkn-confirm-text">${Utils.safeText(text)}</p>
         <footer class="ytkn-add-actions">
           <span class="ytkn-add-spacer"></span>
-          <button type="button" class="ytkn-add-btn" ytkn-action="cancel">${t('cancel')}</button>
+          <button type="button" class="ytkn-add-btn" ytkn-action="cancel">${Utils.safeText(cancel)}</button>
           <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${Utils.safeText(confirm)}</button>
         </footer>
       </form>

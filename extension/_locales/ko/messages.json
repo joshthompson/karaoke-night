@@ -299,6 +299,28 @@
     "message": "플레이어가 닫혀요. 대기열은 다음에도 그대로 남아 있어요.",
     "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
+  "sessionAskTitle": {
+    "message": "새로 시작할까요?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "마지막 곡: $WHEN$. 새로 시작하면 대기열과 가수 목록이 비워지고, 모두의 부른 곡 수도 0부터 다시 세요. 이미 부른 곡은 기록에 남아요.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "새로 시작",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "이어서 하기",
+    "description": "Button: carry on with the last session as it was"
+  },
   "kioskExit": {
     "message": "YouTube",
     "description": "Short button label: leave Karaoke Controls for YouTube"
@@ -414,6 +436,22 @@
   "searchFailed": {
     "message": "검색하지 못했어요. 연결을 확인하고 다시 해 보세요.",
     "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube가 검색을 멈췄어요",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "사람이 검색하는지 확인하려고 해요. YouTube를 열어 확인을 마친 뒤 다시 해 보세요.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "YouTube 열기",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "다시 시도",
+    "description": "Button: searches again, once YouTube's check is done"
   },
   "searching": {
     "message": "검색 중…",
@@ -1036,6 +1074,36 @@
   "playerNextUp": {
     "message": "다음 곡",
     "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube에서 이 노래를 재생할 수 없어요",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "다음 노래로 넘어가는 중…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "지금 YouTube에서 노래가 재생되지 않아요. 다음을 눌러 다음 곡을 시도해 보세요.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "지금 YouTube에서 노래가 재생되지 않아요. 플레이어를 확인하거나 다음을 눌러 다음 곡을 시도해 보세요.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "재생이 시작되지 않았어요",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "$TITLE$ 건너뜀: YouTube에서 재생할 수 없었어요",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
   },
   "playerKeyPrompt": {
     "message": "아무 곳이나 클릭해서 키 바꾸기",

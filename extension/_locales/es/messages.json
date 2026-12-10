@@ -339,6 +339,28 @@
     "message": "El Reproductor se cerrará. La cola seguirá aquí la próxima vez.",
     "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
+  "sessionAskTitle": {
+    "message": "¿Empezar una sesión nueva?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "La última canción sonó $WHEN$. Una sesión nueva vacía la cola y los cantantes, y la cuenta de canciones de cada uno vuelve a cero. Las canciones ya cantadas siguen en el Historial.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "Empezar sesión nueva",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "Seguir con la última",
+    "description": "Button: carry on with the last session as it was"
+  },
   "kioskExit": {
     "message": "YouTube",
     "description": "Short button label: leave Karaoke Controls for YouTube"
@@ -454,6 +476,22 @@
   "searchFailed": {
     "message": "La búsqueda falló. Revisa tu conexión e inténtalo de nuevo.",
     "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube ha pausado la búsqueda",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "Quiere comprobar que quien busca es una persona. Abre YouTube, completa la comprobación y vuelve a intentarlo.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "Abrir YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "Reintentar",
+    "description": "Button: searches again, once YouTube's check is done"
   },
   "searching": {
     "message": "Buscando…",
@@ -1256,6 +1294,36 @@
   "playerNextUp": {
     "message": "A continuación",
     "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube no puede reproducir esta canción",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "Pasando a la siguiente canción…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube no está reproduciendo canciones ahora mismo. Pulsa Siguiente para probar con la próxima.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube no está reproduciendo canciones ahora mismo. Revisa el reproductor o pulsa Siguiente para probar con la próxima canción.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "No empezó a reproducirse",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "Se omitió $TITLE$: YouTube no pudo reproducirla",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
   },
   "playerKeyPrompt": {
     "message": "Haz clic en cualquier parte para cambiar el tono",

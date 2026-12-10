@@ -5,8 +5,8 @@ export const Config = {
    * update_url to the manifest of every build it installs.
    */
   DEV: !('update_url' in chrome.runtime.getManifest()),
+  /** How often the Kiosk and Player run (ordinary YouTube tabs don't: see youtube.mjs) */
   ON_INTERVAL: 100,
-  OFF_INTERVAL: 5000,
   VIDEO_END_BUFFER: 5,
   MIN_SPEED: 0.25,
   MAX_SPEED: 2,
@@ -19,8 +19,6 @@ export const Config = {
   PLAYLIST_INFO_STORAGE_KEY: 'ytkn-playlist-info',
   PLAYER_HASH: 'ytkn-play',
   KIOSK_HASH: 'ytkn-kiosk',
-  /** How often to check the extension's still there (see youtube.mjs) */
-  ALIVE_INTERVAL: 500,
   KIOSK_STORAGE_KEY: 'ytkn-kiosk',
   PLAYER_TAB_STORAGE_KEY: 'ytkn-player',
   PLAYER_STATUS_STORAGE_KEY: 'ytkn-player-status',
@@ -28,6 +26,5 @@ export const Config = {
   PLAYER_POSITION_STORAGE_KEY: 'ytkn-player-position',
   PLAYER_WINDOW_NAME: 'ytkn-player',
   KIOSK_PING_STORAGE_KEY: 'ytkn-kiosk-ping',
-  INITIAL_SEARCH: 'karaoke hits',
   SINGER_LIST_SPLIT: ' + ',
 }

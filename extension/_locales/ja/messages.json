@@ -299,6 +299,28 @@
     "message": "プレーヤーは閉じます。キューは次回もそのまま残ります。",
     "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
   },
+  "sessionAskTitle": {
+    "message": "新しく始めますか？",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "最後に歌ったのは$WHEN$です。新しく始めると、キューと歌う人がリセットされ、みんなの歌った曲数も 0 に戻ります。歌った曲は履歴に残ります。",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "新しく始める",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "前回の続きから",
+    "description": "Button: carry on with the last session as it was"
+  },
   "kioskExit": {
     "message": "YouTube",
     "description": "Short button label: leave Karaoke Controls for YouTube"
@@ -414,6 +436,22 @@
   "searchFailed": {
     "message": "検索できませんでした。接続を確認して、もう一度お試しください。",
     "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "YouTube が検索を一時停止しました",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "人が検索しているか確認したいようです。YouTube を開いて確認を済ませてから、もう一度お試しください。",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "YouTube を開く",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "もう一度試す",
+    "description": "Button: searches again, once YouTube's check is done"
   },
   "searching": {
     "message": "検索中…",
@@ -1036,6 +1074,36 @@
   "playerNextUp": {
     "message": "次の曲",
     "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "YouTube でこの曲を再生できません",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "次の曲に進みます…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "YouTube で曲を再生できない状態です。「次へ」を押すと次の曲を試します。",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "YouTube で曲を再生できない状態です。プレーヤーを確認するか、「次へ」を押して次の曲を試してください。",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "再生が始まりませんでした",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "$TITLE$ をスキップしました：YouTube で再生できませんでした",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
   },
   "playerKeyPrompt": {
     "message": "どこかをクリックしてキーを変更",

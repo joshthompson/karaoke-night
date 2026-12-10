@@ -3,6 +3,7 @@ import { baseLanguage, lang } from './i18n.mjs'
 import { Search } from './search.mjs'
 import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
+import { Utils } from './utils.mjs'
 
 /**
  * The playlists in the Kiosk's search panel, to explore and sing from.
@@ -37,11 +38,13 @@ export const DEFAULT_PLAYLISTS = [
  * @type {Record<string, string>}
  */
 export const LANGUAGE_PLAYLISTS = {
+  ar: 'PLGOgoCWGvtff_VaVn4zxuVTAk-MYvusaZ',
   de: 'PLXycFkoHPcHpGzgXQ4Pyn2kg9oZL5Gm_y',
   es: 'PLAciPHROzKC7Ot9Hoh--ZT_68vCSdhXpm',
   fr: 'PLAciPHROzKC7IxuQRJ6ZrWj5P25PyG0jH',
   hi: 'PL1hBdPd2aztnEBiZi8AvIcp1fQQ7K2sHc',
   id: 'PLIpQfV4Lf4pdwSOLvevyC_C3rK83GxTSa',
+  it: 'PLAciPHROzKC4-mK-tSMTlFQUjr4UPz0q1',
   ja: 'PLbMd4D9VyUrg-boUcy8qrkEOL_fFsXdLP',
   ko: 'PL0Z8jPXfRxOdp4rP7lcmL-d_qG7iVGkwA',
   nl: 'PLJN8uDz7XVeeFArqeXjquTmUzrM6fLFJI',
@@ -51,6 +54,10 @@ export const LANGUAGE_PLAYLISTS = {
   ru: 'PLEONmyp8GGcWcPDocg0JPYhFSdLOUEJJy',
   cy: 'PLnaP3EKf8UZqqqHhp7yDTkVY3LstpLqVZ',
   sv: 'PLG0Rv2B1oObMlToU9bih19qSyW3sd1yO8',
+  th: 'PLy69120f2ngd125j-HNcFA3zlvV23EOH7',
+  tr: 'PLiRZlJOfnjngQ3gZhxAqeaywM3BHqHGy3',
+  vi: 'PLrmTEOc0uij8CRvf-yKeADPASdKF00qP4',
+  'zh-TW': 'PL61cyPguHn_x9Y7TvkZR0jZcXOR_I3_sw',
 }
 
 /**
@@ -198,6 +205,15 @@ export const Playlists = {
   },
 
   /**
+   * Fetches a playlist's title and picture again, now: its picture didn't
+   * load (see Utils.lastingImage)
+   * @param {string} id
+   */
+  refresh(id) {
+    fetchInfo(id)
+  },
+
+  /**
    * Keeps a playlist's title and picture, e.g. from a search
    * @param {import('./search.mjs').YTKNPlaylistInfo} info
    */
@@ -236,10 +252,20 @@ let loading = null
 function loadInfos() {
   loading ??= Storage.get(Config.PLAYLIST_INFO_STORAGE_KEY).then(storage => {
     infos = storage?.[Config.PLAYLIST_INFO_STORAGE_KEY] ?? {}
+    // Kept before pictures were kept so they'd last (see Utils.lastingImage)
+    for (const info of Object.values(infos)) info.image = Utils.lastingImage(info.image)
     infoListeners.forEach(listener => listener())
   })
   return loading
 }
+
+/**
+ * Fetching playlists' pages one after another, never side by side: the
+ * Kiosk can want several at once, and too much at once gets YouTube asking
+ * whether it's a person (see YouTubeCheckError in search.mjs)
+ * @type {Promise<unknown>}
+ */
+let fetchingInTurn = Promise.resolve()
 
 /**
  * @param {string} id
@@ -247,8 +273,10 @@ function loadInfos() {
 async function fetchInfo(id) {
   if (Date.now() - (fetching.get(id) ?? 0) < RETRY_AFTER) return
   fetching.set(id, Date.now())
+  const turn = fetchingInTurn.then(() => Search.playlist(id))
+  fetchingInTurn = turn.catch(() => {})
   try {
-    const found = await Search.playlist(id)
+    const found = await turn
     if (!found) {
       gone.add(id)
       infoListeners.forEach(listener => listener())

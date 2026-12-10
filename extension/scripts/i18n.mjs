@@ -21,6 +21,9 @@
  *   the voice: the "locale" message, which each language sets to its code.
  * - Pages (the popup and the setup guide), whose text is filled in from
  *   data-i18n attributes (see translatePage).
+ * - Direction: Arabic is written right to left. Our pages take it from the
+ *   language, and so must each of our elements on YouTube's page, whose own
+ *   direction follows YouTube's language, not ours (see localize).
  * - Changing language while the extension's open: see onLanguageChange.
  *
  * Messages are trusted HTML (some have <strong> and the like). Anything put
@@ -53,6 +56,12 @@ export let lang = 'en'
 export let locale = 'en'
 
 let pluralRules = new Intl.PluralRules('en')
+
+/** Languages written right to left */
+const RIGHT_TO_LEFT = ['ar', 'fa', 'he', 'ur']
+
+/** The direction the messages' language is written in: "ltr" or "rtl" */
+export let dir = 'ltr'
 
 /** @type {Set<() => void>} */
 const listeners = new Set()
@@ -135,6 +144,22 @@ export function onLanguageChange(callback) {
 }
 
 /**
+ * Gives one of our elements on YouTube's page our language and its
+ * direction, now and whenever it changes. YouTube's page has its own, from
+ * YouTube's language, which isn't necessarily ours. Use it on each of our
+ * elements that's directly in YouTube's: the Kiosk, a dialog, a tooltip…
+ * @template {HTMLElement} T
+ * @param {T} element
+ * @returns {T}
+ */
+export function localize(element) {
+  element.lang = lang
+  element.dir = dir
+  element.setAttribute('ytkn-localized', '')
+  return element
+}
+
+/**
  * @param {number} number
  * @param {Intl.NumberFormatOptions=} options
  */
@@ -172,6 +197,23 @@ export function formatDuration(seconds, style = 'short') {
 }
 
 /**
+ * How long ago something was, e.g. "3 hours ago", "yesterday" or "2 weeks ago"
+ * @param {number} milliseconds How long ago
+ */
+export function formatAgo(milliseconds) {
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
+  const minutes = Math.round(milliseconds / 60000)
+  const hours = Math.round(minutes / 60)
+  const days = Math.round(hours / 24)
+  if (minutes < 60) return relative.format(-minutes, 'minute')
+  if (hours < 24) return relative.format(-hours, 'hour')
+  if (days < 7) return relative.format(-days, 'day')
+  if (days < 30) return relative.format(-Math.round(days / 7), 'week')
+  if (days < 365) return relative.format(-Math.round(days / 30), 'month')
+  return relative.format(-Math.round(days / 365), 'year')
+}
+
+/**
  * @param {string} language e.g. "en-GB" or "pt_BR"
  * @returns {string} e.g. "en" or "pt"
  */
@@ -187,7 +229,7 @@ export function baseLanguage(language = '') {
  * @param {ParentNode=} root
  */
 export function translatePage(root = document) {
-  if (root === document) document.documentElement.lang = lang
+  if (root === document) Object.assign(document.documentElement, { lang, dir })
   root.querySelectorAll('[data-i18n]').forEach(element => element.textContent = t(element.dataset.i18n))
   root.querySelectorAll('[data-i18n-html]').forEach(element => element.innerHTML = t(element.dataset.i18nHtml))
   for (const attribute of ['title', 'placeholder', 'alt', 'aria-label']) {
@@ -225,6 +267,9 @@ async function useLanguage(code) {
     ? lang
     : navigator.languages.find(language => baseLanguage(language) === baseLanguage(lang)) ?? lang
   pluralRules = new Intl.PluralRules(locale)
+  dir = RIGHT_TO_LEFT.includes(baseLanguage(lang)) ? 'rtl' : 'ltr'
+  // Not in the background's service worker, which has no page
+  if (typeof document !== 'undefined') document.querySelectorAll('[ytkn-localized]').forEach(element => localize(/** @type {HTMLElement} */ (element)))
 }
 
 /**

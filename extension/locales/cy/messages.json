@@ -384,7 +384,7 @@
     "description": "Tooltip of kioskEnd"
   },
   "kioskEndConfirmTitle": {
-    "message": "Gorffen y sesiwn karaoke?",
+    "message": "Gorffen y sesiwn carioci?",
     "description": "The question before ending a karaoke session, when songs are playing or queued"
   },
   "kioskEndPlaying": {
@@ -398,6 +398,28 @@
   "kioskEndKept": {
     "message": "Bydd y Chwaraeydd yn cau. Bydd y ciw yma o hyd y tro nesaf.",
     "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+  },
+  "sessionAskTitle": {
+    "message": "Dechrau sesiwn newydd?",
+    "description": "Asked when Karaoke Controls is opened after 2+ hours with no songs: start a new karaoke session?"
+  },
+  "sessionAskText": {
+    "message": "Roedd y gân olaf $WHEN$. Mae sesiwn newydd yn clirio'r ciw a'r cantorion, ac mae cyfrif caneuon pawb yn dechrau eto o ddim. Mae caneuon a ganwyd eisoes yn aros yn yr Hanes.",
+    "description": "Under sessionAskTitle: when the last song was, and what a new session does. $WHEN$ reads like \"3 hours ago\" or \"yesterday\"",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "3 hours ago"
+      }
+    }
+  },
+  "sessionNew": {
+    "message": "Dechrau sesiwn newydd",
+    "description": "Button: start a new session (clears the queue and the singers)"
+  },
+  "sessionContinue": {
+    "message": "Parhau â'r sesiwn olaf",
+    "description": "Button: carry on with the last session as it was"
   },
   "kioskExit": {
     "message": "YouTube",
@@ -514,6 +536,22 @@
   "searchFailed": {
     "message": "Methodd y chwilio. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "description": "Error message"
+  },
+  "youtubeCheckTitle": {
+    "message": "Mae YouTube wedi oedi chwilio",
+    "description": "Heading in the search panel when YouTube (Google) has stopped searches from this connection, to check a person is searching (a CAPTCHA)"
+  },
+  "youtubeCheckText": {
+    "message": "Mae YouTube eisiau gwirio mai person sy'n chwilio. Agorwch YouTube, gwnewch y gwiriad, yna rhowch gynnig arall arni.",
+    "description": "Under youtubeCheckTitle: what to do about it"
+  },
+  "youtubeCheckOpen": {
+    "message": "Agor YouTube",
+    "description": "Button: opens the search on YouTube in a new tab, where YouTube shows its check"
+  },
+  "youtubeCheckRetry": {
+    "message": "Rhoi cynnig arall",
+    "description": "Button: searches again, once YouTube's check is done"
   },
   "searching": {
     "message": "Yn chwilio…",
@@ -952,7 +990,7 @@
     "description": "Tooltip of the (i) by settingUpNext"
   },
   "settingIntro": {
-    "message": "Modd Cyflwynydd Karaoke",
+    "message": "Modd Cyflwynydd Carioci",
     "description": "Setting"
   },
   "settingIntroInfo": {
@@ -1586,6 +1624,36 @@
   "playerNextUp": {
     "message": "Nesaf",
     "description": "On the big screen while the next song loads"
+  },
+  "playerCantPlay": {
+    "message": "Dydy YouTube ddim yn gallu chwarae'r gân hon",
+    "description": "On the big screen and over the preview: YouTube shows an error for the song (it's deleted, private, blocked here, or YouTube's player failed)"
+  },
+  "playerSkippingSong": {
+    "message": "Yn symud ymlaen i'r gân nesaf…",
+    "description": "Under playerCantPlay: the Player skips the song by itself after a few seconds"
+  },
+  "playerSongsFailing": {
+    "message": "Dydy YouTube ddim yn chwarae unrhyw ganeuon ar hyn o bryd. Pwyswch Nesaf i roi cynnig ar yr un nesaf.",
+    "description": "On the big screen, in place of playerSkippingSong, when several songs in a row couldn't be played: the Player stops skipping and waits"
+  },
+  "kioskSongsFailing": {
+    "message": "Dydy YouTube ddim yn chwarae unrhyw ganeuon ar hyn o bryd. Edrychwch ar y Chwaraewr, neu pwyswch Nesaf i roi cynnig ar y gân nesaf.",
+    "description": "Over the preview in Karaoke Controls, in place of playerSkippingSong, when several songs in a row couldn't be played"
+  },
+  "songDidntStart": {
+    "message": "Wnaeth hi ddim dechrau chwarae",
+    "description": "Why a song couldn't be played, when YouTube doesn't say: it never started"
+  },
+  "songSkipped": {
+    "message": "Wedi hepgor $TITLE$: doedd YouTube ddim yn gallu ei chwarae",
+    "description": "In Karaoke Controls, under the song now playing, for a while after a song was skipped because YouTube couldn't play it. YouTube's reason may follow in brackets",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
   },
   "playerKeyPrompt": {
     "message": "Cliciwch unrhyw le i newid y cywair",

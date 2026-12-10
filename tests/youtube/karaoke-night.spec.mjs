@@ -12,116 +12,25 @@
  * between songs without reloading.
  */
 import { test, expect } from '../support/fixtures.mjs'
-import { openYouTube, checkNotBlocked } from '../support/youtube.mjs'
+import { Night, VIDEOS } from '../support/night.mjs'
 
 /** @typedef {import('@playwright/test').Page} Page */
 
 test('A karaoke night: from search to the end of the queue', async ({ karaoke }) => {
   test.setTimeout(8 * 60 * 1000)
-  const kiosk = karaoke.page
-  const kioskWorld = await karaoke.world(kiosk)
+  /** @type {Night} */
+  let night
+  await test.step('open Karaoke Controls', async () => {
+    // The intro card on, without the spoken announcement (quicker)
+    night = await Night.start(karaoke, { titleCards: true })
+    // Before anyone searches, it shows popular karaoke songs
+    await expect(night.kiosk.locator('.ytkn-kiosk-results [ytkn-result]').first(), 'the suggested songs').toBeVisible({ timeout: 20000 })
+  })
+  const { kiosk, kioskWorld, queue, playerNow, untilPlaying, failOnPlayerError } = night
   /** @type {Page} */
   let player
   /** @type {import('../support/extension-world.mjs').ExtensionWorld} */
   let playerWorld
-
-  /** Queue items, in order */
-  const queue = async () => (await kioskWorld.run(async mod => (await mod('queue.mjs')).Queue.load())).items
-  /** What the Player's doing, from inside it */
-  const playerNow = () => playerWorld.run(async mod => {
-    const { Player } = await mod('player.mjs')
-    const { Pitch } = await mod('pitch.mjs')
-    const video = document.querySelector('#movie_player video')
-    return {
-      itemId: Player.item?.id ?? null,
-      titleCard: Player.titleCardActive,
-      ad: Player.isAdShowing(),
-      paused: video?.paused ?? true,
-      time: video?.currentTime ?? 0,
-      duration: video?.duration ?? 0,
-      rate: video?.playbackRate ?? 1,
-      pitchProblem: Pitch.problem,
-      watching: new URLSearchParams(location.search).get('v'),
-      visibility: document.visibilityState,
-      focus: document.hasFocus(),
-      held: !!video?.ytknHeld,
-    }
-  })
-
-  /**
-   * Waits for the Player to be playing a queue item, getting past adverts
-   * (pressing Skip, as someone at the big screen would) and the intro card
-   * @param {{ id: string, video: { duration: number } }} item
-   * @param {{ expectTitleCard?: boolean }=} options
-   */
-  async function untilPlaying(item, { expectTitleCard = false } = {}) {
-    const itemId = item.id
-    let wrongVideoSince = 0
-    const until = Date.now() + 4 * 60 * 1000
-    let sawTitleCard = false
-    let heldDuringTitleCard = true
-    let adPausedSince = 0
-    for (;;) {
-      await checkNotBlocked(player)
-      await failOnPlayerError()
-      const now = await playerNow().catch(() => null)
-      if (now?.ad) {
-        if (!test.info().annotations.some(annotation => annotation.type === 'advert')) {
-          test.info().annotations.push({ type: 'advert', description: 'An advert played on the Player' })
-        }
-        const skip = player.locator('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern').first()
-        if (await skip.isVisible().catch(() => false)) await skip.click({ timeout: 2000 }).catch(() => {})
-        // An advert that stops partway: the Player holds it, or YouTube paused it
-        adPausedSince = now.paused ? adPausedSince || Date.now() : 0
-        if (adPausedSince && Date.now() - adPausedSince > 10000) {
-          throw new Error(`An advert stopped partway and stayed paused, so the song never started: ${JSON.stringify(now)}`)
-        }
-      } else {
-        adPausedSince = 0
-      }
-      if (now?.itemId === itemId && now.titleCard) {
-        sawTitleCard = true
-        // YouTube autoplays every video it loads: the Player must hold it back during the intro
-        if (!now.paused) heldDuringTitleCard = false
-      }
-      if (now?.itemId === itemId && !now.titleCard && !now.ad && !now.paused && now.time > 1) {
-        // The song itself, not an advert the Player took for it: their lengths
-        // differ. (Doesn't rely on YouTube's ad-showing class, which the
-        // Player itself relies on.)
-        if (Math.abs(now.duration - item.video.duration) <= 3) break
-        wrongVideoSince ||= Date.now()
-        if (Date.now() - wrongVideoSince > 30000) {
-          throw new Error(`The Player started the song while a ${Math.round(now.duration)}s video was playing, not the ${item.video.duration}s song. Probably an advert YouTube no longer marks the way player.mjs's isAdShowing() looks for.`)
-        }
-      } else {
-        wrongVideoSince = 0
-      }
-      if (Date.now() > until) {
-        throw new Error(`The Player never got the song playing. Last seen: ${JSON.stringify(now)}`)
-      }
-      await player.waitForTimeout(200)
-    }
-    if (expectTitleCard) {
-      expect(sawTitleCard, 'the intro title card showed before the song').toBe(true)
-      expect(heldDuringTitleCard, 'YouTube\'s autoplay was held back while the intro showed').toBe(true)
-    }
-  }
-
-  /** YouTube's player showing its own error, which the Player would sit on */
-  async function failOnPlayerError() {
-    const error = await player.locator('.ytp-error').filter({ visible: true }).first().textContent({ timeout: 500 }).catch(() => null)
-    if (error) throw new Error(`YouTube's player showed an error: "${error.trim()}"`)
-  }
-
-  await test.step('open Karaoke Controls', async () => {
-    await openYouTube(kiosk, '/#ytkn-kiosk')
-    await karaoke.recordYouTubeVersion(kiosk)
-    // The intro card on, without the spoken announcement (quicker)
-    await karaoke.setState({ on: true, titleCards: true, voice: false })
-    await expect(kiosk.locator('.ytkn-kiosk')).toBeVisible()
-    // Before anyone searches, it shows popular karaoke songs
-    await expect(kiosk.locator('.ytkn-kiosk-results [ytkn-result]').first(), 'the suggested songs').toBeVisible({ timeout: 20000 })
-  })
 
   /** @type {string[]} */
   const titles = []
@@ -145,26 +54,17 @@ test('A karaoke night: from search to the end of the queue', async ({ karaoke })
     for (const item of items) expect(item.video.duration, `${item.video.title}'s length`).toBeGreaterThan(60)
   })
 
-  // The last song: the first video ever put on YouTube (2005), 19 seconds
-  // long, so the night can reach the end of the queue by itself. (Jumping to
-  // near the end of a song instead makes YouTube's player give up with
-  // "Something went wrong" in a browser it thinks is a robot.)
-  await kioskWorld.run(async mod => {
-    const { Search } = await mod('search.mjs')
-    const { Queue } = await mod('queue.mjs')
-    const [video] = await Search.video('jNQXAC9IVRw')
-    await Queue.add({ name: 'Everyone', speed: 1, video })
-  })
+  // The last song is very short, so the night can reach the end of the
+  // queue by itself. (Jumping to near the end of a song instead makes
+  // YouTube's player give up with "Something went wrong" in a browser it
+  // thinks is a robot.)
+  await night.queueVideo(VIDEOS.short)
   const [first, second, last] = await queue()
   expect(last?.video.duration, 'the short last song').toBeLessThan(30)
 
   await test.step('open the Player', async () => {
-    const opened = karaoke.context.waitForEvent('page')
-    await kiosk.locator('[ytkn-action=stage]').click()
-    player = await opened
-    playerWorld = await karaoke.world(player)
-    await player.waitForLoadState('domcontentloaded')
-    await checkNotBlocked(player)
+    player = await night.openPlayer()
+    playerWorld = night.playerWorld
   })
 
   await test.step('the first song is introduced, then plays', async () => {
@@ -307,5 +207,51 @@ test('A karaoke night: from search to the end of the queue', async ({ karaoke })
     await expect.poll(async () => (await playerNow()).paused, { message: 'nothing playing behind the stage' }).toBe(true)
     const history = await kioskWorld.run(async mod => (await mod('history.mjs')).History.load())
     expect(history.items?.length ?? history.length, 'the songs sung, in History').toBeGreaterThanOrEqual(3)
+  })
+})
+
+test('A song YouTube can\'t play: skipped, with a message, but not every song in a row', async ({ karaoke }) => {
+  test.setTimeout(6 * 60 * 1000)
+  const night = await Night.start(karaoke, { titleCards: false })
+  const { kiosk, queue, untilPlaying } = night
+  const missing = await night.queueVideo(VIDEOS.missing)
+  const short = await night.queueVideo(VIDEOS.short)
+  const cantPlay = await karaoke.message('playerCantPlay')
+  const player = await night.openPlayer()
+
+  await test.step('the Player says it can\'t play the song, and so do Karaoke Controls', async () => {
+    const card = player.locator('.ytkn-stage-error')
+    await expect(card, 'the "can\'t play this song" card on the big screen').toBeVisible({ timeout: 60000 })
+    await expect(card).toContainText(cantPlay)
+    await expect(card.locator('.ytkn-stage-loading-title')).toHaveText(missing.video.title)
+    await expect(card.locator('.ytkn-stage-error-reason'), 'YouTube\'s reason').not.toBeEmpty()
+    await expect(card.locator('.ytkn-stage-error-next')).toHaveText(await karaoke.message('playerSkippingSong'))
+    await test.info().attach('player-cant-play.png', { body: await player.screenshot(), contentType: 'image/png' })
+    await expect(kiosk.locator('.ytkn-kiosk-preview-problem'), 'the same, over the preview').toContainText(cantPlay)
+  })
+
+  await test.step('it\'s skipped, Karaoke Controls say so, and the next song plays', async () => {
+    await expect.poll(async () => (await queue())[0]?.id, { message: 'the song left the queue', timeout: 20000 }).toBe(short.id)
+    await expect(kiosk.locator('.ytkn-kiosk-now-notice'), 'the "skipped" note').toContainText(missing.video.title)
+    await test.info().attach('karaoke-controls-skipped.png', { body: await kiosk.screenshot(), contentType: 'image/png' })
+    await untilPlaying(short)
+  })
+
+  await test.step('after two in a row it stops skipping, and waits for the host', async () => {
+    // Played through: two that can't be played follow it
+    await night.queueVideo(VIDEOS.missing)
+    const secondMissing = await night.queueVideo(VIDEOS.missingToo)
+    const after = await night.queueVideo(VIDEOS.short)
+    await expect.poll(async () => (await queue())[0]?.id, { message: 'the first one that can\'t be played was skipped', timeout: 90000 }).toBe(secondMissing.id)
+    const card = player.locator('.ytkn-stage-error')
+    await expect(card.locator('.ytkn-stage-error-next')).toHaveText(await karaoke.message('playerSongsFailing'), { timeout: 20000 })
+    await expect(kiosk.locator('.ytkn-kiosk-preview-message')).toContainText(await karaoke.message('kioskSongsFailing'))
+    // Not skipped by itself: well past when it would have been
+    await player.waitForTimeout(12000)
+    expect((await queue())[0]?.id, 'still waiting on the second one').toBe(secondMissing.id)
+
+    // The host skips it, and the night carries on
+    await kiosk.locator('.ytkn-kiosk-controls [ytkn-action=next]').click()
+    await untilPlaying(after)
   })
 })
