@@ -839,6 +839,12 @@
     "message": "Una barra en la parte de arriba del Reproductor muestra quién canta a continuación y cuánto falta más o menos, para que nadie se pierda su turno.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Animales en el escenario"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Mientras suena una canción, el animal de quien canta se mueve al ritmo en una esquina del Reproductor, y los del resto miran desde el borde inferior y aplauden cuando termina. Son pequeños y no tapan la letra."
+  },
   "settingIntro": {
     "message": "Modo presentador de karaoke",
     "description": "Setting"

@@ -739,6 +739,12 @@
     "message": "プレーヤーの上部に、次に歌う人たちと出番までのおおよその時間を表示します。順番を聞き逃す人がいなくなります。",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "ステージに動物"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "曲の再生中、歌っている人の動物がプレーヤーの隅で音楽に合わせて揺れ、ほかの人の動物は画面の下から見守り、曲が終わると歓声を上げます。小さく表示され、歌詞の邪魔はしません。"
+  },
   "settingIntro": {
     "message": "カラオケ司会モード",
     "description": "Setting"

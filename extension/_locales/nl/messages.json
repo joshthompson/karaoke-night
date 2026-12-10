@@ -789,6 +789,12 @@
     "message": "Een balk boven in de Speler toont de volgende zangers en ongeveer hoe lang het nog duurt tot ze aan de beurt zijn, zodat niemand zijn beurt mist.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Dieren op het podium"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Tijdens een liedje wiebelt het dier van wie er zingt mee op de muziek in een hoek van de Speler, en de dieren van de anderen kijken vanaf de onderrand toe en juichen als het liedje afgelopen is. Ze blijven klein en uit de buurt van de tekst."
+  },
   "settingIntro": {
     "message": "Karaoke-presentatormodus",
     "description": "Setting"

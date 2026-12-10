@@ -739,6 +739,12 @@
     "message": "Một thanh ở phía trên Trình phát hiện vài người hát tiếp theo và khoảng bao lâu nữa đến lượt họ, để không ai lỡ lượt.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Con vật trên sân khấu"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Khi bài hát đang phát, con vật của người hát lắc lư theo nhạc ở góc Trình phát, còn con vật của những người khác xem từ mép dưới màn hình và reo hò khi bài hát kết thúc. Chúng nhỏ và không che lời bài hát."
+  },
   "settingIntro": {
     "message": "Chế độ MC karaoke",
     "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."

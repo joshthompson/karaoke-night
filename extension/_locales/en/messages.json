@@ -789,6 +789,14 @@
     "message": "A bar along the top of the Player shows the next few singers and roughly how long until they're on, so nobody misses their turn.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Animals on stage",
+    "description": "Setting (a switch): the singers' pixel animals on the Player while songs play. Keep it short."
+  },
+  "settingStageAnimalsInfo": {
+    "message": "While a song plays, the singer's animal bobs along to the music in a corner of the Player, and everyone else's watches from the bottom edge, cheering when the song ends. They stay small, out of the way of the lyrics.",
+    "description": "Tooltip of the (i) by settingStageAnimals"
+  },
   "settingIntro": {
     "message": "Karaoke Host Mode",
     "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."

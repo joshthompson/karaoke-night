@@ -889,6 +889,12 @@
     "message": "Pasek u góry Odtwarzacza pokazuje kilku następnych śpiewających i mniej więcej, ile czasu zostało do ich kolejki, żeby nikt jej nie przegapił.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Zwierzątka na scenie"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Podczas piosenki zwierzątko osoby, która śpiewa, kołysze się w rytm muzyki w rogu Odtwarzacza, a zwierzątka pozostałych patrzą od dołu ekranu i wiwatują na koniec. Są małe i nie zasłaniają tekstu."
+  },
   "settingIntro": {
     "message": "Tryb prowadzącego karaoke",
     "description": "Setting"

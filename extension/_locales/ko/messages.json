@@ -739,6 +739,12 @@
     "message": "플레이어 위쪽 막대에 다음 가수들과 차례까지 남은 대략적인 시간을 보여줘서, 아무도 자기 차례를 놓치지 않아요.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "무대 위 동물"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "노래가 나오는 동안 부르는 사람의 동물이 플레이어 구석에서 음악에 맞춰 들썩이고, 나머지 사람들의 동물은 화면 아래에서 지켜보다가 노래가 끝나면 환호해요. 작게 표시되어 가사를 가리지 않아요."
+  },
   "settingIntro": {
     "message": "노래방 진행자 모드",
     "description": "Setting"

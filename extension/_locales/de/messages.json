@@ -789,6 +789,12 @@
     "message": "Eine Leiste oben im Player zeigt die nächsten Sänger und ungefähr, wie lange es noch bis zu ihnen dauert, damit niemand seinen Einsatz verpasst.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Tiere auf der Bühne"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Während ein Song läuft, wippt das Tier der singenden Person in einer Ecke des Players zur Musik, und die Tiere der anderen schauen vom unteren Rand aus zu und jubeln am Ende des Songs. Sie bleiben klein und dem Text aus dem Weg."
+  },
   "settingIntro": {
     "message": "Karaoke-Moderationsmodus",
     "description": "Setting"

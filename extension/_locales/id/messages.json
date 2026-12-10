@@ -739,6 +739,12 @@
     "message": "Bilah di bagian atas Player menampilkan beberapa penyanyi berikutnya dan kira-kira berapa lama lagi giliran mereka, supaya tidak ada yang ketinggalan.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Hewan di panggung"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Saat lagu diputar, hewan si penyanyi bergoyang mengikuti musik di sudut Player, dan hewan yang lain menonton dari tepi bawah lalu bersorak saat lagu selesai. Ukurannya kecil dan tidak menutupi lirik."
+  },
   "settingIntro": {
     "message": "Mode Pembawa Acara Karaoke",
     "description": "Setting"

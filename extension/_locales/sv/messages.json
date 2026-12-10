@@ -789,6 +789,12 @@
     "message": "En list högst upp i Spelaren visar de närmaste sångarna och ungefär hur länge det är kvar till deras tur, så att ingen missar sin tur.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Djur på scenen"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Medan en låt spelas gungar sångarens djur i takt i ett hörn av Spelaren, och de andras djur tittar på från nederkanten och jublar när låten är slut. De är små och håller sig undan texten."
+  },
   "settingIntro": {
     "message": "Karaokevärdläge",
     "description": "Setting"

@@ -801,21 +801,24 @@ export const PixelAnimals = {
   /**
    * A PNG data URL of the animal on its background (in the browser only)
    * @param {number} seed
+   * @param {boolean=} background On its coloured square, or cut out (for the stage)
    * @returns {string}
    */
-  imageURL(seed) {
-    let url = imageCache.get(seed)
+  imageURL(seed, background = true) {
+    const key = background ? seed : `cut:${seed}`
+    let url = imageCache.get(key)
     if (url) return url
     const canvas = document.createElement('canvas')
     canvas.width = SIZE
     canvas.height = SIZE
     const context = canvas.getContext('2d')
-    PixelAnimals.pixels(seed).forEach((colour, index) => {
+    PixelAnimals.pixels(seed, background).forEach((colour, index) => {
+      if (!colour) return
       context.fillStyle = colour
       context.fillRect(index % SIZE, Math.floor(index / SIZE), 1, 1)
     })
     url = canvas.toDataURL('image/png')
-    imageCache.set(seed, url)
+    imageCache.set(key, url)
     return url
   },
 
@@ -824,18 +827,21 @@ export const PixelAnimals = {
    * front, on a stage coloured background (in the browser only). Twice the
    * size of imageURL(), so the animals come out at half the size.
    * @param {number[]} seeds Three seeds: back left, back right, front
+   * @param {boolean=} background On a stage coloured square, or cut out (for the stage)
    * @returns {string}
    */
-  crowdImageURL(seeds) {
-    const key = `crowd:${seeds.join(',')}`
+  crowdImageURL(seeds, background = true) {
+    const key = `crowd:${background ? '' : 'cut:'}${seeds.join(',')}`
     let url = imageCache.get(key)
     if (url) return url
     const canvas = document.createElement('canvas')
     canvas.width = SIZE * 2
     canvas.height = SIZE * 2
     const context = canvas.getContext('2d')
-    context.fillStyle = '#5a1a85'
-    context.fillRect(0, 0, canvas.width, canvas.height)
+    if (background) {
+      context.fillStyle = '#5a1a85'
+      context.fillRect(0, 0, canvas.width, canvas.height)
+    }
     const places = [[1, 7], [19, 7], [10, 20]]
     seeds.slice(0, 3).forEach((seed, i) => {
       const [left, top] = places[i]

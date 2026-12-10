@@ -839,6 +839,12 @@
     "message": "Une barre en haut du Lecteur montre les prochains chanteurs et à peu près dans combien de temps ils passent, pour que personne ne rate son tour.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Animaux sur scène"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Pendant une chanson, l'animal de la personne qui chante se balance en rythme dans un coin du Lecteur, et ceux des autres regardent depuis le bas de l'écran et applaudissent à la fin. Ils restent petits, à l'écart des paroles."
+  },
   "settingIntro": {
     "message": "Mode animateur karaoké",
     "description": "Setting"

@@ -839,6 +839,12 @@
     "message": "Uma barra no topo do Player mostra os próximos cantores e mais ou menos quanto falta para a vez deles, para ninguém perder a sua vez.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Bichinhos no palco"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Enquanto a música toca, o bichinho de quem canta dança no ritmo em um canto do Player, e os dos outros assistem da borda de baixo e comemoram quando a música acaba. Eles ficam pequenos e longe da letra."
+  },
   "settingIntro": {
     "message": "Modo apresentador de karaokê",
     "description": "Setting"

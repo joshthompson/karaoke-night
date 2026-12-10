@@ -19,6 +19,7 @@ import { Levels } from './levels.mjs'
 import { bindTips } from './info-tip.mjs'
 import { upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
+import { StageAnimals } from './stage-animals.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -335,6 +336,11 @@ async function tick() {
   if (onSong && !Player.videoElement.paused && Player.videoElement.currentTime > 2) failsInARow = 0
 
   updateOverlay(queue, state, onQueuedSong)
+  StageAnimals.update(Player.overlayElement, state, {
+    item: onSong ? Player.item : null,
+    playing: onSong && !Player.videoElement.paused,
+    covered: Player.titleCardActive || isAdShowing(),
+  })
   publishStatus()
 }
 
@@ -637,6 +643,7 @@ async function songEnded() {
   if (Player.ended) return
   Player.ended = true
   Player.videoElement?.pause()
+  StageAnimals.cheer()
   const queue = await Queue.load()
   if (queue.items[0]?.id === Player.item?.id) await Queue.removeItem(0)
 }

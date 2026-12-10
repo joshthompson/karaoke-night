@@ -13,6 +13,7 @@ import { Playlists } from '../playlists.mjs'
  * @param {() => void=} onPlaylistsChange Called when the default playlists are restored
  */
 const SETTINGS = [
+  { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo' },
   { key: 'rememberOffsets', label: 'settingRememberOffset', info: 'settingRememberOffsetInfo' },
   // Made on the user's YouTube account, so only when they're signed in
   { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true },

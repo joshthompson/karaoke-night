@@ -989,6 +989,12 @@
     "message": "Mae bar ar frig y Chwaraeydd yn dangos yr ychydig gantorion nesaf a thua faint o amser sydd tan eu tro, fel nad oes neb yn colli eu tro.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Anifeiliaid ar y llwyfan"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Tra bo cân yn chwarae, mae anifail y canwr yn siglo i'r gerddoriaeth yng nghornel y Chwaraeydd, ac mae anifeiliaid pawb arall yn gwylio o waelod y sgrin ac yn bloeddio pan ddaw'r gân i ben. Maen nhw'n aros yn fach, allan o ffordd y geiriau."
+  },
   "settingIntro": {
     "message": "Modd Cyflwynydd Carioci",
     "description": "Setting"
