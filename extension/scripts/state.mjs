@@ -35,6 +35,7 @@ export const State = {
     avatars: {},
     sungResets: {},
     rememberOffsets: true,
+    skipQuietEnds: true,
     autoPlaylist: false,
     playlists: null,
     hiddenPlaylists: [],

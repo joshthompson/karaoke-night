@@ -7,7 +7,11 @@ export const Config = {
   DEV: !('update_url' in chrome.runtime.getManifest()),
   /** How often the Kiosk and Player run (ordinary YouTube tabs don't: see youtube.mjs) */
   ON_INTERVAL: 100,
-  VIDEO_END_BUFFER: 5,
+  /**
+   * Songs play to the end of their videos now (unless they go quiet first:
+   * see songOver in player.mjs). Still read by the Kiosk's time estimates.
+   */
+  VIDEO_END_BUFFER: 0,
   MIN_SPEED: 0.25,
   MAX_SPEED: 2,
   DEFAULT_DURATION: 240, // Used for time estimates when a video's duration is unknown

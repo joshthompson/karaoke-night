@@ -409,6 +409,14 @@
     "message": "Сохранять задержку каждой песни до следующего раза, когда её поставят в очередь.",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
+  "settingSkipQuietEnds": {
+    "message": "Пропускать тихие концовки",
+    "description": "Setting (a switch): when a song goes silent near the end of its video, end it there and move on. Keep it short."
+  },
+  "settingSkipQuietEndsInfo": {
+    "message": "Если ближе к концу видео песня затихает и тишина не прерывается, сразу переходить к следующей. Если выключено, каждое видео играет до самого конца.",
+    "description": "Explains settingSkipQuietEnds (an (i) tip)"
+  },
   "settingAutoPlaylist": {
     "message": "Создавать плейлист автоматически",
     "description": "Setting (a switch): add each queued song to a playlist on the user's YouTube account. Keep it short."

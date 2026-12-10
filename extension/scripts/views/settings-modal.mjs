@@ -15,6 +15,7 @@ import { Playlists } from '../playlists.mjs'
  */
 const SETTINGS = [
   { key: 'rememberOffsets', label: 'settingRememberOffset', info: 'settingRememberOffsetInfo' },
+  { key: 'skipQuietEnds', label: 'settingSkipQuietEnds', info: 'settingSkipQuietEndsInfo' },
   // Made on the user's YouTube account, so only when they're signed in
   { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true },
   { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', experiment: true },

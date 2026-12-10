@@ -12,12 +12,6 @@ import { Singers } from './singers.mjs'
  * starts, they take the stage: each corner walks on from its own side.
  */
 
-/**
- * They cheer for the song's last seconds (s): before it ends, as songs end
- * early (Config.VIDEO_END_BUFFER) and the next one's title card or the end
- * of the queue's empty stage comes straight after
- */
-const CHEER_FOR = 3
 /** How long they take to walk on as a song starts (ms; the walk itself is in ytkn-player.css) */
 const ENTER_FOR = 1800
 /** The most animals on stage, half in each corner */
@@ -42,9 +36,10 @@ export const StageAnimals = {
    * @param {YTKNQueueItem | null} now.item The song on screen, if it is
    * @param {boolean} now.playing It's playing (not paused)
    * @param {boolean} now.covered The title card, an advert or the empty stage (nothing queued) is on
-   * @param {number} now.left How long's left of the song (s, at its speed; NaN if that's not known)
+   * @param {boolean} now.finishing It's finishing (see songFinishing in player.mjs): they cheer.
+   * (Before it ends, as the next song's title card or the empty stage comes straight after.)
    */
-  update(overlay, state, { item, playing, covered, left }) {
+  update(overlay, state, { item, playing, covered, finishing }) {
     if (!state.stageAnimals || !overlay || covered || !item) {
       element?.classList.add('ytkn-hidden')
       // Hidden before they'd finished walking on (as the title card comes
@@ -66,7 +61,7 @@ export const StageAnimals = {
       enter()
     }
     // (Not for a song that's skipped: they never hear the end of it)
-    element.classList.toggle('ytkn-stage-animals-cheering', playing && left < CHEER_FOR)
+    element.classList.toggle('ytkn-stage-animals-cheering', playing && finishing)
     // Paused: so are they
     element.classList.toggle('ytkn-stage-animals-still', !playing)
   },

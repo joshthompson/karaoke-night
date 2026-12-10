@@ -11,6 +11,10 @@
  * Measuring needs an audio context, which browsers only start after a click
  * (or on sites the user plays a lot of media on), as for a key change (see
  * pitch.mjs). Until then nothing's sent, and the Kiosk's bars just dance.
+ *
+ * The Player also asks how the song sounds (see Levels.heard): whether it's
+ * fading out, or has gone quiet, which is how it knows a song's over before
+ * the video is (see songOver in player.mjs).
  */
 
 const CHANNEL = 'ytkn-levels'
@@ -31,6 +35,12 @@ const PEAK_FLOOR = 48
  * the copy of its sound has stopped coming (see send), so capture it afresh
  */
 const SILENT_FOR = 1500
+/** Quieter than this (the sound's RMS, 0 to 1: about -50dB) is as good as silent */
+const QUIET = 0.003
+/** The song's sounding at under this much of its usual loudness: fading out (or a quiet bit) */
+const FADED = 0.25
+/** And back over this much: not fading after all (higher, so it doesn't flicker) */
+const UNFADED = 0.4
 /** Bars this many, for the Kiosk */
 export const LEVEL_BARS = BANDS.length
 
@@ -59,6 +69,13 @@ let silentSince = null
 const peaks = BANDS.map(() => PEAK_FLOOR)
 
 /**
+ * How the song's sounded, for Levels.heard. Kept when the sound's captured
+ * afresh (see send): a song that's gone quiet stays quiet.
+ * @type {{ itemId: string, at: number, soundedFor: number, loudness: number, level: number, quietFor: number, fadingFor: number } | null}
+ */
+let heard = null
+
+/**
  * @typedef {Object} YTKNLevels
  * @property {string} itemId The queue item they're for
  * @property {number[]} bars LEVEL_BARS of them, 0 to 1
@@ -72,6 +89,7 @@ export const Levels = {
    */
   follow(video, itemId) {
     sendingFor = itemId
+    if (itemId && heard?.itemId !== itemId) heard = null
     if (!video || !itemId || video.paused || failed || !capture(video)) return stopSending()
     timer ??= setInterval(send, EVERY)
   },
@@ -83,6 +101,20 @@ export const Levels = {
     context?.close().catch(() => {})
     context = null
     analyser = null
+  },
+
+  /**
+   * The Player: how the song playing has sounded, while it's played (pauses
+   * don't count). Null if its sound can't be measured (see the top).
+   * @param {string} itemId
+   * @returns {{ soundedFor: number, quietFor: number, fadingFor: number } | null}
+   * How long it's sounded, all told, how long it's been as good as silent and
+   * how long it's been fading out (ms; 0 once it's back)
+   */
+  heard(itemId) {
+    if (heard?.itemId !== itemId || !timer) return null
+    const { soundedFor, quietFor, fadingFor } = heard
+    return { soundedFor, quietFor, fadingFor }
   },
 
   /**
@@ -177,6 +209,39 @@ function send() {
   })
   channel ??= new BroadcastChannel(CHANNEL)
   channel.postMessage({ itemId: sendingFor, bars })
+  measure(audible)
+}
+
+/**
+ * How loud the song is now, against how loud it usually is (see heard)
+ * @param {boolean} audible
+ */
+function measure(audible) {
+  if (!analyser || !sendingFor) return
+  const now = Date.now()
+  if (heard?.itemId !== sendingFor) heard = { itemId: sendingFor, at: now, soundedFor: 0, loudness: 0, level: 0, quietFor: 0, fadingFor: 0 }
+  // (Not counting the time it was paused, or a slow timer in the background)
+  const elapsed = Math.min(now - heard.at, 250)
+  heard.at = now
+  // Turned down to nothing on the Player: that's not the song going quiet
+  if (!audible) return
+
+  const samples = new Float32Array(analyser.fftSize)
+  analyser.getFloatTimeDomainData(samples)
+  let sum = 0
+  for (const sample of samples) sum += sample * sample
+  const rms = Math.sqrt(sum / samples.length)
+  // Smoothed: now (over a few tenths of a second), and usually (over ten seconds or so, while it sounds)
+  heard.level += (rms - heard.level) * 0.3
+  if (rms >= QUIET) {
+    heard.soundedFor += elapsed
+    heard.quietFor = 0
+    heard.loudness = heard.loudness ? heard.loudness + (rms - heard.loudness) * 0.005 : rms
+  } else {
+    heard.quietFor += elapsed
+  }
+  if (heard.level < heard.loudness * FADED) heard.fadingFor += elapsed
+  else if (heard.level > heard.loudness * UNFADED) heard.fadingFor = 0
 }
 
 function stopSending() {

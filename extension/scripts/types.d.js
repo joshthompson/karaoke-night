@@ -13,6 +13,7 @@
  * @property {Record<string, number>} avatars - Each singer's pixel animal (see pixel-animals.mjs), by lower case name
  * @property {Record<string, number>} sungResets - When each singer's "sung" count was last cleared, by lower case name
  * @property {boolean} rememberOffsets - Keep each video's Delay for the next time it's queued (see LyricsMemory)
+ * @property {boolean} skipQuietEnds - End a song that goes silent near the end of its video, rather than play the silence out (see songOver in player.mjs)
  * @property {boolean} autoPlaylist - Experimental, dev builds only: add each song queued to a playlist of the night on the user's YouTube account (see night-playlist.mjs)
  * @property {string[] | null} playlists - The playlists in the search panel, by ID, or null for the defaults (see playlists.mjs)
  * @property {string[]} hiddenPlaylists - Seasonal playlists that have been removed, so they don't come back each year
