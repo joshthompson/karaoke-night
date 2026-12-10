@@ -993,7 +993,10 @@
     "message": "Anifeiliaid ar y llwyfan"
   },
   "settingStageAnimalsInfo": {
-    "message": "Tra bo cân yn chwarae, mae anifail y canwr yn siglo i'r gerddoriaeth yng nghornel y Chwaraeydd, ac mae anifeiliaid pawb arall yn gwylio o waelod y sgrin ac yn bloeddio pan ddaw'r gân i ben. Maen nhw'n aros yn fach, allan o ffordd y geiriau."
+    "message": "Wrth i gân ddechrau, mae anifeiliaid pwy bynnag sy'n canu yn cerdded i gorneli gwaelod y Chwaraeydd â meicroffonau yn eu dwylo, ac yn siglo i'r gerddoriaeth (i Pawb, hyd at 8 o'r cantorion). Maen nhw'n bloeddio pan ddaw cân i ben. Maen nhw'n aros yn fach, allan o ffordd y geiriau."
+  },
+  "settingsExperiments": {
+    "message": "Arbrofion"
   },
   "settingIntro": {
     "message": "Modd Cyflwynydd Carioci",

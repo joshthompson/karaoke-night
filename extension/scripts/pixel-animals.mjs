@@ -770,7 +770,65 @@ function draw(seed, decor = true) {
   return { species: species.name, genre: genre.name, picture, background: css(background) }
 }
 
-/** @type {Map<number, string>} imageURL()s drawn so far */
+/** A standing animal's legs, in pixels (see standingPixels) */
+const LEGS = 6
+/** Standing animals are SIZE wide and this tall: the picture, then a body and legs */
+const STANDING_HEIGHT = SIZE + 5 + LEGS + 1
+
+/**
+ * The animal's commonest colour in some rows, other than its outline: fur on
+ * the head, the shirt on the shoulders
+ * @param {(string | null)[]} pixels From PixelAnimals.pixels()
+ * @param {number} fromRow
+ * @param {number} toRow
+ * @returns {string}
+ */
+function commonest(pixels, fromRow, toRow) {
+  const counts = new Map()
+  for (let y = fromRow; y <= toRow; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      const colour = pixels[y * SIZE + x]
+      if (colour && colour !== INK) counts.set(colour, (counts.get(colour) ?? 0) + 1)
+    }
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '#444444'
+}
+
+/**
+ * @param {string} hex '#rrggbb'
+ * @param {number} amount 0 to 1
+ * @returns {string} '#rrggbb', that much as bright
+ */
+function darker(hex, amount) {
+  return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * amount).toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * Draws pixels onto a new canvas, as a PNG data URL (in the browser only)
+ * @param {(string | null)[]} pixels A row at a time
+ * @param {number} width
+ * @param {number} height
+ * @param {string=} background
+ * @returns {string}
+ */
+function pngURL(pixels, width, height, background) {
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d')
+  if (background) {
+    context.fillStyle = background
+    context.fillRect(0, 0, width, height)
+  }
+  pixels.forEach((colour, index) => {
+    if (!colour) return
+    context.fillStyle = colour
+    context.fillRect(index % width, Math.floor(index / width), 1, 1)
+  })
+  return canvas.toDataURL('image/png')
+}
+
+/** @type {Map<number | string, string>} Pictures drawn so far */
 const imageCache = new Map()
 
 export const PixelAnimals = {
@@ -801,24 +859,21 @@ export const PixelAnimals = {
   /**
    * A PNG data URL of the animal on its background (in the browser only)
    * @param {number} seed
-   * @param {boolean=} background On its coloured square, or cut out (for the stage)
    * @returns {string}
    */
-  imageURL(seed, background = true) {
-    const key = background ? seed : `cut:${seed}`
-    let url = imageCache.get(key)
+  imageURL(seed) {
+    let url = imageCache.get(seed)
     if (url) return url
     const canvas = document.createElement('canvas')
     canvas.width = SIZE
     canvas.height = SIZE
     const context = canvas.getContext('2d')
-    PixelAnimals.pixels(seed, background).forEach((colour, index) => {
-      if (!colour) return
+    PixelAnimals.pixels(seed).forEach((colour, index) => {
       context.fillStyle = colour
       context.fillRect(index % SIZE, Math.floor(index / SIZE), 1, 1)
     })
     url = canvas.toDataURL('image/png')
-    imageCache.set(key, url)
+    imageCache.set(seed, url)
     return url
   },
 
@@ -827,21 +882,18 @@ export const PixelAnimals = {
    * front, on a stage coloured background (in the browser only). Twice the
    * size of imageURL(), so the animals come out at half the size.
    * @param {number[]} seeds Three seeds: back left, back right, front
-   * @param {boolean=} background On a stage coloured square, or cut out (for the stage)
    * @returns {string}
    */
-  crowdImageURL(seeds, background = true) {
-    const key = `crowd:${background ? '' : 'cut:'}${seeds.join(',')}`
+  crowdImageURL(seeds) {
+    const key = `crowd:${seeds.join(',')}`
     let url = imageCache.get(key)
     if (url) return url
     const canvas = document.createElement('canvas')
     canvas.width = SIZE * 2
     canvas.height = SIZE * 2
     const context = canvas.getContext('2d')
-    if (background) {
-      context.fillStyle = '#5a1a85'
-      context.fillRect(0, 0, canvas.width, canvas.height)
-    }
+    context.fillStyle = '#5a1a85'
+    context.fillRect(0, 0, canvas.width, canvas.height)
     const places = [[1, 7], [19, 7], [10, 20]]
     seeds.slice(0, 3).forEach((seed, i) => {
       const [left, top] = places[i]
@@ -853,6 +905,64 @@ export const PixelAnimals = {
     })
     url = canvas.toDataURL('image/png')
     imageCache.set(key, url)
+    return url
+  },
+
+  /** Standing animals are SIZE wide and this tall (see standingPixels) */
+  STANDING_HEIGHT,
+
+  /**
+   * The animal standing up, holding its microphone: its picture, then a body
+   * in its shirt and legs below it, cut out. SIZE wide and STANDING_HEIGHT
+   * tall, a row at a time: hex colours, or null where it's see-through.
+   * @param {number} seed
+   * @returns {(string | null)[]}
+   */
+  standingPixels(seed) {
+    const animal = PixelAnimals.pixels(seed, false)
+    /** @type {(string | null)[]} */
+    const pixels = Array(SIZE * STANDING_HEIGHT).fill(null)
+    const set = (x, y, colour) => {
+      if (x >= 0 && x < SIZE) pixels[y * SIZE + x] = colour
+    }
+    const shirt = commonest(animal, 17, 19)
+    const shade = darker(shirt, 0.7)
+    // How wide the shoulders are, along the bottom row
+    const bottom = [...Array(SIZE).keys()].filter(x => animal[(SIZE - 1) * SIZE + x])
+    const [from, to] = [Math.min(...bottom), Math.max(...bottom)]
+    const waist = Math.round((to - from) * 0.15)
+    for (let y = 0; y < 5; y++) {
+      for (let x = from + waist; x <= to - waist; x++) {
+        const edge = x === from + waist || x === to - waist
+        set(x, SIZE + y, edge ? '#0b0712' : y === 4 ? shade : shirt)
+      }
+    }
+    const middle = Math.round((from + to) / 2)
+    for (let y = 5; y < 5 + LEGS; y++) {
+      for (const x of [middle - 3, middle - 2, middle + 1, middle + 2]) set(x, SIZE + y, '#2b2340')
+    }
+    for (const x of [middle - 4, middle - 3, middle - 2, middle + 1, middle + 2, middle + 3]) {
+      set(x, SIZE + 5 + LEGS, '#120c1c')
+    }
+    animal.forEach((colour, index) => {
+      if (colour) pixels[index] = colour
+    })
+    return pixels
+  },
+
+  /**
+   * A PNG data URL of the animal standing up, cut out (in the browser only):
+   * for the Player's stage (see stage-animals.mjs)
+   * @param {number} seed
+   * @returns {string}
+   */
+  standingImageURL(seed) {
+    const key = `standing:${seed}`
+    let url = imageCache.get(key)
+    if (!url) {
+      url = pngURL(PixelAnimals.standingPixels(seed), SIZE, STANDING_HEIGHT)
+      imageCache.set(key, url)
+    }
     return url
   },
 

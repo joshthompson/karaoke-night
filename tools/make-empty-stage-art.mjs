@@ -199,7 +199,8 @@ function notes() {
 
 /**
  * An audience member from behind: the animal's outline with its face and
- * microphone covered over in fur, lit from the stage along the top.
+ * microphone covered over in fur, evenly shaded (see fromBehind in
+ * pixel-canvas.mjs).
  * @param {number} seed
  * @param {number} left
  * @param {number} top
@@ -234,10 +235,7 @@ function fromBehind(seed, left, top) {
         set(left + x, top + y, '#0b0712')
         continue
       }
-      // Lit from the stage: brighter where nothing is above
-      const lit = !at(x, y - 1)
-      const base = y >= 16 ? shirt : fur
-      set(left + x, top + y, shade(base, lit ? 0.95 : y >= 16 ? 0.45 : 0.6))
+      set(left + x, top + y, y >= 16 ? shade(shirt, 0.45) : shade(fur, 0.6))
     }
   }
 }

@@ -793,7 +793,10 @@
     "message": "Djur på scenen"
   },
   "settingStageAnimalsInfo": {
-    "message": "Medan en låt spelas gungar sångarens djur i takt i ett hörn av Spelaren, och de andras djur tittar på från nederkanten och jublar när låten är slut. De är små och håller sig undan texten."
+    "message": "När en låt börjar kliver djuren för dem som sjunger in i Spelarens nedre hörn med mikrofonen i handen och gungar i takt (för Alla upp till 8 av sångarna). När låten är slut jublar de. De är små och håller sig undan texten."
+  },
+  "settingsExperiments": {
+    "message": "Experiment"
   },
   "settingIntro": {
     "message": "Karaokevärdläge",

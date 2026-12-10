@@ -743,7 +743,10 @@
     "message": "Hewan di panggung"
   },
   "settingStageAnimalsInfo": {
-    "message": "Saat lagu diputar, hewan si penyanyi bergoyang mengikuti musik di sudut Player, dan hewan yang lain menonton dari tepi bawah lalu bersorak saat lagu selesai. Ukurannya kecil dan tidak menutupi lirik."
+    "message": "Saat lagu mulai, hewan dari yang sedang bernyanyi berjalan masuk ke sudut bawah Player dengan mikrofon di tangan, lalu bergoyang mengikuti musik (untuk Semua, sampai 8 penyanyi). Saat lagu selesai, mereka bersorak. Ukurannya kecil dan tidak menutupi lirik."
+  },
+  "settingsExperiments": {
+    "message": "Eksperimen"
   },
   "settingIntro": {
     "message": "Mode Pembawa Acara Karaoke",

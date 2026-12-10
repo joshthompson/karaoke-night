@@ -843,7 +843,10 @@
     "message": "Animaux sur scène"
   },
   "settingStageAnimalsInfo": {
-    "message": "Pendant une chanson, l'animal de la personne qui chante se balance en rythme dans un coin du Lecteur, et ceux des autres regardent depuis le bas de l'écran et applaudissent à la fin. Ils restent petits, à l'écart des paroles."
+    "message": "Au début d'une chanson, les animaux de ceux qui chantent arrivent dans les coins du bas du Lecteur, micro en main, et se balancent en rythme (pour Tout le monde, jusqu'à 8 des chanteurs). Ils applaudissent à la fin. Ils restent petits, à l'écart des paroles."
+  },
+  "settingsExperiments": {
+    "message": "Expériences"
   },
   "settingIntro": {
     "message": "Mode animateur karaoké",

@@ -793,7 +793,10 @@
     "message": "Dieren op het podium"
   },
   "settingStageAnimalsInfo": {
-    "message": "Tijdens een liedje wiebelt het dier van wie er zingt mee op de muziek in een hoek van de Speler, en de dieren van de anderen kijken vanaf de onderrand toe en juichen als het liedje afgelopen is. Ze blijven klein en uit de buurt van de tekst."
+    "message": "Als een liedje begint, lopen de dieren van wie er zingt met de microfoon in de hand de onderste hoeken van de Speler in en wiegen mee op de muziek (bij Iedereen tot 8 van de zangers). Als het liedje afgelopen is, juichen ze. Ze blijven klein en uit de buurt van de tekst."
+  },
+  "settingsExperiments": {
+    "message": "Experimenten"
   },
   "settingIntro": {
     "message": "Karaoke-presentatormodus",

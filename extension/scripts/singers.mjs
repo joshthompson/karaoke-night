@@ -66,17 +66,16 @@ export const Singers = {
    * @param {string} name
    * @param {Record<string, number>} avatars
    * @param {string[]=} singers The roster, for Everyone's crowd
-   * @param {boolean=} background On its coloured square, or cut out (for the stage)
    * @returns {string} An image URL
    */
-  avatarURL(name, avatars, singers = [], background = true) {
-    if (!Singers.isEveryone(name)) return PixelAnimals.imageURL(Singers.avatarSeed(name, avatars), background)
+  avatarURL(name, avatars, singers = []) {
+    if (!Singers.isEveryone(name)) return PixelAnimals.imageURL(Singers.avatarSeed(name, avatars))
     const seeds = singers.filter(singer => !Singers.isEveryone(singer)).slice(0, 3)
       .map(singer => Singers.avatarSeed(singer, avatars))
     // Make up the numbers with stand-ins
     const standIns = ['Alto', 'Bass', 'Tenor']
     while (seeds.length < 3) seeds.push(PixelAnimals.seedFromName(standIns[seeds.length]))
-    return PixelAnimals.crowdImageURL(seeds, background)
+    return PixelAnimals.crowdImageURL(seeds)
   },
 
   /**

@@ -793,7 +793,10 @@
     "message": "Sahnede hayvanlar"
   },
   "settingStageAnimalsInfo": {
-    "message": "Şarkı çalarken söyleyen kişinin hayvanı Oynatıcı'nın bir köşesinde müziğe göre sallanır, diğerlerinin hayvanları da ekranın alt kenarından izler ve şarkı bitince tezahürat yapar. Küçük kalırlar, sözlerin önüne geçmezler."
+    "message": "Şarkı başlarken söyleyenlerin hayvanları ellerinde mikrofonla Oynatıcı'nın alt köşelerine yürüyerek gelir ve müziğe göre sallanır (Herkes için en fazla 8 şarkıcı). Şarkı bitince tezahürat yaparlar. Küçük kalırlar, sözlerin önüne geçmezler."
+  },
+  "settingsExperiments": {
+    "message": "Deneysel özellikler"
   },
   "settingIntro": {
     "message": "Karaoke Sunucu Modu",

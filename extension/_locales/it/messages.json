@@ -843,7 +843,10 @@
     "message": "Animali sul palco"
   },
   "settingStageAnimalsInfo": {
-    "message": "Mentre suona una canzone, l'animale di chi canta si muove a tempo in un angolo del Player e quelli degli altri guardano dal bordo in basso, esultando alla fine. Restano piccoli e lontani dal testo."
+    "message": "Quando inizia una canzone, gli animali di chi canta entrano negli angoli in basso del Player, microfono in mano, e ondeggiano a tempo (per Tutti, fino a 8 cantanti). Alla fine esultano. Restano piccoli e lontani dal testo."
+  },
+  "settingsExperiments": {
+    "message": "Esperimenti"
   },
   "settingIntro": {
     "message": "Modalità presentatore",

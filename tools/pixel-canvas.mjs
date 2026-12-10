@@ -91,9 +91,10 @@ export function createCanvas(width, height, { alpha = false } = {}) {
 
     /**
      * An animal from behind: its outline with its face and microphone covered
-     * over in fur, lit along the top
+     * over in fur. Evenly shaded: a lighter edge along the top, one pixel
+     * wide, looks like a mistake at this size.
      */
-    fromBehind(seed, left, top, { outline = '#0b0712', light = 0.95, dark = 0.6 } = {}) {
+    fromBehind(seed, left, top, { outline = '#0b0712', dark = 0.6 } = {}) {
       const size = PixelAnimals.SIZE
       const pixels = PixelAnimals.pixels(seed, false)
       const at = (x, y) => (x < 0 || y < 0 || x >= size || y >= size ? null : pixels[y * size + x])
@@ -109,9 +110,7 @@ export function createCanvas(width, height, { alpha = false } = {}) {
             canvas.set(left + x, top + y, outline)
             continue
           }
-          const lit = !at(x, y - 1)
-          const base = y >= 16 ? shirt : fur
-          canvas.set(left + x, top + y, shade(base, lit ? light : y >= 16 ? dark * 0.75 : dark))
+          canvas.set(left + x, top + y, y >= 16 ? shade(shirt, dark * 0.75) : shade(fur, dark))
         }
       }
     },

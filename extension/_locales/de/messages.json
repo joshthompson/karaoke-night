@@ -793,7 +793,10 @@
     "message": "Tiere auf der Bühne"
   },
   "settingStageAnimalsInfo": {
-    "message": "Während ein Song läuft, wippt das Tier der singenden Person in einer Ecke des Players zur Musik, und die Tiere der anderen schauen vom unteren Rand aus zu und jubeln am Ende des Songs. Sie bleiben klein und dem Text aus dem Weg."
+    "message": "Wenn ein Song beginnt, kommen die Tiere der Singenden mit Mikro in die unteren Ecken des Players und wiegen sich zur Musik (bei Alle bis zu 8 der Singenden). Am Ende des Songs jubeln sie. Sie bleiben klein und dem Text aus dem Weg."
+  },
+  "settingsExperiments": {
+    "message": "Experimente"
   },
   "settingIntro": {
     "message": "Karaoke-Moderationsmodus",

@@ -843,7 +843,10 @@
     "message": "Bichinhos no palco"
   },
   "settingStageAnimalsInfo": {
-    "message": "Enquanto a música toca, o bichinho de quem canta dança no ritmo em um canto do Player, e os dos outros assistem da borda de baixo e comemoram quando a música acaba. Eles ficam pequenos e longe da letra."
+    "message": "Quando a música começa, os bichinhos de quem canta entram nos cantos de baixo do Player, de microfone na mão, e balançam no ritmo (em Todos, até 8 dos cantores). Quando a música acaba, eles comemoram. Ficam pequenos e longe da letra."
+  },
+  "settingsExperiments": {
+    "message": "Experimentos"
   },
   "settingIntro": {
     "message": "Modo apresentador de karaokê",

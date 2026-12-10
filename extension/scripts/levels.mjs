@@ -57,8 +57,6 @@ let failed = false
 let silentSince = null
 /** The loudest each band's been lately */
 const peaks = BANDS.map(() => PEAK_FLOOR)
-/** @type {Set<(levels: YTKNLevels) => void>} On the Player's own page (see Levels.hear) */
-const nearby = new Set()
 
 /**
  * @typedef {Object} YTKNLevels
@@ -99,17 +97,6 @@ export const Levels = {
       if (typeof itemId === 'string' && Array.isArray(bars)) listener({ itemId, bars })
     }
     return () => listening.close()
-  },
-
-  /**
-   * The Player: hears the levels it sends, as it sends them (for the animals
-   * on stage, see stage-animals.mjs), from the same measuring
-   * @param {(levels: YTKNLevels) => void} listener
-   * @returns {() => void} Stops listening
-   */
-  hear(listener) {
-    nearby.add(listener)
-    return () => nearby.delete(listener)
   },
 }
 
@@ -190,7 +177,6 @@ function send() {
   })
   channel ??= new BroadcastChannel(CHANNEL)
   channel.postMessage({ itemId: sendingFor, bars })
-  nearby.forEach(listener => listener({ itemId: sendingFor, bars }))
 }
 
 function stopSending() {

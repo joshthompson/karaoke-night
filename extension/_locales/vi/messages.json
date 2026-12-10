@@ -743,7 +743,10 @@
     "message": "Con vật trên sân khấu"
   },
   "settingStageAnimalsInfo": {
-    "message": "Khi bài hát đang phát, con vật của người hát lắc lư theo nhạc ở góc Trình phát, còn con vật của những người khác xem từ mép dưới màn hình và reo hò khi bài hát kết thúc. Chúng nhỏ và không che lời bài hát."
+    "message": "Khi bài hát bắt đầu, con vật của người đang hát bước ra hai góc dưới Trình phát, tay cầm micro, đung đưa theo nhạc (với Mọi người, tối đa 8 người hát). Khi bài hát kết thúc, chúng reo hò. Chúng nhỏ và không che lời bài hát."
+  },
+  "settingsExperiments": {
+    "message": "Thử nghiệm"
   },
   "settingIntro": {
     "message": "Chế độ MC karaoke",

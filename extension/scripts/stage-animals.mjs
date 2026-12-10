@@ -1,35 +1,37 @@
-import { Levels } from './levels.mjs'
+import { PixelAnimals } from './pixel-animals.mjs'
 import { Singers } from './singers.mjs'
 
 /**
  * Animals on stage (a setting, off to begin with): while a song plays on the
- * Player, the singer's pixel animal stands in the corner bobbing to the
- * music, and the rest of the singers' animals watch from the bottom edge.
- * When a song ends they cheer. They're small and right at the edges, clear
- * of the lyrics, and never over the intro title card or an advert.
- *
- * The bobbing follows the song's sound levels, as measured for the Kiosk's
- * equaliser (see levels.mjs). Until those come (the browser hasn't let the
- * Player measure the sound yet), the singer bobs gently by themselves.
+ * Player, the pixel animals of whoever's singing stand along the bottom of
+ * the screen, half in each corner, microphones in hand, swaying to the
+ * music (for Everyone, up to MOST of the singers, picked at random).
+ * As a song finishes they cheer. They're small and in the corners, clear of
+ * the lyrics, under the Player's buttons, and never over the intro title
+ * card, an advert or the empty stage at the end of the queue. As each song
+ * starts, they take the stage: each corner walks on from its own side.
  */
 
-/** How long the audience cheers when a song ends (ms) */
-const CHEER_FOR = 3000
-/** Levels older than this (ms) have stopped coming: bob by themselves */
-const LEVELS_FRESH = 400
-/** The most singers in the audience */
-const AUDIENCE_MAX = 8
+/**
+ * They cheer for the song's last seconds (s): before it ends, as songs end
+ * early (Config.VIDEO_END_BUFFER) and the next one's title card or the end
+ * of the queue's empty stage comes straight after
+ */
+const CHEER_FOR = 3
+/** How long they take to walk on as a song starts (ms; the walk itself is in ytkn-player.css) */
+const ENTER_FOR = 1800
+/** The most animals on stage, half in each corner */
+const MOST = 8
+/** For Everyone, with nobody on the roster yet (as Singers.avatarURL draws them) */
+const STAND_INS = ['Alto', 'Bass', 'Tenor']
 
 /** @type {HTMLElement | null} */
 let element = null
 /** What's drawn (see draw) */
 let drawn = ''
-/** @type {YTKNQueueItem | null} The last song on stage, for the cheer after it */
-let lastItem = null
-let cheerUntil = 0
-let lastLevels = 0
-/** @type {(() => void) | null} */
-let stopHearing = null
+/** @type {string | null} The song they last walked on for */
+let enteredFor = null
+let enterTimer = 0
 
 export const StageAnimals = {
   /**
@@ -39,30 +41,45 @@ export const StageAnimals = {
    * @param {Object} now
    * @param {YTKNQueueItem | null} now.item The song on screen, if it is
    * @param {boolean} now.playing It's playing (not paused)
-   * @param {boolean} now.covered The title card or an advert is on
+   * @param {boolean} now.covered The title card, an advert or the empty stage (nothing queued) is on
+   * @param {number} now.left How long's left of the song (s, at its speed; NaN if that's not known)
    */
-  update(overlay, state, { item, playing, covered }) {
-    if (item) lastItem = item
-    const cheering = Date.now() < cheerUntil && !!lastItem
-    if (!state.stageAnimals || !overlay || covered || (!item && !cheering)) {
+  update(overlay, state, { item, playing, covered, left }) {
+    if (!state.stageAnimals || !overlay || covered || !item) {
       element?.classList.add('ytkn-hidden')
+      // Hidden before they'd finished walking on (as the title card comes
+      // up just after the song's ready): they walk on again once it's gone
+      if (element?.classList.contains('ytkn-stage-animals-entering')) {
+        element.classList.remove('ytkn-stage-animals-entering')
+        clearTimeout(enterTimer)
+        enteredFor = null
+      }
       return
     }
 
     if (element?.parentElement !== overlay) create(overlay)
-    draw(item ?? lastItem, state)
+    draw(item, state)
     element.classList.remove('ytkn-hidden')
-    element.classList.toggle('ytkn-stage-animals-cheering', cheering)
-    // No levels coming: bobbing by themselves while the song plays
-    const idle = playing && Date.now() - lastLevels > LEVELS_FRESH
-    element.classList.toggle('ytkn-stage-animals-idle', idle)
-    if (!playing || idle) element.style.setProperty('--ytkn-beat', '0')
+    // A new song (once its title card's gone): on they come
+    if (item && item.id !== enteredFor) {
+      enteredFor = item.id
+      enter()
+    }
+    // (Not for a song that's skipped: they never hear the end of it)
+    element.classList.toggle('ytkn-stage-animals-cheering', playing && left < CHEER_FOR)
+    // Paused: so are they
+    element.classList.toggle('ytkn-stage-animals-still', !playing)
   },
+}
 
-  /** The song's finished: the audience cheers */
-  cheer() {
-    cheerUntil = Date.now() + CHEER_FOR
-  },
+/** They walk on (see .ytkn-stage-animals-entering in ytkn-player.css) */
+function enter() {
+  element.classList.remove('ytkn-stage-animals-entering', 'ytkn-stage-animals-cheering')
+  // (Laid out without it, so it starts again from the beginning)
+  void element.offsetWidth
+  element.classList.add('ytkn-stage-animals-entering')
+  clearTimeout(enterTimer)
+  enterTimer = setTimeout(() => element?.classList.remove('ytkn-stage-animals-entering'), ENTER_FOR)
 }
 
 /**
@@ -73,47 +90,57 @@ function create(overlay) {
   element = document.createElement('div')
   element.className = 'ytkn-stage-animals ytkn-hidden'
   element.setAttribute('aria-hidden', 'true')
-  element.innerHTML = '<div class="ytkn-stage-singers"></div><div class="ytkn-stage-audience"></div>'
-  // Under the title card (which goes in before the toolbar too) and the toolbar
-  overlay.querySelector('.ytkn-stage-toolbar').before(element)
+  element.innerHTML = '<div class="ytkn-stage-corner ytkn-stage-start"></div><div class="ytkn-stage-corner ytkn-stage-end"></div>'
+  // Under everything else on the overlay: who's up next, the reminder to
+  // click, the title card and the Player's buttons all go after it
+  overlay.querySelector('.ytkn-up-next').before(element)
   drawn = ''
-  stopHearing ??= Levels.hear(bob)
 }
 
 /**
- * Who's singing, and who's watching
+ * Who's singing, then the rest of the singers, split between the corners
  * @param {YTKNQueueItem} item
  * @param {YTKNState} state
  */
 function draw(item, state) {
   const avatars = state.avatars ?? {}
   const names = Singers.split(item.name)
-  const roster = (state.singers ?? []).filter(name => !Singers.isEveryone(name))
+  // Everyone: some of the roster, picked at random for the song
   const everyone = names.some(name => Singers.isEveryone(name))
-  // Everyone's crowd, or up to three singing together
-  const singing = everyone ? [Singers.EVERYONE] : names.slice(0, 3)
-  const isSinging = name => names.some(singer => singer.toLowerCase() === name.toLowerCase())
-  const audience = everyone ? [] : roster.filter(name => !isSinging(name)).slice(0, AUDIENCE_MAX)
+  const animals = everyone ? pickEveryone(item, state) : names.slice(0, MOST)
 
-  const key = JSON.stringify([singing, audience, avatars])
+  const key = JSON.stringify([animals, avatars])
   if (key === drawn) return
   drawn = key
-  const picture = name => Singers.avatarURL(name, avatars, [Singers.EVERYONE, ...roster], false)
-  element.querySelector('.ytkn-stage-singers').innerHTML = singing
-    .map(name => `<img src="${picture(name)}" alt="" ${Singers.isEveryone(name) ? 'class="ytkn-stage-crowd"' : ''} />`)
-    .join('')
-  element.querySelector('.ytkn-stage-audience').innerHTML = audience
-    .map((name, i) => `<img src="${picture(name)}" alt="" style="--ytkn-i: ${i}" />`)
-    .join('')
+  const picture = (name, i) => `<img src="${PixelAnimals.standingImageURL(Singers.avatarSeed(name, avatars))}" alt=""
+    style="--ytkn-i: ${i}" />`
+  // The first half in the corner where the lines start, the rest in the other,
+  // each from the edge in
+  const half = Math.ceil(animals.length / 2)
+  element.querySelector('.ytkn-stage-start').innerHTML = animals.slice(0, half).map(picture).join('')
+  element.querySelector('.ytkn-stage-end').innerHTML = animals.slice(half).map((name, i) => picture(name, half + i)).join('')
 }
 
+/** @type {{ key: string, names: string[] } | null} Who's on stage for Everyone (see pickEveryone) */
+let picked = null
+
 /**
- * The singer bobs with the bass, as the levels come (about 20 times a second)
- * @param {YTKNLevels} levels
+ * Up to MOST of the roster at random, the same ones all song (picked again
+ * if the roster changes)
+ * @param {YTKNQueueItem} item
+ * @param {YTKNState} state
+ * @returns {string[]}
  */
-function bob({ bars }) {
-  if (!element || element.classList.contains('ytkn-hidden')) return
-  lastLevels = Date.now()
-  const beat = Math.min(1, (bars[0] ?? 0) * 0.65 + (bars[1] ?? 0) * 0.35)
-  element.style.setProperty('--ytkn-beat', beat.toFixed(2))
+function pickEveryone(item, state) {
+  const roster = (state.singers ?? []).filter(name => !Singers.isEveryone(name))
+  const key = JSON.stringify([item.id, roster])
+  if (picked?.key !== key) {
+    const names = roster.length ? [...roster] : [...STAND_INS]
+    for (let i = names.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [names[i], names[j]] = [names[j], names[i]]
+    }
+    picked = { key, names: names.slice(0, MOST) }
+  }
+  return picked.names
 }

@@ -1,8 +1,10 @@
 /**
  * Draws the background for the Player's intro title card,
  * extension/assets/title-card.png: an old-school karaoke video. A striped sun sets
- * behind the city, a neon grid runs off to the horizon and the pixel
- * animals watch from the front.
+ * behind the city and a neon grid runs off to the horizon. The pixel animals
+ * watching from the front are a picture of their own,
+ * extension/assets/title-card-audience.png, so they can sit in front of the
+ * card's neon frame (see .ytkn-title-card in youtube.css).
  *
  * Tiny (192x108, one pixel per art pixel): show it with
  * image-rendering: pixelated.
@@ -114,11 +116,14 @@ for (let i = -12; i <= 12; i++) {
 }
 canvas.rect(0, HORIZON, WIDTH, 1, '#ff8fc7')
 
-// The audience, from behind, along the bottom
+canvas.write(new URL('../extension/assets/title-card.png', import.meta.url))
+
+// The audience, from behind, along the bottom: the same size as the
+// background, clear everywhere else, so the two line up
+const audience = createCanvas(WIDTH, HEIGHT, { alpha: true })
 const SPACING = WIDTH / AUDIENCE.length
 AUDIENCE.forEach((seed, i) => {
   const left = Math.round(i * SPACING + (SPACING - 20) / 2 + (i % 2 ? 2 : -2))
-  canvas.fromBehind(seed, left, HEIGHT - 16 + (i % 2), { light: 0.75, dark: 0.45 })
+  audience.fromBehind(seed, left, HEIGHT - 16 + (i % 2), { dark: 0.45 })
 })
-
-canvas.write(new URL('../extension/assets/title-card.png', import.meta.url))
+audience.write(new URL('../extension/assets/title-card-audience.png', import.meta.url))

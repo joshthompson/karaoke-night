@@ -843,7 +843,10 @@
     "message": "Animais no palco"
   },
   "settingStageAnimalsInfo": {
-    "message": "Enquanto a música toca, o animal de quem canta abana-se ao ritmo num canto do Reprodutor, e os dos outros assistem a partir do fundo do ecrã e aplaudem no fim. Ficam pequenos e longe da letra."
+    "message": "Quando a música começa, os animais de quem canta entram nos cantos de baixo do Reprodutor, de microfone na mão, e balançam ao ritmo (em Todos, até 8 dos cantores). No fim, aplaudem. Ficam pequenos e longe da letra."
+  },
+  "settingsExperiments": {
+    "message": "Experiências"
   },
   "settingIntro": {
     "message": "Modo apresentador de karaoke",

@@ -893,7 +893,10 @@
     "message": "Zwierzątka na scenie"
   },
   "settingStageAnimalsInfo": {
-    "message": "Podczas piosenki zwierzątko osoby, która śpiewa, kołysze się w rytm muzyki w rogu Odtwarzacza, a zwierzątka pozostałych patrzą od dołu ekranu i wiwatują na koniec. Są małe i nie zasłaniają tekstu."
+    "message": "Gdy zaczyna się piosenka, zwierzątka śpiewających wchodzą z mikrofonami w dolne rogi Odtwarzacza i kołyszą się w rytm muzyki (przy Wszyscy do 8 śpiewających). Na koniec wiwatują. Są małe i nie zasłaniają tekstu."
+  },
+  "settingsExperiments": {
+    "message": "Eksperymenty"
   },
   "settingIntro": {
     "message": "Tryb prowadzącego karaoke",
