@@ -539,3 +539,113 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
     height: 24px;
   }
 }
+
+/* Tonight's awards, when the night's ended (see night-awards.mjs): over
+   everything, with the title card's look (its styles are in youtube.css) */
+.ytkn-awards {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  container-type: size;
+  background: var(--ytkn-black);
+  font-family: Roboto, Arial, sans-serif;
+  cursor: none;
+
+  &.ytkn-awake {
+    cursor: auto;
+  }
+}
+
+.ytkn-awards-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* Each card comes in as the last one goes */
+.ytkn-awards-card .ytkn-title-card-inner {
+  gap: 3cqh;
+  animation: ytkn-awards-in 0.5s ease-out both;
+}
+
+@keyframes ytkn-awards-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* The winners' animals, bobbing in time, a little out of step */
+.ytkn-awards-animals {
+  display: flex;
+  justify-content: center;
+  gap: 3cqh;
+
+  img {
+    width: 20cqh;
+    height: 20cqh;
+    image-rendering: pixelated;
+    animation: ytkn-awards-bob 0.8s steps(2, jump-none) infinite alternate;
+  }
+
+  img:nth-child(even) {
+    animation-delay: -0.4s;
+  }
+}
+
+/* Three or more: smaller, so they fit */
+.ytkn-awards-animals:has(img:nth-child(3)) img {
+  width: 14cqh;
+  height: 14cqh;
+}
+
+@keyframes ytkn-awards-bob {
+  to {
+    translate: 0 -1.5cqh;
+  }
+}
+
+.ytkn-awards-detail {
+  max-width: 80cqw;
+  font-size: 0.7em;
+  text-transform: none;
+  color: var(--ytkn-white);
+  /* Long song titles: two lines at most */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Where tonight's songs were saved: smaller, under the rest */
+.ytkn-awards-note {
+  font-size: 0.5em;
+  color: var(--ytkn-yellow);
+}
+
+.ytkn-awards-card .ytkn-title-card-name {
+  text-transform: none;
+}
+
+/* Next award and close: only while the mouse moves, as on the stage */
+.ytkn-awards-toolbar {
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ytkn-awards.ytkn-awake .ytkn-awards-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytkn-awards-card .ytkn-title-card-inner,
+  .ytkn-awards-animals img {
+    animation: none;
+  }
+}

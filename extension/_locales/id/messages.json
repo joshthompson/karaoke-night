@@ -276,16 +276,16 @@
     "description": "Tab on narrow screens: what's playing, and the controls"
   },
   "kioskEnd": {
-    "message": "Akhiri",
-    "description": "Short button label: end the karaoke session"
+    "message": "Akhiri malam",
+    "description": "Short button label, last in the Kiosk's rail: end the karaoke night (see kioskEndTitle). Two short lines at most"
   },
   "kioskEndTitle": {
-    "message": "Akhiri sesi karaoke",
-    "description": "Tooltip of kioskEnd"
+    "message": "Akhiri malam ini",
+    "description": "Tooltip of kioskEnd, and the button that does it in the question before (kioskEndConfirmTitle)"
   },
   "kioskEndConfirmTitle": {
-    "message": "Akhiri sesi karaoke?",
-    "description": "The question before ending a karaoke session, when songs are playing or queued"
+    "message": "Akhiri malam ini?",
+    "description": "The question before ending the karaoke night"
   },
   "kioskEndPlaying": {
     "message": "Masih ada lagu yang diputar.",
@@ -296,8 +296,8 @@
     "description": "Before kioskEndKept, when songs are queued but none is playing"
   },
   "kioskEndKept": {
-    "message": "Player akan ditutup. Antreannya akan tetap ada untuk lain kali.",
-    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+    "message": "Antreannya tetap ada untuk lain kali, dan Riwayat menyimpan setiap lagu.",
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Mulai sesi baru?",
@@ -320,6 +320,132 @@
   "sessionContinue": {
     "message": "Lanjutkan sesi terakhir",
     "description": "Button: carry on with the last session as it was"
+  },
+  "kioskEndAwardsAsk": {
+    "message": "Player bisa menampilkan penghargaan malam ini sebelum ditutup.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Akhiri dengan penghargaan",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Akhiri saja",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
+  },
+  "kioskEndCloses": {
+    "message": "Player akan ditutup.",
+    "description": "In the question before ending the night, when the Player's open but nothing's been sung tonight"
+  },
+  "kioskEndOffer": {
+    "message": "Sudah cukup untuk malam ini?",
+    "description": "Under an empty queue once songs have been sung tonight, above a button (kioskEndTitle)"
+  },
+  "nightAwardsHeading": {
+    "message": "Penghargaan malam ini",
+    "description": "Small heading over each award on the Player at the end of the night"
+  },
+  "nightAwardsNight": {
+    "message": "Malam yang seru!",
+    "description": "The first card of the awards on the Player at the end of the night, over how many songs were sung"
+  },
+  "nightAwardsThanks": {
+    "message": "Terima kasih sudah bernyanyi!",
+    "description": "The last card of the awards on the Player at the end of the night"
+  },
+  "nightAwardsPlaylist": {
+    "message": "Lagu-lagu malam ini tersimpan di playlist YouTube-mu “$TITLE$”",
+    "description": "On the last card of the awards, when the night's YouTube playlist was made (see settingAutoPlaylist). $TITLE$ is its name",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Karaoke Night - 10 Dec 2026"
+      }
+    }
+  },
+  "nightAwardsNext": {
+    "message": "Penghargaan berikutnya",
+    "description": "Tooltip of the button that goes on to the next award"
+  },
+  "awardOpeningAct": {
+    "message": "Pembuka malam",
+    "description": "Award: whoever sang the first song of the night"
+  },
+  "awardMostSongs": {
+    "message": "Bintang malam ini",
+    "description": "Award: whoever sang the most songs tonight"
+  },
+  "awardBestDuo": {
+    "message": "Duo terbaik",
+    "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "voiceAwardsStart": {
+    "message": "Malam yang seru! Saatnya penghargaan.",
+    "description": "Said out loud as the awards start at the end of the night. Write it to be spoken: lively, like a karaoke host"
+  },
+  "voiceAwardOpeningAct": {
+    "message": "Yang membuka malam ini: $NAME$!",
+    "description": "Said out loud: the opening act award (awardOpeningAct). $NAME$ is who, e.g. \"Sam\" or \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMostSongs": {
+    "message": "Dengan lagu terbanyak, bintang malam ini: $NAME$!",
+    "description": "Said out loud: the award for the most songs (awardMostSongs). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMarathon": {
+    "message": "Penghargaan maraton, untuk lagu terpanjang, jatuh ke $NAME$!",
+    "description": "Said out loud: the award for the longest song (awardMarathon). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardReachingHigh": {
+    "message": "Untuk nada paling tinggi: $NAME$!",
+    "description": "Said out loud: the award for the song sung in the highest key (awardReachingHigh). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardGoingDeep": {
+    "message": "Untuk nada paling rendah: $NAME$!",
+    "description": "Said out loud: the award for the song sung in the lowest key (awardGoingDeep). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardBestDuo": {
+    "message": "Duo terbaik malam ini: $NAME$!",
+    "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardsEnd": {
+    "message": "Sekian untuk malam ini. Terima kasih sudah bernyanyi, semuanya!",
+    "description": "Said out loud at the very end of the night, before the Player closes"
   },
   "kioskExit": {
     "message": "YouTube",

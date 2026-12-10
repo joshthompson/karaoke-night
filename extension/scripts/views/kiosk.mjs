@@ -26,6 +26,7 @@ import { Levels, LEVEL_BARS } from '../levels.mjs'
 import { bindTips, InfoButton, setTip } from '../info-tip.mjs'
 import { KioskPreview } from './kiosk-preview.mjs'
 import { KioskStats } from './kiosk-stats.mjs'
+import { NightAwards } from '../night-awards.mjs'
 import { celebrate } from './kiosk-logo.mjs'
 import { upNextHtml } from '../up-next.mjs'
 import { StorageMethod } from '../storage.mjs'
@@ -191,8 +192,9 @@ function build() {
           <button class="ytkn-kiosk-rail-btn" ytkn-action="settings" title="${t('kioskSettings')}">${Icon('settings')}<span>${t('kioskSettings')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="help" title="${t('popupSetupTitle')}">${Icon('help')}<span>${t('kioskHelp')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
-          <button class="ytkn-kiosk-rail-btn" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('stop')}<span>${t('kioskEnd')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>
+          <!-- Last, on its own, and asks first (see endNight) -->
+          <button class="ytkn-kiosk-rail-btn ytkn-kiosk-end" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('stop')}<span>${t('kioskEnd')}</span></button>
         </div>
       </nav>
 
@@ -484,12 +486,19 @@ function bindRail(element) {
     const state = await State.load()
     State.update({ theme: resolvedTheme(state) === 'dark' ? 'light' : 'dark' })
   })
-  // The Player sees the session's over and closes its window (see Player.run)
-  element.querySelector('[ytkn-action=end-session]').addEventListener('click', async () => {
-    if (!(await confirmEnd())) return
-    Kiosk.close()
-    await State.update({ on: false })
-  })
+  element.querySelector('[ytkn-action=end-session]').addEventListener('click', endNight)
+}
+
+/**
+ * Ends the night, once the host says so. The Player sees the session's
+ * over, shows tonight's awards if the host wants them, and closes its
+ * window (see endNight in player.mjs); this tab goes back to being YouTube.
+ */
+async function endNight() {
+  const end = await confirmEnd()
+  if (!end) return
+  Kiosk.close()
+  await State.update({ on: false, endWithAwards: end.awards })
 }
 
 /** Whether the host's been asked about a new session since the Kiosk was opened (see askAboutSession) */
@@ -516,20 +525,32 @@ async function askAboutSession() {
 }
 
 /**
- * Asks first if a song's playing or there's anything in the queue
- * @returns {Promise<boolean>} Whether to end the session
+ * Asks first, saying what's going on now. If the Player's open and anyone's
+ * sung tonight, the host picks: tonight's awards on the Player, then the
+ * end, or just the end.
+ * @returns {Promise<{ awards: boolean } | null>} How to end the session, or null not to
  */
 async function confirmEnd() {
-  const queue = await Queue.load()
+  const [queue, history, state] = await Promise.all([Queue.load(), History.load(), State.load()])
   const status = PlayerLink.live()
   const playing = !!status && status.itemId === queue.items[0]?.id && !status.paused
-  if (!playing && !queue.items.length) return true
-  return Confirm({
+  // (Awards need a Player to show them, and someone who sang)
+  const awards = !!status && NightAwards.tonight(history, state).length > 0
+  // What's going on now, what the Player will do, and what's kept
+  const text = [
+    playing ? t('kioskEndPlaying') : queue.items.length ? t('kioskEndQueued') : '',
+    status ? (awards ? t('kioskEndAwardsAsk') : t('kioskEndCloses')) : '',
+    t('kioskEndKept'),
+  ]
+  const answer = await Confirm({
     title: t('kioskEndConfirmTitle'),
-    text: `${playing ? t('kioskEndPlaying') : t('kioskEndQueued')} ${t('kioskEndKept')}`,
-    confirm: t('kioskEndTitle'),
+    text: text.filter(Boolean).join(' '),
+    confirm: awards ? t('kioskEndWithAwards') : t('kioskEndTitle'),
+    other: awards ? t('kioskEndJustEnd') : undefined,
     theme: Kiosk.element?.getAttribute('ytkn-theme') ?? 'dark',
   })
+  if (!answer) return null
+  return { awards: answer === true }
 }
 
 /* Search (left panel) */
@@ -1245,6 +1266,7 @@ function bindTabs(element) {
     if (action === 'play-next') await Queue.moveTo(index, 1)
     if (action === 'edit') await editQueued(index)
     if (action === 'redistribute') await Queue.redistribute()
+    if (action === 'end-night') await endNight()
     if (action === 'ask-clear-history' || action === 'cancel-clear-history') {
       ui.confirmClearHistory = action === 'ask-clear-history'
       await renderList(true)
@@ -1442,9 +1464,17 @@ async function renderList(force = false) {
   queueSignature = signature
 
   if (queue.items.length === 0) {
+    // Songs sung tonight, and none to come: maybe that's the night
+    const [history, state] = await Promise.all([History.load(), State.load()])
+    if (queueSignature !== signature) return
+    const sung = NightAwards.tonight(history, state).length > 0
     list.innerHTML = `<div class="ytkn-kiosk-empty">
       <strong>${t('queueEmptyTitle')}</strong>
       ${t('queueEmptyText')}
+      ${sung ? `<div class="ytkn-kiosk-end-offer">
+        <span>${t('kioskEndOffer')}</span>
+        <button class="ytkn-kiosk-text-btn" ytkn-list-action="end-night">${Icon('stop')} ${t('kioskEndTitle')}</button>
+      </div>` : ''}
     </div>`
     return
   }

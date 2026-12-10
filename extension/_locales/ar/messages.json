@@ -376,16 +376,16 @@
     "description": "Tab on narrow screens: what's playing, and the controls"
   },
   "kioskEnd": {
-    "message": "إنهاء",
-    "description": "Short button label: end the karaoke session"
+    "message": "إنهاء السهرة",
+    "description": "Short button label, last in the Kiosk's rail: end the karaoke night (see kioskEndTitle). Two short lines at most"
   },
   "kioskEndTitle": {
-    "message": "إنهاء جلسة الكاريوكي",
-    "description": "Tooltip of kioskEnd"
+    "message": "إنهاء السهرة",
+    "description": "Tooltip of kioskEnd, and the button that does it in the question before (kioskEndConfirmTitle)"
   },
   "kioskEndConfirmTitle": {
-    "message": "هل تريد إنهاء جلسة الكاريوكي؟",
-    "description": "The question before ending a karaoke session, when songs are playing or queued"
+    "message": "هل تريد إنهاء السهرة؟",
+    "description": "The question before ending the karaoke night"
   },
   "kioskEndPlaying": {
     "message": "لا تزال هناك أغنية قيد التشغيل.",
@@ -396,8 +396,8 @@
     "description": "Before kioskEndKept, when songs are queued but none is playing"
   },
   "kioskEndKept": {
-    "message": "سيُغلَق المشغّل. وستبقى قائمة الانتظار هنا في المرة القادمة.",
-    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+    "message": "ستبقى قائمة الانتظار هنا في المرة القادمة، ويحتفظ السجلّ بكل أغنية.",
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "بدء جلسة جديدة؟",
@@ -420,6 +420,132 @@
   "sessionContinue": {
     "message": "متابعة الجلسة السابقة",
     "description": "Button: carry on with the last session as it was"
+  },
+  "kioskEndAwardsAsk": {
+    "message": "يمكن للمشغّل أن يعرض جوائز الليلة قبل أن يُغلَق.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "إنهاء مع الجوائز",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "إنهاء فقط",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
+  },
+  "kioskEndCloses": {
+    "message": "سيُغلَق المشغّل.",
+    "description": "In the question before ending the night, when the Player's open but nothing's been sung tonight"
+  },
+  "kioskEndOffer": {
+    "message": "هل انتهت سهرة الليلة؟",
+    "description": "Under an empty queue once songs have been sung tonight, above a button (kioskEndTitle)"
+  },
+  "nightAwardsHeading": {
+    "message": "جوائز الليلة",
+    "description": "Small heading over each award on the Player at the end of the night"
+  },
+  "nightAwardsNight": {
+    "message": "يا لها من ليلة!",
+    "description": "The first card of the awards on the Player at the end of the night, over how many songs were sung"
+  },
+  "nightAwardsThanks": {
+    "message": "شكرًا على الغناء!",
+    "description": "The last card of the awards on the Player at the end of the night"
+  },
+  "nightAwardsPlaylist": {
+    "message": "أغاني الليلة محفوظة في قائمة تشغيل YouTube الخاصة بك «$TITLE$»",
+    "description": "On the last card of the awards, when the night's YouTube playlist was made (see settingAutoPlaylist). $TITLE$ is its name",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Karaoke Night - 10 Dec 2026"
+      }
+    }
+  },
+  "nightAwardsNext": {
+    "message": "الجائزة التالية",
+    "description": "Tooltip of the button that goes on to the next award"
+  },
+  "awardOpeningAct": {
+    "message": "افتتاح السهرة",
+    "description": "Award: whoever sang the first song of the night"
+  },
+  "awardMostSongs": {
+    "message": "نجم الليلة",
+    "description": "Award: whoever sang the most songs tonight"
+  },
+  "awardBestDuo": {
+    "message": "أفضل ثنائي",
+    "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "voiceAwardsStart": {
+    "message": "يا لها من ليلة! حان وقت الجوائز.",
+    "description": "Said out loud as the awards start at the end of the night. Write it to be spoken: lively, like a karaoke host"
+  },
+  "voiceAwardOpeningAct": {
+    "message": "افتتح السهرة: $NAME$!",
+    "description": "Said out loud: the opening act award (awardOpeningAct). $NAME$ is who, e.g. \"Sam\" or \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMostSongs": {
+    "message": "بأكبر عدد من الأغاني، نجم الليلة: $NAME$!",
+    "description": "Said out loud: the award for the most songs (awardMostSongs). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMarathon": {
+    "message": "جائزة الماراثون، لأطول أغنية، تذهب إلى $NAME$!",
+    "description": "Said out loud: the award for the longest song (awardMarathon). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardReachingHigh": {
+    "message": "لأعلى النغمات: $NAME$!",
+    "description": "Said out loud: the award for the song sung in the highest key (awardReachingHigh). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardGoingDeep": {
+    "message": "لأعمق النغمات: $NAME$!",
+    "description": "Said out loud: the award for the song sung in the lowest key (awardGoingDeep). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardBestDuo": {
+    "message": "أفضل ثنائي الليلة: $NAME$!",
+    "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardsEnd": {
+    "message": "هذا كل شيء الليلة. شكرًا لكم جميعًا على الغناء!",
+    "description": "Said out loud at the very end of the night, before the Player closes"
   },
   "kioskExit": {
     "message": "YouTube",

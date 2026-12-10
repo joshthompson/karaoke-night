@@ -296,16 +296,16 @@
     "description": "Tab on narrow screens: what's playing, and the controls"
   },
   "kioskEnd": {
-    "message": "Bitir",
-    "description": "Short button label: end the karaoke session"
+    "message": "Geceyi bitir",
+    "description": "Short button label, last in the Kiosk's rail: end the karaoke night (see kioskEndTitle). Two short lines at most"
   },
   "kioskEndTitle": {
-    "message": "Karaoke oturumunu bitir",
-    "description": "Tooltip of kioskEnd"
+    "message": "Geceyi bitir",
+    "description": "Tooltip of kioskEnd, and the button that does it in the question before (kioskEndConfirmTitle)"
   },
   "kioskEndConfirmTitle": {
-    "message": "Karaoke oturumu bitirilsin mi?",
-    "description": "The question before ending a karaoke session, when songs are playing or queued"
+    "message": "Gece bitsin mi?",
+    "description": "The question before ending the karaoke night"
   },
   "kioskEndPlaying": {
     "message": "Hâlâ bir şarkı çalıyor.",
@@ -316,8 +316,8 @@
     "description": "Before kioskEndKept, when songs are queued but none is playing"
   },
   "kioskEndKept": {
-    "message": "Oynatıcı kapanacak. Sıra bir dahaki sefere yine burada olacak.",
-    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+    "message": "Sıra bir dahaki sefere yine burada olacak, Geçmiş de her şarkıyı saklar.",
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Yeni oturum başlatılsın mı?",
@@ -340,6 +340,132 @@
   "sessionContinue": {
     "message": "Son oturuma devam et",
     "description": "Button: carry on with the last session as it was"
+  },
+  "kioskEndAwardsAsk": {
+    "message": "Oynatıcı kapanmadan önce gecenin ödüllerini gösterebilir.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Ödüllerle bitir",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Sadece bitir",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
+  },
+  "kioskEndCloses": {
+    "message": "Oynatıcı kapanacak.",
+    "description": "In the question before ending the night, when the Player's open but nothing's been sung tonight"
+  },
+  "kioskEndOffer": {
+    "message": "Bu gecelik bu kadar mı?",
+    "description": "Under an empty queue once songs have been sung tonight, above a button (kioskEndTitle)"
+  },
+  "nightAwardsHeading": {
+    "message": "Gecenin ödülleri",
+    "description": "Small heading over each award on the Player at the end of the night"
+  },
+  "nightAwardsNight": {
+    "message": "Ne geceydi ama!",
+    "description": "The first card of the awards on the Player at the end of the night, over how many songs were sung"
+  },
+  "nightAwardsThanks": {
+    "message": "Söylediğiniz için teşekkürler!",
+    "description": "The last card of the awards on the Player at the end of the night"
+  },
+  "nightAwardsPlaylist": {
+    "message": "Bu gecenin şarkıları YouTube oynatma listende kayıtlı: “$TITLE$”",
+    "description": "On the last card of the awards, when the night's YouTube playlist was made (see settingAutoPlaylist). $TITLE$ is its name",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Karaoke Night - 10 Dec 2026"
+      }
+    }
+  },
+  "nightAwardsNext": {
+    "message": "Sonraki ödül",
+    "description": "Tooltip of the button that goes on to the next award"
+  },
+  "awardOpeningAct": {
+    "message": "Açılış",
+    "description": "Award: whoever sang the first song of the night"
+  },
+  "awardMostSongs": {
+    "message": "Gecenin yıldızı",
+    "description": "Award: whoever sang the most songs tonight"
+  },
+  "awardBestDuo": {
+    "message": "En iyi ikili",
+    "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "voiceAwardsStart": {
+    "message": "Ne geceydi ama! Ödül zamanı.",
+    "description": "Said out loud as the awards start at the end of the night. Write it to be spoken: lively, like a karaoke host"
+  },
+  "voiceAwardOpeningAct": {
+    "message": "Geceyi açan isim: $NAME$!",
+    "description": "Said out loud: the opening act award (awardOpeningAct). $NAME$ is who, e.g. \"Sam\" or \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMostSongs": {
+    "message": "En çok şarkıyla gecenin yıldızı: $NAME$!",
+    "description": "Said out loud: the award for the most songs (awardMostSongs). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMarathon": {
+    "message": "En uzun şarkıyla maraton ödülü $NAME$ için!",
+    "description": "Said out loud: the award for the longest song (awardMarathon). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardReachingHigh": {
+    "message": "En yüksek notalar için: $NAME$!",
+    "description": "Said out loud: the award for the song sung in the highest key (awardReachingHigh). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardGoingDeep": {
+    "message": "En derinlere inen: $NAME$!",
+    "description": "Said out loud: the award for the song sung in the lowest key (awardGoingDeep). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardBestDuo": {
+    "message": "Gecenin en iyi ikilisi: $NAME$!",
+    "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardsEnd": {
+    "message": "Bu gecelik bu kadar. Söylediğiniz için hepinize teşekkürler!",
+    "description": "Said out loud at the very end of the night, before the Player closes"
   },
   "kioskExit": {
     "message": "YouTube",

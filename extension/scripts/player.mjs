@@ -19,6 +19,7 @@ import { Levels } from './levels.mjs'
 import { bindTips } from './info-tip.mjs'
 import { upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
+import { NightAwards } from './night-awards.mjs'
 import { StageAnimals } from './stage-animals.mjs'
 
 /**
@@ -177,6 +178,7 @@ export const Player = {
    */
   shutdown() {
     const steps = [
+      () => NightAwards.stop(),
       () => TabTitle.release('player'),
       () => Player.videoElement?.pause(),
       stopSong,
@@ -240,15 +242,18 @@ async function tick() {
   const watchId = window.location.pathname === '/watch' ? Utils.urlToID() : null
 
   if (!state.on || !ViewMode.isPlayer()) {
-    // The session's been ended: the Player's window closes too
+    // The session's been ended: tonight's awards, then the Player's window
+    // closes too
     if (!state.on && ViewMode.isPlayer() && !closing) {
       closing = true
-      Player.close()
+      endNight(state)
     }
     if (Player.item) {
       stopSong()
       Player.videoElement?.pause()
     }
+    // Nothing of YouTube's plays under the awards (its autoplay, say)
+    if (NightAwards.isShowing()) document.querySelectorAll('video').forEach(video => video.pause())
     releaseAll()
     // Back to normal YouTube: original key
     syncAdjustments(null)
@@ -257,6 +262,13 @@ async function tick() {
     TabTitle.release('player')
     return
   }
+
+  // A session's started again during the awards: carry on as the Player
+  if (closing) {
+    closing = false
+    NightAwards.stop()
+  }
+  sawSession = true
 
   TabTitle.keep('player', t('playerTitle'))
   let queue = await Queue.load()
@@ -349,8 +361,21 @@ async function tick() {
 }
 
 let lastPublished = 0
-/** Closing the window, as the session's over */
+/** Closing the window, as the session's over (after the awards, if there are any) */
 let closing = false
+/** This page has been the Player while a session was on (so it was there for some of the night) */
+let sawSession = false
+
+/**
+ * The session's been ended: tonight's awards (see NightAwards), if the host
+ * ended it with them, this Player was on for the night and anyone sang,
+ * then the window closes
+ * @param {YTKNState} state
+ */
+async function endNight(state) {
+  if (state.endWithAwards && sawSession && await NightAwards.show(state, () => Player.close())) return
+  Player.close()
+}
 
 /**
  * Tell the Kiosk what's playing

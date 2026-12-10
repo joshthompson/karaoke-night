@@ -276,16 +276,16 @@
     "description": "Tab on narrow screens: what's playing, and the controls"
   },
   "kioskEnd": {
-    "message": "종료",
-    "description": "Short button label: end the karaoke session"
+    "message": "마무리",
+    "description": "Short button label, last in the Kiosk's rail: end the karaoke night (see kioskEndTitle). Two short lines at most"
   },
   "kioskEndTitle": {
-    "message": "노래방 종료",
-    "description": "Tooltip of kioskEnd"
+    "message": "오늘 밤 마무리하기",
+    "description": "Tooltip of kioskEnd, and the button that does it in the question before (kioskEndConfirmTitle)"
   },
   "kioskEndConfirmTitle": {
-    "message": "노래방 세션을 끝낼까요?",
-    "description": "The question before ending a karaoke session, when songs are playing or queued"
+    "message": "오늘 밤은 여기까지 할까요?",
+    "description": "The question before ending the karaoke night"
   },
   "kioskEndPlaying": {
     "message": "아직 노래가 재생 중이에요.",
@@ -296,8 +296,8 @@
     "description": "Before kioskEndKept, when songs are queued but none is playing"
   },
   "kioskEndKept": {
-    "message": "플레이어가 닫혀요. 대기열은 다음에도 그대로 남아 있어요.",
-    "description": "After kioskEndPlaying or kioskEndQueued: ending closes the Player window; the queue is kept"
+    "message": "대기열은 다음에도 그대로 남고, 부른 노래는 모두 기록에 남아요.",
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "새로 시작할까요?",
@@ -320,6 +320,132 @@
   "sessionContinue": {
     "message": "이어서 하기",
     "description": "Button: carry on with the last session as it was"
+  },
+  "kioskEndAwardsAsk": {
+    "message": "플레이어가 닫히기 전에 오늘 밤 어워드를 보여줄 수 있어요.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "어워드 보고 마무리",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "그냥 마무리",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
+  },
+  "kioskEndCloses": {
+    "message": "플레이어가 닫혀요.",
+    "description": "In the question before ending the night, when the Player's open but nothing's been sung tonight"
+  },
+  "kioskEndOffer": {
+    "message": "오늘은 여기까지 할까요?",
+    "description": "Under an empty queue once songs have been sung tonight, above a button (kioskEndTitle)"
+  },
+  "nightAwardsHeading": {
+    "message": "오늘 밤 어워드",
+    "description": "Small heading over each award on the Player at the end of the night"
+  },
+  "nightAwardsNight": {
+    "message": "정말 멋진 밤이었어요!",
+    "description": "The first card of the awards on the Player at the end of the night, over how many songs were sung"
+  },
+  "nightAwardsThanks": {
+    "message": "노래해 줘서 고마워요!",
+    "description": "The last card of the awards on the Player at the end of the night"
+  },
+  "nightAwardsPlaylist": {
+    "message": "오늘 부른 노래는 YouTube 재생목록 “$TITLE$”에 저장되어 있어요",
+    "description": "On the last card of the awards, when the night's YouTube playlist was made (see settingAutoPlaylist). $TITLE$ is its name",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Karaoke Night - 10 Dec 2026"
+      }
+    }
+  },
+  "nightAwardsNext": {
+    "message": "다음 어워드",
+    "description": "Tooltip of the button that goes on to the next award"
+  },
+  "awardOpeningAct": {
+    "message": "오프닝 무대",
+    "description": "Award: whoever sang the first song of the night"
+  },
+  "awardMostSongs": {
+    "message": "오늘 밤의 스타",
+    "description": "Award: whoever sang the most songs tonight"
+  },
+  "awardBestDuo": {
+    "message": "베스트 듀오",
+    "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "voiceAwardsStart": {
+    "message": "정말 멋진 밤이었어요! 이제 어워드 시간이에요.",
+    "description": "Said out loud as the awards start at the end of the night. Write it to be spoken: lively, like a karaoke host"
+  },
+  "voiceAwardOpeningAct": {
+    "message": "오늘 밤 첫 무대를 연 사람은 $NAME$!",
+    "description": "Said out loud: the opening act award (awardOpeningAct). $NAME$ is who, e.g. \"Sam\" or \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMostSongs": {
+    "message": "가장 많이 부른 오늘 밤의 스타는 $NAME$!",
+    "description": "Said out loud: the award for the most songs (awardMostSongs). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardMarathon": {
+    "message": "가장 긴 노래를 끝까지 부른 마라톤상은 $NAME$!",
+    "description": "Said out loud: the award for the longest song (awardMarathon). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardReachingHigh": {
+    "message": "가장 높은 음에 도전한 사람은 $NAME$!",
+    "description": "Said out loud: the award for the song sung in the highest key (awardReachingHigh). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardGoingDeep": {
+    "message": "가장 낮은 음까지 내려간 사람은 $NAME$!",
+    "description": "Said out loud: the award for the song sung in the lowest key (awardGoingDeep). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardBestDuo": {
+    "message": "오늘 밤 베스트 듀오는 $NAME$!",
+    "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardsEnd": {
+    "message": "오늘 밤은 여기까지예요. 모두 노래해 줘서 고마워요!",
+    "description": "Said out loud at the very end of the night, before the Player closes"
   },
   "kioskExit": {
     "message": "YouTube",
