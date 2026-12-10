@@ -296,6 +296,17 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     padding: 6px 0;
   }
 
+  .ytkn-kiosk .ytkn-kiosk-rail-btn.ytkn-kiosk-end {
+    margin-block-start: 0;
+
+    &::before {
+      inset-block: 8px;
+      inset-inline: 0 auto;
+      border-block-start: none;
+      border-inline-start: 1px solid var(--c-border);
+    }
+  }
+
   .ytkn-kiosk .ytkn-kiosk-views .ytkn-kiosk-rail-btn[aria-selected="true"] {
     color: var(--c-accent) !important;
   }
@@ -401,6 +412,27 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 }
 
+/* End night: last in the rail, set apart from the rest by a line, in red
+   (it asks first, see endNight in kiosk.mjs) */
+.ytkn-kiosk-rail-btn.ytkn-kiosk-end {
+  position: relative;
+  margin-block-start: 8px;
+  color: var(--c-danger) !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -8px;
+    inset-inline: 12px;
+    border-block-start: 1px solid var(--c-border);
+  }
+
+  &:hover {
+    background: var(--c-danger-soft);
+    color: var(--c-danger) !important;
+  }
+}
+
 /* Panels */
 
 .ytkn-kiosk-panel {
@@ -455,6 +487,28 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     color: var(--c-text);
     font-weight: 500;
     font-size: 16px;
+  }
+
+  /* Under an empty queue, once songs have been sung tonight: End the night */
+  .ytkn-kiosk-end-offer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 20px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--c-border);
+  }
+
+  .ytkn-kiosk-end-offer .ytkn-kiosk-text-btn {
+    background: var(--c-hover);
+    color: var(--c-text) !important;
+
+    .ytkn-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--c-danger);
+    }
   }
 
   /* YouTube's check (see checkHtml): open YouTube, try again */
