@@ -317,7 +317,11 @@
   },
   "kioskEndKept": {
     "message": "Die Warteschlange bleibt fürs nächste Mal erhalten, und im Verlauf bleibt jeder Song.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "Im Verlauf bleibt jeder Song.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Neue Session starten?",
@@ -530,6 +534,100 @@
   "settingRestored": {
     "message": "Wiederhergestellt",
     "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "settingRequests": {
+    "message": "Songwünsche",
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Gäste scannen einen QR-Code auf dem Player und fügen mit dem Handy Songs hinzu, angemeldet bei YouTube. Die Playlist dafür legst du unter Wünsche oben in der Suche in deinem YouTube-Konto an; sie wird gelöscht, wenn der Abend endet. Dort erscheinen auch ihre Songs, damit du sie einreihen oder entfernen kannst.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
+  },
+  "settingRequestsCode": {
+    "message": "Wunsch-Code während der Songs",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
+  },
+  "settingRequestsCodeInfo": {
+    "message": "Bei eingeschalteten Songwünschen bleibt der QR-Code klein in der oberen Ecke des Players, während Songs laufen, damit Gäste jederzeit etwas wünschen können. Aus: nur zwischen den Songs.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "requests": {
+    "message": "Wünsche",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Nach neuen Wünschen sehen",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Wunsch entfernen",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Noch keine Wünsche. Gäste scannen den Code auf dem Player, um Songs hinzuzufügen.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsMakeText": {
+    "message": "Lege die Wunsch-Playlist für heute Abend in deinem YouTube-Konto an. Dann scannen Gäste den Code auf dem Player und fügen Songs hinzu.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Wunsch-Playlist anlegen",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "Die Wunsch-Playlist für heute Abend ist nicht mehr auf YouTube. Lege eine neue an, zu der Gäste Songs hinzufügen können.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
+  },
+  "requestsFailed": {
+    "message": "Neue Wünsche konnten nicht abgerufen werden.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsMaking": {
+    "message": "Die Wunsch-Playlist für heute Abend wird in deinem YouTube-Konto angelegt…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Schritt $STEP$ von $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "YouTube nach einer neuen Playlist fragen",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Playlist anlegen",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Einladungslink für die Gäste holen",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Melde dich bei YouTube an, um Songwünsche anzunehmen.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Die Wunsch-Playlist für heute Abend konnte nicht angelegt werden.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
+  "requestsScan": {
+    "message": "Song wünschen",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Hell",

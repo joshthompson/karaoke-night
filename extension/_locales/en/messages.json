@@ -317,7 +317,11 @@
   },
   "kioskEndKept": {
     "message": "The queue will still be here next time, and History keeps every song.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "History keeps every song.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Start a new session?",
@@ -530,6 +534,100 @@
   "settingRestored": {
     "message": "Restored",
     "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "settingRequests": {
+    "message": "Song requests",
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Guests scan a QR code on the Player and add songs from their phones, signed in to YouTube. You make a playlist for them on your YouTube account from Requests, at the top of the search panel, and it's deleted when the night ends. Their songs show there too, for you to queue or remove.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
+  },
+  "settingRequestsCode": {
+    "message": "Request code during songs",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
+  },
+  "settingRequestsCodeInfo": {
+    "message": "With Song requests on, the QR code stays small in the top corner of the Player while songs play, so guests can ask for a song at any time. Off, it only shows between songs.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "requests": {
+    "message": "Requests",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Check for new requests",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Remove request",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "No requests yet. Guests scan the code on the Player to add songs.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsMakeText": {
+    "message": "Make tonight's requests playlist on your YouTube account. Guests then scan the code on the Player to add songs to it.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Make requests playlist",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "Tonight's requests playlist has gone from YouTube. Make a new one for guests to add songs to.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
+  },
+  "requestsFailed": {
+    "message": "Couldn't check for new requests.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsMaking": {
+    "message": "Making tonight's requests playlist on your YouTube account…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Step $STEP$ of $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "Asking YouTube for a new playlist",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Making the playlist",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Getting the invite link for guests",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Sign in to YouTube to take song requests.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Couldn't make tonight's requests playlist.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
+  "requestsScan": {
+    "message": "Request a song",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Light",

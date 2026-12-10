@@ -317,7 +317,11 @@
   },
   "kioskEndKept": {
     "message": "De wachtrij staat er de volgende keer nog, en de Geschiedenis bewaart elk nummer.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "De Geschiedenis bewaart elk nummer.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Nieuwe sessie beginnen?",
@@ -530,6 +534,100 @@
   "settingRestored": {
     "message": "Hersteld",
     "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "settingRequests": {
+    "message": "Verzoeknummers",
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Gasten scannen een QR-code op de Speler en voegen nummers toe vanaf hun telefoon, ingelogd bij YouTube. De playlist voor hen maak je op je YouTube-account bij Verzoekjes, bovenaan bij het zoeken; hij wordt verwijderd als de avond afloopt. Daar staan ook hun nummers, zodat jij ze in de wachtrij zet of weghaalt.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
+  },
+  "settingRequestsCode": {
+    "message": "Verzoekcode tijdens nummers",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
+  },
+  "settingRequestsCodeInfo": {
+    "message": "Met Verzoeknummers aan blijft de QR-code klein in de bovenhoek van de Speler terwijl nummers spelen, zodat gasten altijd iets kunnen aanvragen. Uit: alleen tussen nummers.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "requests": {
+    "message": "Verzoekjes",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Zoeken naar nieuwe verzoekjes",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Verzoekje weghalen",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Nog geen verzoekjes. Gasten scannen de code op de Speler om nummers toe te voegen.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsMakeText": {
+    "message": "Maak de playlist met verzoekjes voor vanavond op je YouTube-account. Daarna scannen gasten de code op de Speler om er nummers aan toe te voegen.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Playlist met verzoekjes maken",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "De playlist met verzoekjes voor vanavond staat niet meer op YouTube. Maak een nieuwe waar gasten nummers aan kunnen toevoegen.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
+  },
+  "requestsFailed": {
+    "message": "Kon niet zoeken naar nieuwe verzoekjes.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsMaking": {
+    "message": "De playlist met verzoekjes voor vanavond wordt op je YouTube-account gemaakt…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Stap $STEP$ van $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "YouTube om een nieuwe playlist vragen",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "De playlist maken",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "De uitnodigingslink voor gasten ophalen",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Log in bij YouTube om verzoeknummers aan te nemen.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "De playlist met verzoekjes voor vanavond kon niet worden gemaakt.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
+  "requestsScan": {
+    "message": "Vraag een nummer aan",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Licht",

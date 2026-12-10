@@ -19,6 +19,8 @@ const SETTINGS = [
   // Made on the user's YouTube account, so only when they're signed in
   { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true },
   { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', experiment: true },
+  // Its playlist's made on the user's YouTube account (see requests.mjs)
+  { key: 'requests', label: 'settingRequests', info: 'settingRequestsInfo', needsSignIn: true, experiment: true },
 ]
 
 export async function SettingsModal(onPlaylistsChange) {
@@ -78,6 +80,7 @@ export async function SettingsModal(onPlaylistsChange) {
   // (YouTube's content security policy blocks inline handlers like onsubmit)
   modal.querySelector('form').addEventListener('submit', event => {
     event.preventDefault()
+    if (!requests.hidden && !saveLink()) return link.focus()
     modal.remove()
   })
   modal.querySelector('[type=submit]').focus()

@@ -7,6 +7,10 @@
  * they're signed the way YouTube's web app signs them, with a hash of the
  * SAPISID cookie (SAPISIDHASH). This can break whenever YouTube changes
  * that API, so anything using it should cope when it fails.
+ *
+ * Like YouTube's web app, each call sends back the consistency token the
+ * last one was given (consistencyTokenJar), so a call straight after a
+ * change sees it: without it, a playlist just made can be "not found".
  */
 
 /**
@@ -41,6 +45,7 @@ export const YouTubeApi = {
     const context = {
       client: { clientName: 'WEB', clientVersion: config.clientVersion, hl: config.hl, gl: config.gl },
       ...(config.delegatedSessionId ? { user: { onBehalfOfUser: config.delegatedSessionId } } : {}),
+      ...(consistency && Date.now() < consistency.until ? { request: { consistencyTokenJars: [consistency.jar] } } : {}),
     }
     const response = await fetch(`/youtubei/v1/${endpoint}?prettyPrint=false`, {
       method: 'POST',
@@ -50,7 +55,12 @@ export const YouTubeApi = {
       signal,
     })
     if (!response.ok) throw new Error(`${endpoint}: ${response.status}`)
-    return response.json()
+    const result = await response.json()
+    const jar = result?.responseContext?.consistencyTokenJar
+    if (jar?.encryptedTokenJarContents) {
+      consistency = { jar, until: Date.now() + (Number(jar.expirationSeconds) || 600) * 1000 }
+    }
+    return result
   },
 
   /**
@@ -86,6 +96,9 @@ export const YouTubeApi = {
 
 /** @type {Promise<YTKNInnertube> | null} */
 let cachedConfig = null
+
+/** @type {{ jar: { encryptedTokenJarContents: string, expirationSeconds?: string }, until: number } | null} The last consistency token YouTube gave, sent back until it runs out */
+let consistency = null
 
 /** @returns {Promise<YTKNInnertube>} */
 async function readConfig() {

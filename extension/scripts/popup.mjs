@@ -70,8 +70,14 @@ async function render() {
 
   actions.querySelector('[ytkn-action=open-kiosk]')?.addEventListener('click', () => openKiosk())
 
-  actions.querySelector('[ytkn-action=end]')?.addEventListener('click', () => {
-    State.update({ on: false, endWithAwards: true })
+  actions.querySelector('[ytkn-action=end]')?.addEventListener('click', async () => {
+    // Tonight's song requests playlist is deleted the next time a Kiosk
+    // can (as Requests.ended, which needs YouTube's pages to do it)
+    const now = await State.load()
+    const requests = now.requestsPlaylist
+      ? { requestsPlaylist: '', requestsLink: '', requestsToDelete: [...new Set([...(now.requestsToDelete ?? []), now.requestsPlaylist])] }
+      : {}
+    State.update({ on: false, endWithAwards: true, ...requests })
   })
 }
 

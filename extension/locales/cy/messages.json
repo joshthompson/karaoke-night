@@ -397,7 +397,11 @@
   },
   "kioskEndKept": {
     "message": "Bydd y ciw yma o hyd y tro nesaf, ac mae'r Hanes yn cadw pob cân.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "Mae'r Hanes yn cadw pob cân.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Dechrau sesiwn newydd?",
@@ -610,6 +614,100 @@
   "settingRestored": {
     "message": "Wedi adfer",
     "description": "The Restore button, once it has brought them back. Keep it short."
+  },
+  "settingRequests": {
+    "message": "Ceisiadau am ganeuon",
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+  },
+  "settingRequestsInfo": {
+    "message": "Mae gwesteion yn sganio cod QR ar y Chwaraeydd ac yn ychwanegu caneuon o'u ffonau, wedi mewngofnodi i YouTube. Chi sy'n creu rhestr chwarae ar eu cyfer ar eich cyfrif YouTube, o Ceisiadau ar frig y chwilio, ac mae'n cael ei dileu pan fydd y noson yn gorffen. Mae eu caneuon yn ymddangos yno hefyd, i chi eu rhoi yn y ciw neu eu tynnu.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
+  },
+  "settingRequestsCode": {
+    "message": "Cod ceisiadau yn ystod caneuon",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
+  },
+  "settingRequestsCodeInfo": {
+    "message": "Gyda Ceisiadau am ganeuon ymlaen, mae'r cod QR yn aros yn fach yng nghornel uchaf y Chwaraeydd tra bo caneuon yn chwarae, fel bod gwesteion yn gallu gofyn am gân unrhyw bryd. I ffwrdd, dim ond rhwng caneuon mae'n ymddangos.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "requests": {
+    "message": "Ceisiadau",
+    "description": "Heading of the songs guests have asked for (see settingRequests), at the top of the search panel. Keep it short."
+  },
+  "requestsRefresh": {
+    "message": "Chwilio am geisiadau newydd",
+    "description": "Tooltip of the button by requests that checks the playlist for songs guests have added since"
+  },
+  "requestsDismiss": {
+    "message": "Tynnu'r cais",
+    "description": "Tooltip of the × on a requested song: takes it off the list without queueing it"
+  },
+  "requestsNone": {
+    "message": "Dim ceisiadau eto. Mae gwesteion yn sganio'r cod ar y Chwaraeydd i ychwanegu caneuon.",
+    "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsMakeText": {
+    "message": "Crëwch restr chwarae ceisiadau heno ar eich cyfrif YouTube. Wedyn mae gwesteion yn sganio'r cod ar y Chwaraeydd i ychwanegu caneuon ati.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Creu rhestr chwarae ceisiadau",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "Mae rhestr chwarae ceisiadau heno wedi mynd o YouTube. Crëwch un newydd i westeion ychwanegu caneuon ati.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
+  },
+  "requestsFailed": {
+    "message": "Methu chwilio am geisiadau newydd.",
+    "description": "Under requests when checking the playlist failed (e.g. no internet)"
+  },
+  "requestsMaking": {
+    "message": "Wrthi'n creu rhestr chwarae ceisiadau heno ar eich cyfrif YouTube…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Cam $STEP$ o $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "Gofyn i YouTube am restr chwarae newydd",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Creu'r rhestr chwarae",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Cael y ddolen wahodd i'r gwesteion",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Mewngofnodwch i YouTube i dderbyn ceisiadau am ganeuon.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Methu creu rhestr chwarae ceisiadau heno.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
+  "requestsScan": {
+    "message": "Gofynnwch am gân",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Golau",

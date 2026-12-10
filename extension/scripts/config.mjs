@@ -21,6 +21,8 @@ export const Config = {
   LYRICS_STORAGE_KEY: 'ytkn-lyrics',
   PLAYLIST_STORAGE_KEY: 'ytkn-playlist',
   PLAYLIST_INFO_STORAGE_KEY: 'ytkn-playlist-info',
+  /** The song requests the host has queued or turned down (see requests.mjs) */
+  REQUESTS_STORAGE_KEY: 'ytkn-requests',
   PLAYER_HASH: 'ytkn-play',
   KIOSK_HASH: 'ytkn-kiosk',
   KIOSK_STORAGE_KEY: 'ytkn-kiosk',

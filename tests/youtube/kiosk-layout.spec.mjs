@@ -23,7 +23,7 @@ function layoutProblems(kiosk) {
     const settings = document.querySelector('.ytkn-kiosk-settings')
     if (!settings) return ['no settings']
     const area = settings.getBoundingClientRect()
-    for (const cell of settings.querySelectorAll(':scope > .ytkn-kiosk-setting')) {
+    for (const cell of settings.querySelectorAll(':scope > .ytkn-kiosk-setting, :scope > .ytkn-kiosk-setting-group > .ytkn-kiosk-setting')) {
       if (cell.offsetParent === null) continue // Hidden (the voice setting, with the voice off)
       const style = getComputedStyle(cell)
       const rect = cell.getBoundingClientRect()
