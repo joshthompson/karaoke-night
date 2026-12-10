@@ -40,6 +40,8 @@ export const State = {
     requests: false,
     requestsLink: '',
     requestsPlaylist: '',
+    requestsToDelete: [],
+    requestsCodeOnSong: true,
     playlists: null,
     hiddenPlaylists: [],
     playlistsOpened: {},

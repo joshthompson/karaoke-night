@@ -498,20 +498,21 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 
 /* Song requests' QR code (updateRequestsCode in player.mjs): a white card in
    the top corner, over the stage and the intro's title card. Its size says
-   how much else is on screen. */
+   how much else is on screen. Its padding is most of the QR code's quiet
+   margin (see qrSvg), so no thinner than about two of its squares. */
 .ytkn-stage-requests {
-  --ytkn-code-size: 34cqh;
+  --ytkn-code-size: 24cqh;
   position: absolute;
-  inset-block-start: 4cqh;
-  inset-inline-end: 4cqh;
+  inset-block-start: 2cqh;
+  inset-inline-end: 2cqh;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.2cqh;
+  gap: 0.6cqh;
   width: var(--ytkn-code-size);
-  padding: 1.6cqh 1.6cqh 1.4cqh;
-  border-radius: 2.4cqh;
+  padding: 0.9cqh 0.9cqh 0.8cqh;
+  border-radius: 1.4cqh;
   background: var(--ytkn-white);
   box-shadow: 0 1cqh 4cqh rgb(0 0 0 / 0.45);
   color: #1a1024;
@@ -519,14 +520,18 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   pointer-events: none;
 
   &[ytkn-size="medium"] {
-    --ytkn-code-size: 24cqh;
+    --ytkn-code-size: 18cqh;
   }
 
   &[ytkn-size="small"] {
-    --ytkn-code-size: 17cqh;
-    inset-block-start: 2cqh;
-    inset-inline-end: 2cqh;
+    --ytkn-code-size: 14cqh;
   }
+}
+
+/* Who's up next, along the top, keeps clear of the code in the corner (and
+   of the other corner, so it stays in the middle) */
+.ytkn-requests-code-shown .ytkn-up-next {
+  max-width: calc(100cqw - 2 * (18cqh + 4cqh));
 }
 
 .ytkn-stage-requests-code {

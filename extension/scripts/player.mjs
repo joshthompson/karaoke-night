@@ -914,9 +914,10 @@ function updateStage(queue, state, onSong) {
 
 /**
  * Song requests' QR code (see requests.mjs), for guests to scan from their
- * seats: big on the empty stage, smaller while the next song loads, and
- * small in a corner of the intro's title card. Never over a song, nor over
- * a song YouTube can't play (which says what's happening itself).
+ * seats, in the top corner: big on the empty stage, smaller while the next
+ * song loads, and small on the intro's title card and, unless it's turned
+ * off (requestsCodeOnSong), while a song plays. Never over a song YouTube
+ * can't play (which says what's happening itself).
  * @param {YTKNState} state
  * @param {boolean} onSong Is a song's video on screen
  * @param {boolean} queued Is there a song to come
@@ -926,9 +927,11 @@ function updateRequestsCode(state, onSong, queued) {
   const failing = !Player.overlayElement.querySelector('.ytkn-stage-error').classList.contains('ytkn-hidden')
   const size = !Requests.isOn(state) || failing ? null
     : Player.titleCardActive ? 'small'
-    : onSong ? null
+    : onSong ? (state.requestsCodeOnSong ? 'small' : null)
     : queued ? 'medium' : 'big'
   code.classList.toggle('ytkn-hidden', !size)
+  // (Who's up next makes room for it, see .ytkn-up-next)
+  Player.overlayElement.classList.toggle('ytkn-requests-code-shown', !!size)
   if (!size) return
   if (code.getAttribute('ytkn-size') !== size) code.setAttribute('ytkn-size', size)
   if (code.getAttribute('ytkn-link') !== state.requestsLink) {

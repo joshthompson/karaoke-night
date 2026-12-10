@@ -5,7 +5,9 @@ let last = { text: '', svg: '' }
 
 /**
  * A QR code, as an SVG that fills whatever it's put in: dark squares on
- * white, with the quiet margin round it that scanners need
+ * white, with a square of white round them. Scanners need more quiet
+ * margin than that: it's on a white card whose padding makes up the rest
+ * (.ytkn-stage-requests)
  * @param {string} text Something short, e.g. a link
  * @returns {string} HTML
  */
@@ -17,7 +19,7 @@ export function qrSvg(text) {
   code.addData(text)
   code.make()
   const count = code.getModuleCount()
-  const margin = 4
+  const margin = 1
   const size = count + margin * 2
   let path = ''
   for (let row = 0; row < count; row++) {

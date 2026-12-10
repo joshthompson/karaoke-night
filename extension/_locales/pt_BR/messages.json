@@ -337,7 +337,11 @@
   },
   "kioskEndKept": {
     "message": "A fila continua aqui para a próxima vez, e o Histórico guarda todas as músicas.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "O Histórico guarda todas as músicas.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Começar uma nova sessão?",
@@ -553,23 +557,19 @@
   },
   "settingRequests": {
     "message": "Pedidos de música",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "Os convidados escaneiam um QR code no Player e adicionam músicas a uma playlist do YouTube pelo celular. As músicas aparecem no topo da busca, para você colocar na fila ou remover.",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "Os convidados escaneiam um QR code no Player e adicionam músicas pelo celular, conectados ao YouTube. Você cria a playlist deles na sua conta do YouTube em Pedidos, no topo da busca, e ela é apagada quando a noite acaba. As músicas deles também aparecem ali, para você pôr na fila ou remover.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "No YouTube, abra uma playlist pública ou não listada, escolha Compartilhar › Colaborar e ative “Colaboradores podem adicionar vídeos”. Depois cole aqui o link de convite.",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "Código de pedidos durante as músicas",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "Cole o link de convite da playlist",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "Isso não é um link de playlist do YouTube. Copie o link de convite no menu Colaborar da playlist.",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "Com os Pedidos de música ativados, o QR code fica pequeno no canto de cima do Player enquanto as músicas tocam, para os convidados pedirem a qualquer hora. Desativado, ele só aparece entre as músicas.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "Pedidos",
@@ -587,17 +587,67 @@
     "message": "Nenhum pedido ainda. Os convidados escaneiam o código no Player para adicionar músicas.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "Não dá para abrir a playlist de pedidos. Veja se ela é pública ou não listada e se o link nas Configurações está certo.",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "Crie a playlist de pedidos de hoje na sua conta do YouTube. Depois os convidados escaneiam o código no Player para adicionar músicas.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Criar playlist de pedidos",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "A playlist de pedidos de hoje não está mais no YouTube. Crie uma nova para os convidados adicionarem músicas.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "Não foi possível ver novos pedidos.",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "Criando a playlist de pedidos de hoje na sua conta do YouTube…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Etapa $STEP$ de $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "Pedindo uma playlist nova ao YouTube",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Criando a playlist",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Pegando o link de convite para os convidados",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Entre no YouTube para receber pedidos de música.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Não deu para criar a playlist de pedidos de hoje.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "Escaneie para pedir uma música",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "Peça uma música",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Claro",

@@ -317,7 +317,11 @@
   },
   "kioskEndKept": {
     "message": "Kön finns kvar till nästa gång, och Historiken sparar varje låt.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "Historiken sparar varje låt.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Starta en ny session?",
@@ -533,23 +537,19 @@
   },
   "settingRequests": {
     "message": "Önskelåtar",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "Gästerna skannar en QR-kod på Spelaren och lägger till låtar i en YouTube-spellista från mobilen. Deras låtar visas högst upp i sökningen, så att du kan lägga dem i kön eller ta bort dem.",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "Gästerna skannar en QR-kod på Spelaren och lägger till låtar från mobilen, inloggade på YouTube. Spellistan åt dem skapar du på ditt YouTube-konto under Önskningar, högst upp i sökningen, och den raderas när kvällen är slut. Där visas också deras låtar, så att du kan köa dem eller ta bort dem.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "Öppna en offentlig eller olistad spellista i YouTube, välj Dela › Samarbeta och slå på ”Medarbetare kan lägga till videor”. Klistra sedan in inbjudningslänken här.",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "Önskekod under låtarna",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "Klistra in spellistans inbjudningslänk",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "Det där är ingen länk till en YouTube-spellista. Kopiera inbjudningslänken från spellistans Samarbeta-meny.",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "När Önskelåtar är på stannar QR-koden liten i Spelarens övre hörn medan låtarna spelas, så att gästerna kan önska när som helst. Av: bara mellan låtarna.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "Önskningar",
@@ -567,17 +567,67 @@
     "message": "Inga önskningar än. Gästerna skannar koden på Spelaren för att lägga till låtar.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "Spellistan med önskningar går inte att öppna. Kolla att den är offentlig eller olistad och att länken i Inställningar stämmer.",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "Skapa kvällens spellista med önskningar på ditt YouTube-konto. Sedan skannar gästerna koden på Spelaren för att lägga till låtar.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Skapa spellista med önskningar",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "Kvällens spellista med önskningar finns inte längre på YouTube. Skapa en ny som gästerna kan lägga till låtar i.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "Kunde inte leta efter nya önskningar.",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "Skapar kvällens spellista med önskningar på ditt YouTube-konto…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Steg $STEP$ av $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "Ber YouTube om en ny spellista",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Skapar spellistan",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Hämtar inbjudningslänken till gästerna",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Logga in på YouTube för att ta emot önskelåtar.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Det gick inte att skapa kvällens spellista med önskningar.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "Skanna för att önska en låt",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "Önska en låt",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Ljust",

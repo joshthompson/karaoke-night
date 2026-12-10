@@ -297,7 +297,11 @@
   },
   "kioskEndKept": {
     "message": "คิวจะยังอยู่สำหรับครั้งหน้า และประวัติจะเก็บทุกเพลงไว้",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "ประวัติจะเก็บทุกเพลงไว้",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "เริ่มปาร์ตี้ใหม่ไหม",
@@ -513,23 +517,19 @@
   },
   "settingRequests": {
     "message": "ขอเพลง",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "แขกสแกนคิวอาร์โค้ดบนเพลเยอร์แล้วเพิ่มเพลงลงเพลย์ลิสต์ YouTube จากมือถือ เพลงของพวกเขาจะขึ้นบนสุดของการค้นหา ให้คุณเพิ่มลงคิวหรือลบออก",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "แขกสแกนคิวอาร์โค้ดบนเพลเยอร์แล้วเพิ่มเพลงจากมือถือ โดยลงชื่อเข้าใช้ YouTube ไว้ คุณสร้างเพลย์ลิสต์ให้แขกในบัญชี YouTube ของคุณได้จากเพลงที่ขอด้านบนสุดของการค้นหา และเพลย์ลิสต์จะถูกลบเมื่อจบปาร์ตี้ เพลงของพวกเขาจะขึ้นที่นั่นด้วย ให้คุณเพิ่มเข้าคิวหรือลบออก",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "ใน YouTube เปิดเพลย์ลิสต์สาธารณะหรือไม่เป็นสาธารณะ เลือก แชร์ › ทำงานร่วมกัน แล้วเปิด “ผู้ทำงานร่วมกันเพิ่มวิดีโอได้” จากนั้นวางลิงก์คำเชิญที่นี่",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "โค้ดขอเพลงระหว่างเพลง",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "วางลิงก์คำเชิญของเพลย์ลิสต์",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "นี่ไม่ใช่ลิงก์เพลย์ลิสต์ YouTube คัดลอกลิงก์คำเชิญจากเมนูทำงานร่วมกันของเพลย์ลิสต์",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "เมื่อเปิดการขอเพลง คิวอาร์โค้ดจะอยู่เล็ก ๆ ที่มุมบนของเพลเยอร์ระหว่างที่เพลงเล่น ให้แขกขอเพลงได้ทุกเมื่อ ถ้าปิด จะแสดงแค่ระหว่างเพลง",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "เพลงที่ขอ",
@@ -547,17 +547,67 @@
     "message": "ยังไม่มีใครขอเพลง แขกสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "เปิดเพลย์ลิสต์เพลงที่ขอไม่ได้ ตรวจดูว่าเป็นสาธารณะหรือไม่เป็นสาธารณะ และลิงก์ในการตั้งค่าถูกต้อง",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "สร้างเพลย์ลิสต์เพลงที่ขอของคืนนี้ในบัญชี YouTube ของคุณ แล้วแขกจะสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "สร้างเพลย์ลิสต์เพลงที่ขอ",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "เพลย์ลิสต์เพลงที่ขอของคืนนี้ไม่อยู่ใน YouTube แล้ว สร้างใหม่เพื่อให้แขกเพิ่มเพลงได้",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "ดูเพลงที่ขอใหม่ไม่ได้",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "กำลังสร้างเพลย์ลิสต์เพลงที่ขอของคืนนี้ในบัญชี YouTube ของคุณ…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "ขั้นที่ $STEP$ จาก $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "กำลังขอเพลย์ลิสต์ใหม่จาก YouTube",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "กำลังสร้างเพลย์ลิสต์",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "กำลังรับลิงก์เชิญสำหรับแขก",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "ลงชื่อเข้าใช้ YouTube เพื่อรับคำขอเพลง",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "สร้างเพลย์ลิสต์เพลงที่ขอของคืนนี้ไม่ได้",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "สแกนเพื่อขอเพลง",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "ขอเพลง",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "สว่าง",

@@ -297,7 +297,11 @@
   },
   "kioskEndKept": {
     "message": "キューは次回もそのまま残り、歌った曲はすべて履歴に残ります。",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "歌った曲はすべて履歴に残ります。",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "新しく始めますか？",
@@ -513,23 +517,19 @@
   },
   "settingRequests": {
     "message": "曲のリクエスト",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "ゲストはプレーヤーの QR コードを読み取り、スマホから YouTube のプレイリストに曲を追加します。追加された曲は検索の一番上に表示され、キューに入れるか削除するかを選べます。",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "ゲストは YouTube にログインした状態で、プレーヤーの QR コードを読み取り、スマホから曲を追加します。ゲスト用のプレイリストは、検索の一番上の「リクエスト」からあなたの YouTube アカウントに作成し、お開きにすると削除されます。追加された曲もそこに表示され、キューに入れるか削除するかを選べます。",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "YouTube で公開または限定公開のプレイリストを開き、共有 › 共同編集 を選んで「共同編集者は動画を追加できます」をオンにします。その招待リンクをここに貼り付けてください。",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "曲の間もリクエストのコードを表示",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "プレイリストの招待リンクを貼り付け",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "YouTube のプレイリストへのリンクではありません。プレイリストの共同編集メニューから招待リンクをコピーしてください。",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "曲のリクエストがオンのとき、曲の再生中も QR コードをプレーヤーの上の隅に小さく表示し、ゲストがいつでもリクエストできるようにします。オフにすると、曲と曲の間だけ表示します。",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "リクエスト",
@@ -547,17 +547,67 @@
     "message": "リクエストはまだありません。ゲストはプレーヤーのコードを読み取って曲を追加します。",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "リクエストのプレイリストを開けません。公開または限定公開になっているか、設定のリンクが正しいかを確認してください。",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "今夜のリクエスト用プレイリストを YouTube アカウントに作成します。ゲストはプレーヤーのコードを読み取って曲を追加できます。",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "リクエスト用プレイリストを作成",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "今夜のリクエスト用プレイリストが YouTube から消えました。ゲストが曲を追加できるよう、新しく作成してください。",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "新しいリクエストを確認できませんでした。",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "今夜のリクエスト用プレイリストを YouTube アカウントに作成しています…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "ステップ $STEP$/$TOTAL$：$NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "YouTube に新しいプレイリストを依頼中",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "プレイリストを作成中",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "ゲスト用の招待リンクを取得中",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "曲のリクエストを受け付けるには YouTube にログインしてください。",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "今夜のリクエスト用プレイリストを作成できませんでした。",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "読み取って曲をリクエスト",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "曲をリクエスト",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "ライト",

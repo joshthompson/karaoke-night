@@ -19,7 +19,7 @@ import { titleCardHtml } from '../title-card.mjs'
 import { SettingsModal } from './settings-modal.mjs'
 import { AddPlaylistModal } from './add-playlist-modal.mjs'
 import { Playlists } from '../playlists.mjs'
-import { Requests } from '../requests.mjs'
+import { MAKING_STEPS, Requests } from '../requests.mjs'
 import { AddItemModal } from './add-item-modal.mjs'
 import { Confirm } from '../modal.mjs'
 import { TabTitle } from '../tab-title.mjs'
@@ -86,7 +86,10 @@ export const Kiosk = {
   run(state) {
     const shouldShow = state.on && ViewMode.isKiosk()
     if (!shouldShow) {
-      if (Kiosk.element) destroy()
+      if (!Kiosk.element) return
+      destroy()
+      // The night's been ended somewhere else (the popup, say): home too
+      if (!state.on) leaveForYouTubeHome()
       return
     }
     if (!Kiosk.element || !Kiosk.element.isConnected) {
@@ -171,7 +174,7 @@ let upNextElement = null
 let upNextFit = null
 
 /** Change listener ids to remove on destroy */
-let listeners = { queue: null, state: null, resize: null, levels: null, fit: null }
+let listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null }
 let queueSignature = ''
 
 function build() {
@@ -282,7 +285,9 @@ function build() {
               <button ytkn-action="lyrics-later" title="${t('lyricsLater')}">${Icon('add')}</button>
             </div>
           </div>
-          <!-- Not a label: pressing the card would press the mute button -->
+          <!-- Volume and the switches: one card, a row each -->
+          <div class="ytkn-kiosk-setting-group">
+          <!-- Not a label: pressing the row would press the mute button -->
           <div class="ytkn-kiosk-setting ytkn-kiosk-setting-range">
             <span>${t('volume')}</span>
             <button type="button" class="ytkn-kiosk-mute" ytkn-action="mute"></button>
@@ -294,6 +299,14 @@ function build() {
               ${InfoButton(t('settingUpNextInfo'), { inline: true })}
             </span>
             <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="upNextBanner" />
+          </label>
+          <!-- Only while song requests are on (see renderSettings) -->
+          <label class="ytkn-kiosk-setting ytkn-kiosk-setting-switch" ytkn-requests-option>
+            <span class="ytkn-kiosk-setting-name">
+              <span>${t('settingRequestsCode')}</span>
+              ${InfoButton(t('settingRequestsCodeInfo'), { inline: true })}
+            </span>
+            <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="requestsCodeOnSong" />
           </label>
           <div class="ytkn-kiosk-setting ytkn-kiosk-intro">
             <span class="ytkn-kiosk-setting-name">
@@ -313,6 +326,7 @@ function build() {
               ${Icon('down')}
             </div>
             <button type="button" ytkn-action="test-voice" title="${t('voiceTestTitle')}">${t('voiceTest')}</button>
+          </div>
           </div>
         </div>
       </section>
@@ -351,15 +365,14 @@ function build() {
   bindPlayer(element)
 
   PlayerLink.load()
-  listeners.queue = Queue.addChangeListener((queue, old) => {
-    updateLive(true)
-    // A song's finished (or another's started): guests may have asked for more
-    if (queue.items?.[0]?.id !== old.items?.[0]?.id) loadRequests()
-  })
+  listeners.queue = Queue.addChangeListener(() => updateLive(true))
   listeners.state = State.addChangeListener((state, old) => {
     renderSettings()
     if (ui.tab === 'singers') renderList()
-    if (state.requests !== old.requests || state.requestsPlaylist !== old.requestsPlaylist) loadRequests({ asked: true })
+    if (state.requests !== old.requests || state.requestsPlaylist !== old.requestsPlaylist) {
+      loadRequests({ asked: true })
+      Requests.sync()
+    }
   })
   colourScheme.addEventListener('change', renderSettings)
 
@@ -369,6 +382,9 @@ function build() {
   renderSettings()
   if (ui.results === null) runSearch(popularQuery(lang), { initial: true })
   else renderResults()
+  listeners.requests = Requests.onStatus(renderRequests)
+  listeners.requestsCheck = setInterval(() => loadRequests(), REQUESTS_EVERY)
+  Requests.sync()
   loadRequests()
 }
 
@@ -394,7 +410,9 @@ function destroy() {
   if (listeners.resize !== null) window.removeEventListener('resize', listeners.resize)
   listeners.levels?.()
   listeners.fit?.disconnect()
-  listeners = { queue: null, state: null, resize: null, levels: null, fit: null }
+  listeners.requests?.()
+  clearInterval(listeners.requestsCheck)
+  listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null }
   colourScheme.removeEventListener('change', renderSettings)
   KioskPreview.release()
   placeholderElement?.remove()
@@ -499,13 +517,28 @@ function bindRail(element) {
 /**
  * Ends the night, once the host says so. The Player sees the session's
  * over, shows tonight's awards if the host wants them, and closes its
- * window (see endNight in player.mjs); this tab goes back to being YouTube.
+ * window (see endNight in player.mjs); this tab goes to YouTube's home page.
  */
 async function endNight() {
   const end = await confirmEnd()
   if (!end) return
   Kiosk.close()
-  await State.update({ on: false, endWithAwards: end.awards })
+  await State.update({ on: false, endWithAwards: end.awards, ...Requests.ended(await State.load()) })
+  await leaveForYouTubeHome()
+}
+
+/** At most how long ending the night waits for tonight's song requests playlist to be deleted before going to YouTube's home page (ms) */
+const DELETE_REQUESTS_FOR = 5000
+
+/**
+ * The night's over: this tab goes to YouTube's home page, not whichever
+ * video was behind the Kiosk. Tonight's song requests playlist is deleted
+ * first, as leaving the page would stop that (whatever isn't done by then
+ * is deleted next time, see Requests.sync).
+ */
+async function leaveForYouTubeHome() {
+  await Promise.race([Requests.sync(), new Promise(resolve => setTimeout(resolve, DELETE_REQUESTS_FOR))])
+  if (window.location.pathname !== '/' || window.location.search) window.location.assign('/')
 }
 
 /** Whether the host's been asked about a new session since the Kiosk was opened (see askAboutSession) */
@@ -547,7 +580,8 @@ async function confirmEnd() {
   const text = [
     playing ? t('kioskEndPlaying') : queue.items.length ? t('kioskEndQueued') : '',
     status ? (awards ? t('kioskEndAwardsAsk') : t('kioskEndCloses')) : '',
-    t('kioskEndKept'),
+    // (Only says the queue's kept when there's something in it)
+    queue.items.length ? t('kioskEndKept') : t('kioskEndKeptHistory'),
   ]
   const answer = await Confirm({
     title: t('kioskEndConfirmTitle'),
@@ -771,7 +805,7 @@ async function renderResults() {
     return fitHome(container)
   }
   if (list === 'requests') {
-    container.innerHTML = crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons() }) + requestRowsHtml()
+    container.innerHTML = crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons(state) }) + requestRowsHtml(state)
   } else if (list === 'again') {
     container.innerHTML = crumbsHtml(LIST_NAMES.again()) + (
       recentSongs.map((video, i) => resultRow(video, i, 'again')).join('') ||
@@ -794,7 +828,7 @@ async function renderResults() {
  */
 function homeHtml(state) {
   const add = `<button class="ytkn-kiosk-icon-btn" ytkn-results-action="add-playlist" title="${t('playlistAdd')}" aria-label="${t('playlistAdd')}">${Icon('add')}</button>`
-  let html = Requests.isOn(state) ? sectionHtml('requests', requestRowsHtml(), false, requestsButtons()) : ''
+  let html = state.requests ? sectionHtml('requests', requestRowsHtml(state), false, requestsButtons(state)) : ''
   html += sectionHtml('playlists', playlistRowsHtml(state), false, add)
   if (recentSongs.length) {
     const rows = recentSongs.slice(0, HOME_MAX_ROWS).map((video, i) => resultRow(video, i, 'again')).join('')
@@ -1076,6 +1110,7 @@ async function resultsAction(action, id, container) {
     AddPlaylistModal(() => renderResults())
   }
   if (action === 'refresh-requests') return loadRequests({ asked: true })
+  if (action === 'make-requests') return Requests.make()
   if (action === 'dismiss-request' && id) return answerRequest(id)
 }
 
@@ -1260,24 +1295,21 @@ function addToQueue(video, row, onAdded) {
 
 /* Song requests (see requests.mjs) */
 
-/**
- * Checking for new requests on its own (not from the refresh button):
- * no more often than this, however quickly songs are skipped
- */
-const REQUESTS_AT_MOST_EVERY = 30 * 1000
+/** How often the Kiosk checks for new requests while it's open (as well as when it opens, and from the refresh button) */
+const REQUESTS_EVERY = 2 * 60 * 1000
 
 /**
  * What's waiting, for the playlist that's set: the songs (null until
  * they've been fetched), and anything that's stopped them being fetched
- * @type {{ playlist: string, videos: YTKNVideo[] | null, loading: boolean, problem: 'unavailable' | 'failed' | 'checking' | null, at: number }}
+ * @type {{ playlist: string, videos: YTKNVideo[] | null, loading: boolean, problem: 'failed' | 'checking' | null, at: number }}
  */
 let requests = { playlist: '', videos: null, loading: false, problem: null, at: 0 }
 
 /**
- * Fetches the requests playlist again: when the Kiosk opens, when a song
- * finishes, and when the host asks. One at a time, never on a timer, and
- * not while YouTube wants to check it's a person (see YouTubeCheckError),
- * unless the host asks.
+ * Fetches the requests playlist again: when the Kiosk opens, every
+ * REQUESTS_EVERY, and when the host asks. One at a time, and not while
+ * YouTube wants to check it's a person (see YouTubeCheckError), unless the
+ * host asks.
  * @param {{ asked?: boolean }=} options asked: from the refresh button (or the settings)
  */
 async function loadRequests({ asked = false } = {}) {
@@ -1293,14 +1325,18 @@ async function loadRequests({ asked = false } = {}) {
     requests = { playlist, videos: same ? requests.videos : null, loading: false, problem: 'checking', at: requests.at }
     return renderRequests()
   }
-  if (!asked && same && Date.now() - requests.at < REQUESTS_AT_MOST_EVERY) return
-  requests ={ playlist, videos: same ? requests.videos : null, loading: true, problem: null, at: Date.now() }
+  requests = { playlist, videos: same ? requests.videos : null, loading: true, problem: null, at: Date.now() }
   renderRequests()
   try {
     const videos = await Requests.load(playlist)
     if (requests.playlist !== playlist) return
     ui.checking = false
-    requests = { ...requests, videos: videos ?? [], loading: false, problem: videos ? null : 'unavailable' }
+    // Gone from YouTube: the host's offered another (see Requests.lost)
+    if (!videos) {
+      requests = { playlist: '', videos: null, loading: false, problem: null, at: 0 }
+      return Requests.lost(playlist)
+    }
+    requests = { ...requests, videos, loading: false, problem: null }
   } catch (error) {
     if (requests.playlist !== playlist) return
     const checking = error instanceof YouTubeCheckError
@@ -1327,8 +1363,13 @@ async function answerRequest(videoId) {
   await Requests.answer(requests.playlist, videoId)
 }
 
-/** The requests heading's buttons: how many are waiting, and check for more */
-function requestsButtons() {
+/**
+ * The requests heading's buttons: how many are waiting, and check for more
+ * (once there's a playlist to check)
+ * @param {YTKNState} state
+ */
+function requestsButtons(state) {
+  if (!state.requestsPlaylist) return ''
   const count = requests.videos?.length
     ? `<span class="ytkn-kiosk-count">${formatNumber(requests.videos.length)}</span>`
     : ''
@@ -1339,10 +1380,47 @@ function requestsButtons() {
   `
 }
 
-/** The requests waiting, or why there aren't any */
-function requestRowsHtml() {
+/**
+ * Tonight's playlist being made: a thin bar of its steps, filled up to the
+ * one it's on, and that step's name
+ */
+function makingHtml() {
+  const now = Math.min(Requests.step(), MAKING_STEPS.length - 1)
+  const segments = MAKING_STEPS.map((_, i) => `<span class="${i < now ? 'ytkn-done' : i === now ? 'ytkn-now' : ''}"></span>`).join('')
+  return `
+    <div class="ytkn-kiosk-empty ytkn-kiosk-making">
+      <span>${t('requestsMaking')}</span>
+      <span class="ytkn-kiosk-steps" role="progressbar" aria-valuemin="0" aria-valuemax="${MAKING_STEPS.length}"
+        aria-valuenow="${now}" aria-valuetext="${t(MAKING_STEPS[now])}">${segments}</span>
+      <span class="ytkn-kiosk-step-name">${t('requestsStep', formatNumber(now + 1), formatNumber(MAKING_STEPS.length), t(MAKING_STEPS[now]))}</span>
+    </div>
+  `
+}
+
+/**
+ * The requests waiting, or why there aren't any. With no playlist for
+ * tonight, the button that makes one: it's only ever made when the host
+ * asks (see Requests.make), after saying why it isn't there, if it went.
+ * @param {YTKNState} state
+ */
+function requestRowsHtml(state) {
   const empty = text => `<div class="ytkn-kiosk-empty">${text}</div>`
-  if (requests.problem === 'unavailable') return empty(t('requestsUnavailable'))
+  const making = Requests.status()
+  if (making === 'making') return makingHtml()
+  if (!state.requestsPlaylist) {
+    const why = making === 'signedOut' ? t('requestsSignedOut')
+      : making === 'failed' ? t('requestsNotMade')
+      : making === 'gone' ? t('requestsGone')
+      : t('requestsMakeText')
+    return `
+      <div class="ytkn-kiosk-empty">
+        <span>${why}</span>
+        <span class="ytkn-kiosk-check-actions">
+          <button type="button" class="ytkn-kiosk-text-btn ytkn-kiosk-make-btn" ytkn-results-action="make-requests">${Icon('add')} ${t('requestsMake')}</button>
+        </span>
+      </div>
+    `
+  }
   if (requests.problem === 'checking') return empty(t('youtubeCheckTitle'))
   if (requests.problem === 'failed' && !requests.videos?.length) return empty(t('requestsFailed'))
   if (!requests.videos) return empty(t('loading'))
@@ -2249,6 +2327,8 @@ async function renderSettings() {
   element.querySelectorAll('[ytkn-intro]').forEach(button => {
     button.setAttribute('aria-checked', String(button.getAttribute('ytkn-intro') === intro))
   })
+  // The requests code's only there with song requests on
+  element.querySelector('[ytkn-requests-option]').classList.toggle('ytkn-hidden', !state.requests)
   // Which voice only matters when there is one
   element.querySelector('[ytkn-voice-option]').classList.toggle('ytkn-hidden', intro !== 'voice')
   const voiceSelect = element.querySelector('[ytkn-action=voice-name]')

@@ -379,36 +379,6 @@ div.ytkn-settings-row {
   font-size: 12px;
 }
 
-/* Song requests' playlist, under its switch once it's on (requestsHtml in settings-modal.mjs) */
-.ytkn-settings-requests {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 420px;
-  padding: 0 4px 8px;
-
-  &[hidden] {
-    display: none;
-  }
-
-  p {
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  .ytkn-add-input[aria-invalid="true"] {
-    border-color: var(--c-danger);
-  }
-
-  .ytkn-settings-problem {
-    color: var(--c-danger);
-
-    &[hidden] {
-      display: none;
-    }
-  }
-}
-
 .ytkn-settings-unavailable {
   cursor: default;
 

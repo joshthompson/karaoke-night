@@ -357,7 +357,11 @@
   },
   "kioskEndKept": {
     "message": "Очередь сохранится до следующего раза, а в Истории останется каждая песня.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "В Истории останется каждая песня.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Начать новый сеанс?",
@@ -573,23 +577,19 @@
   },
   "settingRequests": {
     "message": "Заявки на песни",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "Гости сканируют QR-код на Плеере и добавляют песни в плейлист YouTube со своих телефонов. Их песни появляются вверху поиска, а вы ставите их в очередь или убираете.",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "Гости сканируют QR-код на Плеере и добавляют песни с телефона, войдя в YouTube. Плейлист для них вы создаёте в своём аккаунте YouTube в разделе «Заявки» вверху поиска, и он удаляется, когда вечер заканчивается. Там же появляются их песни: вы ставите их в очередь или убираете.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "В YouTube откройте открытый плейлист или плейлист с доступом по ссылке, выберите Поделиться › Совместный доступ и включите «Соавторы могут добавлять видео». Затем вставьте сюда ссылку-приглашение.",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "Код заявок во время песен",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "Вставьте ссылку-приглашение в плейлист",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "Это не ссылка на плейлист YouTube. Скопируйте ссылку-приглашение в меню совместного доступа плейлиста.",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "Когда заявки на песни включены, QR-код остаётся маленьким в верхнем углу Плеера во время песен, чтобы гости могли попросить песню в любой момент. Если выключить, он появляется только между песнями.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "Заявки",
@@ -607,17 +607,67 @@
     "message": "Заявок пока нет. Гости сканируют код на Плеере, чтобы добавить песни.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "Не удаётся открыть плейлист с заявками. Проверьте, что он открытый или доступен по ссылке и что ссылка в Настройках верна.",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "Создайте плейлист с заявками на этот вечер в своём аккаунте YouTube. Потом гости сканируют код на Плеере и добавляют в него песни.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Создать плейлист с заявками",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "Плейлиста с заявками на этот вечер больше нет на YouTube. Создайте новый, чтобы гости могли добавлять песни.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "Не удалось проверить новые заявки.",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "Создаём плейлист с заявками на этот вечер в вашем аккаунте YouTube…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Шаг $STEP$ из $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "Запрашиваем у YouTube новый плейлист",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Создаём плейлист",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Получаем ссылку-приглашение для гостей",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Войдите в YouTube, чтобы принимать заявки на песни.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Не удалось создать плейлист с заявками на этот вечер.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "Отсканируйте, чтобы заказать песню",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "Закажите песню",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Светлая",

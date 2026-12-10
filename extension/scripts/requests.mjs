@@ -1,18 +1,32 @@
 import { Config } from './config.mjs'
+import { formatDate } from './i18n.mjs'
 import { Playlists } from './playlists.mjs'
-import { Search } from './search.mjs'
+import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
+import { YouTubeApi } from './youtube-api.mjs'
 
 /**
- * Song requests: guests add songs to a collaborative YouTube playlist from
- * their phones, by scanning the Player's QR code of its invite link, in
- * YouTube's own app. The Kiosk lists what they've added, for the host to
- * queue (picking who's singing) or turn down.
+ * Song requests (an experiment): guests add songs to a collaborative
+ * YouTube playlist from their phones, by scanning the Player's QR code of
+ * its invite link, in YouTube's own app. The Kiosk lists what they've
+ * added, for the host to queue (picking who's singing) or turn down.
+ *
+ * The playlist's made for the night on the host's YouTube account, so it's
+ * only for hosts signed in to YouTube: "Karaoke Night Requests - 10 Dec
+ * 2026", unlisted (YouTube doesn't let guests add to a private one). It's
+ * only ever made when the host asks, with the button in the Kiosk's
+ * Requests (see make): never on its own, not even after a new session, or
+ * when it's gone from YouTube. It's deleted when the night ends, when a new
+ * session starts, or when requests are turned off (see ended and sync).
+ * Like the night's playlist (see
+ * night-playlist.mjs), this uses YouTube's internal API, as YouTube's own
+ * "New playlist" and Collaborate do, so it can break whenever YouTube
+ * changes that: the Kiosk then says it couldn't make the playlist.
  *
  * There's no server: the playlist is the inbox. Its page is fetched like
- * any other playlist's (see Playlists.page), only when the Kiosk opens, when
- * a song finishes and from the host's refresh button, never on a timer, so
- * YouTube sees no more than a person opening the playlist now and then.
+ * any other playlist's (see Playlists.page) when the Kiosk opens, every two
+ * minutes while it's open, and from the host's refresh button (see
+ * loadRequests in kiosk.mjs), one at a time with the other playlists.
  *
  * The host's answers are kept by playlist, so a request queued or turned
  * down doesn't come back. They're kept by video, as that's all the
@@ -21,6 +35,32 @@ import { Storage } from './storage.mjs'
 
 /** The most answers kept for each playlist: the oldest go first */
 const MAX_ANSWERED = 500
+
+/**
+ * Any video, for asking YouTube for its "New playlist" form (see
+ * collaborationParams), which comes with a video to add: the first video on
+ * YouTube, "Me at the zoo", as it's not going anywhere. It's not added.
+ */
+const FORM_VIDEO = 'jNQXAC9IVRw'
+
+/** If the Collaborate panel of a playlist just made isn't found, how long to wait before asking again, once (ms) */
+const PANEL_RETRY_AFTER = 2000
+
+/**
+ * Making tonight's playlist, step by step, as the Kiosk shows it: YouTube's
+ * "New playlist" form, the playlist, then its invite link. Each names its
+ * message.
+ */
+export const MAKING_STEPS = ['requestsStepForm', 'requestsStepCreate', 'requestsStepInvite']
+
+/** @type {'making' | 'signedOut' | 'failed' | 'gone' | null} How making tonight's playlist is going, in this tab: being made, couldn't be (signed out, or it failed), or the last one's gone from YouTube. null otherwise */
+let status = null
+/** Which of MAKING_STEPS it's on, while making */
+let step = 0
+/** @type {Set<() => void>} */
+const statusListeners = new Set()
+/** Made and deleted one at a time, so two at once can't make two playlists */
+let syncing = Promise.resolve()
 
 export const Requests = {
   /**
@@ -31,19 +71,80 @@ export const Requests = {
     return !!state.requests && !!state.requestsLink && !!state.requestsPlaylist
   },
 
+  /** @returns {'making' | 'signedOut' | 'failed' | 'gone' | null} How making tonight's playlist is going */
+  status() {
+    return status
+  },
+
+  /** @returns {number} Which of MAKING_STEPS it's on, while making */
+  step() {
+    return step
+  },
+
   /**
-   * An invite link pasted in the settings: the playlist it's for, and the
-   * whole link for the QR code (the invite part is what lets guests add to
-   * it). Only a link will do: a playlist's ID on its own can't be scanned.
-   * @param {string} text
-   * @returns {{ link: string, id: string } | null}
+   * @param {() => void} listener Hears when status changes
+   * @returns {() => void} Stops listening
    */
-  parseLink(text) {
-    const trimmed = text.trim()
-    if (!/(^|[/.])youtube\.com\//i.test(trimmed)) return null
-    const id = Search.linkedPlaylistId(trimmed)
-    if (!id) return null
-    return { link: /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`, id }
+  onStatus(listener) {
+    statusListeners.add(listener)
+    return () => statusListeners.delete(listener)
+  },
+
+  /**
+   * The changes to the state that end tonight's playlist: it's forgotten,
+   * and deleted from YouTube the next time a Kiosk can (see sync). For
+   * ending the night, and starting a new session. (The popup, which can't
+   * import this, does the same when it ends the night.)
+   * @param {YTKNState} state
+   * @returns {Partial<YTKNState>}
+   */
+  ended(state) {
+    if (!state.requestsPlaylist) return {}
+    return {
+      requestsPlaylist: '',
+      requestsLink: '',
+      requestsToDelete: [...new Set([...(state.requestsToDelete ?? []), state.requestsPlaylist])],
+    }
+  },
+
+  /**
+   * Deletes the playlists that are done with, from the Kiosk (on YouTube,
+   * as the user signed in): tonight's, if requests have been turned off or
+   * the night's over, and any left from before. Never makes one (see make).
+   * When something's changed (the Kiosk's opened, requests turned on or
+   * off, the night ended), so it's a request or two at most.
+   * @returns {Promise<void>}
+   */
+  sync() {
+    syncing = syncing.then(syncNow).catch(error => console.log('YTKN Requests', error))
+    return syncing
+  },
+
+  /**
+   * Makes tonight's playlist, as the host's asked (the button in the
+   * Kiosk's Requests), if requests are on and there isn't one
+   * @returns {Promise<void>}
+   */
+  make() {
+    syncing = syncing.then(makeNow).catch(error => {
+      console.log('YTKN Requests', error)
+      setStatus('failed')
+    })
+    return syncing
+  },
+
+  /**
+   * Tonight's playlist has gone from YouTube (deleted there, say): it's
+   * forgotten, and the Kiosk offers to make another. It's deleted too, in
+   * case it's only that its page has changed and it's still there.
+   * @param {string} playlistId
+   */
+  async lost(playlistId) {
+    const state = await State.load()
+    if (state.requestsPlaylist !== playlistId) return
+    await State.update(Requests.ended(state))
+    setStatus('gone')
+    Requests.sync()
   },
 
   /**
@@ -77,4 +178,166 @@ export const Requests = {
 /** @returns {Promise<Record<string, string[]>>} The requests answered, by playlist */
 async function loadAnswered() {
   return (await Storage.get(Config.REQUESTS_STORAGE_KEY))?.[Config.REQUESTS_STORAGE_KEY] ?? {}
+}
+
+/**
+ * @param {'making' | 'signedOut' | 'failed' | null} next
+ */
+function setStatus(next) {
+  if (status === next) return
+  status = next
+  statusListeners.forEach(listener => listener())
+}
+
+/**
+ * @param {number} next Which of MAKING_STEPS it's on now
+ */
+function setStep(next) {
+  step = next
+  statusListeners.forEach(listener => listener())
+}
+
+async function syncNow() {
+  let state = await State.load()
+  // Turned off, or the night's over: tonight's playlist's done with
+  if (state.requestsPlaylist && (!state.requests || !state.on)) {
+    await State.update(Requests.ended(state))
+    state = await State.load()
+  }
+  // (Nothing to say about making one once they're off)
+  if (!state.requests || !state.on) setStatus(null)
+  if (!state.requestsToDelete?.length) return
+  // (The playlists are on the account that's signed in, so there's nothing
+  // to do without one: those done with are deleted next time)
+  if (!(await YouTubeApi.signedIn())) return
+  for (const id of state.requestsToDelete) {
+    if (!(await deletePlaylist(id))) continue
+    const left = (await State.load()).requestsToDelete ?? []
+    await State.update({ requestsToDelete: left.filter(other => other !== id) })
+  }
+}
+
+async function makeNow() {
+  const state = await State.load()
+  if (!state.on || !state.requests || state.requestsPlaylist) return setStatus(null)
+  if (!(await YouTubeApi.signedIn())) return setStatus('signedOut')
+  step = 0
+  setStatus('making')
+  const made = await makePlaylist()
+  // (Unless requests were turned off, or the night ended, while it was made)
+  const now = await State.load()
+  if (!now.on || !now.requests || now.requestsPlaylist) {
+    await State.update({ requestsToDelete: [...(now.requestsToDelete ?? []), made.id] })
+    setStatus(null)
+    return syncNow()
+  }
+  await State.update({ requestsPlaylist: made.id, requestsLink: made.link })
+  setStatus(null)
+}
+
+/**
+ * Makes tonight's playlist, open for guests to add to
+ * @returns {Promise<{ id: string, link: string }>} Its ID, and its invite link
+ */
+async function makePlaylist() {
+  setStep(0)
+  const params = await collaborationParams()
+  setStep(1)
+  const title = `Karaoke Night Requests - ${formatDate(new Date())}`
+  const made = await YouTubeApi.call('playlist/create', { title, privacyStatus: 'UNLISTED', params })
+  const id = made?.playlistId
+  if (!id) throw new Error('No playlist made')
+  try {
+    // Making it asks to open its Collaborate panel, whose content (with the
+    // invite link) is fetched on its own, as YouTube's page does
+    setStep(2)
+    const answer = JSON.stringify(made)
+    const panel = JSON.stringify(await collaboratePanel(made) ?? {})
+    const link = inviteLinkIn(answer) ?? inviteLinkIn(panel)
+    if (!link) {
+      // (What YouTube sent instead, to see where the link's gone)
+      console.log('YTKN Requests: no invite link. Made:', made, 'Collaborate panel:', JSON.parse(panel))
+      throw new Error('No invite link for it')
+    }
+    console.log(`YTKN Requests: made "${title}"`)
+    return { id, link }
+  } catch (error) {
+    // (Not left on the account, half made)
+    await deletePlaylist(id)
+    throw error
+  }
+}
+
+/**
+ * What YouTube's "New playlist" form sends to make a playlist with
+ * Collaborate on. It's YouTube's to say, so it's taken from the form, which
+ * comes with "Save to playlist" (playlist/get_add_to_playlist).
+ * @returns {Promise<string>}
+ */
+async function collaborationParams() {
+  const form = await YouTubeApi.call('playlist/get_add_to_playlist', { videoIds: [FORM_VIDEO] })
+  const params = JSON.stringify(form).match(/"createPlaylistParamsCollaborationEnabled":"([^"]+)"/)?.[1]
+  if (!params) throw new Error('No way to make a playlist with Collaborate on')
+  return params
+}
+
+/**
+ * The content of the Collaborate panel that making a playlist with
+ * Collaborate on asks to open (showEngagementPanelEndpoint, tagged
+ * PAplaylist_collaborate), fetched as YouTube's page fetches a panel's:
+ * get_panel, with its tag and params
+ * @param {any} made What playlist/create answered
+ * @returns {Promise<any | null>} null if it didn't ask to open one
+ */
+async function collaboratePanel(made) {
+  const open = (made?.actions ?? [])
+    .map(action => action.showEngagementPanelEndpoint)
+    .find(endpoint => /collaborat/i.test(endpoint?.identifier?.tag ?? endpoint?.panelIdentifier ?? ''))
+  const panelId = open?.panelIdentifier ?? open?.identifier?.tag
+  const params = open?.globalConfiguration?.params
+  if (!panelId || !params) return null
+  try {
+    return await YouTubeApi.call('get_panel', { panelId, params })
+  } catch (error) {
+    // Not there yet, perhaps (just made): once more, in a moment
+    if (!/: 404$/.test(error?.message ?? '')) throw error
+    await new Promise(resolve => setTimeout(resolve, PANEL_RETRY_AFTER))
+    return YouTubeApi.call('get_panel', { panelId, params })
+  }
+}
+
+/**
+ * The invite link in what YouTube sent: as Collaborate's "Copy link" has
+ * it (collaborationInviteLink), or else any link to a playlist with an
+ * invite in it (jct)
+ * @param {string} text JSON
+ * @returns {string | null}
+ */
+function inviteLinkIn(text) {
+  const unescape = link => link.replace(/\\u0026/g, '&').replace(/\\\//g, '/')
+  const named = text.match(/"collaborationInviteLink":"([^"]+)"/)?.[1]
+  if (named) return unescape(named)
+  const any = text.match(/https?:(?:\/\/|\\\/\\\/)(?:www\.)?youtube\.com(?:\/|\\\/)playlist\?list=[\w-]+(?:&|\\u0026)jct=[\w-]+/)?.[0]
+  return any ? unescape(any) : null
+}
+
+/**
+ * Deletes a playlist that's done with, and the host's answers to it
+ * @param {string} id
+ * @returns {Promise<boolean>} Whether it's gone: deleted, or YouTube won't (it's gone already, say, or on another account). Not if YouTube couldn't be reached, so it's tried again
+ */
+async function deletePlaylist(id) {
+  try {
+    await YouTubeApi.call('playlist/delete', { playlistId: id })
+    console.log('YTKN Requests: deleted', id)
+  } catch (error) {
+    console.log('YTKN Requests: couldn\'t delete', id, error)
+    if (!/: \d{3}$/.test(error?.message ?? '')) return false
+  }
+  const answered = await loadAnswered()
+  if (id in answered) {
+    delete answered[id]
+    await Storage.set({ [Config.REQUESTS_STORAGE_KEY]: answered })
+  }
+  return true
 }

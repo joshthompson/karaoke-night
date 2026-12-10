@@ -297,7 +297,11 @@
   },
   "kioskEndKept": {
     "message": "Hàng chờ vẫn được giữ cho lần sau, và Lịch sử lưu lại mọi bài hát.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "Lịch sử lưu lại mọi bài hát.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "Bắt đầu buổi mới?",
@@ -513,23 +517,19 @@
   },
   "settingRequests": {
     "message": "Yêu cầu bài hát",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "Khách quét mã QR trên Trình phát và thêm bài hát vào danh sách phát YouTube bằng điện thoại. Bài của họ hiện ở đầu phần tìm kiếm, để bạn thêm vào hàng chờ hoặc xóa đi.",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "Khách quét mã QR trên Trình phát và thêm bài hát từ điện thoại, khi đã đăng nhập YouTube. Bạn tạo danh sách phát cho khách trong tài khoản YouTube của mình từ mục Yêu cầu ở đầu phần tìm kiếm, và danh sách sẽ bị xóa khi đêm kết thúc. Bài của họ cũng hiện ở đó, để bạn thêm vào hàng chờ hoặc xóa.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "Trong YouTube, mở một danh sách phát công khai hoặc không công khai, chọn Chia sẻ › Cộng tác và bật “Cộng tác viên có thể thêm video”. Rồi dán đường liên kết mời vào đây.",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "Mã yêu cầu trong lúc hát",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "Dán đường liên kết mời của danh sách phát",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "Đây không phải đường liên kết đến danh sách phát YouTube. Hãy sao chép đường liên kết mời từ trình đơn Cộng tác của danh sách phát.",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "Khi bật Yêu cầu bài hát, mã QR vẫn hiện nhỏ ở góc trên Trình phát trong lúc phát bài, để khách yêu cầu bài bất cứ lúc nào. Khi tắt, mã chỉ hiện giữa các bài.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "Yêu cầu",
@@ -547,17 +547,67 @@
     "message": "Chưa có yêu cầu nào. Khách quét mã trên Trình phát để thêm bài hát.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "Không mở được danh sách phát yêu cầu. Hãy kiểm tra danh sách là công khai hoặc không công khai, và đường liên kết trong Cài đặt là đúng.",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "Tạo danh sách phát yêu cầu của đêm nay trong tài khoản YouTube của bạn. Sau đó khách quét mã trên Trình phát để thêm bài.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "Tạo danh sách phát yêu cầu",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "Danh sách phát yêu cầu của đêm nay không còn trên YouTube. Hãy tạo danh sách mới để khách thêm bài.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "Không xem được yêu cầu mới.",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "Đang tạo danh sách phát yêu cầu của đêm nay trong tài khoản YouTube của bạn…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "Bước $STEP$/$TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "Đang xin YouTube một danh sách phát mới",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "Đang tạo danh sách phát",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "Đang lấy đường liên kết mời cho khách",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "Hãy đăng nhập YouTube để nhận yêu cầu bài hát.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "Không tạo được danh sách phát yêu cầu của đêm nay.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "Quét để yêu cầu bài hát",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "Yêu cầu bài hát",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "Sáng",

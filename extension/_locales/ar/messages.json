@@ -397,7 +397,11 @@
   },
   "kioskEndKept": {
     "message": "ستبقى قائمة الانتظار هنا في المرة القادمة، ويحتفظ السجلّ بكل أغنية.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "يحتفظ السجلّ بكل أغنية.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "بدء جلسة جديدة؟",
@@ -613,23 +617,19 @@
   },
   "settingRequests": {
     "message": "طلبات الأغاني",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "يمسح الضيوف رمز QR على المشغّل ويضيفون أغاني إلى قائمة تشغيل على YouTube من هواتفهم. تظهر أغانيهم أعلى البحث، لتضيفها إلى قائمة الانتظار أو تزيلها.",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "يمسح الضيوف رمز QR على المشغّل ويضيفون الأغاني من هواتفهم، بعد تسجيل الدخول إلى YouTube. تنشئ لهم قائمة تشغيل في حسابك على YouTube من الطلبات أعلى لوحة البحث، وتُحذف عند انتهاء السهرة. تظهر أغانيهم هناك أيضًا، لتضيفها إلى قائمة الانتظار أو تحذفها.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "في YouTube، افتح قائمة تشغيل عامة أو غير مدرجة، واختر مشاركة › التعاون، وفعّل «يمكن للمتعاونين إضافة فيديوهات». ثم الصق رابط الدعوة هنا.",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "رمز الطلبات أثناء الأغاني",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "الصق رابط الدعوة إلى قائمة التشغيل",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "هذا ليس رابطًا لقائمة تشغيل على YouTube. انسخ رابط الدعوة من قائمة التعاون في قائمة التشغيل.",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "عند تشغيل طلبات الأغاني، يبقى رمز QR صغيرًا في الزاوية العليا من المشغّل أثناء الأغاني، ليطلب الضيوف أغنية في أي وقت. عند إيقافه، يظهر بين الأغاني فقط.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "الطلبات",
@@ -647,17 +647,67 @@
     "message": "لا طلبات بعد. يمسح الضيوف الرمز على المشغّل لإضافة أغانٍ.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "تعذّر فتح قائمة الطلبات. تأكد أنها عامة أو غير مدرجة، وأن الرابط في الإعدادات صحيح.",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "أنشئ قائمة طلبات الليلة في حسابك على YouTube. بعدها يمسح الضيوف الرمز على المشغّل ليضيفوا إليها الأغاني.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "إنشاء قائمة الطلبات",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "لم تعد قائمة طلبات الليلة موجودة على YouTube. أنشئ قائمة جديدة يضيف إليها الضيوف الأغاني.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "تعذّر البحث عن طلبات جديدة.",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "جارٍ إنشاء قائمة طلبات الليلة في حسابك على YouTube…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "الخطوة $STEP$ من $TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "طلب قائمة تشغيل جديدة من YouTube",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "إنشاء قائمة التشغيل",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "الحصول على رابط الدعوة للضيوف",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "سجّل الدخول إلى YouTube لتستقبل طلبات الأغاني.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "تعذّر إنشاء قائمة طلبات الليلة.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "امسح الرمز لطلب أغنية",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "اطلب أغنية",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "فاتح",

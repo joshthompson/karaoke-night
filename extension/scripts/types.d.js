@@ -15,9 +15,11 @@
  * @property {boolean} rememberOffsets - Keep each video's Delay for the next time it's queued (see LyricsMemory)
  * @property {boolean} skipQuietEnds - End a song that goes silent near the end of its video, rather than play the silence out (see songOver in player.mjs)
  * @property {boolean} autoPlaylist - Experimental, dev builds only: add each song queued to a playlist of the night on the user's YouTube account (see night-playlist.mjs)
- * @property {boolean} requests - Guests request songs by adding them to a collaborative YouTube playlist (see requests.mjs)
- * @property {string} requestsLink - That playlist's invite link, as pasted in the settings: the Player's QR code
- * @property {string} requestsPlaylist - That playlist's ID, from the link
+ * @property {boolean} requests - Experiment: guests request songs by adding them to a collaborative YouTube playlist, made for the night on the host's account (see requests.mjs)
+ * @property {string} requestsLink - Tonight's requests playlist's invite link, once it's made: the Player's QR code
+ * @property {string} requestsPlaylist - Tonight's requests playlist's ID, once it's made
+ * @property {boolean} requestsCodeOnSong - With song requests on, their QR code stays on the Player, small in its top corner, while songs play (not just between them)
+ * @property {string[]} requestsToDelete - Requests playlists that are done with, still to be deleted from YouTube (see Requests.sync)
  * @property {string[] | null} playlists - The playlists in the search panel, by ID, or null for the defaults (see playlists.mjs)
  * @property {string[]} hiddenPlaylists - Seasonal playlists that have been removed, so they don't come back each year
  * @property {Record<string, number>} playlistsOpened - When each playlist was last opened in the search panel (the most recent first in Playlists)

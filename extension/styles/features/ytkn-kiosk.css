@@ -188,18 +188,45 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       padding-inline-end: 12px;
     }
 
-    .ytkn-kiosk .ytkn-kiosk-setting-stepper {
-      justify-content: center;
-      gap: 0;
-      padding: 4px;
+    .ytkn-kiosk-setting-group {
+      padding-inline: 12px;
+
+      > .ytkn-kiosk-setting {
+        min-height: 38px;
+        padding-inline: 0;
+        border-radius: 0;
+      }
+
+      > .ytkn-kiosk-setting.ytkn-kiosk-suboption {
+        min-height: 0;
+        margin: 0;
+        padding-block: 0 8px;
+        padding-inline-start: 12px;
+      }
     }
 
+    .ytkn-kiosk-intro {
+      row-gap: 6px;
+      padding-block: 5px;
+    }
+
+    /* (Both classes, to outdo .ytkn-kiosk-setting above) */
+    .ytkn-kiosk-setting.ytkn-kiosk-setting-stepper {
+      --ytkn-tile-pad: 6px;
+      --ytkn-tile-side: 4px;
+      --ytkn-step-button: 24px;
+      justify-content: center;
+      gap: 4px;
+      padding: var(--ytkn-tile-pad) var(--ytkn-tile-side);
+    }
+
+    /* (The value gives way, so − and + are never cut off) */
     .ytkn-kiosk-stepper {
       gap: 0;
 
-      button { width: 26px; height: 26px; }
+      button { flex-shrink: 0; width: 24px; height: 24px; }
       .ytkn-icon { width: 16px; height: 16px; }
-      output { min-width: 40px; }
+      output { min-width: 0; }
     }
 
     .ytkn-kiosk-switch {
@@ -213,8 +240,6 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     }
 
     .ytkn-kiosk-suboption {
-      min-height: 36px;
-      margin-inline-start: 16px;
       font-size: 13px;
     }
 
@@ -522,6 +547,20 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   .ytkn-kiosk-check-actions .ytkn-kiosk-text-btn {
     background: var(--c-hover);
     color: var(--c-text) !important;
+  }
+
+  /* Make tonight's song requests playlist (requestRowsHtml in kiosk.mjs) */
+  .ytkn-kiosk-check-actions .ytkn-kiosk-make-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--c-accent);
+    color: #fff !important;
+
+    .ytkn-icon {
+      width: 18px;
+      height: 18px;
+    }
   }
 
   a.ytkn-kiosk-text-btn {
@@ -851,6 +890,50 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   .ytkn-kiosk-empty {
     padding: 16px;
   }
+}
+
+/* Song requests' playlist being made (makingHtml in kiosk.mjs): a thin bar,
+   a segment for each step, filled up to the one it's on, which pulses */
+.ytkn-kiosk-making {
+  align-items: center;
+}
+
+.ytkn-kiosk-steps {
+  display: flex;
+  gap: 4px;
+  width: min(100%, 220px);
+  margin-block: 6px 2px;
+
+  span {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--c-border);
+  }
+
+  .ytkn-done {
+    background: var(--c-accent);
+  }
+
+  .ytkn-now {
+    background: var(--c-accent);
+    animation: ytkn-step-pulse 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ytkn-step-pulse {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytkn-kiosk-steps .ytkn-now {
+    animation: none;
+  }
+}
+
+.ytkn-kiosk-step-name {
+  font-size: 12px;
 }
 
 /* Opens a list on Home in full */
@@ -1566,14 +1649,33 @@ a.ytkn-kiosk-icon-btn {
     cursor: pointer;
   }
 
-  /* Speed, key and delay, side by side: each its name over its − value + */
+  /* Speed, key and delay, side by side: each its name over its − value +.
+     The same space (--ytkn-tile-pad) above the name and the ⓘ, which share
+     a line, and below the − value +; the ⓘ right over the + */
   &.ytkn-kiosk-setting-stepper {
+    --ytkn-tile-pad: 8px;
+    --ytkn-tile-side: 6px;
+    --ytkn-step-button: 32px;
     position: relative;
     flex-direction: column;
     justify-content: center;
     gap: 6px;
-    padding: 10px 6px 6px;
+    padding: var(--ytkn-tile-pad) var(--ytkn-tile-side);
     text-align: center;
+
+    > span {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 20px;
+      line-height: 20px;
+    }
+
+    > .ytkn-info.ytkn-info {
+      top: var(--ytkn-tile-pad);
+      /* (the stepper's 2px padding, then half its + button, less half the ⓘ) */
+      inset-inline-end: calc(var(--ytkn-tile-side) + 2px + var(--ytkn-step-button) / 2 - 10px);
+    }
 
     .ytkn-kiosk-stepper {
       align-self: stretch;
@@ -1632,6 +1734,48 @@ a.ytkn-kiosk-icon-btn {
 
 .ytkn-kiosk-intro {
   grid-column: 1 / -1;
+  /* Its choices go under its name when there isn't room beside it */
+  flex-wrap: wrap;
+  row-gap: 8px;
+  padding-block: 8px;
+
+  .ytkn-kiosk-setting-name {
+    white-space: nowrap;
+  }
+
+  .ytkn-kiosk-segmented {
+    margin-inline-start: auto;
+  }
+}
+
+/* Volume and the switches, as one card: a row each, split by a thin line,
+   with the voice (when there is one) under Karaoke Host Mode */
+.ytkn-kiosk-setting-group {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background: var(--c-raised);
+
+  > .ytkn-kiosk-setting {
+    min-height: 52px;
+    padding-inline: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  > .ytkn-kiosk-setting + .ytkn-kiosk-setting {
+    border-top: 1px solid var(--c-border);
+  }
+
+  > .ytkn-kiosk-setting.ytkn-kiosk-suboption {
+    min-height: 0;
+    margin: 0;
+    padding-block: 0 10px;
+    padding-inline-start: 16px;
+    border-top: none;
+  }
 }
 
 /* A setting's name, with an (i) after it */

@@ -1,5 +1,6 @@
 import { History } from './history.mjs'
 import { Queue } from './queue.mjs'
+import { Requests } from './requests.mjs'
 import { State } from './state.mjs'
 import { Stats } from './stats.mjs'
 
@@ -45,9 +46,10 @@ export const Session = {
     await State.update({ sessionStart, sessionKeptAt: Date.now() })
   },
 
-  /** Starts a new session: no queue, no singers, nothing sung yet */
+  /** Starts a new session: no queue, no singers, nothing sung yet, and a new song requests playlist */
   async startNew() {
     await Queue.clear()
-    await State.update({ sessionStart: Date.now(), singers: [], sungResets: {} })
+    const state = await State.load()
+    await State.update({ sessionStart: Date.now(), singers: [], sungResets: {}, ...Requests.ended(state) })
   },
 }

@@ -297,7 +297,11 @@
   },
   "kioskEndKept": {
     "message": "대기열은 다음에도 그대로 남고, 부른 노래는 모두 기록에 남아요.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "부른 노래는 모두 기록에 남아요.",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "새로 시작할까요?",
@@ -513,23 +517,19 @@
   },
   "settingRequests": {
     "message": "노래 신청",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "손님이 플레이어의 QR 코드를 스캔해 휴대폰으로 YouTube 재생목록에 노래를 추가합니다. 신청곡은 검색 맨 위에 표시되며, 대기열에 넣거나 지울 수 있습니다.",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "손님은 YouTube에 로그인한 채로 플레이어의 QR 코드를 스캔해 휴대폰으로 노래를 추가해요. 손님용 재생목록은 검색 맨 위의 신청곡에서 내 YouTube 계정에 만들고, 밤이 끝나면 삭제돼요. 추가된 노래도 거기에 나와서, 대기열에 넣거나 지울 수 있어요.",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "YouTube에서 공개 또는 일부 공개 재생목록을 열고 공유 › 공동작업을 선택한 다음 '공동작업자가 동영상을 추가할 수 있음'을 켜세요. 그런 다음 초대 링크를 여기에 붙여넣으세요.",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "노래 중에도 신청 코드 표시",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "재생목록 초대 링크 붙여넣기",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "YouTube 재생목록 링크가 아닙니다. 재생목록의 공동작업 메뉴에서 초대 링크를 복사하세요.",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "노래 신청이 켜져 있으면 노래가 나오는 동안에도 QR 코드가 플레이어 위쪽 모서리에 작게 남아 있어, 손님이 언제든 신청할 수 있어요. 끄면 노래 사이에만 나와요.",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "신청곡",
@@ -547,17 +547,67 @@
     "message": "아직 신청곡이 없습니다. 손님은 플레이어의 코드를 스캔해 노래를 추가합니다.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "신청곡 재생목록을 열 수 없습니다. 공개 또는 일부 공개인지, 설정의 링크가 맞는지 확인하세요.",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "오늘 밤 신청곡 재생목록을 내 YouTube 계정에 만드세요. 그러면 손님이 플레이어의 코드를 스캔해 노래를 추가할 수 있어요.",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "신청곡 재생목록 만들기",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "오늘 밤 신청곡 재생목록이 YouTube에서 사라졌어요. 손님이 노래를 추가할 수 있게 새로 만드세요.",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "새 신청곡을 확인하지 못했습니다.",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "오늘 밤 신청곡 재생목록을 YouTube 계정에 만드는 중…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "$TOTAL$단계 중 $STEP$단계: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "YouTube에 새 재생목록 요청 중",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "재생목록 만드는 중",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "손님용 초대 링크 받는 중",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "노래 신청을 받으려면 YouTube에 로그인하세요.",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "오늘 밤 신청곡 재생목록을 만들지 못했어요.",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "스캔해서 노래 신청",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "노래 신청",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "라이트",

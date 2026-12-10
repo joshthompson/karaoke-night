@@ -317,7 +317,11 @@
   },
   "kioskEndKept": {
     "message": "कतार अगली बार भी यहीं रहेगी, और हिस्ट्री में हर गाना रहेगा।",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, when there are songs in the queue (otherwise kioskEndKeptHistory), after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
+  },
+  "kioskEndKeptHistory": {
+    "message": "हिस्ट्री में हर गाना रहेगा।",
+    "description": "Last in the question before ending the night, instead of kioskEndKept when the queue's empty: what's kept"
   },
   "sessionAskTitle": {
     "message": "नया सेशन शुरू करें?",
@@ -533,23 +537,19 @@
   },
   "settingRequests": {
     "message": "गानों की फ़रमाइश",
-    "description": "Setting (a switch): guests ask for songs from their phones, by adding them to a YouTube playlist (see settingRequestsInfo)"
+    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
-    "message": "मेहमान प्लेयर पर QR कोड स्कैन करके अपने फ़ोन से YouTube प्लेलिस्ट में गाने जोड़ते हैं। उनके गाने खोज में सबसे ऊपर दिखते हैं, ताकि आप उन्हें क्यू में डालें या हटा दें।",
-    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs."
+    "message": "मेहमान प्लेयर पर QR कोड स्कैन करके अपने फ़ोन से गाने जोड़ते हैं, YouTube में साइन इन करके। उनके लिए प्लेलिस्ट आप खोज के सबसे ऊपर फ़रमाइशें से अपने YouTube खाते पर बनाते हैं, और महफ़िल खत्म होने पर वह हट जाती है। उनके गाने भी वहीं दिखते हैं, ताकि आप उन्हें कतार में डालें या हटा दें।",
+    "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
-  "settingRequestsHow": {
-    "message": "YouTube में कोई सार्वजनिक या असूचीबद्ध प्लेलिस्ट खोलें, शेयर करें › साथ मिलकर काम करें चुनें और “सहयोगी वीडियो जोड़ सकते हैं” चालू करें। फिर उसका आमंत्रण लिंक यहां चिपकाएं।",
-    "description": "Under settingRequests once it's on: how to make a YouTube playlist guests can add to. Use the names YouTube's own app uses in this language for Share, Collaborate and the “Collaborators can add videos” switch, if you know them."
+  "settingRequestsCode": {
+    "message": "गानों के दौरान फ़रमाइश का कोड",
+    "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
   },
-  "settingRequestsLink": {
-    "message": "प्लेलिस्ट का आमंत्रण लिंक चिपकाएं",
-    "description": "Placeholder (and name for screen readers) of the box the invite link is pasted in"
-  },
-  "settingRequestsBadLink": {
-    "message": "यह YouTube प्लेलिस्ट का लिंक नहीं है। प्लेलिस्ट के साथ मिलकर काम करें मेन्यू से आमंत्रण लिंक कॉपी करें।",
-    "description": "Under the invite link box when what's in it isn't a YouTube playlist's link"
+  "settingRequestsCodeInfo": {
+    "message": "गानों की फ़रमाइश चालू होने पर, गाने चलते समय QR कोड प्लेयर के ऊपरी कोने में छोटा दिखता रहता है, ताकि मेहमान कभी भी फ़रमाइश कर सकें। बंद होने पर, यह सिर्फ़ गानों के बीच दिखता है।",
+    "description": "Tooltip of the (i) by settingRequestsCode"
   },
   "requests": {
     "message": "फ़रमाइशें",
@@ -567,17 +567,67 @@
     "message": "अभी कोई फ़रमाइश नहीं। मेहमान गाने जोड़ने के लिए प्लेयर पर कोड स्कैन करते हैं।",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsUnavailable": {
-    "message": "फ़रमाइशों की प्लेलिस्ट नहीं खुल रही। देखें कि वह सार्वजनिक या असूचीबद्ध है और सेटिंग में लिंक सही है।",
-    "description": "Under requests when the playlist from the settings can't be opened (it's private, or deleted, or the link's wrong)"
+  "requestsMakeText": {
+    "message": "आज रात की फ़रमाइशों की प्लेलिस्ट अपने YouTube खाते पर बनाएँ। फिर मेहमान प्लेयर पर कोड स्कैन करके उसमें गाने जोड़ते हैं।",
+    "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
+  },
+  "requestsMake": {
+    "message": "फ़रमाइशों की प्लेलिस्ट बनाएँ",
+    "description": "Button under requests: makes tonight's requests playlist on the host's YouTube account. Keep it short."
+  },
+  "requestsGone": {
+    "message": "आज रात की फ़रमाइशों की प्लेलिस्ट अब YouTube पर नहीं है। मेहमानों के गाने जोड़ने के लिए नई बनाएँ।",
+    "description": "Under requests, above the requestsMake button, when tonight's requests playlist can't be found on YouTube any more (deleted there, say)"
   },
   "requestsFailed": {
     "message": "नई फ़रमाइशें नहीं देख पाए।",
     "description": "Under requests when checking the playlist failed (e.g. no internet)"
   },
+  "requestsMaking": {
+    "message": "आज रात की फ़रमाइशों की प्लेलिस्ट आपके YouTube खाते पर बन रही है…",
+    "description": "Under requests while tonight's requests playlist is being made on the host's YouTube account"
+  },
+  "requestsStep": {
+    "message": "चरण $STEP$/$TOTAL$: $NAME$",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "placeholders": {
+      "step": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Making the playlist"
+      }
+    }
+  },
+  "requestsStepForm": {
+    "message": "YouTube से नई प्लेलिस्ट माँग रहे हैं",
+    "description": "A step of making the requests playlist (see requestsStep): asking YouTube for its \"New playlist\" form"
+  },
+  "requestsStepCreate": {
+    "message": "प्लेलिस्ट बना रहे हैं",
+    "description": "A step of making the requests playlist (see requestsStep): making it on the host's YouTube account"
+  },
+  "requestsStepInvite": {
+    "message": "मेहमानों के लिए न्योते का लिंक ले रहे हैं",
+    "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsSignedOut": {
+    "message": "गानों की फ़रमाइश लेने के लिए YouTube में साइन इन करें।",
+    "description": "Under requests when song requests are on, but nobody's signed in to YouTube, so there's no account to make the playlist on"
+  },
+  "requestsNotMade": {
+    "message": "आज रात की फ़रमाइशों की प्लेलिस्ट नहीं बन पाई।",
+    "description": "Under requests, above the requestsMake button (to try again), when tonight's requests playlist couldn't be made"
+  },
   "requestsScan": {
-    "message": "गाना मांगने के लिए स्कैन करें",
-    "description": "Under the QR code on the Player's screen, for guests to scan with their phones. Keep it short."
+    "message": "गाने की फ़रमाइश करें",
+    "description": "Under the QR code on the Player's screen, for guests to scan with their phones (the code says it's to be scanned). Keep it very short."
   },
   "themeLight": {
     "message": "लाइट",
