@@ -317,7 +317,7 @@
   },
   "kioskEndKept": {
     "message": "De wachtrij staat er de volgende keer nog, en de Geschiedenis bewaart elk nummer.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Nieuwe sessie beginnen?",
@@ -341,9 +341,17 @@
     "message": "Vorige sessie voortzetten",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "De Speler laat de prijzen van vanavond zien en sluit daarna.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "De Speler kan de prijzen van vanavond laten zien voordat hij sluit.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Afsluiten met prijzen",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Gewoon afsluiten",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "De Speler wordt gesloten.",

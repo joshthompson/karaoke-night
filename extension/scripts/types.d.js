@@ -18,6 +18,7 @@
  * @property {Record<string, number>} playlistsOpened - When each playlist was last opened in the search panel (the most recent first in Playlists)
  * @property {number} sessionStart - When this session started, if the host started one or carried one on (see session.mjs), or 0: songs sung before don't count tonight
  * @property {number} sessionKeptAt - When the host last chose to carry on with the session after a break (see session.mjs), or 0
+ * @property {boolean} endWithAwards - How the session was last ended: with tonight's awards on the Player, or just ended (see endNight in player.mjs)
  */
 
 /**

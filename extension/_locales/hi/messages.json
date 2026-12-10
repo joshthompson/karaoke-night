@@ -317,7 +317,7 @@
   },
   "kioskEndKept": {
     "message": "कतार अगली बार भी यहीं रहेगी, और हिस्ट्री में हर गाना रहेगा।",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "नया सेशन शुरू करें?",
@@ -341,9 +341,17 @@
     "message": "पिछला सेशन जारी रखें",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "प्लेयर आज रात के अवॉर्ड दिखाएगा, फिर बंद हो जाएगा।",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "प्लेयर बंद होने से पहले आज रात के अवॉर्ड दिखा सकता है।",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "अवॉर्ड के साथ खत्म करें",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "बस खत्म करें",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "प्लेयर बंद हो जाएगा।",

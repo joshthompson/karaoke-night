@@ -337,7 +337,7 @@
   },
   "kioskEndKept": {
     "message": "La coda sarà ancora qui la prossima volta, e la Cronologia tiene ogni canzone.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Iniziare una nuova sessione?",
@@ -361,9 +361,17 @@
     "message": "Continua l'ultima",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "Il Player mostrerà i premi della serata, poi si chiuderà.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "Il Player può mostrare i premi della serata prima di chiudersi.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Chiudi con i premi",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Chiudi e basta",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "Il Player si chiuderà.",

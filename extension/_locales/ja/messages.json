@@ -297,7 +297,7 @@
   },
   "kioskEndKept": {
     "message": "キューは次回もそのまま残り、歌った曲はすべて履歴に残ります。",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "新しく始めますか？",
@@ -321,9 +321,17 @@
     "message": "前回の続きから",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "プレーヤーに今夜のアワードが表示されてから閉じます。",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "閉じる前に、プレーヤーに今夜のアワードを表示できます。",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "アワードを見てお開き",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "そのままお開き",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "プレーヤーは閉じます。",

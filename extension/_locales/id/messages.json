@@ -297,7 +297,7 @@
   },
   "kioskEndKept": {
     "message": "Antreannya tetap ada untuk lain kali, dan Riwayat menyimpan setiap lagu.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Mulai sesi baru?",
@@ -321,9 +321,17 @@
     "message": "Lanjutkan sesi terakhir",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "Player akan menampilkan penghargaan malam ini, lalu ditutup.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "Player bisa menampilkan penghargaan malam ini sebelum ditutup.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Akhiri dengan penghargaan",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Akhiri saja",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "Player akan ditutup.",

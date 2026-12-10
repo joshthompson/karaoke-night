@@ -297,7 +297,7 @@
   },
   "kioskEndKept": {
     "message": "대기열은 다음에도 그대로 남고, 부른 노래는 모두 기록에 남아요.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "새로 시작할까요?",
@@ -321,9 +321,17 @@
     "message": "이어서 하기",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "플레이어에 오늘 밤 어워드가 나온 다음 닫혀요.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "플레이어가 닫히기 전에 오늘 밤 어워드를 보여줄 수 있어요.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "어워드 보고 마무리",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "그냥 마무리",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "플레이어가 닫혀요.",

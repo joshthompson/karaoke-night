@@ -397,7 +397,7 @@
   },
   "kioskEndKept": {
     "message": "Bydd y ciw yma o hyd y tro nesaf, ac mae'r Hanes yn cadw pob cân.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Dechrau sesiwn newydd?",
@@ -421,9 +421,17 @@
     "message": "Parhau â'r sesiwn olaf",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "Bydd y Chwaraeydd yn dangos gwobrau'r noson, ac yna'n cau.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "Gall y Chwaraeydd ddangos gwobrau'r noson cyn cau.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Gorffen gyda gwobrau",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Gorffen heb wobrau",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "Bydd y Chwaraeydd yn cau.",

@@ -357,7 +357,7 @@
   },
   "kioskEndKept": {
     "message": "Kolejka zostanie na następny raz, a Historia zachowa każdą piosenkę.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "Rozpocząć nową sesję?",
@@ -381,9 +381,17 @@
     "message": "Kontynuuj ostatnią",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "Odtwarzacz pokaże nagrody wieczoru, a potem się zamknie.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "Odtwarzacz może pokazać nagrody wieczoru, zanim się zamknie.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "Zakończ z nagrodami",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "Po prostu zakończ",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "Odtwarzacz zostanie zamknięty.",

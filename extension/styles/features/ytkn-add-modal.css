@@ -297,6 +297,12 @@
   color: var(--c-muted);
 }
 
+/* (Three buttons, when there's another way to do it, may need two lines) */
+.ytkn-confirm .ytkn-add-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 /* The Kiosk's settings (settings-modal.mjs): a switch on each row */
 .ytkn-settings {
   gap: 4px;

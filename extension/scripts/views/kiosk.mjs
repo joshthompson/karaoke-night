@@ -491,13 +491,14 @@ function bindRail(element) {
 
 /**
  * Ends the night, once the host says so. The Player sees the session's
- * over, shows tonight's awards and closes its window (see endNight in
- * player.mjs); this tab goes back to being YouTube.
+ * over, shows tonight's awards if the host wants them, and closes its
+ * window (see endNight in player.mjs); this tab goes back to being YouTube.
  */
 async function endNight() {
-  if (!(await confirmEnd())) return
+  const end = await confirmEnd()
+  if (!end) return
   Kiosk.close()
-  await State.update({ on: false })
+  await State.update({ on: false, endWithAwards: end.awards })
 }
 
 /** Whether the host's been asked about a new session since the Kiosk was opened (see askAboutSession) */
@@ -524,26 +525,32 @@ async function askAboutSession() {
 }
 
 /**
- * Asks first if a song's playing or there's anything in the queue
- * @returns {Promise<boolean>} Whether to end the session
+ * Asks first, saying what's going on now. If the Player's open and anyone's
+ * sung tonight, the host picks: tonight's awards on the Player, then the
+ * end, or just the end.
+ * @returns {Promise<{ awards: boolean } | null>} How to end the session, or null not to
  */
 async function confirmEnd() {
   const [queue, history, state] = await Promise.all([Queue.load(), History.load(), State.load()])
   const status = PlayerLink.live()
   const playing = !!status && status.itemId === queue.items[0]?.id && !status.paused
-  const sung = NightAwards.tonight(history, state).length > 0
+  // (Awards need a Player to show them, and someone who sang)
+  const awards = !!status && NightAwards.tonight(history, state).length > 0
   // What's going on now, what the Player will do, and what's kept
   const text = [
     playing ? t('kioskEndPlaying') : queue.items.length ? t('kioskEndQueued') : '',
-    status ? (sung ? t('kioskEndAwards') : t('kioskEndCloses')) : '',
+    status ? (awards ? t('kioskEndAwardsAsk') : t('kioskEndCloses')) : '',
     t('kioskEndKept'),
   ]
-  return Confirm({
+  const answer = await Confirm({
     title: t('kioskEndConfirmTitle'),
     text: text.filter(Boolean).join(' '),
-    confirm: t('kioskEndTitle'),
+    confirm: awards ? t('kioskEndWithAwards') : t('kioskEndTitle'),
+    other: awards ? t('kioskEndJustEnd') : undefined,
     theme: Kiosk.element?.getAttribute('ytkn-theme') ?? 'dark',
   })
+  if (!answer) return null
+  return { awards: answer === true }
 }
 
 /* Search (left panel) */

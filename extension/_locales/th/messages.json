@@ -297,7 +297,7 @@
   },
   "kioskEndKept": {
     "message": "คิวจะยังอยู่สำหรับครั้งหน้า และประวัติจะเก็บทุกเพลงไว้",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "เริ่มปาร์ตี้ใหม่ไหม",
@@ -321,9 +321,17 @@
     "message": "ต่อจากครั้งก่อน",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "เพลเยอร์จะแสดงรางวัลของคืนนี้ แล้วปิดลง",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "เพลเยอร์แสดงรางวัลของคืนนี้ก่อนปิดได้",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "จบพร้อมแจกรางวัล",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "จบเลย",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "เพลเยอร์จะปิดลง",

@@ -357,12 +357,13 @@ let closing = false
 let sawSession = false
 
 /**
- * The session's been ended: tonight's awards (see NightAwards), if this
- * Player was on for the night and anyone sang, then the window closes
+ * The session's been ended: tonight's awards (see NightAwards), if the host
+ * ended it with them, this Player was on for the night and anyone sang,
+ * then the window closes
  * @param {YTKNState} state
  */
 async function endNight(state) {
-  if (sawSession && await NightAwards.show(state, () => Player.close())) return
+  if (state.endWithAwards && sawSession && await NightAwards.show(state, () => Player.close())) return
   Player.close()
 }
 

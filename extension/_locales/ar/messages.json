@@ -397,7 +397,7 @@
   },
   "kioskEndKept": {
     "message": "ستبقى قائمة الانتظار هنا في المرة القادمة، ويحتفظ السجلّ بكل أغنية.",
-    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwards or kioskEndCloses: what's kept"
+    "description": "Last in the question before ending the night, after kioskEndPlaying or kioskEndQueued and kioskEndAwardsAsk or kioskEndCloses: what's kept"
   },
   "sessionAskTitle": {
     "message": "بدء جلسة جديدة؟",
@@ -421,9 +421,17 @@
     "message": "متابعة الجلسة السابقة",
     "description": "Button: carry on with the last session as it was"
   },
-  "kioskEndAwards": {
-    "message": "سيعرض المشغّل جوائز الليلة، ثم يُغلَق.",
-    "description": "In the question before ending the night, when the Player's open and songs were sung tonight"
+  "kioskEndAwardsAsk": {
+    "message": "يمكن للمشغّل أن يعرض جوائز الليلة قبل أن يُغلَق.",
+    "description": "In the question before ending the night, when the Player's open and songs were sung tonight: the host then picks kioskEndWithAwards or kioskEndJustEnd"
+  },
+  "kioskEndWithAwards": {
+    "message": "إنهاء مع الجوائز",
+    "description": "Button in the question before ending the night: end it, with tonight's awards on the Player first"
+  },
+  "kioskEndJustEnd": {
+    "message": "إنهاء فقط",
+    "description": "Button in the question before ending the night: end it straight away, without the awards. Between Cancel and kioskEndWithAwards"
   },
   "kioskEndCloses": {
     "message": "سيُغلَق المشغّل.",

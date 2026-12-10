@@ -71,7 +71,7 @@ async function render() {
   actions.querySelector('[ytkn-action=open-kiosk]')?.addEventListener('click', () => openKiosk())
 
   actions.querySelector('[ytkn-action=end]')?.addEventListener('click', () => {
-    State.update({ on: false })
+    State.update({ on: false, endWithAwards: true })
   })
 }
 

@@ -40,6 +40,7 @@ export const State = {
     playlistsOpened: {},
     sessionStart: 0,
     sessionKeptAt: 0,
+    endWithAwards: true,
   },
 
   /**
