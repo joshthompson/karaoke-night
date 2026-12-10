@@ -29,6 +29,7 @@ export const State = {
     voice: true,
     voiceName: '',
     upNextBanner: true,
+    stageAnimals: false,
     volume: 1,
     theme: 'system',
     avatars: {},

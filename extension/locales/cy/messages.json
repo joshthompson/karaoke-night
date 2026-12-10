@@ -989,6 +989,15 @@
     "message": "Mae bar ar frig y Chwaraeydd yn dangos yr ychydig gantorion nesaf a thua faint o amser sydd tan eu tro, fel nad oes neb yn colli eu tro.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Anifeiliaid ar y llwyfan"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Wrth i gân ddechrau, mae anifeiliaid pwy bynnag sy'n canu yn cerdded i gorneli gwaelod y Chwaraeydd â meicroffonau yn eu dwylo, ac yn siglo i'r gerddoriaeth (i Pawb, hyd at 8 o'r cantorion). Maen nhw'n bloeddio pan ddaw cân i ben. Maen nhw'n aros yn fach, allan o ffordd y geiriau."
+  },
+  "settingsExperiments": {
+    "message": "Arbrofion"
+  },
   "settingIntro": {
     "message": "Modd Cyflwynydd Carioci",
     "description": "Setting"

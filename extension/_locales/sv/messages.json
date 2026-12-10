@@ -789,6 +789,15 @@
     "message": "En list högst upp i Spelaren visar de närmaste sångarna och ungefär hur länge det är kvar till deras tur, så att ingen missar sin tur.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Djur på scenen"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "När en låt börjar kliver djuren för dem som sjunger in i Spelarens nedre hörn med mikrofonen i handen och gungar i takt (för Alla upp till 8 av sångarna). När låten är slut jublar de. De är små och håller sig undan texten."
+  },
+  "settingsExperiments": {
+    "message": "Experiment"
+  },
   "settingIntro": {
     "message": "Karaokevärdläge",
     "description": "Setting"

@@ -739,6 +739,15 @@
     "message": "プレーヤーの上部に、次に歌う人たちと出番までのおおよその時間を表示します。順番を聞き逃す人がいなくなります。",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "ステージに動物"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "曲が始まると、歌う人の動物がマイクを持ってプレーヤーの下の隅に歩いて登場し、音楽に合わせて揺れます（「みんな」の場合は、歌う人の中から最大8人）。曲が終わると歓声を上げます。小さく表示され、歌詞の邪魔はしません。"
+  },
+  "settingsExperiments": {
+    "message": "試験運用中の機能"
+  },
   "settingIntro": {
     "message": "カラオケ司会モード",
     "description": "Setting"

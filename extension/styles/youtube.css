@@ -38,6 +38,15 @@ html.ytkn-player-stage {
   /* An old-school karaoke video, from tools/make-title-art.mjs */
   background: var(--ytkn-black) url('chrome-extension://__MSG_@@extension_id__/assets/title-card.png') center / cover;
   image-rendering: pixelated;
+
+  /* The animals watching, in front of the neon frame (it's drawn after it) */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('chrome-extension://__MSG_@@extension_id__/assets/title-card-audience.png') center / cover;
+    pointer-events: none;
+  }
 }
 
 .ytkn-title-card-inner {

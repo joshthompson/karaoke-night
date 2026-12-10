@@ -989,6 +989,15 @@
     "message": "يعرض شريط أعلى المشغّل المغنّين القلائل التالين والوقت التقريبي حتى يحين دورهم، حتى لا يفوّت أحد دوره.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "الحيوانات على المسرح"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "عند بدء الأغنية، تدخل حيوانات من يغنّي إلى الزاويتين السفليتين للمشغّل والميكروفونات في أيديها، وتتمايل مع الموسيقى (وفي «الجميع»، حتى 8 من المغنّين). وتهتف عند انتهاء الأغنية. تبقى صغيرة وبعيدة عن كلمات الأغنية."
+  },
+  "settingsExperiments": {
+    "message": "تجارب"
+  },
   "settingIntro": {
     "message": "وضع مقدّم الكاريوكي",
     "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."

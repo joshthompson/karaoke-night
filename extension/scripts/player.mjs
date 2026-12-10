@@ -19,6 +19,7 @@ import { Levels } from './levels.mjs'
 import { bindTips } from './info-tip.mjs'
 import { upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
+import { StageAnimals } from './stage-animals.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -335,6 +336,13 @@ async function tick() {
   if (onSong && !Player.videoElement.paused && Player.videoElement.currentTime > 2) failsInARow = 0
 
   updateOverlay(queue, state, onQueuedSong)
+  StageAnimals.update(Player.overlayElement, state, {
+    item: onSong ? Player.item : null,
+    playing: onSong && !Player.videoElement.paused,
+    left: onSong ? songLeft() : NaN,
+    // (Or the end of the queue: the empty stage has its own audience)
+    covered: Player.titleCardActive || isAdShowing() || !current,
+  })
   publishStatus()
 }
 
@@ -633,6 +641,15 @@ function attachVideo(video) {
   }
 }
 
+/**
+ * How long's left of the song (s): until it ends, a little before the
+ * video does (Config.VIDEO_END_BUFFER), at the speed it's playing at
+ */
+function songLeft() {
+  const video = Player.videoElement
+  return (video.duration - video.currentTime - Config.VIDEO_END_BUFFER) / (video.playbackRate || 1)
+}
+
 async function songEnded() {
   if (Player.ended) return
   Player.ended = true
@@ -787,9 +804,7 @@ function updateOverlay(queue, state, onSong) {
   if (!state.upNextBanner) return
   const banner = Player.overlayElement.querySelector('.ytkn-up-next')
   const video = Player.videoElement
-  const remaining = video && Player.item
-    ? (video.duration - video.currentTime - Config.VIDEO_END_BUFFER) / (video.playbackRate || 1)
-    : undefined
+  const remaining = video && Player.item ? songLeft() : undefined
   const html = upNextHtml(queue, state, remaining)
   if (banner.innerHTML !== html) banner.innerHTML = html
 }

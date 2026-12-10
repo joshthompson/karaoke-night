@@ -739,6 +739,15 @@
     "message": "播放器上方會出現一條橫幅，顯示接下來的幾位歌手，以及大約還要多久輪到他們，誰都不會錯過自己的回合。",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "動物上台"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "歌曲開始時，正在唱的人的動物會拿著麥克風走進播放器下方的角落，跟著音樂搖擺（「大家」時，最多 8 位歌手）。歌曲結束時牠們會歡呼。牠們很小，不會擋住歌詞。"
+  },
+  "settingsExperiments": {
+    "message": "實驗功能"
+  },
   "settingIntro": {
     "message": "卡拉OK主持人模式",
     "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."

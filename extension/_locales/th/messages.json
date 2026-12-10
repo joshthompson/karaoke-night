@@ -739,6 +739,15 @@
     "message": "แถบด้านบนของเพลเยอร์จะแสดงคนร้องสองสามคนถัดไป และอีกประมาณนานแค่ไหนจะถึงตา จะได้ไม่มีใครพลาดคิวตัวเอง",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "สัตว์บนเวที"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "เมื่อเพลงเริ่ม สัตว์ของคนที่กำลังร้องจะเดินถือไมค์เข้ามาที่มุมล่างของเพลเยอร์และโยกตามจังหวะ (สำหรับทุกคน สูงสุด 8 คน) เมื่อเพลงจบจะส่งเสียงเชียร์ ตัวเล็กและไม่บังเนื้อเพลง"
+  },
+  "settingsExperiments": {
+    "message": "ฟีเจอร์ทดลอง"
+  },
   "settingIntro": {
     "message": "โหมดพิธีกรคาราโอเกะ",
     "description": "Setting: before each song, a title card on the Player with a fanfare (and the voice, if chosen) saying who is up. Off, Card or Card + voice."

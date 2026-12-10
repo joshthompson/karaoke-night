@@ -739,6 +739,15 @@
     "message": "플레이어 위쪽 막대에 다음 가수들과 차례까지 남은 대략적인 시간을 보여줘서, 아무도 자기 차례를 놓치지 않아요.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "무대 위 동물"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "노래가 시작되면 부르는 사람의 동물이 마이크를 들고 플레이어 아래쪽 구석으로 걸어 나와 음악에 맞춰 흔들거려요(모두일 때는 가수 중 최대 8명). 노래가 끝나면 환호해요. 작게 표시되어 가사를 가리지 않아요."
+  },
+  "settingsExperiments": {
+    "message": "실험 기능"
+  },
   "settingIntro": {
     "message": "노래방 진행자 모드",
     "description": "Setting"

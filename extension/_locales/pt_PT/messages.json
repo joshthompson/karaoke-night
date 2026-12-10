@@ -839,6 +839,15 @@
     "message": "Uma barra no topo do Reprodutor mostra os próximos cantores e mais ou menos quanto falta para a vez deles, para ninguém perder a sua vez.",
     "description": "Tooltip of the (i) by settingUpNext"
   },
+  "settingStageAnimals": {
+    "message": "Animais no palco"
+  },
+  "settingStageAnimalsInfo": {
+    "message": "Quando a música começa, os animais de quem canta entram nos cantos de baixo do Reprodutor, de microfone na mão, e balançam ao ritmo (em Todos, até 8 dos cantores). No fim, aplaudem. Ficam pequenos e longe da letra."
+  },
+  "settingsExperiments": {
+    "message": "Experiências"
+  },
   "settingIntro": {
     "message": "Modo apresentador de karaoke",
     "description": "Setting"

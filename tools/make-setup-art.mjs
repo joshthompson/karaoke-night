@@ -15,7 +15,7 @@
  */
 import { mkdirSync } from 'node:fs'
 import { PixelAnimals } from '../extension/scripts/pixel-animals.mjs'
-import { commonest, createCanvas, dither, hex, rgb } from './pixel-canvas.mjs'
+import { createCanvas, dither } from './pixel-canvas.mjs'
 
 const OUT = new URL('../extension/assets/setup/', import.meta.url)
 mkdirSync(OUT, { recursive: true })
@@ -33,32 +33,14 @@ const BRIGHTS = ['#ff7ad9', '#7ad7ff', '#ffe066', '#9dff8a']
 // --- Shared pieces ------------------------------------------------------------
 
 /**
- * An animal standing up: its picture, then a body and legs below it
+ * An animal standing up: its picture, then a body and legs below it (see
+ * PixelAnimals.standingPixels, which the Player's stage uses too)
  * @param {ReturnType<typeof createCanvas>} canvas
  */
-function standing(canvas, seed, left, top, legs = 6) {
-  const size = PixelAnimals.SIZE
-  const pixels = PixelAnimals.pixels(seed, false)
-  const shirt = commonest(pixels, 17, 19)
-  const shade = hex(rgb(shirt).map(value => value * 0.7))
-  // How wide the shoulders are, along the bottom row
-  const bottom = [...Array(size).keys()].filter(x => pixels[(size - 1) * size + x])
-  const [from, to] = [Math.min(...bottom), Math.max(...bottom)]
-  const waist = Math.round((to - from) * 0.15)
-  for (let y = 0; y < 5; y++) {
-    for (let x = from + waist; x <= to - waist; x++) {
-      const edge = x === from + waist || x === to - waist
-      canvas.set(left + x, top + size + y, edge ? '#0b0712' : y === 4 ? shade : shirt)
-    }
-  }
-  const middle = Math.round((from + to) / 2)
-  for (let y = 5; y < 5 + legs; y++) {
-    for (const x of [middle - 3, middle - 2, middle + 1, middle + 2]) canvas.set(left + x, top + size + y, '#2b2340')
-  }
-  for (const x of [middle - 4, middle - 3, middle - 2, middle + 1, middle + 2, middle + 3]) {
-    canvas.set(left + x, top + size + 5 + legs, '#120c1c')
-  }
-  canvas.animal(seed, left, top)
+function standing(canvas, seed, left, top) {
+  PixelAnimals.standingPixels(seed).forEach((colour, i) => {
+    if (colour) canvas.set(left + (i % PixelAnimals.SIZE), top + Math.floor(i / PixelAnimals.SIZE), colour)
+  })
 }
 
 /** A music note */
@@ -231,7 +213,7 @@ function room() {
   for (let x = 95; x < 104; x += 2) canvas.set(x, 77, '#8a8a9e')
 
   // The host, at a desk with the laptop running the Kiosk
-  standing(canvas, CAT, 12, 38, 6)
+  standing(canvas, CAT, 12, 38)
   canvas.rect(2, 70, 46, 3, '#7a4728')
   canvas.rect(2, 70, 46, 1, '#a0623a')
   canvas.rect(4, 73, 2, 14, '#4a2a18')
@@ -269,7 +251,7 @@ function room() {
       if (Math.abs(x - 162) <= half) canvas.tint(x, y, '#fff6d8', dither(x, y, 0.5) ? 0.12 : 0.05)
     }
   }
-  standing(canvas, BEAR, 152, 44, 6)
+  standing(canvas, BEAR, 152, 44)
   note(canvas, 176, 40, '#ffe066')
   note(canvas, 147, 30, '#ff7ad9')
   note(canvas, 172, 26, '#7ad7ff')
