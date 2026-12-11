@@ -41,7 +41,15 @@ function layoutProblems(kiosk) {
           if (!button.contains(top)) problems.push(`"${name}"'s ${button.getAttribute('ytkn-action')} button is covered by ${top?.localName}.${top?.className}`)
         }
       } else if (cell.querySelector('input[type="range"], .ytkn-kiosk-switch')) {
-        if (Math.abs(rect.width - area.width) > 2) problems.push(`"${name}" isn't the settings' full width (${Math.round(rect.width)} of ${Math.round(area.width)}px)`)
+        // A row in a group spans the group's inside: the group's width less its padding
+        const group = cell.parentElement.closest('.ytkn-kiosk-setting-group')
+        const groupStyle = group && getComputedStyle(group)
+        const width = group
+          ? group.getBoundingClientRect().width - parseFloat(groupStyle.paddingLeft) - parseFloat(groupStyle.paddingRight)
+          : area.width
+        const of = group ? "its group's" : "the settings'"
+        if (group && Math.abs(group.getBoundingClientRect().width - area.width) > 2) problems.push(`The group around "${name}" isn't the settings' full width (${Math.round(group.getBoundingClientRect().width)} of ${Math.round(area.width)}px)`)
+        if (Math.abs(rect.width - width) > 2) problems.push(`"${name}" isn't ${of} full width (${Math.round(rect.width)} of ${Math.round(width)}px)`)
       }
     }
     return problems
