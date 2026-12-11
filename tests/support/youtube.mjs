@@ -17,6 +17,12 @@ const BLOCKED_TEXT = [
   [/confirm you(?:'|’|&#39;)re human/i, 'YouTube\'s "confirm you\'re human" check'],
   [/unusual traffic/i, 'Google\'s "unusual traffic" page'],
   [/before you continue to youtube/i, 'YouTube\'s consent page'],
+  // The bot checks in German, for the de-DE runs
+  [/kein(?:e|en)? Bot\b/i, 'YouTube\'s "confirm you\'re not a bot" check'],
+  // YouTube Music, to a headless browser (which says it's headless): it
+  // works in a headed one (HEADED=1), and isn't disguised, as the tests
+  // don't hide what they are from YouTube
+  [/not optimi[sz]ed for your browser/i, 'YouTube Music doesn\'t serve a headless browser'],
 ]
 
 /**
@@ -32,6 +38,8 @@ export async function blockedReason(page) {
     document.querySelector('.ytp-error')?.textContent,
     document.querySelector('yt-playability-error-supported-renderers')?.textContent,
     document.title,
+    // A page that's only a refusal (not a page that mentions one)
+    document.body && document.body.innerText.length < 400 ? document.body.innerText : '',
   ].filter(Boolean).join(' ')).catch(() => '')
   return blockedTextReason(text)
 }
@@ -71,7 +79,7 @@ export async function checkNotBlocked(page) {
 export async function openYouTube(page, path) {
   await page.goto(new URL(path, 'https://www.youtube.com').href, { waitUntil: 'domcontentloaded' })
   await checkNotBlocked(page)
-  await page.waitForSelector('ytd-app', { state: 'attached', timeout: 20000 })
+  await page.waitForSelector('ytd-app, ytmusic-app', { state: 'attached', timeout: 20000 })
 }
 
 /**

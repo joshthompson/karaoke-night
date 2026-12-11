@@ -80,7 +80,10 @@ export class Night {
       return { items: queue.items }
     }, id, missing)
     if (result.notFound) {
+      // (The test videos are all public and for everyone: wanting someone
+      // signed in for one is YouTube's bot check, in whatever language)
       const blocked = blockedTextReason(result.notFound)
+        ?? (/^LOGIN_REQUIRED/.test(result.notFound) ? 'YouTube wanted it signed in (LOGIN_REQUIRED): its bot check' : null)
       if (blocked && orNullIfBlocked) return null
       skipIfBlocked(blocked)
       throw new Error(`YouTube wouldn't give the details of ${id}, which the test relies on: ${result.notFound}`)

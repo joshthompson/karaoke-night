@@ -149,6 +149,7 @@ export const Search = {
       // sp=EgIQAQ%3D%3D is YouTube's "Type: Video" filter, which removes
       // playlists, channels and shorts shelves
       const data = pageData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAQ%253D%253D`, signal), 'search')
+      noteUnreadVideos('search', data)
       return { videos: titled(parseResults(data)), more: firstContinuation(data?.contents) }
     })
   },
@@ -179,7 +180,15 @@ export const Search = {
   async playlists(query, { signal } = {}) {
     const full = searchQuery(query.trim(), 'karaoke', lang)
     // sp=EgIQAw%3D%3D is YouTube's "Type: Playlist" filter
-    return remembered(`playlists ${full}`, async () => titled(parsePlaylists(pageData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAw%253D%253D`, signal), 'playlists'))))
+    return remembered(`playlists ${full}`, async () => {
+      const data = pageData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAw%253D%253D`, signal), 'playlists')
+      const playlists = parsePlaylists(data)
+      // (Playlists, not videos: each playlist's first song is in the data too)
+      if (!playlists.length && /"(?:playlistId|contentId)":"[\w-]{10,}"/.test(JSON.stringify(data?.contents ?? ''))) {
+        YouTubeChanges.note('search', 'playlists: unread')
+      }
+      return titled(playlists)
+    })
   },
 
   /**
@@ -200,7 +209,9 @@ export const Search = {
    */
   async playlist(id, { signal } = {}) {
     // (Like a search: YouTube can stop it to check it's a person)
-    const playlist = parsePlaylistPage(id, pageData(await searchPage(`/playlist?list=${encodeURIComponent(id)}`, signal), 'playlist'))
+    const data = pageData(await searchPage(`/playlist?list=${encodeURIComponent(id)}`, signal), 'playlist')
+    noteUnreadVideos('playlist', data)
+    const playlist = parsePlaylistPage(id, data)
     if (!playlist) return null
     return { info: playlist.info, page: { ...playlist.page, videos: titled(playlist.page.videos) } }
   },
@@ -273,15 +284,25 @@ function titled(items) {
 
 /**
  * Reads a page's ytInitialData, noting when it looks like YouTube's changed
- * its layout (see YouTubeChanges): there was no data in the page at all, or
- * there was, with videos in it, and none could be read
+ * its layout (see YouTubeChanges): YouTube's whole page came (its settings,
+ * ytcfg, are in it) without the data in it. A page that isn't YouTube's
+ * whole page, like a check that the user's a person, isn't a change.
  * @param {string} html
  * @param {string} what For the note: which kind of page
  * @returns {any}
  */
 function pageData(html, what) {
   const data = extractInitialData(html)
-  if (!data && html.length > 10000) YouTubeChanges.note('search', `${what}: no data`)
-  else if (hasUnreadVideos(data)) YouTubeChanges.note('search', `${what}: unread`)
+  if (!data && /\bytcfg\.set\(/.test(html)) YouTubeChanges.note('search', `${what}: no data`)
   return data
+}
+
+/**
+ * Notes when a page had videos in it and none were read: a sign YouTube's
+ * changed how it lays them out (see YouTubeChanges)
+ * @param {string} what Which kind of page
+ * @param {any} data
+ */
+function noteUnreadVideos(what, data) {
+  if (hasUnreadVideos(data)) YouTubeChanges.note('search', `${what}: unread`)
 }

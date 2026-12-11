@@ -275,7 +275,7 @@ function fromPlaylistLockup(lockup) {
   return {
     id,
     title: text(metadata.title),
-    channel: text(rows[0]?.metadataParts?.[0]?.text) || undefined,
+    channel: text(bylineOf(rows)) || undefined,
     // "3,023 videos", on the thumbnail
     count: badges.match(/"thumbnailBadgeViewModel":\{[^{}]*?"text":"([^"]+)"/)?.[1] ?? badges.match(/"text":"([^"]*\d[^"]*)"/)?.[1],
     image: primary?.image?.sources?.[0]?.url,
@@ -302,6 +302,17 @@ function fromVideoRenderer(renderer) {
 }
 
 /**
+ * The channel's name in a lockup's rows: the first part of the first row,
+ * on its own or (since late 2026, for some) beside the channel's picture
+ * @param {any[]} rows metadataRows
+ * @returns {any} YouTube's text
+ */
+function bylineOf(rows) {
+  const part = rows[0]?.metadataParts?.[0]
+  return part?.text ?? part?.avatarStack?.avatarStackViewModel?.text
+}
+
+/**
  * @returns {YTKNDataVideo | null}
  */
 function fromLockup(lockup) {
@@ -316,7 +327,7 @@ function fromLockup(lockup) {
   return {
     id,
     title: metadata?.title?.content ?? '',
-    channel: rows[0]?.metadataParts?.[0]?.text?.content,
+    channel: text(bylineOf(rows)) || undefined,
     url: `/watch?v=${id}`,
     image: videoImage(id),
     duration: durationSeconds(durationText),

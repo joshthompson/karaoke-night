@@ -37,7 +37,7 @@ npx playwright test --project=en-US youtube/pages.spec.mjs   # just some checks
 | A song YouTube stumbles on ("Something went wrong") is tried again once, from where it got to, then skipped | `karaoke-night.spec.mjs` | `.ytp-error` |
 | A watch page whose title YouTube has moved: the video's read from its data instead (`watch-video.mjs`) | `pages.spec.mjs` | `ytInitialPlayerResponse` |
 | Live videos are recognised without reading YouTube's English ("LIVE") | `pages.spec.mjs` | Badges' classes, or a card with no length |
-| YouTube Music: the Karaoke button in its header, reading its songs, and its ⋮ menus | `pages.spec.mjs` | `ytmusic-nav-bar`, `ytmusic-responsive-list-item-renderer`, `ytmusic-menu-popup-renderer` |
+| YouTube Music: the Karaoke button in its header, reading its songs, and its ⋮ menus (headed only: YouTube Music refuses a headless browser, so on GitHub these "couldn't be checked"; run them with `HEADED=1`) | `pages.spec.mjs` | `ytmusic-nav-bar`, `ytmusic-responsive-list-item-renderer`, `ytmusic-menu-popup-renderer` |
 | A narrow window (900px), where the watch page moves its suggestions under the video | `pages.spec.mjs` | The watch page's narrow layout |
 
 Every check uses the fixes in `site/youtube.json` as they are in the repo (see `extension/scripts/remote-config.mjs`), not the ones the website has published, so a change to that file is checked before it goes out.

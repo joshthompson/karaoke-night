@@ -282,7 +282,11 @@ test('A song YouTube stumbles on: its page again, once, from where it got to', a
     const error = document.createElement('div')
     error.className = 'ytp-error'
     error.style.cssText = 'position: absolute; inset: 0; z-index: 100; background: #000; color: #fff'
-    error.innerHTML = '<div class="ytp-error-content-wrap-reason"><span>Something went wrong. Refresh or try again later.</span></div>'
+    // (Built, not innerHTML: YouTube's page only takes HTML its own policy made)
+    const reason = document.createElement('div')
+    reason.className = 'ytp-error-content-wrap-reason'
+    reason.append(Object.assign(document.createElement('span'), { textContent: 'Something went wrong. Refresh or try again later.' }))
+    error.append(reason)
     document.querySelector('#movie_player').append(error)
     window.ytknTestMarker = true
   })

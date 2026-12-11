@@ -13,7 +13,7 @@ import {
   durationSeconds, extractInitialData, extractJson, firstContinuation, hasUnreadVideos,
   parsePlayerResponse, parseResults, text,
 } from '../../extension/scripts/youtube-data.mjs'
-import { expectations, loadFixtures, read, signature } from '../support/youtube-fixtures.mjs'
+import { expectations, loadFixtures, read } from '../support/youtube-fixtures.mjs'
 
 const VIDEO_ID = /^[\w-]{11}$/
 
@@ -57,7 +57,8 @@ for (const fixture of fixtures) {
   })
 
   test(`${fixture.file} is a layout of its own`, () => {
-    assert.equal(signature(fixture.kind, fixture.data), fixture.signature)
+    // (The signature is of all YouTube sent; what's kept is trimmed, so it's checked by name)
+    assert.equal(fixture.file, `${fixture.kind}-${fixture.signature}.json`)
     const twins = fixtures.filter(other => other.signature === fixture.signature)
     assert.equal(twins.length, 1, `the same layout as ${twins.map(other => other.file).join(', ')}`)
   })

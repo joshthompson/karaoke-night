@@ -5,7 +5,7 @@ name: YouTube check
 # Runs twice a day, by hand ("Run workflow"), and on pull requests that
 # change the extension. See tests/README.md.
 #
-# When a scheduled run finds something broken it opens an issue (labelled
+# When a run on main finds something broken it opens an issue (labelled
 # youtube-check) saying what, and closes it once everything passes again.
 
 on:
@@ -70,8 +70,9 @@ jobs:
           path: tests/reports
           retention-days: 14
 
+      # (Only for main: a run on another branch is checking that branch's changes)
       - name: Open, update or close the issue
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         run: node support/report-issue.mjs
         env:
           GH_TOKEN: ${{ github.token }}

@@ -151,16 +151,40 @@ const DROPPED_KEYS = new Set([
   'responseContext', 'frameworkUpdates', 'topbar', 'streamingData', 'playbackTracking', 'storyboards', 'attestation',
   'heartbeatParams', 'playerConfig', 'adPlacements', 'adSlots', 'playerAds', 'annotations', 'captions', 'endscreen',
   'cards', 'messages', 'paidContentOverlay', 'adBreakHeartbeatParams', 'onResponseReceivedEndpoints', 'webPlayerActionsPorting',
+  'commandMetadata', 'webCommandMetadata', 'playerParams', 'inlinePlayerData', 'itemPlayback', 'serviceEndpoint',
+  'searchEndpoint', 'sendFeedbackAction', 'feedbackEndpoint', 'menu', 'contextualMenu', 'onShow', 'onHidden', 'onVisible',
+  'impressionEndpoints', 'rendererContext',
 ])
 
+/** Strings are cut to this long: what's read is short (ids, titles, lengths); what isn't, like tokens, needn't be whole */
+const LONGEST_STRING = 120
+
+/** Lists longer than this keep this many of their first items, and their last (where YouTube puts "more") */
+const MOST_ITEMS = 20
+
 /**
+ * YouTube's data made small enough to keep: without DROPPED_KEYS anywhere
+ * in it, long strings cut short, and long lists cut down. Adverts stay, as
+ * reading them as songs is one of the ways to get YouTube's data wrong.
+ * Expectations are taken from what's left (see saveNewLayouts).
  * @param {any} data
- * @returns {any} The same, without DROPPED_KEYS anywhere in it
+ * @returns {any}
  */
 export function trim(data) {
-  if (Array.isArray(data)) return data.map(trim)
+  if (typeof data === 'string') return data.length > LONGEST_STRING ? data.slice(0, LONGEST_STRING) : data
+  if (Array.isArray(data)) return (data.length > MOST_ITEMS + 1 ? [...data.slice(0, MOST_ITEMS), data.at(-1)] : data).map(trim)
   if (!data || typeof data !== 'object') return data
   return Object.fromEntries(Object.entries(data).filter(([key]) => !DROPPED_KEYS.has(key)).map(([key, value]) => [key, trim(value)]))
+}
+
+/**
+ * Whether what's read from some trimmed data is what's read from all of it,
+ * allowing for fewer of everything: nothing that was read is lost entirely
+ * @param {Record<string, any>} full
+ * @param {Record<string, any>} trimmed
+ */
+function readsAlike(full, trimmed) {
+  return Object.keys(full).every(key => typeof full[key] === 'number' ? !(full[key] > 0) || trimmed[key] > 0 : full[key] === trimmed[key])
 }
 
 /**
@@ -222,7 +246,11 @@ export function saveNewLayouts(captured) {
     const file = join(NEW_DIR, `${kind}-${id}.json`)
     // (Without anything in the address that could say who asked)
     const address = new URL(url)
-    const fixture = { kind, signature: id, url: `${address.origin}${address.pathname}${address.search}`, capturedAt: new Date().toISOString(), expected, data: trim(data) }
+    const trimmed = trim(data)
+    const trimmedReads = expectations(kind, trimmed, url)
+    // (If trimming loses something the extension reads, keep it all: a larger file, but a true one)
+    const kept = readsAlike(expected, trimmedReads) ? { expected: trimmedReads, data: trimmed } : { expected, data }
+    const fixture = { kind, signature: id, url: `${address.origin}${address.pathname}${address.search}`, capturedAt: new Date().toISOString(), ...kept }
     writeFileSync(file, `${JSON.stringify(fixture)}\n`)
     written.push(file)
   }
