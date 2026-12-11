@@ -3,6 +3,7 @@ import { formatDate } from './i18n.mjs'
 import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
+import { RemoteConfig } from './remote-config.mjs'
 
 /**
  * Each song queued goes into a private playlist of the night on the YouTube
@@ -42,7 +43,8 @@ export const NightPlaylist = {
    * @param {YTKNVideo} video
    */
   add(video) {
-    if (!video?.id) return
+    // (Turned off by the website's file, if it's started doing harm: see remote-config.mjs)
+    if (!video?.id || RemoteConfig.isOff('nightPlaylist')) return
     chain = chain
       .then(() => addNow(video.id))
       .catch(error => console.log('YTKN Night playlist', error))

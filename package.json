@@ -5,6 +5,7 @@
   "scripts": {
     "build": "sh tools/package.sh",
     "check:locales": "node tools/check-locales.mjs",
+    "test:unit": "node --test 'tests/unit/*.test.mjs'",
     "build:site": "sh tools/build-site.sh",
     "preview:site": "sh tools/build-site.sh && python3 -m http.server 8000 -d dist/site",
     "test:youtube:setup": "npm --prefix tests run setup",

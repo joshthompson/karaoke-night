@@ -6,9 +6,14 @@
  * Each check calls the extension's own code on youtube.com, so it reads
  * YouTube exactly as the extension does. When one fails, YouTube's raw data
  * is attached to the report.
+ *
+ * And whenever YouTube's data is in a layout none of tests/fixtures/ has,
+ * it's kept in reports/fixtures/ (see youtube-fixtures.mjs): copy it into
+ * tests/fixtures/, and the Node tests check every commit still reads it.
  */
 import { test, expect } from '../support/fixtures.mjs'
 import { openYouTube, skipIfBlocked, blockedTextReason, attachEvidence } from '../support/youtube.mjs'
+import { captureYouTubeData, saveNewLayouts } from '../support/youtube-fixtures.mjs'
 
 /** A video that's been on YouTube since 2009 and isn't going anywhere */
 const STABLE_VIDEO = 'dQw4w9WgXcQ'
@@ -18,10 +23,23 @@ const VIDEO_ID = /^[\w-]{11}$/
 /** The extension's title for a video whose title it couldn't read, in the language it's showing */
 let unknownTitle = 'Unknown video'
 
+/** @type {ReturnType<typeof captureYouTubeData> | null} */
+let capture = null
+
 test.beforeEach(async ({ karaoke }) => {
+  capture = captureYouTubeData(karaoke.page)
   await openYouTube(karaoke.page, '/')
   await karaoke.recordYouTubeVersion()
   unknownTitle = await karaoke.message('unknownVideo')
+})
+
+test.afterEach(async ({}, testInfo) => {
+  if (!capture || testInfo.status !== testInfo.expectedStatus) return
+  const written = saveNewLayouts(await capture.captured())
+  for (const file of written) {
+    testInfo.annotations.push({ type: 'new-layout', description: `YouTube's data in a layout tests/fixtures/ doesn't have: ${file.replace(/.*\/reports\//, 'reports/')}` })
+  }
+  capture = null
 })
 
 /**

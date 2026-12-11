@@ -1974,6 +1974,30 @@
       }
     }
   },
+  "youtubeChangedSearch": {
+    "message": "YouTube a changé quelque chose : la recherche risque de ne pas fonctionner. Une mise à jour de Karaoke Night est peut-être disponible.",
+    "description": "In Karaoke Controls, under the song now playing, when the extension notices YouTube has changed its pages in a way that stops search working (see youtube-changes.mjs). Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedPlayer": {
+    "message": "YouTube a changé quelque chose : les chansons risquent de ne pas se lancer. Une mise à jour de Karaoke Night est peut-être disponible.",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the Player finding or playing songs. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedMenus": {
+    "message": "YouTube a changé quelque chose : Karaoke Night risque de ne pas apparaître dans les menus ⋮ de YouTube. Une mise à jour est peut-être disponible.",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the extension's item appearing in YouTube's ⋮ (three dots) menus on videos. Keep \"Karaoke Night\" and ⋮ as they are."
+  },
+  "youtubeChangedOther": {
+    "message": "YouTube a changé quelque chose : certaines parties de Karaoke Night risquent de ne pas fonctionner. Une mise à jour est peut-être disponible.",
+    "description": "As youtubeChangedSearch, for any other change of YouTube's the extension noticed. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedReport": {
+    "message": "Signaler",
+    "description": "Link after the youtubeChanged… message: opens a new issue on GitHub, filled in with what the extension noticed, for the host to send"
+  },
+  "youtubeChangedDismiss": {
+    "message": "Masquer",
+    "description": "Tooltip of the × button after the youtubeChanged… message, which hides it until the extension notices something new"
+  },
   "playerKeyPrompt": {
     "message": "Cliquez n'importe où pour changer la tonalité",
     "description": "On the big screen"

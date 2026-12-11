@@ -64,7 +64,18 @@ html.ytkn-player-active .ytkn-player-container {
     object-fit: contain;
   }
 
-  /* Remove YouTube's UI so nothing covers the lyrics. Ad UI (e.g. the skip
+  /* Nothing of YouTube's covers the lyrics: every part of its player, apart
+     from what holds the video, is hidden, whatever YouTube calls it (so a
+     new overlay of YouTube's doesn't show until it's added to a list). Left
+     alone: during an advert, the advert's own UI (its Skip button), and
+     .video-ads, which is empty unless an advert's on, so it can be seen
+     when YouTube doesn't mark one (see YouTubeDom.advertSigns). And
+     .ytp-error, which PlayerErrors reads: the Player's own card covers it. */
+  :is(#movie_player, .html5-video-player):not(.ad-showing, .ad-interrupting) > :not(.html5-video-container, .video-ads, .ytp-error) {
+    display: none !important;
+  }
+
+  /* During an advert, YouTube's own UI, by name. The advert's UI (its Skip
      button) is left alone. */
   .ytp-chrome-top,
   .ytp-chrome-bottom,

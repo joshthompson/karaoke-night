@@ -26,6 +26,7 @@ import { TabTitle } from '../tab-title.mjs'
 import { Levels, LEVEL_BARS } from '../levels.mjs'
 import { bindTips, InfoButton, setTip } from '../info-tip.mjs'
 import { KioskPreview } from './kiosk-preview.mjs'
+import { YouTubeChanges } from '../youtube-changes.mjs'
 import { KioskStats } from './kiosk-stats.mjs'
 import { NightAwards } from '../night-awards.mjs'
 import { celebrate } from './kiosk-logo.mjs'
@@ -174,7 +175,7 @@ let upNextElement = null
 let upNextFit = null
 
 /** Change listener ids to remove on destroy */
-let listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null }
+let listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null, youtubeChanges: null }
 let queueSignature = ''
 
 function build() {
@@ -239,6 +240,12 @@ function build() {
           <div class="ytkn-kiosk-now-title"></div>
           <div class="ytkn-kiosk-now-singer"></div>
           <small class="ytkn-kiosk-now-notice ytkn-hidden" role="status"></small>
+          <div class="ytkn-kiosk-youtube-changed ytkn-hidden" role="status">
+            ${Icon('warning')}
+            <span class="ytkn-kiosk-youtube-changed-text"></span>
+            <a class="ytkn-kiosk-youtube-changed-report" target="_blank" rel="noopener">${t('youtubeChangedReport')}</a>
+            <button type="button" class="ytkn-kiosk-youtube-changed-dismiss" ytkn-action="youtube-changed-dismiss" title="${t('youtubeChangedDismiss')}" aria-label="${t('youtubeChangedDismiss')}">${Icon('close')}</button>
+          </div>
         </div>
         <div class="ytkn-kiosk-progress">
           <span class="ytkn-kiosk-time" ytkn-time="current">0:00</span>
@@ -386,6 +393,57 @@ function build() {
   listeners.requestsCheck = setInterval(() => loadRequests(), REQUESTS_EVERY)
   Requests.sync()
   loadRequests()
+  listeners.youtubeChanges = YouTubeChanges.onChange(renderYouTubeChanges)
+  renderYouTubeChanges()
+}
+
+/** What the host's told about each kind of sign that YouTube's changed something (see YouTubeChanges) */
+const YOUTUBE_CHANGED_TEXT = {
+  search: 'youtubeChangedSearch',
+  player: 'youtubeChangedPlayer',
+  songs: 'youtubeChangedPlayer',
+  menu: 'youtubeChangedMenus',
+  advert: 'youtubeChangedOther',
+  fallback: 'youtubeChangedOther',
+}
+
+/** Where a report goes: a new issue on GitHub, filled in (see reportUrl) */
+const REPORT_URL = 'https://github.com/joshthompson/karaoke-night/issues/new'
+
+/**
+ * Tells the host when YouTube seems to have changed something (the
+ * extension noticed it, in this tab or the Player's: see YouTubeChanges),
+ * with a way to report it, and to put it away
+ */
+async function renderYouTubeChanges() {
+  const element = Kiosk.element
+  const signs = await YouTubeChanges.recent()
+  if (Kiosk.element !== element || !element) return
+  const box = element.querySelector('.ytkn-kiosk-youtube-changed')
+  box.classList.toggle('ytkn-hidden', !signs.length)
+  if (!signs.length) return
+  box.querySelector('.ytkn-kiosk-youtube-changed-text').textContent = t(YOUTUBE_CHANGED_TEXT[signs[0].kind] ?? 'youtubeChangedOther')
+  box.querySelector('.ytkn-kiosk-youtube-changed-report').href = reportUrl(signs)
+}
+
+/**
+ * A new issue on GitHub about what the extension noticed: which signs, when,
+ * and the extension's version. Nothing about the night (no songs or names).
+ * It's only sent if the host chooses to, on GitHub's page.
+ * @param {import('../youtube-changes.mjs').YTKNYouTubeChange[]} signs
+ */
+function reportUrl(signs) {
+  const lines = signs.map(sign => `- ${sign.kind}${sign.detail ? ` (${sign.detail})` : ''}, ${new Date(sign.at).toISOString()}`)
+  const body = [
+    'Karaoke Night noticed that YouTube has changed something:',
+    '',
+    ...lines,
+    '',
+    `Version: ${chrome.runtime.getManifest().version}`,
+    `Language: ${lang}`,
+  ].join('\n')
+  const title = `YouTube has changed something: ${[...new Set(signs.map(sign => sign.kind))].join(', ')}`
+  return `${REPORT_URL}?${new URLSearchParams({ title, body })}`
 }
 
 /**
@@ -412,7 +470,8 @@ function destroy() {
   listeners.fit?.disconnect()
   listeners.requests?.()
   clearInterval(listeners.requestsCheck)
-  listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null }
+  listeners.youtubeChanges?.()
+  listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null, youtubeChanges: null }
   colourScheme.removeEventListener('change', renderSettings)
   KioskPreview.release()
   placeholderElement?.remove()
@@ -506,6 +565,8 @@ function bindRail(element) {
   element.querySelector('[ytkn-action=help]').addEventListener('click', () => {
     chrome.runtime.sendMessage({ type: 'ytkn-open-setup' }).catch(() => {})
   })
+  // The host's seen that YouTube's changed something: until the next sign
+  element.querySelector('[ytkn-action=youtube-changed-dismiss]').addEventListener('click', () => YouTubeChanges.dismiss())
   element.querySelector('[ytkn-action=settings]')?.addEventListener('click', () => SettingsModal(() => renderResults()))
   element.querySelector('[ytkn-action=theme]').addEventListener('click', async () => {
     const state = await State.load()

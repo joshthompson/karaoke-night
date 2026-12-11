@@ -2,6 +2,9 @@ import { Icon } from './svg.mjs'
 import { VideoCards } from './video-cards.mjs'
 import { ViewMode } from './view-mode.mjs'
 import { t } from './i18n.mjs'
+import { YouTubeDom } from './youtube-dom.mjs'
+import { YouTubeChanges } from './youtube-changes.mjs'
+import { RemoteConfig } from './remote-config.mjs'
 
 /**
  * Adds an item to YouTube's ⋮ menu on videos: "Add to karaoke" at the top
@@ -30,23 +33,13 @@ import { t } from './i18n.mjs'
 const LIST_ITEM_CONTAINER = 'ytListItemViewModelContainer'
 const LIST_ITEM_HOVERED = 'ytListItemViewModelHovered'
 
-/** How long after a click to look for the menu it opened */
-const MENU_WAIT = 1500
+/** How long after a click to look for the menu it opened (ms). The website's file can change it (see remote-config.mjs). */
+const MENU_WAIT = () => RemoteConfig.number('menuWait', 1500)
 
-/** Open menus: the popup's list, and the items in it */
-const MENUS = [
-  { list: 'ytd-menu-popup-renderer #items', item: 'ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer' },
-  { list: 'yt-list-view-model', item: 'yt-list-item-view-model' },
-  {
-    list: 'ytmusic-menu-popup-renderer #items',
-    item: [
-      'ytmusic-menu-navigation-item-renderer',
-      'ytmusic-menu-service-item-renderer',
-      'ytmusic-toggle-menu-service-item-renderer',
-      'ytmusic-menu-service-item-download-renderer',
-    ].join(', '),
-  },
-]
+/*
+ * The menus themselves (the popup's list, and the items in it) are in
+ * youtube-dom.mjs, with everything else of YouTube's
+ */
 
 /**
  * @typedef {Object} YTKNVideoMenuOptions
@@ -81,6 +74,8 @@ export const VideoMenu = {
  */
 function onClick(event) {
   if (ViewMode.isPlayer() || ViewMode.isKiosk()) return
+  // (Turned off by the website's file, if they've started doing harm)
+  if (RemoteConfig.isOff('menuItems')) return
   const target = /** @type {Element} */ (event.target)
   if (!(target instanceof Element) || target.closest('[ytkn]')) return
   const button = target.closest('button, yt-icon-button, [role="button"]')
@@ -94,33 +89,50 @@ function onClick(event) {
   watchForMenu({ card, watchPage })
 }
 
-/** Where YouTube puts its popups */
-const POPUP_SELECTOR = 'ytd-popup-container, ytmusic-popup-container, tp-yt-iron-dropdown, yt-sheet-view-model'
+/** Where YouTube puts its popups (see YouTubeDom) */
+const popupSelector = () => YouTubeDom.selector('popups')
 
 /**
  * @returns {HTMLElement[]} The lists of the menus that are open
  */
 function getOpenMenuLists() {
-  return MENUS.flatMap(({ list }) => [...document.querySelectorAll(list)])
-    .filter(list => list.closest(POPUP_SELECTOR) && isVisible(list))
+  return YouTubeDom.menus().flatMap(({ list }) => [...document.querySelectorAll(list)])
+    .filter(list => list.closest(popupSelector()) && isVisible(list))
+}
+
+/** @returns {Element[]} YouTube's popups that are open (see YouTubeDom's dropdowns) */
+function openDropdowns() {
+  return YouTubeDom.all('dropdowns').filter(isVisible)
 }
 
 /**
  * Clicking outside a menu closes it, so a menu that's open soon after the
- * click is the one the click opened
+ * click is the one the click opened. If a popup opens but it's none of the
+ * menus the extension knows, that's a sign YouTube's changed its menus
+ * (see YouTubeChanges).
  * @param {{ card: HTMLElement | null, watchPage: boolean }} source
  */
 function watchForMenu(source) {
-  const until = Date.now() + MENU_WAIT
+  const until = Date.now() + MENU_WAIT()
+  const openBefore = new Set(openDropdowns())
   let sessionOn = null
+  let added = false
   options.isSessionOn().then(on => sessionOn = on)
 
   const check = () => {
-    if (Date.now() > until) return
+    if (Date.now() > until) {
+      if (!added && !getOpenMenuLists().length && openDropdowns().some(popup => !openBefore.has(popup) && popup.textContent.trim())) {
+        YouTubeChanges.note('menu', 'unknown')
+      }
+      return
+    }
     requestAnimationFrame(check)
     if (sessionOn === null) return
     const list = getOpenMenuLists()[0]
-    if (list) addItem(list, source, sessionOn)
+    if (list) {
+      added = true
+      addItem(list, source, sessionOn)
+    }
   }
   check()
 }
@@ -135,7 +147,7 @@ function watchForMenu(source) {
  * @param {boolean} sessionOn
  */
 function addItem(list, source, sessionOn) {
-  const itemSelector = MENUS.find(menu => list.matches(menu.list))?.item
+  const itemSelector = YouTubeDom.menus().find(menu => list.matches(menu.list))?.item
   const items = [...list.querySelectorAll(`:scope > ${itemSelector}, :scope > * > ${itemSelector}`)]
     .filter(item => !item.hasAttribute('ytkn-menu-item'))
   const first = items[0]
@@ -193,7 +205,7 @@ function hasIcon(item) {
  * @param {HTMLElement} item
  */
 function makeRoom(list, item) {
-  const popup = list.closest('tp-yt-iron-dropdown') ?? list.closest(POPUP_SELECTOR)
+  const popup = list.closest('tp-yt-iron-dropdown') ?? list.closest(popupSelector())
   /** @type {HTMLElement[]} */
   const boxes = []
   for (let box = list; box; box = box.parentElement) {

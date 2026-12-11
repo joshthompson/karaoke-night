@@ -1476,6 +1476,70 @@ a.ytkn-kiosk-icon-btn {
   line-height: 1.35;
 }
 
+/* YouTube seems to have changed something (see renderYouTubeChanges in
+   kiosk.mjs): what may not work, a link to report it, and a button to put
+   it away */
+.ytkn-kiosk-youtube-changed {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--c-danger-border);
+  border-radius: 8px;
+  background: var(--c-danger-soft);
+  color: var(--c-text);
+  font-size: 13px;
+  line-height: 1.35;
+
+  &.ytkn-hidden {
+    display: none;
+  }
+
+  > .ytkn-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+  }
+}
+
+.ytkn-kiosk-youtube-changed-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ytkn-kiosk-youtube-changed-report {
+  flex-shrink: 0;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.ytkn-kiosk-youtube-changed-dismiss {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(127 127 127 / 0.2);
+  }
+
+  .ytkn-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 /* Over the preview: YouTube can't play the song */
 .ytkn-kiosk-preview-problem {
   display: inline-flex;
@@ -2162,6 +2226,12 @@ html.ytkn-kiosk-previewing {
       width: 100% !important;
       height: 100% !important;
       object-fit: contain;
+    }
+
+    /* Everything of YouTube's in its player but the video, as on the Player
+       (see ytkn-player.css), and during an advert, its UI by name */
+    :is(#movie_player, .html5-video-player):not(.ad-showing, .ad-interrupting) > :not(.html5-video-container, .video-ads, .ytp-error) {
+      display: none !important;
     }
 
     .ytp-chrome-top,

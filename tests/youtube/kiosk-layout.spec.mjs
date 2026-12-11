@@ -111,7 +111,7 @@ test('Karaoke Controls keep their layout with the preview playing behind them', 
   await watchLayout(kiosk, 0, 'before the preview')
 
   await night.queueVideo(VIDEOS.long)
-  await night.queueVideo(VIDEOS.short)
+  await night.queueVideo(VIDEOS.other)
   await night.openPlayer()
 
   await test.step('the preview loads the first song', async () => {
@@ -132,7 +132,7 @@ test('Karaoke Controls keep their layout with the preview playing behind them', 
 
   await test.step('the preview moves to the next song', async () => {
     await kiosk.locator('.ytkn-kiosk-controls [ytkn-action=next]').click()
-    await untilPreviewPlays(night, VIDEOS.short)
+    await untilPreviewPlays(night, VIDEOS.other)
     await watchLayout(kiosk, 8000, 'after the preview moved to the next song')
   })
 })

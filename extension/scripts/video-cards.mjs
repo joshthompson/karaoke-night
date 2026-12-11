@@ -1,5 +1,7 @@
 import { Utils } from './utils.mjs'
 import { t } from './i18n.mjs'
+import { Search } from './search.mjs'
+import { YouTubeDom } from './youtube-dom.mjs'
 
 /**
  * Finds the "cards" (thumbnail + title blocks) for videos anywhere on a YouTube
@@ -64,13 +66,24 @@ const PLAYLIST_MARKER_SELECTOR = [
   'a[href*="/playlist?list="]',
 ].join(', ')
 
+/**
+ * Signs on a card that its video is live now, which aren't YouTube's words
+ * (so they work in every language): attributes, and the classes of its
+ * badges. The website's file can add more (see YouTubeDom's liveMarkers).
+ */
 const LIVE_MARKER_SELECTOR = [
   '[is-live-video]',
-  '[aria-label="LIVE"]',
   '.badge-style-type-live-now',
   '.badge-style-type-live-now-alternate',
   '[class*="thumbnail-live"]',
+  '[class*="badge-shape--live"]',
+  'badge-shape[class*="live"]',
+  'yt-thumbnail-overlay-badge-view-model [class*="live"]',
+  'ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"]',
 ].join(', ')
+
+/** The same, in English words: only a further sign, as other languages have their own */
+const LIVE_LABEL_SELECTOR = '[aria-label="LIVE"]'
 
 /** Places that contain video links which aren't cards we should touch */
 const IGNORE_SELECTOR = [
@@ -110,7 +123,7 @@ export const VideoCards = {
    */
   cardFor(element) {
     if (element.closest(IGNORE_SELECTOR)) return null
-    const known = element.closest(KNOWN_CARD_SELECTOR)
+    const known = element.closest(knownCards())
     if (known) return primaryLink(known) ? known : null
     // Unknown card types: the nearest parent with links to exactly one video
     let parent = element.parentElement
@@ -136,6 +149,29 @@ export const VideoCards = {
   },
 
   /**
+   * Is a card live now, by signs that aren't YouTube's words? (For the
+   * YouTube check: see isLive)
+   * @param {HTMLElement} card
+   * @returns {boolean}
+   */
+  isLiveBySigns(card) {
+    return !!card.querySelector(liveMarkers())
+  },
+
+  /**
+   * Could a card read with details() be live, without it showing? A video
+   * that isn't live shows its length on its card, so one that doesn't may
+   * be: its data says (see addVideoFromMenu in youtube.mjs). Not shorts,
+   * which never show it, nor playlists.
+   * @param {HTMLElement} card
+   * @param {YTKNVideo} video What details() read from it
+   * @returns {boolean}
+   */
+  isLiveMaybe(card, video) {
+    return !video.duration && !isPlaylist(card) && !isShort(card)
+  },
+
+  /**
    * Reads the video a card links to. Playlist and mix cards link to their first
    * video, but show the playlist's title, so that video's details are looked up.
    * @param {HTMLElement} card
@@ -156,6 +192,8 @@ export const VideoCards = {
     }
 
     if (isPlaylist(card)) {
+      // The first video's own title, from its data. (Only if that can't be
+      // had, the mix's, without the "Mix - " YouTube puts before it in English)
       video.title = video.title.replace(/^Mix\s*[-–]\s*/i, '')
       return { ...video, ...await fetchDetails(id) }
     }
@@ -167,21 +205,19 @@ export const VideoCards = {
 }
 
 /**
- * Looks up a video's title and duration from its watch page
+ * Looks up a video's title and duration from its watch page's data
+ * (Search.video)
  * @param {string} id
  * @returns {Promise<Partial<YTKNVideo>>}
  */
 async function fetchDetails(id) {
   try {
-    const response = await fetch(`/watch?v=${encodeURIComponent(id)}`, { credentials: 'include' })
-    if (!response.ok) return {}
-    const html = await response.text()
-    const doc = new DOMParser().parseFromString(html, 'text/html')
-    const title = clean(doc.querySelector('meta[name="title"]')?.getAttribute('content'))
-    const lengthSeconds = Number(html.match(/"lengthSeconds":"(\d+)"/)?.[1])
+    const [video] = await Search.video(id)
+    if (!video) return {}
     return {
-      ...(title && { title }),
-      ...(lengthSeconds > 0 && { duration: lengthSeconds }),
+      ...(video.title && { title: video.title }),
+      ...(video.duration > 0 && { duration: video.duration }),
+      ...(video.channel && { channel: video.channel }),
     }
   } catch {
     return {}
@@ -207,7 +243,7 @@ function idFromHref(href) {
  * @returns {HTMLElement | null}
  */
 function findCard(link) {
-  return link.closest(KNOWN_CARD_SELECTOR) ?? findGenericCard(link)
+  return link.closest(knownCards()) ?? findGenericCard(link)
 }
 
 /**
@@ -315,7 +351,25 @@ function isPlaylist(card) {
  * @returns {boolean}
  */
 function isLive(card) {
-  return !!card.querySelector(LIVE_MARKER_SELECTOR) || !!findText(card, LIVE_TEXT_REGEX)
+  return VideoCards.isLiveBySigns(card) || !!card.querySelector(LIVE_LABEL_SELECTOR) || !!findText(card, LIVE_TEXT_REGEX)
+}
+
+/**
+ * @param {HTMLElement} card
+ * @returns {boolean}
+ */
+function isShort(card) {
+  return card.localName.startsWith('ytm-shorts') || !!card.querySelector('a[href*="/shorts/"]')
+}
+
+/** The card elements: the website file's (see YouTubeDom), then those known here */
+function knownCards() {
+  return [YouTubeDom.selector('cards'), KNOWN_CARD_SELECTOR].filter(Boolean).join(', ')
+}
+
+/** Signs a card's live: the website file's, then those known here */
+function liveMarkers() {
+  return [YouTubeDom.selector('liveMarkers'), LIVE_MARKER_SELECTOR].filter(Boolean).join(', ')
 }
 
 /**

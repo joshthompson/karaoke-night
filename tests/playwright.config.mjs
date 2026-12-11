@@ -8,6 +8,9 @@ const CI = !!process.env.CI
  * YTKN_REPEAT=3   runs every check three times, each as a new visitor, to
  *                 try more of the experiments YouTube is running
  * HEADED=1        shows the browser
+ * YTKN_COOKIES=…  also checks YouTube signed in, with a test account's
+ *                 cookies (see support/save-cookies.mjs). From your own
+ *                 computer only: never set it on GitHub.
  */
 export default defineConfig({
   testDir: './youtube',
@@ -45,5 +48,13 @@ export default defineConfig({
       // The whole night once is enough; the reading of pages is what varies
       testIgnore: /karaoke-night\.spec/,
     },
+    // Signed in, with Premium: how most nights are run. No adverts, a home
+    // feed, and other experiments. Only with YTKN_COOKIES (see README.md).
+    ...(process.env.YTKN_COOKIES ? [{
+      name: 'signed-in',
+      use: { youtubeLocale: { hl: 'en', gl: 'US', browser: 'en-US' }, signedIn: true },
+      // What signing in changes: YouTube's pages, and the night
+      testMatch: /(pages|karaoke-night|kiosk-layout)\.spec/,
+    }] : []),
   ],
 })

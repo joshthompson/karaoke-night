@@ -1,4 +1,5 @@
 import { formatNumber, locale, t } from './i18n.mjs'
+import { YouTubeDom } from './youtube-dom.mjs'
 
 /** @type {{ url: string, at: number } | null} See Utils.youtubeNavigate */
 let lastNavigation = null
@@ -16,18 +17,31 @@ export const Utils = {
   },
 
   /**
-   * @returns {YTKNVideo}
+   * The video on this watch page, once YouTube has shown which it is: its
+   * title, for the one in the address (see YouTubeDom.videoTitle). Until
+   * then, null: wait and ask again (see watchVideo in watch-video.mjs, which
+   * also has a way that needs none of YouTube's elements).
+   *
+   * Not the page's title meta, which YouTube leaves on the first video when
+   * moving between videos, nor the player's own title, which is the
+   * advert's during one.
+   * @returns {YTKNVideo | null}
    */
   currentVideo() {
     const id = Utils.urlToID()
+    const title = YouTubeDom.videoTitle()
+    const loaded = YouTubeDom.loadedVideoId()
+    // (Still the last video's, while moving to this one)
+    if (!id || !title || (loaded && loaded !== id)) return null
+    const video = YouTubeDom.mainVideo()
+    const advert = YouTubeDom.advertSigns()
     return {
       id,
-      title: document.querySelector('ytd-watch-metadata h1').textContent.trim(),
+      title,
       url: `${window.location.pathname}${window.location.search}`,
       image: Utils.videoImage(id),
-      duration: Number.isFinite(document.querySelector('#movie_player video')?.duration)
-        ? document.querySelector('#movie_player video').duration
-        : null,
+      // (Not an advert's)
+      duration: Number.isFinite(video?.duration) && video.duration > 0 && !advert.byClass && !advert.byUi ? video.duration : null,
     }
   },
 

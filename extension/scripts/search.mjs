@@ -1,7 +1,11 @@
-import { Utils } from './utils.mjs'
 import { lang, t } from './i18n.mjs'
 import { searchQuery } from './search-words.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
+import { YouTubeChanges } from './youtube-changes.mjs'
+import {
+  extractInitialData, extractPlayerResponse, firstContinuation, hasUnreadVideos,
+  parsePlayerResponse, parsePlaylistPage, parsePlaylists, parseResults,
+} from './youtube-data.mjs'
 
 /** What YouTube video IDs look like */
 const VIDEO_ID = /^[\w-]{11}$/
@@ -144,8 +148,8 @@ export const Search = {
     return remembered(`videos ${full}`, async () => {
       // sp=EgIQAQ%3D%3D is YouTube's "Type: Video" filter, which removes
       // playlists, channels and shorts shelves
-      const data = extractInitialData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAQ%253D%253D`, signal))
-      return { videos: parseResults(data), more: firstContinuation(data?.contents) }
+      const data = pageData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAQ%253D%253D`, signal), 'search')
+      return { videos: titled(parseResults(data)), more: firstContinuation(data?.contents) }
     })
   },
 
@@ -162,7 +166,7 @@ export const Search = {
   async more(endpoint, token, { signal } = {}) {
     const data = await YouTubeApi.call(endpoint, { continuation: token }, { signal })
     const items = data.onResponseReceivedActions ?? data.onResponseReceivedCommands ?? data
-    return { videos: parseResults(items), more: firstContinuation(items) }
+    return { videos: titled(parseResults(items)), more: firstContinuation(items) }
   },
 
   /**
@@ -175,7 +179,7 @@ export const Search = {
   async playlists(query, { signal } = {}) {
     const full = searchQuery(query.trim(), 'karaoke', lang)
     // sp=EgIQAw%3D%3D is YouTube's "Type: Playlist" filter
-    return remembered(`playlists ${full}`, async () => parsePlaylists(extractInitialData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAw%253D%253D`, signal))))
+    return remembered(`playlists ${full}`, async () => titled(parsePlaylists(pageData(await searchPage(`/results?search_query=${encodeURIComponent(full)}&sp=EgIQAw%253D%253D`, signal), 'playlists'))))
   },
 
   /**
@@ -185,7 +189,7 @@ export const Search = {
    */
   async myPlaylists({ signal } = {}) {
     const response = await fetch('/feed/playlists', { credentials: 'include', signal })
-    return parsePlaylists(extractInitialData(await response.text()))
+    return titled(parsePlaylists(extractInitialData(await response.text())))
   },
 
   /**
@@ -196,26 +200,9 @@ export const Search = {
    */
   async playlist(id, { signal } = {}) {
     // (Like a search: YouTube can stop it to check it's a person)
-    const data = extractInitialData(await searchPage(`/playlist?list=${encodeURIComponent(id)}`, signal))
-    const title = data?.metadata?.playlistMetadataRenderer?.title
-    if (!title) return null
-    const rows = data.header?.pageHeaderRenderer?.content?.pageHeaderViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? []
-    const parts = rows.flatMap(row => row.metadataParts ?? []).map(part => text(part.text))
-    const thumbnails = data.microformat?.microformatDataRenderer?.thumbnail?.thumbnails ?? []
-    const videos = parseResults(data)
-    return {
-      info: {
-        id,
-        title,
-        // "372 videos" (next to "6,711,543 views", which comes after)
-        count: parts.find(part => /\d/.test(part)),
-        // Its own picture, if it has one. YouTube signs the address for a
-        // day or so: when it stops loading, the page is fetched again for
-        // a new one (see Playlists.refresh)
-        image: thumbnails.at(-1)?.url,
-      },
-      page: { videos, more: firstContinuation(data.contents) },
-    }
+    const playlist = parsePlaylistPage(id, pageData(await searchPage(`/playlist?list=${encodeURIComponent(id)}`, signal), 'playlist'))
+    if (!playlist) return null
+    return { info: playlist.info, page: { ...playlist.page, videos: titled(playlist.page.videos) } }
   },
 
   /**
@@ -269,223 +256,32 @@ export const Search = {
    */
   async video(id, { signal } = {}) {
     const response = await fetch(`/watch?v=${encodeURIComponent(id)}`, { credentials: 'include', signal })
-    const player = extractJson(await response.text(), /var\s+ytInitialPlayerResponse\s*=\s*/)
-    const details = player?.videoDetails
-    if (!details?.videoId || details.isLive || player.playabilityStatus?.status === 'ERROR') return []
-    return [{
-      id: details.videoId,
-      title: details.title || t('unknownVideo'),
-      channel: details.author,
-      url: `/watch?v=${details.videoId}`,
-      image: Utils.videoImage(details.videoId),
-      duration: Number(details.lengthSeconds) || 0,
-    }]
+    const { video, live } = parsePlayerResponse(extractPlayerResponse(await response.text()))
+    return video && !live ? titled([video]) : []
   },
 }
 
 /**
- * The object after a marker in a page's scripts, found by matching its braces
- * (so whatever follows it in the script doesn't matter)
+ * Fills in what YouTube's data left out: "Unknown video", in the user's language
+ * @template {{ title: string }} T
+ * @param {T[]} items
+ * @returns {T[]}
+ */
+function titled(items) {
+  return items.map(item => item.title ? item : { ...item, title: t('unknownVideo') })
+}
+
+/**
+ * Reads a page's ytInitialData, noting when it looks like YouTube's changed
+ * its layout (see YouTubeChanges): there was no data in the page at all, or
+ * there was, with videos in it, and none could be read
  * @param {string} html
- * @param {RegExp} marker
+ * @param {string} what For the note: which kind of page
  * @returns {any}
  */
-function extractJson(html, marker) {
-  const found = html.match(marker)
-  if (!found) return null
-  const start = found.index + found[0].length
-  if (html[start] !== '{') return null
-  let depth = 0
-  let inString = false
-  for (let i = start; i < html.length; i++) {
-    const character = html[i]
-    if (inString) {
-      if (character === '\\') i++
-      else if (character === '"') inString = false
-    } else if (character === '"') {
-      inString = true
-    } else if (character === '{') {
-      depth++
-    } else if (character === '}' && --depth === 0) {
-      try {
-        return JSON.parse(html.slice(start, i + 1))
-      } catch {
-        return null
-      }
-    }
-  }
-  return null
-}
-
-/**
- * @param {string} html
- * @returns {any}
- */
-function extractInitialData(html) {
-  // Matched by its braces (see extractJson), not by what YouTube happens to
-  // put after it in the script, which it can change
-  return extractJson(html, /(?:var\s+ytInitialData|window\["ytInitialData"\])\s*=\s*/)
-}
-
-/**
- * Walks the (deeply nested, frequently changing) data looking for anything
- * that looks like a video, so small layout changes don't break search.
- * @param {any} data
- * @returns {YTKNVideo[]}
- */
-function parseResults(data) {
-  /** @type {Map<string, YTKNVideo>} */
-  const videos = new Map()
-
-  const visit = node => {
-    if (!node || typeof node !== 'object') return
-    if (Array.isArray(node)) return node.forEach(visit)
-
-    // (A playlist the user owns, or a private one, lists its songs the
-    // older way, as playlistVideoRenderers)
-    const renderer = node.videoRenderer ?? node.playlistVideoRenderer
-    if (renderer) {
-      const video = fromVideoRenderer(renderer)
-      if (video && !videos.has(video.id)) videos.set(video.id, video)
-      return
-    }
-    if (node.lockupViewModel) {
-      const video = fromLockup(node.lockupViewModel)
-      if (video && !videos.has(video.id)) videos.set(video.id, video)
-      return
-    }
-    // Skip shelves of shorts and ads
-    if (node.reelShelfRenderer || node.adSlotRenderer || node.promotedSparklesWebRenderer) return
-
-    Object.values(node).forEach(visit)
-  }
-
-  visit(data?.contents ?? data)
-  return [...videos.values()]
-}
-
-/**
- * The token for more of a list: the first in the data, which is the list's
- * own (a playlist's page has another, after it, for more of the page)
- * @param {any} data
- * @returns {string | null}
- */
-function firstContinuation(data) {
-  let found = null
-  const visit = node => {
-    if (found || !node || typeof node !== 'object') return
-    if (Array.isArray(node)) return node.forEach(visit)
-    if (typeof node.continuationCommand?.token === 'string') {
-      found = node.continuationCommand.token
-      return
-    }
-    Object.values(node).forEach(visit)
-  }
-  visit(data)
-  return found
-}
-
-/**
- * The playlists in a page's data: search results, or the user's own
- * @param {any} data
- * @returns {YTKNPlaylistInfo[]}
- */
-function parsePlaylists(data) {
-  /** @type {Map<string, YTKNPlaylistInfo>} */
-  const playlists = new Map()
-  const keep = playlist => {
-    if (playlist?.id && !playlists.has(playlist.id)) playlists.set(playlist.id, playlist)
-  }
-  const visit = node => {
-    if (!node || typeof node !== 'object') return
-    if (Array.isArray(node)) return node.forEach(visit)
-    if (node.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_PLAYLIST') return keep(fromPlaylistLockup(node.lockupViewModel))
-    // Older layouts
-    const renderer = node.playlistRenderer ?? node.gridPlaylistRenderer
-    if (renderer) {
-      return keep({
-        id: renderer.playlistId,
-        title: text(renderer.title),
-        channel: text(renderer.shortBylineText) || undefined,
-        count: text(renderer.videoCountText) || (renderer.videoCount ? String(renderer.videoCount) : undefined),
-        image: (renderer.thumbnails?.[0] ?? renderer.thumbnail)?.thumbnails?.at(-1)?.url,
-      })
-    }
-    Object.values(node).forEach(visit)
-  }
-  visit(data?.contents ?? data)
-  return [...playlists.values()]
-}
-
-/**
- * @returns {YTKNPlaylistInfo | null}
- */
-function fromPlaylistLockup(lockup) {
-  const id = lockup.contentId
-  const metadata = lockup.metadata?.lockupMetadataViewModel
-  if (!id || !metadata) return null
-  const rows = metadata.metadata?.contentMetadataViewModel?.metadataRows ?? []
-  const primary = lockup.contentImage?.collectionThumbnailViewModel?.primaryThumbnail?.thumbnailViewModel
-  const badges = JSON.stringify(primary?.overlays ?? [])
-  return {
-    id,
-    title: text(metadata.title) || t('unknownVideo'),
-    channel: text(rows[0]?.metadataParts?.[0]?.text) || undefined,
-    // "3,023 videos", on the thumbnail
-    count: badges.match(/"thumbnailBadgeViewModel":\{[^{}]*?"text":"([^"]+)"/)?.[1] ?? badges.match(/"text":"([^"]*\d[^"]*)"/)?.[1],
-    image: primary?.image?.sources?.[0]?.url,
-  }
-}
-
-/**
- * @returns {YTKNVideo | null}
- */
-function fromVideoRenderer(renderer) {
-  const id = renderer.videoId
-  const durationText = renderer.lengthText?.simpleText ?? text(renderer.lengthText)
-  // No duration means it's live or upcoming; and a playlist keeps songs since
-  // deleted or made private, which won't play
-  if (!id || !durationText || renderer.isPlayable === false) return null
-  return {
-    id,
-    title: text(renderer.title) || t('unknownVideo'),
-    channel: text(renderer.ownerText) || text(renderer.longBylineText) || text(renderer.shortBylineText),
-    url: `/watch?v=${id}`,
-    image: Utils.videoImage(id),
-    duration: Utils.durationStringToInt(durationText),
-  }
-}
-
-/**
- * @returns {YTKNVideo | null}
- */
-function fromLockup(lockup) {
-  if (lockup.contentType && lockup.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') return null
-  const id = lockup.contentId
-  if (!id) return null
-  const metadata = lockup.metadata?.lockupMetadataViewModel
-  const json = JSON.stringify(lockup.contentImage ?? {})
-  const durationText = json.match(/"text":"(\d{1,2}(?::\d{2}){1,2})"/)?.[1]
-  if (!durationText) return null
-  const rows = metadata?.metadata?.contentMetadataViewModel?.metadataRows ?? []
-  return {
-    id,
-    title: metadata?.title?.content || t('unknownVideo'),
-    channel: rows[0]?.metadataParts?.[0]?.text?.content,
-    url: `/watch?v=${id}`,
-    image: Utils.videoImage(id),
-    duration: Utils.durationStringToInt(durationText),
-  }
-}
-
-/**
- * YouTube text is either { simpleText } or { runs: [{ text }] }
- * @returns {string}
- */
-function text(value) {
-  if (!value) return ''
-  if (typeof value === 'string') return value
-  if (value.simpleText) return value.simpleText
-  if (value.content) return value.content
-  return (value.runs ?? []).map(run => run.text).join('')
+function pageData(html, what) {
+  const data = extractInitialData(html)
+  if (!data && html.length > 10000) YouTubeChanges.note('search', `${what}: no data`)
+  else if (hasUnreadVideos(data)) YouTubeChanges.note('search', `${what}: unread`)
+  return data
 }

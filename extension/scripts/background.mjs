@@ -12,6 +12,10 @@
  *    in a new tab.
  * 3. Opens the setup guide, an extension page, for the Kiosk's Help button,
  *    and closes the Player's window for its close button.
+ * 4. Fetches the fixes for YouTube's changes from the website, once a day
+ *    (see remote-config.mjs). Whenever it starts, it checks whether they're
+ *    a day old: it starts with the browser, and when a page asks it
+ *    something, which the Kiosk does as it opens.
  *
  * Messages:
  * - { type: 'ytkn-speak', text, voiceName?, lang?, volume? } answers with how it
@@ -25,10 +29,15 @@
  *   the one asking (the Kiosk's Help button)
  * - { type: 'ytkn-close-tab' } closes the tab asking (the Player's close
  *   button), and with it its window if it's the only tab
+ * - { type: 'ytkn-check-fixes' } fetches the fixes for YouTube's changes
+ *   again, if they're a day old (the Kiosk, as it opens)
  */
 import { Config } from './config.mjs'
+import { RemoteConfig } from './remote-config.mjs'
 
 const KIOSK_URL = `https://www.youtube.com/#${Config.KIOSK_HASH}`
+
+RemoteConfig.refresh().catch(error => console.debug('YTKN RemoteConfig', error))
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   switch (message?.type) {
@@ -53,6 +62,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     case 'ytkn-close-tab':
       if (sender.tab?.id === undefined) return
       chrome.tabs.remove(sender.tab.id).then(() => sendResponse(true), () => sendResponse(false))
+      return true
+    case 'ytkn-check-fixes':
+      RemoteConfig.refresh().then(() => sendResponse(true), () => sendResponse(false))
       return true
     case 'ytkn-open-setup':
       chrome.tabs.create({

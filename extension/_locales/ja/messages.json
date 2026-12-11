@@ -1754,6 +1754,30 @@
       }
     }
   },
+  "youtubeChangedSearch": {
+    "message": "YouTube の仕様が変わったため、検索が動作しない可能性があります。Karaoke Night のアップデートが出ているかもしれません。",
+    "description": "In Karaoke Controls, under the song now playing, when the extension notices YouTube has changed its pages in a way that stops search working (see youtube-changes.mjs). Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedPlayer": {
+    "message": "YouTube の仕様が変わったため、曲が再生されない可能性があります。Karaoke Night のアップデートが出ているかもしれません。",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the Player finding or playing songs. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedMenus": {
+    "message": "YouTube の仕様が変わったため、YouTube の ⋮ メニューに Karaoke Night が表示されない可能性があります。アップデートが出ているかもしれません。",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the extension's item appearing in YouTube's ⋮ (three dots) menus on videos. Keep \"Karaoke Night\" and ⋮ as they are."
+  },
+  "youtubeChangedOther": {
+    "message": "YouTube の仕様が変わったため、Karaoke Night の一部が動作しない可能性があります。アップデートが出ているかもしれません。",
+    "description": "As youtubeChangedSearch, for any other change of YouTube's the extension noticed. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedReport": {
+    "message": "報告する",
+    "description": "Link after the youtubeChanged… message: opens a new issue on GitHub, filled in with what the extension noticed, for the host to send"
+  },
+  "youtubeChangedDismiss": {
+    "message": "非表示",
+    "description": "Tooltip of the × button after the youtubeChanged… message, which hides it until the extension notices something new"
+  },
   "playerKeyPrompt": {
     "message": "どこかをクリックしてキーを変更",
     "description": "On the big screen"

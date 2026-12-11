@@ -1,5 +1,7 @@
 import { Config } from '../config.mjs'
 import { Utils } from '../utils.mjs'
+import { YouTubeDom } from '../youtube-dom.mjs'
+import { RemoteConfig } from '../remote-config.mjs'
 
 /**
  * A muted copy of the song in the Kiosk's preview panel.
@@ -72,7 +74,8 @@ export const KioskPreview = {
    */
   sync(slot, target) {
     KioskPreview.position(slot)
-    if (!target) {
+    // (Turned off by the website's file, if it's started doing harm: see remote-config.mjs)
+    if (!target || RemoteConfig.isOff('preview')) {
       KioskPreview.release()
       return false
     }
@@ -90,9 +93,9 @@ export const KioskPreview = {
       return false
     }
 
-    const player = document.querySelector('ytd-watch-flexy ytd-player#ytd-player')
-    const video = player?.querySelector('video.html5-main-video')
-    const loadedId = document.querySelector('ytd-watch-flexy')?.getAttribute('video-id')
+    const player = YouTubeDom.watchPlayer()
+    const video = player ? YouTubeDom.mainVideo(player) : null
+    const loadedId = YouTubeDom.loadedVideoId()
     if (!player || !video || loadedId !== target.videoId) {
       KioskPreview.release()
       return false
@@ -128,8 +131,10 @@ export const KioskPreview = {
     return true
   },
 
+  /** (By YouTube's class or the advert's UI: see YouTubeDom.advertSigns) */
   isAdShowing() {
-    return !!document.querySelector('#movie_player.ad-showing, #movie_player.ad-interrupting')
+    const signs = YouTubeDom.advertSigns()
+    return signs.byClass || signs.byUi
   },
 
   /** Puts YouTube's player back where it was */

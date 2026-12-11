@@ -1754,6 +1754,30 @@
       }
     }
   },
+  "youtubeChangedSearch": {
+    "message": "YouTube đã thay đổi điều gì đó nên tính năng tìm kiếm có thể không hoạt động. Có thể đã có bản cập nhật cho Karaoke Night.",
+    "description": "In Karaoke Controls, under the song now playing, when the extension notices YouTube has changed its pages in a way that stops search working (see youtube-changes.mjs). Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedPlayer": {
+    "message": "YouTube đã thay đổi điều gì đó nên bài hát có thể không phát được. Có thể đã có bản cập nhật cho Karaoke Night.",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the Player finding or playing songs. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedMenus": {
+    "message": "YouTube đã thay đổi điều gì đó nên Karaoke Night có thể không xuất hiện trong menu ⋮ của YouTube. Có thể đã có bản cập nhật.",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the extension's item appearing in YouTube's ⋮ (three dots) menus on videos. Keep \"Karaoke Night\" and ⋮ as they are."
+  },
+  "youtubeChangedOther": {
+    "message": "YouTube đã thay đổi điều gì đó nên một số phần của Karaoke Night có thể không hoạt động. Có thể đã có bản cập nhật.",
+    "description": "As youtubeChangedSearch, for any other change of YouTube's the extension noticed. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedReport": {
+    "message": "Báo cáo",
+    "description": "Link after the youtubeChanged… message: opens a new issue on GitHub, filled in with what the extension noticed, for the host to send"
+  },
+  "youtubeChangedDismiss": {
+    "message": "Ẩn",
+    "description": "Tooltip of the × button after the youtubeChanged… message, which hides it until the extension notices something new"
+  },
   "playerKeyPrompt": {
     "message": "Bấm vào bất kỳ đâu để đổi tông",
     "description": "On the big screen"

@@ -1,0 +1,118 @@
+/**
+ * The extension's reading of YouTube's data (extension/scripts/youtube-data.mjs),
+ * in plain Node, in milliseconds, on every commit: against every layout of
+ * YouTube's data the YouTube check has met (tests/fixtures/, see
+ * support/youtube-fixtures.mjs), so a change can't break the reading of an
+ * older layout some people still get. And the fiddly parts, on their own.
+ *
+ *   node --test tests/unit/
+ */
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  durationSeconds, extractInitialData, extractJson, firstContinuation, hasUnreadVideos,
+  parsePlayerResponse, parseResults, text,
+} from '../../extension/scripts/youtube-data.mjs'
+import { expectations, loadFixtures, read, signature } from '../support/youtube-fixtures.mjs'
+
+const VIDEO_ID = /^[\w-]{11}$/
+
+const fixtures = loadFixtures()
+
+test('there are fixtures of YouTube\'s data to check against', () => {
+  assert.ok(fixtures.length > 0, 'tests/fixtures/ is empty: run the YouTube check and copy reports/fixtures/ in')
+})
+
+for (const fixture of fixtures) {
+  test(`reads ${fixture.file} as well as when it was kept (${fixture.capturedAt.slice(0, 10)})`, () => {
+    const found = read(fixture.kind, fixture.data, fixture.url)
+    const now = expectations(fixture.kind, fixture.data, fixture.url)
+    const then = fixture.expected
+    if (fixture.kind === 'watch') {
+      assert.equal(now.id, then.id, 'the video\'s ID')
+      assert.ok(now.id === null || VIDEO_ID.test(now.id))
+      assert.equal(now.titled, then.titled, 'its title')
+      assert.equal(now.duration, then.duration, 'its length')
+      assert.equal(now.live, then.live, 'whether it\'s live')
+      return
+    }
+    if (fixture.kind === 'playlists') {
+      assert.ok(now.playlists >= then.playlists, `playlists: ${now.playlists}, was ${then.playlists}`)
+      assert.ok(now.titled >= then.titled, `with titles: ${now.titled}, was ${then.titled}`)
+      assert.ok(now.counted >= then.counted, `with counts: ${now.counted}, was ${then.counted}`)
+      for (const playlist of found.playlists) assert.match(playlist.id, /^[\w-]{10,}$/)
+      return
+    }
+    assert.ok(now.videos >= then.videos, `videos: ${now.videos}, was ${then.videos}`)
+    assert.ok(now.titled >= then.titled, `with titles: ${now.titled}, was ${then.titled}`)
+    assert.ok(now.timed >= then.timed, `with lengths: ${now.timed}, was ${then.timed}`)
+    assert.ok(now.channels >= then.channels, `with channels: ${now.channels}, was ${then.channels}`)
+    if (then.more) assert.ok(now.more, 'a token for more')
+    if (then.info) assert.ok(now.info, 'the playlist\'s title')
+    for (const video of found.videos) {
+      assert.match(video.id, VIDEO_ID)
+      assert.equal(video.url, `/watch?v=${video.id}`)
+      assert.ok(Number.isFinite(video.duration) && video.duration >= 0)
+    }
+  })
+
+  test(`${fixture.file} is a layout of its own`, () => {
+    assert.equal(signature(fixture.kind, fixture.data), fixture.signature)
+    const twins = fixtures.filter(other => other.signature === fixture.signature)
+    assert.equal(twins.length, 1, `the same layout as ${twins.map(other => other.file).join(', ')}`)
+  })
+}
+
+test('finds ytInitialData by its braces, whatever follows it', () => {
+  const html = '<script>var ytInitialData = {"a":"};</script>","b":{"c":[1,2]}};window.other = 1;</script>'
+  assert.deepEqual(extractInitialData(html), { a: '};</script>', b: { c: [1, 2] } })
+  assert.deepEqual(extractInitialData('<script>window["ytInitialData"] = {"x":"\\"}"};</script>'), { x: '"}' })
+  assert.equal(extractInitialData('<html>no data</html>'), null)
+  assert.equal(extractJson('var x = {"broken": ', /var x = /), null)
+})
+
+test('reads lengths and YouTube\'s text', () => {
+  assert.equal(durationSeconds('3:05'), 185)
+  assert.equal(durationSeconds('1:02:03'), 3723)
+  assert.equal(text({ simpleText: 'a' }), 'a')
+  assert.equal(text({ runs: [{ text: 'a' }, { text: 'b' }] }), 'ab')
+  assert.equal(text({ content: 'c' }), 'c')
+  assert.equal(text(null), '')
+})
+
+test('reads videos in either of YouTube\'s layouts, and skips the rest', () => {
+  const data = {
+    contents: [
+      { videoRenderer: { videoId: 'aaaaaaaaaaa', title: { runs: [{ text: 'One' }] }, lengthText: { simpleText: '3:00' }, ownerText: { runs: [{ text: 'Them' }] } } },
+      // Live: no length
+      { videoRenderer: { videoId: 'bbbbbbbbbbb', title: { simpleText: 'Live' } } },
+      { reelShelfRenderer: { items: [{ videoRenderer: { videoId: 'ccccccccccc', lengthText: { simpleText: '0:30' } } }] } },
+      {
+        lockupViewModel: {
+          contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+          contentId: 'ddddddddddd',
+          contentImage: { thumbnailViewModel: { overlays: [{ badge: { text: '4:01' } }] } },
+          metadata: { lockupMetadataViewModel: { title: { content: 'Two' } } },
+        },
+      },
+      { lockupViewModel: { contentType: 'LOCKUP_CONTENT_TYPE_PLAYLIST', contentId: 'PLxxxxxxxxxx' } },
+      { continuationItemRenderer: { continuationEndpoint: { continuationCommand: { token: 'more-please' } } } },
+    ],
+  }
+  const videos = parseResults(data)
+  assert.deepEqual(videos.map(video => [video.id, video.title, video.duration]), [['aaaaaaaaaaa', 'One', 180], ['ddddddddddd', 'Two', 241]])
+  assert.equal(videos[0].channel, 'Them')
+  assert.equal(firstContinuation(data.contents), 'more-please')
+  assert.equal(hasUnreadVideos(data), false)
+  // Videos in a shape it doesn't know: a sign YouTube's changed (see YouTubeChanges)
+  assert.equal(hasUnreadVideos({ contents: [{ newVideoThing: { videoId: 'eeeeeeeeeee' } }] }), true)
+  assert.equal(hasUnreadVideos({ contents: [{ messageRenderer: { text: 'No results' } }] }), false)
+})
+
+test('reads a watch page\'s video, and says when it\'s live or refused', () => {
+  const details = { videoId: 'aaaaaaaaaaa', title: 'One', author: 'Them', lengthSeconds: '213' }
+  assert.deepEqual(parsePlayerResponse({ videoDetails: details, playabilityStatus: { status: 'OK' } }).video?.duration, 213)
+  assert.equal(parsePlayerResponse({ videoDetails: { ...details, isLive: true }, playabilityStatus: { status: 'OK' } }).live, true)
+  assert.equal(parsePlayerResponse({ playabilityStatus: { status: 'ERROR' } }).video, null)
+  assert.equal(parsePlayerResponse({ playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you\'re human' } }).status, 'LOGIN_REQUIRED')
+})

@@ -9,6 +9,7 @@ import { Player } from './player.mjs'
 import { LogoColourSvg } from './svg.mjs'
 import { AddItemModal } from './views/add-item-modal.mjs'
 import { VideoCards } from './video-cards.mjs'
+import { Search } from './search.mjs'
 import { Kiosk } from './views/kiosk.mjs'
 import { VideoMenu } from './video-menu.mjs'
 import { PageHeader } from './page-header.mjs'
@@ -16,12 +17,9 @@ import { onLanguageChange, t } from './i18n.mjs'
 import { ViewMode } from './view-mode.mjs'
 import { TurnedOff } from './turned-off.mjs'
 import { bindTips } from './info-tip.mjs'
-
-/** Where the Karaoke button goes: the buttons on the right of YouTube's header, or YouTube Music's */
-const HEADER_ENDS = ['ytd-masthead #end', 'ytmusic-nav-bar #right-content']
-
-/** The headers those are in (see PageHeader) */
-const HEADER_BARS = 'ytd-masthead, ytmusic-nav-bar'
+import { RemoteConfig } from './remote-config.mjs'
+import { YouTubeDom } from './youtube-dom.mjs'
+import { watchVideo } from './watch-video.mjs'
 
 /** How long to wait after YouTube changes its header before looking at it, in ms */
 const HEADER_DELAY = 50
@@ -31,7 +29,9 @@ const HEADER_SEARCH_TIME = 10000
 
 /** @returns {HTMLElement[]} The headers that haven't had the button put in yet */
 function newHeaderEnds() {
-  return [...document.querySelectorAll(HEADER_ENDS.map(selector => `${selector}:not(.${Dom.classes.processed})`).join(', '))]
+  // Where the Karaoke button goes: the buttons on the right of YouTube's
+  // header, or YouTube Music's (see YouTubeDom)
+  return YouTubeDom.all('headerEnds').filter(end => !end.classList.contains(Dom.classes.processed))
 }
 
 /** @type {number | null} See updateLoop */
@@ -83,6 +83,9 @@ function init() {
     onStart: ({ card, watchPage }) => addVideoFromMenu(card, watchPage, { start: true }),
   })
 
+  // The fixes for YouTube's changes, if they're a day old (see remote-config.mjs)
+  if (ViewMode.isKiosk()) chrome.runtime.sendMessage({ type: 'ytkn-check-fixes' }).catch(() => {})
+
   watchHeaders()
   // Changing page can mean a new header
   document.addEventListener('yt-navigate-finish', placeHeadersSoon)
@@ -106,7 +109,7 @@ let headerTimer = 0
  */
 function watchHeaders() {
   if (stopped) return
-  const bars = [...document.querySelectorAll(HEADER_BARS)]
+  const bars = YouTubeDom.all('headerBars')
   const targets = bars.length ? bars : [document.documentElement]
   if (targets.length === watched.length && targets.every((target, i) => target === watched[i])) return
   headerObserver ??= new MutationObserver(placeHeadersSoon)
@@ -137,7 +140,7 @@ function placeHeadersSoon() {
 // Menu items and dialogs use it the next time they open.
 onLanguageChange(() => {
   document.querySelectorAll('.ytkn-page-header').forEach(header => header.remove())
-  document.querySelectorAll(HEADER_ENDS.join(', ')).forEach(end => end.classList.remove(Dom.classes.processed))
+  YouTubeDom.all('headerEnds').forEach(end => end.classList.remove(Dom.classes.processed))
   placeHeadersSoon()
 })
 
@@ -158,8 +161,17 @@ async function addVideoFromMenu(card, watchPage, { start = false } = {}) {
   if (!watchPage && !card?.isConnected) return Alert(t('couldNotReadVideo'))
   const blockReason = watchPage ? null : VideoCards.blockReason(card)
   if (blockReason) return Alert(blockReason)
-  const video = watchPage ? Utils.currentVideo() : await VideoCards.details(card)
+  // (A video's own page: once YouTube's shown which it is, or else from its data)
+  const video = watchPage ? await watchVideo() : await VideoCards.details(card)
   if (!video) return Alert(t('couldNotReadVideo'))
+  // A card that didn't say how long its video is may be live: its data says
+  // (see VideoCards.isLiveMaybe), rather than reading YouTube's words
+  if (!watchPage && VideoCards.isLiveMaybe(card, video)) {
+    // (Not found at all, if YouTube's unreachable: that's for the Player to find out)
+    const checked = await Search.video(video.id).catch(() => null)
+    if (checked && !checked.length) return Alert(t('liveNotSupported'))
+    if (checked?.[0]?.duration) video.duration = checked[0].duration
+  }
   if (!start) return AddItemModal(video, listItem => Queue.add(listItem))
   AddItemModal(video, async listItem => {
     await Queue.add(listItem, { first: true })
@@ -253,5 +265,7 @@ function addHeader(headerEndElement, html) {
   PageHeader.watch(header)
 }
 
-// Initalise extension
+// Initialise the extension, with the fixes from the website, if there are
+// any, before anything looks at YouTube's page (see remote-config.mjs)
+await RemoteConfig.load()
 init()

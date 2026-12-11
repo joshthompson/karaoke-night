@@ -1754,6 +1754,30 @@
       }
     }
   },
+  "youtubeChangedSearch": {
+    "message": "YouTube 有所變更，因此搜尋可能無法運作。Karaoke Night 可能已有更新版本。",
+    "description": "In Karaoke Controls, under the song now playing, when the extension notices YouTube has changed its pages in a way that stops search working (see youtube-changes.mjs). Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedPlayer": {
+    "message": "YouTube 有所變更，因此歌曲可能無法播放。Karaoke Night 可能已有更新版本。",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the Player finding or playing songs. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedMenus": {
+    "message": "YouTube 有所變更，因此 Karaoke Night 可能不會出現在 YouTube 的 ⋮ 選單中。可能已有更新版本。",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the extension's item appearing in YouTube's ⋮ (three dots) menus on videos. Keep \"Karaoke Night\" and ⋮ as they are."
+  },
+  "youtubeChangedOther": {
+    "message": "YouTube 有所變更，因此 Karaoke Night 的部分功能可能無法運作。可能已有更新版本。",
+    "description": "As youtubeChangedSearch, for any other change of YouTube's the extension noticed. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedReport": {
+    "message": "回報",
+    "description": "Link after the youtubeChanged… message: opens a new issue on GitHub, filled in with what the extension noticed, for the host to send"
+  },
+  "youtubeChangedDismiss": {
+    "message": "隱藏",
+    "description": "Tooltip of the × button after the youtubeChanged… message, which hides it until the extension notices something new"
+  },
   "playerKeyPrompt": {
     "message": "點一下任何地方即可變更音調",
     "description": "On the big screen"

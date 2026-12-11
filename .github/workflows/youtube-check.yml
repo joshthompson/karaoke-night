@@ -21,6 +21,7 @@ on:
       - extension/scripts/**
       - extension/styles/**
       - tests/**
+      - site/youtube.json
       - .github/workflows/youtube-check.yml
 
 permissions:

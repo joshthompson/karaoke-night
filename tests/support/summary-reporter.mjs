@@ -11,6 +11,11 @@
  * - blocked: YouTube wouldn't serve the page (a robot check or consent
  *   page), so it couldn't be checked. Not a failure, but not a pass
  *
+ * And, whatever happened, what the extension itself noticed of YouTube
+ * changing (youtube-change annotations, see fixtures.mjs): something found
+ * only by a fallback is a warning before it breaks. Parts of a check that
+ * couldn't be done (partly-blocked) are listed too.
+ *
  * @implements {import('@playwright/test/reporter').Reporter}
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -42,7 +47,7 @@ export default class SummaryReporter {
       title: titles.length > 1 ? titles.at(-1) : titles[0].split(': ').slice(1).join(': ') || titles[0],
       file: test.location.file.replace(`${this.rootDir}/`, ''),
       runs: 0, passed: 0, failed: 0, blocked: 0,
-      errors: [], youtube: [], blockedReasons: [], adverts: 0,
+      errors: [], youtube: [], blockedReasons: [], adverts: 0, changes: [], partlyBlocked: [], newLayouts: [],
     }
     this.checks.set(key, check)
     check.runs++
@@ -67,6 +72,9 @@ export default class SummaryReporter {
     for (const annotation of annotations) {
       if (annotation.type === 'youtube') check.youtube.push(`${result.status === test.expectedStatus ? 'passed' : result.status === 'skipped' ? 'blocked' : 'FAILED'}: ${annotation.description}`)
       if (annotation.type === 'advert') check.adverts++
+      if (annotation.type === 'youtube-change') check.changes.push(annotation.description)
+      if (annotation.type === 'partly-blocked') check.partlyBlocked.push(annotation.description)
+      if (annotation.type === 'new-layout') check.newLayouts.push(annotation.description)
     }
   }
 
@@ -137,6 +145,27 @@ function markdown(summary) {
   if (blocked.length) {
     lines.push('### Couldn\'t be checked', '', 'YouTube wouldn\'t serve these pages to this computer. That\'s about where the check ran from, not the extension.', '')
     for (const check of blocked) lines.push(`- ${check.feature}: ${check.title} (${check.project}): ${[...new Set(check.blockedReasons)].join(', ')}`)
+    lines.push('')
+  }
+
+  const changes = checks.filter(check => check.changes.length)
+  if (changes.length) {
+    lines.push('### Signs YouTube is changing something', '', 'The extension noticed these itself (see youtube-changes.mjs). Something found only by a fallback still works, for now: fix the first way before the fallback stops working too.', '')
+    for (const check of changes) lines.push(`- ${check.feature}: ${check.title} (${check.project}): ${[...new Set(check.changes)].join(', ')}`)
+    lines.push('')
+  }
+
+  const partly = checks.filter(check => check.partlyBlocked.length)
+  if (partly.length) {
+    lines.push('### Partly checked', '', 'YouTube wouldn\'t serve part of these, so that part was done another way.', '')
+    for (const check of partly) lines.push(`- ${check.feature}: ${check.title} (${check.project}): ${[...new Set(check.partlyBlocked)].join(', ')}`)
+    lines.push('')
+  }
+
+  const layouts = [...new Set(checks.flatMap(check => check.newLayouts))]
+  if (layouts.length) {
+    lines.push('### New layouts of YouTube\'s data', '', 'Copy these from the run\'s reports into tests/fixtures/, so every commit is checked against them (see tests/README.md).', '')
+    for (const layout of layouts) lines.push(`- ${layout}`)
     lines.push('')
   }
 

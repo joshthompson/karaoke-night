@@ -15,6 +15,8 @@ rm -rf "$out"
 mkdir -p "$out/images"
 
 cp site/*.html site/*.css "$out/"
+# The fixes for YouTube's changes the extension fetches (see remote-config.mjs)
+cp site/youtube.json "$out/"
 cp site/images/* "$out/images/"
 cp extension/assets/logo.png extension/assets/singing-animals.png extension/assets/bmc-button.svg "$out/images/"
 cp extension/assets/setup/room.png extension/assets/setup/kiosk.png extension/assets/setup/display.png extension/assets/setup/advert.png "$out/images/"

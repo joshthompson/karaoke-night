@@ -4,7 +4,7 @@
  * from inside the extension (see ExtensionWorld).
  */
 import { test, expect } from '@playwright/test'
-import { openYouTube, checkNotBlocked } from './youtube.mjs'
+import { openYouTube, checkNotBlocked, blockedTextReason, skipIfBlocked } from './youtube.mjs'
 
 /** Videos that won't go away, or won't ever exist */
 export const VIDEOS = {
@@ -12,6 +12,8 @@ export const VIDEOS = {
   short: 'jNQXAC9IVRw',
   /** Rick Astley's "Never Gonna Give You Up", 3:33: a song that's still playing when a test's done */
   long: 'dQw4w9WgXcQ',
+  /** PSY's "Gangnam Style", 4:12: another song still playing when a test's done */
+  other: '9bZkp7q19f0',
   /** One letter off Rick Astley's: no such video, so YouTube says it's unavailable */
   missing: 'dQw4w9WgXc0',
   missingToo: 'dQw4w9WgXc1',
@@ -51,20 +53,39 @@ export class Night {
   queue = async () => (await this.kioskWorld.run(async mod => (await mod('queue.mjs')).Queue.load())).items
 
   /**
-   * Queues a video by its ID, as Everyone, as if from search
+   * Queues a video by its ID, as Everyone, as if from search. A video that
+   * doesn't exist (VIDEOS.missing) is queued as it would be from an old
+   * link. One that does but that YouTube won't serve to this browser (its
+   * "confirm you're human" check, which it puts on some videos for
+   * computers it distrusts) skips the test as blocked, or with
+   * orNullIfBlocked, returns null so the test can do without it.
    * @param {string} id
+   * @param {{ orNullIfBlocked?: boolean }=} options
    * @returns {Promise<any>} The queue item
    */
-  queueVideo = async id => {
-    const items = await this.kioskWorld.run(async (mod, id) => {
+  queueVideo = async (id, { orNullIfBlocked = false } = {}) => {
+    const missing = [VIDEOS.missing, VIDEOS.missingToo].includes(id)
+    const result = await this.kioskWorld.run(async (mod, id, missing) => {
       const { Search } = await mod('search.mjs')
       const { Queue } = await mod('queue.mjs')
-      // A video that doesn't exist has no details to find: queued as it would be from an old link
       const [video] = await Search.video(id)
+      if (!video && !missing) {
+        // Why not: YouTube's answer for it
+        const { extractPlayerResponse } = await mod('youtube-data.mjs')
+        const html = await (await fetch(`/watch?v=${id}`, { credentials: 'include' })).text()
+        const status = extractPlayerResponse(html)?.playabilityStatus
+        return { notFound: status ? `${status.status}: ${status.reason ?? ''}` : 'no player data in its page' }
+      }
       const queue = await Queue.add({ name: 'Everyone', speed: 1, video: video ?? { id, title: `Missing video ${id}`, url: `/watch?v=${id}`, image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, duration: 200 } })
-      return queue.items
-    }, id)
-    return items.at(-1)
+      return { items: queue.items }
+    }, id, missing)
+    if (result.notFound) {
+      const blocked = blockedTextReason(result.notFound)
+      if (blocked && orNullIfBlocked) return null
+      skipIfBlocked(blocked)
+      throw new Error(`YouTube wouldn't give the details of ${id}, which the test relies on: ${result.notFound}`)
+    }
+    return result.items.at(-1)
   }
 
   /** Opens the Player from Karaoke Controls, in its own window */

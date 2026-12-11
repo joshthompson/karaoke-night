@@ -26,6 +26,10 @@ import { NightAwards } from './night-awards.mjs'
 import { StageAnimals } from './stage-animals.mjs'
 import { Requests } from './requests.mjs'
 import { qrSvg } from './qr.mjs'
+import { YouTubeDom } from './youtube-dom.mjs'
+import { YouTubeChanges } from './youtube-changes.mjs'
+import { RemoteConfig } from './remote-config.mjs'
+import { Search } from './search.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -118,6 +122,7 @@ export const Player = {
     Jingle.stop()
     // (the intro's own timers then find it's over and leave the song be)
     hideTitleCard()
+    release(Player.videoElement)
     Player.videoElement.currentTime = 0.01
     Player.videoElement.play()
   },
@@ -125,8 +130,13 @@ export const Player = {
   togglePlay() {
     const video = Player.videoElement
     if (!video || Player.titleCardActive) return
-    if (video.paused) video.play()
-    else video.pause()
+    if (video.paused) {
+      pausedOnPurpose = false
+      video.play()
+    } else {
+      pausedOnPurpose = true
+      video.pause()
+    }
   },
 
   /** Back to the start of the song, with its intro again if that's on */
@@ -243,7 +253,7 @@ if (globalThis.ytknEarlyHold) document.removeEventListener('play', globalThis.yt
 
 async function tick() {
   const state = await State.load()
-  const container = document.querySelector('ytd-watch-flexy ytd-player#ytd-player')
+  const container = YouTubeDom.watchPlayer()
   const watchId = window.location.pathname === '/watch' ? Utils.urlToID() : null
 
   if (!state.on || !ViewMode.isPlayer()) {
@@ -278,10 +288,11 @@ async function tick() {
   TabTitle.keep('player', t('playerTitle'))
   let queue = await Queue.load()
 
-  // Opened on a video with an empty queue: queue that video
+  // Opened on a video with an empty queue: queue that video, once YouTube's
+  // shown which it is (see openedOn)
   if (!Player.startedOnce && watchId && queue.items.length === 0) {
-    const video = Utils.currentVideo()
-    queue = await Queue.add({ name: Singers.EVERYONE, speed: 1, lyrics: await LyricsMemory.get(video.id), video })
+    const video = await openedOn(watchId)
+    if (video) queue = await Queue.add({ name: Singers.EVERYONE, speed: 1, lyrics: await LyricsMemory.get(video.id), video })
   }
 
   const current = queue.items[0] ?? null
@@ -308,29 +319,32 @@ async function tick() {
   // out) the empty stage covers everything.
   const onQueuedSong = !!container && !!watchId && !!current && watchId === (Player.item ?? current).video.id
   applyLayout(onQueuedSong ? container : null, state)
+  noticeMissingPlayer(watchId, container)
+  // The song's length, to tell an advert from it (see adState)
+  songLength = current && watchId === current.video.id && current.video.duration
+    ? { itemId: current.id, seconds: current.video.duration }
+    : null
 
   // Nothing to sing: keep the last song's page quiet behind the stage
   if (!current && Player.videoElement && !Player.videoElement.paused && !isAdShowing()) {
     Player.videoElement.pause()
   }
 
-  const video = container?.querySelector('video')
+  const video = container ? YouTubeDom.mainVideo(container) : null
   if (video) {
     // Adverts play as normal (including one held before it was known to be
-    // an advert); a song that's started before the Player starts it doesn't
-    if (isAdShowing()) {
-      if (video.ytknHeld && video.paused) video.play()
-      release(video)
-    } else if (isUnstarted() && !video.paused) {
-      hold(video)
-    }
+    // an advert, which stays held until it's playing: see playHeldAdvert);
+    // a song that's started before the Player starts it doesn't
+    if (isAdShowing()) playHeldAdvert(video)
+    else if (isUnstarted() && !video.paused) hold(video)
   }
   // A song YouTube can't play: say so, then skip it
   checkSongError(current, watchId)
   if (onQueuedSong && video) {
     // Start the song once YouTube has loaded it and any ads have finished
-    const loadedId = document.querySelector('ytd-watch-flexy')?.getAttribute('video-id')
-    if (current && !Player.item && !songError && loadedId === current.video.id && !isAdShowing() && video.readyState >= 1) {
+    const loadedId = YouTubeDom.loadedVideoId()
+    // (Not while the signs of an advert disagree: see adState)
+    if (current && !Player.item && !songError && loadedId === current.video.id && adState() === 'no' && video.readyState >= 1) {
       startSong(current, video, state)
     }
   }
@@ -351,6 +365,8 @@ async function tick() {
   Levels.follow(Player.videoElement, onSong ? Player.item.id : null)
   // A song's playing: YouTube's fine, whatever went wrong before
   if (onSong && !Player.videoElement.paused && Player.videoElement.currentTime > 2) failsInARow = 0
+  // A song that stopped by itself (see resumeUnexpectedPause)
+  resumeUnexpectedPause(onSong)
   // Gone quiet near the end: it's over (unless that's turned off in the Kiosk's settings)
   if (onSong && state.skipQuietEnds && songOver()) songEnded()
 
@@ -411,23 +427,27 @@ function publishStatus(now = false) {
 
 /* Songs YouTube can't play */
 
+/*
+ * These can be changed by the website's file (see remote-config.mjs), so
+ * they're read each time
+ */
 /** How long YouTube has to keep showing an error before it counts, so a flash of one while it changes videos doesn't (ms) */
-const ERROR_AFTER = 2500
+const ERROR_AFTER = () => RemoteConfig.number('errorAfter', 2500)
 /** How long the Player says it can't play a song before skipping it (ms) */
-const SKIP_AFTER = 6000
+const SKIP_AFTER = () => RemoteConfig.number('skipAfter', 6000)
 /**
  * A song that hasn't started this long after its page opened, with no
  * advert on, is one YouTube can't play, however YouTube shows that (or if
  * it shows nothing, or shows it in a way PlayerErrors doesn't know yet) (ms)
  */
-const STUCK_AFTER = 45000
+const STUCK_AFTER = () => RemoteConfig.number('stuckAfter', 45000)
 /**
  * After this many songs in a row YouTube can't play, the Player stops
  * skipping them and waits for the host: by then it's probably YouTube
  * (signed out, offline, its robot check) rather than the songs, and
  * skipping would empty the whole queue in a minute
  */
-const FAILS_BEFORE_WAITING = 2
+const FAILS_BEFORE_WAITING = () => RemoteConfig.number('failsBeforeWaiting', 2)
 /** How long Karaoke Controls say a song was skipped, after it was (ms) */
 const SKIPPED_NOTICE_FOR = 30000
 
@@ -471,29 +491,111 @@ function checkSongError(current, watchId) {
   if (Player.item?.id === current.id || ad || waitingToStart?.itemId !== current.id) {
     waitingToStart = { itemId: current.id, at: now }
   }
-  const stuck = now - waitingToStart.at > STUCK_AFTER
-  const found = ad ? null : PlayerErrors.reason()
+  const stuck = now - waitingToStart.at > STUCK_AFTER()
+  const found = ad ? null : PlayerErrors.find()
   if (found === null && !stuck) {
     // None, or it went away (YouTube recovered by itself)
     songError = null
     return
   }
 
-  const reason = found || t('songDidntStart')
+  const reason = found?.reason || t('songDidntStart')
   songError ??= { itemId: current.id, title: current.video.title, reason, since: now, counted: false, skipAt: null, waiting: false }
   songError.reason = reason
-  if (!songError.counted && now - songError.since >= ERROR_AFTER) {
+  if (!songError.counted && now - songError.since >= ERROR_AFTER()) {
+    // An error in YouTube's player may be a passing one: the page again
+    // first, once (see retrySong)
+    if (found?.kind === 'player' && retrySong(current)) return
     console.log('YTKN YouTube can\'t play', current.video.title, reason)
+    // It never started, and YouTube didn't say why: its signs went unnoticed
+    if (!found) YouTubeChanges.note('songs', 'stuck')
     failsInARow++
     songError.counted = true
-    songError.waiting = failsInARow >= FAILS_BEFORE_WAITING
-    songError.skipAt = songError.waiting ? null : now + SKIP_AFTER
+    songError.waiting = failsInARow >= FAILS_BEFORE_WAITING()
+    songError.skipAt = songError.waiting ? null : now + SKIP_AFTER()
     // Partway through: stop it, and hold whatever YouTube tries next
     if (Player.item) stopSong()
     Player.videoElement?.pause()
     publishStatus(true)
   }
   if (songError.skipAt && now >= songError.skipAt) skipSongError(songError)
+}
+
+/** Remembers, through the page loading again, which song was tried again (see retrySong) */
+const RETRIED_KEY = 'ytkn-retried'
+
+/**
+ * YouTube's "Something went wrong. Refresh or try again later" is sometimes
+ * a passing problem. Before skipping a song for an error in YouTube's player
+ * (not a video that's unavailable), load its page again, once for each
+ * song, and carry on from where it got to (PlayerLink keeps the place, see
+ * startSong). Not during its intro, which would start again.
+ * @param {YTKNQueueItem} item
+ * @returns {boolean} Whether it's trying again
+ */
+function retrySong(item) {
+  if (Player.titleCardActive) return false
+  try {
+    if (sessionStorage.getItem(RETRIED_KEY) === item.id) return false
+    sessionStorage.setItem(RETRIED_KEY, item.id)
+  } catch {
+    return false
+  }
+  console.log('YTKN Trying again:', item.video.title)
+  // (The place it got to, now, not up to two seconds ago)
+  const video = Player.videoElement
+  const saving = Player.item?.id === item.id && video && video.currentTime >= 2
+    ? PlayerLink.savePosition(item.id, video.currentTime)
+    : Promise.resolve()
+  Promise.resolve(saving).finally(() => window.location.reload())
+  return true
+}
+
+/** Since when this watch page has had no player YouTube's (see noticeMissingPlayer) */
+let missingPlayerSince = 0
+/** How long a watch page can be without YouTube's player before it's a sign YouTube's changed it (ms) */
+const MISSING_PLAYER_FOR = 15000
+
+/**
+ * On a watch page, the Player couldn't find YouTube's player for a while:
+ * a sign YouTube's changed something (see YouTubeChanges)
+ * @param {string | null} watchId
+ * @param {Element | null} container
+ */
+function noticeMissingPlayer(watchId, container) {
+  if (!watchId || container) {
+    missingPlayerSince = 0
+    return
+  }
+  missingPlayerSince ||= Date.now()
+  if (Date.now() - missingPlayerSince > MISSING_PLAYER_FOR) YouTubeChanges.note('player', 'watchPlayer')
+}
+
+/** @type {{ id: string, video: Promise<YTKNVideo | null> | YTKNVideo | null } | null} See openedOn */
+let openedOnVideo = null
+/** When this page's video started being looked for (see openedOn) */
+let openedOnSince = 0
+/** How long to wait for YouTube to show the video's title before looking it up instead (ms) */
+const TITLE_WAIT = 5000
+
+/**
+ * The Player was opened on a video's page with nothing queued: that video,
+ * once YouTube has shown its title (see Utils.currentVideo). If it hasn't
+ * within a few seconds, YouTube's data for the video instead (one request,
+ * once).
+ * @param {string} id
+ * @returns {Promise<YTKNVideo | null>} null: not yet
+ */
+async function openedOn(id) {
+  const fromPage = Utils.currentVideo()
+  if (fromPage) return fromPage
+  if (openedOnVideo?.id !== id) {
+    openedOnVideo = { id, video: null }
+    openedOnSince = Date.now()
+  }
+  if (Date.now() - openedOnSince < TITLE_WAIT) return null
+  openedOnVideo.video ??= Search.video(id).then(([video]) => video ?? null, () => null)
+  return openedOnVideo.video
 }
 
 /**
@@ -558,6 +660,7 @@ async function startSong(item, video, state) {
   const position = await PlayerLink.loadPosition(item.id)
   if (Player.item?.id !== item.id) return
   Player.startedId = item.id
+  pausedOnPurpose = false
   release(video)
   if (state.titleCards && position < 2) {
     showTitleCard(item, state)
@@ -588,6 +691,13 @@ function stopSong() {
 function hold(video) {
   video.ytknHeld = true
   video.pause()
+  // YouTube may mark it as an advert a moment late: if so, it plays. (The
+  // tick does this too, but a tab in the background only ticks once a second.)
+  for (const after of [500, 1500, 3000]) {
+    setTimeout(() => {
+      if (video.ytknHeld && ViewMode.isPlayer() && isAdShowing()) playHeldAdvert(video)
+    }, after)
+  }
 }
 
 /**
@@ -616,7 +726,8 @@ function releaseAll() {
  */
 function holdUnstarted(event) {
   const video = event.target
-  if (!(video instanceof HTMLVideoElement) || !video.closest('#movie_player') || !ViewMode.isPlayer()) return
+  if (!(video instanceof HTMLVideoElement) || !ViewMode.isPlayer() || video.closest('[ytkn]')) return
+  if (!YouTubeDom.moviePlayer()?.contains(video)) return
   if (isAdShowing()) release(video)
   else if (isUnstarted()) hold(video)
 }
@@ -657,9 +768,20 @@ function attachVideo(video) {
     if (Player.item && !Player.ended && !isAdShowing()) songEnded()
   })
 
-  // YouTube autoplays; keep the video paused behind the title card
+  // YouTube autoplays; keep the video paused behind the title card. Held,
+  // so if it turns out to be an advert YouTube marked late, it's played
+  // after all (see playHeldAdvert)
   video.addEventListener('play', () => {
-    if (Player.titleCardActive && !isAdShowing()) video.pause()
+    if (Player.titleCardActive && !isAdShowing()) hold(video)
+  })
+
+  // Who paused it (see resumeUnexpectedPause)
+  video.addEventListener('pause', () => {
+    pausedByInput = Date.now() - lastInputAt < INPUT_PAUSES_WITHIN
+  })
+  video.addEventListener('play', () => {
+    pausedByInput = false
+    pausedOnPurpose = false
   })
 
   // So the Kiosk's controls respond straight away
@@ -728,8 +850,129 @@ async function songEnded() {
   if (queue.items[0]?.id === Player.item?.id) await Queue.removeItem(0)
 }
 
+/* Adverts */
+
+/** @type {{ itemId: string, seconds: number } | null} The first song's length, while on its page (see tick) */
+let songLength = null
+
+/**
+ * When an advert's only sign is its length, how long it must stay so before
+ * it's taken for an advert and played (ms): not a moment while YouTube
+ * changes videos
+ */
+const AD_LENGTH_FOR = 1500
+/**
+ * How long the signs can disagree before the Player trusts YouTube's class
+ * and starts the song anyway (ms): a song whose length was wrong in the
+ * queue still plays, only late
+ */
+const AD_DOUBT_FOR = 60000
+
+/** @type {{ key: string, since: number } | null} Since when the video's length has been off */
+let lengthDoubt = null
+/** @type {Set<string>} Songs played at a length other than the queue's (see AD_DOUBT_FOR) */
+const trustedLengths = new Set()
+
+/**
+ * Is an advert on? YouTube marks its player with a class, which the
+ * Player relied on alone: without it, it took the advert for the song,
+ * showed the intro, then rewound the advert, and YouTube's player failed.
+ * So it also looks for the advert's UI, and at the video's length: an
+ * advert is rarely within a few seconds of the song's.
+ *
+ * - 'yes': YouTube's class or the advert's UI says so, or the length's been
+ *   off for long enough to play it as an advert
+ * - 'doubt': the length's off, but not for long: don't start the song yet
+ * - 'no'
+ * @returns {'yes' | 'doubt' | 'no'}
+ */
+function adState() {
+  const video = Player.videoElement ?? YouTubeDom.mainVideo()
+  const signs = YouTubeDom.advertSigns({ video, songLength: songLength?.seconds })
+  if (signs.byClass) return 'yes'
+  if (signs.byUi) {
+    YouTubeChanges.note('advert', 'ui')
+    return 'yes'
+  }
+  if (!signs.byLength) {
+    lengthDoubt = null
+    return 'no'
+  }
+  const key = `${songLength.itemId}|${Math.round(video.duration)}`
+  if (trustedLengths.has(key)) return 'no'
+  if (lengthDoubt?.key !== key) lengthDoubt = { key, since: Date.now() }
+  const doubtingFor = Date.now() - lengthDoubt.since
+  if (doubtingFor > AD_DOUBT_FOR) {
+    // Not an advert, then: the queue had the song's length wrong. Or one
+    // YouTube no longer marks in any way the Player knows.
+    trustedLengths.add(key)
+    YouTubeChanges.note('advert', 'length')
+    return 'no'
+  }
+  return doubtingFor > AD_LENGTH_FOR ? 'yes' : 'doubt'
+}
+
 function isAdShowing() {
-  return !!document.querySelector('#movie_player.ad-showing, #movie_player.ad-interrupting')
+  return adState() === 'yes'
+}
+
+/**
+ * An advert held back before it was known to be one (by hold, or by
+ * view-flag.js) plays. It stays held until it's playing, as playing can be
+ * interrupted, by YouTube or by a pause of the Player's just before: if it
+ * were let go first, nothing would play it again, and the song after it
+ * would never start.
+ * @param {HTMLVideoElement} video
+ */
+function playHeldAdvert(video) {
+  if (!video.ytknHeld) return
+  if (video.paused) video.play().catch(() => {})
+  else release(video)
+}
+
+/* Songs that stop by themselves */
+
+/** The host paused the song (from Karaoke Controls or the Player's button) */
+let pausedOnPurpose = false
+/** When someone last pressed a key or clicked on the Player's own page (YouTube's keys pause it) */
+let lastInputAt = 0
+/** Someone pressed a key or clicked just before the song paused: they paused it */
+let pausedByInput = false
+/** How soon before a pause a key or click counts as what paused it (ms) */
+const INPUT_PAUSES_WITHIN = 1500
+/** @type {{ itemId: string, since: number, pressed: boolean } | null} The song paused, not by anyone here */
+let unexpectedPause = null
+/** How long a song can stay paused by itself before the Player presses play (ms) */
+const RESUME_AFTER = 3000
+
+for (const type of ['keydown', 'pointerdown']) {
+  document.addEventListener(type, event => {
+    if (event.isTrusted) lastInputAt = Date.now()
+  }, true)
+}
+
+/**
+ * Once, a song stopped on the Player seconds in (just after an advert on
+ * the preview) and stayed paused: not an error, so nothing skipped it, and
+ * nothing pressed play. When a song the Player started is paused, and
+ * nobody paused it (in Karaoke Controls, or on the Player's own page), it
+ * presses play, once for each time it stops.
+ * @param {boolean} onSong Is the loaded song on (not its intro or an advert)
+ */
+function resumeUnexpectedPause(onSong) {
+  const video = Player.videoElement
+  const stopped = onSong && !!video && video.paused && !video.ended && !Player.ended && !songError
+    && !pausedOnPurpose && !pausedByInput && Player.startedId === Player.item?.id
+  if (!stopped) {
+    if (video && !video.paused) unexpectedPause = null
+    return
+  }
+  if (unexpectedPause?.itemId !== Player.item.id) unexpectedPause = { itemId: Player.item.id, since: Date.now(), pressed: false }
+  if (unexpectedPause.pressed || Date.now() - unexpectedPause.since < RESUME_AFTER) return
+  unexpectedPause.pressed = true
+  console.log('YTKN The song stopped by itself: playing it again', { held: !!video.ytknHeld, time: video.currentTime })
+  release(video)
+  video.play().catch(() => {})
 }
 
 /* Layout */
@@ -1008,6 +1251,7 @@ function showTitleCard(item, state) {
     if (started || !stillCurrent()) return
     started = true
     hideTitleCard()
+    release(Player.videoElement)
     Player.videoElement.currentTime = 0.01
     Player.videoElement.play()
   }

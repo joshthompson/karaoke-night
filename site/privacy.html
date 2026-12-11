@@ -11,7 +11,7 @@
     <main class="page">
       <a class="back" href="./"><img class="pixel" src="./images/logo.png" alt="" /> Karaoke Night</a>
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated 9 December 2026</p>
+      <p class="updated">Last updated 11 December 2026</p>
 
       <p>Karaoke Night (for YouTube) is a Chrome extension for hosting karaoke at home. This policy explains what it does with your information. In short: it keeps everything in your browser and doesn't collect anything.</p>
 
@@ -23,10 +23,16 @@
         <li>the history of songs sung, which the Stats tab is made from</li>
         <li>your settings, like the theme, the volume, and the intro card and its voice</li>
       </ul>
-      <p>None of this is sent to us or to anyone else, apart from the announcements read out by one of Google's online voices (see <a href="#voice">The intro's voice</a>). You can delete the history from the History tab, and removing the extension deletes everything it stored.</p>
+      <p>None of this is sent to us or to anyone else, apart from the announcements read out by one of Google's online voices (see <a href="#voice">The intro's voice</a>). The extension also keeps the settings file described in <a href="#fixes">Fixes for YouTube's changes</a>, and the signs it has noticed of YouTube changing something, for 12 hours. You can delete the history from the History tab, and removing the extension deletes everything it stored.</p>
 
       <h2>What we collect</h2>
       <p>Nothing. The extension has no analytics, no tracking, no adverts of its own and no server. We never see what you sing or who's singing.</p>
+
+      <h2 id="fixes">Fixes for YouTube's changes</h2>
+      <p>YouTube changes its pages often, which can stop parts of the extension working. So that a fix can reach you quickly, the extension downloads a small file of settings from this website (<code>joshthompson.github.io/karaoke-night/youtube.json</code>) about once a day. The file only has settings in it, never code. The request sends nothing about you or your karaoke nights, and no cookies, but like any visit to a website, GitHub Pages, which hosts this site, sees your IP address. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> applies to that.</p>
+
+      <h2 id="reports">Reporting a problem</h2>
+      <p>If the extension notices that YouTube has changed something, Karaoke Controls say so, with a <strong>Report it</strong> link. The link opens a new issue on GitHub, filled in with what the extension noticed and its version number, and nothing about your night. Nothing is sent unless you choose to post the issue on GitHub.</p>
 
       <h2 id="voice">The intro's voice</h2>
       <p>If you turn on the intro title card and its voice, the extension asks Chrome to read out who's singing, like "Next up we have Sam", with Chrome's own text-to-speech. Some of Chrome's voices, such as Google's voices, are online: Chrome sends the words to be read out to Google to turn into speech, and <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to that. Your computer's own voices work entirely on your computer. You can choose the voice, or turn the voice off, in Karaoke Controls.</p>

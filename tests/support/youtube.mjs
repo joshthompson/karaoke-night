@@ -11,7 +11,10 @@ import { test } from '@playwright/test'
  * meets one of these says nothing about whether the extension works.
  */
 const BLOCKED_TEXT = [
-  [/confirm you(?:'|’)re not a bot/i, 'YouTube\'s "confirm you\'re not a bot" check'],
+  [/confirm you(?:'|’|&#39;)re not a bot/i, 'YouTube\'s "confirm you\'re not a bot" check'],
+  // The same, for one video at a time: a page that plays others refuses it
+  // (on GitHub's computers, "Me at the zoo")
+  [/confirm you(?:'|’|&#39;)re human/i, 'YouTube\'s "confirm you\'re human" check'],
   [/unusual traffic/i, 'Google\'s "unusual traffic" page'],
   [/before you continue to youtube/i, 'YouTube\'s consent page'],
 ]

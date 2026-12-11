@@ -1974,6 +1974,30 @@
       }
     }
   },
+  "youtubeChangedSearch": {
+    "message": "YouTube ha cambiado algo, así que puede que la búsqueda no funcione. Puede que haya una actualización de Karaoke Night.",
+    "description": "In Karaoke Controls, under the song now playing, when the extension notices YouTube has changed its pages in a way that stops search working (see youtube-changes.mjs). Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedPlayer": {
+    "message": "YouTube ha cambiado algo, así que puede que las canciones no se reproduzcan. Puede que haya una actualización de Karaoke Night.",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the Player finding or playing songs. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedMenus": {
+    "message": "YouTube ha cambiado algo, así que puede que Karaoke Night no aparezca en los menús ⋮ de YouTube. Puede que haya una actualización.",
+    "description": "As youtubeChangedSearch, when YouTube's change stops the extension's item appearing in YouTube's ⋮ (three dots) menus on videos. Keep \"Karaoke Night\" and ⋮ as they are."
+  },
+  "youtubeChangedOther": {
+    "message": "YouTube ha cambiado algo, así que puede que partes de Karaoke Night no funcionen. Puede que haya una actualización.",
+    "description": "As youtubeChangedSearch, for any other change of YouTube's the extension noticed. Keep \"Karaoke Night\" as it is."
+  },
+  "youtubeChangedReport": {
+    "message": "Informar",
+    "description": "Link after the youtubeChanged… message: opens a new issue on GitHub, filled in with what the extension noticed, for the host to send"
+  },
+  "youtubeChangedDismiss": {
+    "message": "Ocultar",
+    "description": "Tooltip of the × button after the youtubeChanged… message, which hides it until the extension notices something new"
+  },
   "playerKeyPrompt": {
     "message": "Haz clic en cualquier parte para cambiar el tono",
     "description": "On the big screen"

@@ -1,0 +1,31 @@
+name: Checks
+
+# Fast checks on every commit, with no browser and nothing from YouTube:
+#
+# - the extension's reading of YouTube's data (extension/scripts/youtube-data.mjs)
+#   against every layout of it the YouTube check has kept (tests/fixtures/),
+#   so a change can't break an older layout some people still get
+# - the fixes file the website publishes (site/youtube.json) passes the
+#   extension's checks
+# - every language's messages are complete
+#
+# In milliseconds: see tests/unit/.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test 'tests/unit/*.test.mjs'
+      - run: node tools/check-locales.mjs

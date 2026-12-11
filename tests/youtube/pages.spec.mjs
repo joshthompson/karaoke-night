@@ -153,11 +153,31 @@ test.describe('Reading videos on YouTube pages', () => {
     const world = await karaoke.world()
     const video = await world.waitFor(async mod => {
       const video = (await mod('utils.mjs')).Utils.currentVideo()
-      return video.duration ? video : null
+      return video?.duration ? video : null
     }, { message: 'Utils.currentVideo() never had the title and length', timeout: 30000 })
     expect(video.id).toBe(STABLE_VIDEO)
     expect(video.title).toMatch(/never gonna give you up/i)
     expect(video.duration).toBeGreaterThan(200)
+  })
+
+  test('reads the video on its own page, if YouTube moves its title', async ({ karaoke }) => {
+    const page = karaoke.page
+    await openYouTube(page, `/watch?v=${STABLE_VIDEO}`)
+    await karaoke.recordYouTubeVersion()
+    const world = await karaoke.world()
+    // As if YouTube had moved its heading: the page can't say which video
+    // it is, so it's not ready (rather than "Unknown video"), and the
+    // video's data says instead (see watch-video.mjs)
+    const result = await world.run(async mod => {
+      const { Utils } = await mod('utils.mjs')
+      const { watchVideo } = await mod('watch-video.mjs')
+      for (const heading of document.querySelectorAll('ytd-watch-metadata h1, ytd-watch-flexy #title h1, ytd-watch-flexy h1')) heading.textContent = ''
+      return { ready: Utils.currentVideo(), video: await watchVideo({ wait: 1000 }) }
+    })
+    expect(result.ready, 'not ready without a title').toBeNull()
+    expect(result.video?.id).toBe(STABLE_VIDEO)
+    expect(result.video?.title).toMatch(/never gonna give you up/i)
+    expect(result.video?.duration).toBeGreaterThan(200)
   })
 
   test('refuses live videos', async ({ karaoke }) => {
@@ -172,12 +192,22 @@ test.describe('Reading videos on YouTube pages', () => {
       const links = [...document.querySelectorAll('a[href*="watch?v="]')].filter(link => link.querySelector('img'))
       const cards = [...new Set(links.map(link => VideoCards.cardFor(link)).filter(Boolean))].slice(0, 10)
       const notRefused = cards.filter(card => !VideoCards.blockReason(card))
-      return { cards: cards.length, refused: cards.length - notRefused.length, example: notRefused[0]?.outerHTML.slice(0, 4000) }
+      // Without YouTube's words (which are English): a sign on the card, or
+      // no length on it, so its data is asked (see addVideoFromMenu)
+      let withoutWords = 0
+      let example = null
+      for (const card of cards) {
+        const video = await VideoCards.details(card)
+        if (VideoCards.isLiveBySigns(card) || (video && VideoCards.isLiveMaybe(card, video))) withoutWords++
+        else example ??= card.outerHTML.slice(0, 4000)
+      }
+      return { cards: cards.length, refused: cards.length - notRefused.length, withoutWords, example: notRefused[0]?.outerHTML.slice(0, 4000) ?? example }
     })
     if (result.example) await attachEvidence('live-card-not-refused.html', result.example)
     expect(result.cards, 'live videos found').toBeGreaterThanOrEqual(5)
     // (One or two may have just ended)
     expect(result.refused, 'live videos recognised as live (VideoCards.blockReason)').toBeGreaterThanOrEqual(Math.ceil(result.cards * 0.8))
+    expect(result.withoutWords, 'live videos recognised without reading YouTube\'s words').toBeGreaterThanOrEqual(Math.ceil(result.cards * 0.8))
   })
 })
 
@@ -267,5 +297,114 @@ test.describe('Moving between YouTube pages', () => {
     // the page for every song, which flashes and is slower (Utils.youtubeNavigate
     // falls back to that). Soft, so it's reported without stopping the test.
     expect.soft(await page.evaluate(() => window.ytknTestMarker === true), 'moved without reloading the page (YouTube\'s yt-navigate event)').toBe(true)
+  })
+})
+
+/*
+ * YouTube Music: the extension adds its button, its ⋮ items and reads
+ * cards there too (music.youtube.com)
+ */
+test.describe('YouTube Music', () => {
+  const MUSIC = 'https://music.youtube.com'
+
+  test('the Karaoke button in YouTube Music\'s header', async ({ karaoke }) => {
+    const page = karaoke.page
+    await openYouTube(page, `${MUSIC}/`)
+    await karaoke.recordYouTubeVersion()
+    const button = page.locator('ytmusic-nav-bar .ytkn-page-header [ytkn-action=start-session]')
+    await expect(button, 'the Karaoke button, in YouTube Music\'s header').toBeVisible({ timeout: 20000 })
+    await button.click({ trial: true })
+  })
+
+  test('reads songs in YouTube Music\'s search results, and offers karaoke in their ⋮', async ({ karaoke }) => {
+    const page = karaoke.page
+    await openYouTube(page, `${MUSIC}/search?q=abba`)
+    await karaoke.recordYouTubeVersion()
+    await page.locator('ytmusic-responsive-list-item-renderer a[href*="watch?v="]').first().waitFor({ state: 'attached', timeout: 20000 })
+    await page.waitForTimeout(1500)
+    const world = await karaoke.world()
+    const result = await world.run(async mod => {
+      const { VideoCards } = await mod('video-cards.mjs')
+      const rows = [...document.querySelectorAll('ytmusic-responsive-list-item-renderer')]
+        .filter(row => row.querySelector('a[href*="watch?v="]'))
+        .slice(0, 8)
+      const read = []
+      let marked = false
+      for (const row of rows) {
+        const card = VideoCards.cardFor(row.querySelector('a[href*="watch?v="]'))
+        const video = card && await VideoCards.details(card)
+        read.push({ tag: card?.localName ?? null, video, html: video?.title ? null : row.outerHTML.slice(0, 3000) })
+        const button = row.querySelector('ytmusic-menu-renderer button, ytmusic-menu-renderer yt-button-shape button')
+        if (!marked && video && button) {
+          button.setAttribute('data-ytkn-test-menu', '')
+          marked = true
+        }
+      }
+      return { read, marked }
+    })
+    const problems = result.read.filter(row => row.html)
+    if (problems.length) await attachEvidence('music-rows-not-read.json', problems)
+    expect(result.read.length, 'songs found').toBeGreaterThanOrEqual(4)
+    const videos = result.read.map(row => row.video).filter(Boolean)
+    expect(videos.length, 'songs read').toBe(result.read.length)
+    const unknown = await karaoke.message('unknownVideo')
+    expect(videos.filter(video => video.title && video.title !== unknown).length, 'songs with a title').toBeGreaterThanOrEqual(Math.ceil(videos.length * 0.9))
+    expect(videos.filter(video => video.channel).length, 'songs with their artist').toBeGreaterThanOrEqual(Math.ceil(videos.length * 0.6))
+
+    expect(result.marked, 'a song with a ⋮ button').toBe(true)
+    const menu = await openMenu(page, world, page.locator('[data-ytkn-test-menu]'))
+    test.info().annotations.push({ type: 'menu', description: `YouTube Music search: ${menu.kind}` })
+    expect(menu.label).toBe(await karaoke.message('menuStartSession'))
+    expect(menu.kind, 'a kind of menu the extension knows').not.toBe('unknown')
+    expect(menu.visible, 'fully on screen and not cut short').toBe(true)
+  })
+})
+
+/*
+ * A narrow window: YouTube's watch page changes layout below about 1000px
+ * wide, moving its suggestions (and their cards) under the video, and its
+ * header squeezes the Karaoke button down to its icon
+ */
+test.describe('In a narrow window', () => {
+  test.use({ youtubeViewport: { width: 900, height: 900 } })
+
+  test('reads the suggestions under the video, and offers karaoke in their ⋮', async ({ karaoke }) => {
+    const page = karaoke.page
+    await openYouTube(page, `/watch?v=${STABLE_VIDEO}`)
+    await karaoke.recordYouTubeVersion()
+    // (Under the video, now)
+    await page.locator('ytd-watch-flexy a[href*="watch?v="] img').first().waitFor({ state: 'attached', timeout: 20000 })
+    await page.mouse.wheel(0, 900)
+    await page.waitForTimeout(2000)
+    const world = await karaoke.world()
+    const cards = await readCards(world, 8)
+    test.info().annotations.push({ type: 'cards', description: `narrow watch page: ${cards.tags.join(', ')}` })
+    expect(cards.found, 'video cards found').toBeGreaterThanOrEqual(4)
+    const videos = cards.read.map(card => card.video).filter(Boolean)
+    expect(videos.length, 'cards read').toBe(cards.read.length)
+    expect(cards.marked, 'a video card with a ⋮ button').toBeTruthy()
+
+    const menu = await openMenu(page, world, page.locator('[data-ytkn-test-menu]'))
+    expect(menu.label).toBe(await karaoke.message('menuStartSession'))
+    expect(menu.visible, 'fully on screen and not cut short').toBe(true)
+  })
+
+  test('the Karaoke button fits in the header', async ({ karaoke }) => {
+    const page = karaoke.page
+    await openYouTube(page, '/')
+    await karaoke.recordYouTubeVersion()
+    const header = page.locator('ytd-masthead #end .ytkn-page-header')
+    await expect(header).toBeAttached({ timeout: 20000 })
+    // Whole, just its icon, or hidden, but never over the search box (see page-header.mjs)
+    const fit = await page.evaluate(() => {
+      const header = document.querySelector('ytd-masthead #end .ytkn-page-header')
+      const box = header.getBoundingClientRect()
+      const search = [...document.querySelectorAll('ytd-masthead #center > *')].map(element => element.getBoundingClientRect()).filter(rect => rect.width > 0)
+      return {
+        hidden: header.classList.contains('ytkn-page-header-hidden'),
+        clear: search.every(rect => rect.right <= box.left + 0.5 || box.width === 0),
+      }
+    })
+    expect(fit.hidden || fit.clear, 'the button doesn\'t run into the search box').toBe(true)
   })
 })

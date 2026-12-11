@@ -34,6 +34,13 @@ npx playwright test --project=en-US youtube/pages.spec.mjs   # just some checks
 | A whole night: search and queue in Karaoke Controls, open the Player, the intro card holds YouTube's autoplay back, adverts are waited out, the song fills the screen with **nothing of YouTube's on top**, the preview follows, pause, speed, key, skip, and the queue moving on at the end of a song | `karaoke-night.spec.mjs` | `ytd-watch-flexy`, `#movie_player`, its `<video>`, `.ad-showing`, the `ytp-*` overlays |
 | A song YouTube can't play is shown as such on the Player and in Karaoke Controls, then skipped; after two in a row the Player waits for the host | `karaoke-night.spec.mjs` | YouTube's error in its player (`.ytp-error`) or in place of it (`ytd-watch-flexy[player-unavailable]`) |
 | Karaoke Controls keep their layout (Speed, Key and Delay side by side and clickable, the full-width rows) while YouTube's watch page plays behind them for the preview, through pause, play and moving to the next song | `kiosk-layout.spec.mjs` | YouTube's watch page and its styles, in the same document as Karaoke Controls |
+| A song YouTube stumbles on ("Something went wrong") is tried again once, from where it got to, then skipped | `karaoke-night.spec.mjs` | `.ytp-error` |
+| A watch page whose title YouTube has moved: the video's read from its data instead (`watch-video.mjs`) | `pages.spec.mjs` | `ytInitialPlayerResponse` |
+| Live videos are recognised without reading YouTube's English ("LIVE") | `pages.spec.mjs` | Badges' classes, or a card with no length |
+| YouTube Music: the Karaoke button in its header, reading its songs, and its ⋮ menus | `pages.spec.mjs` | `ytmusic-nav-bar`, `ytmusic-responsive-list-item-renderer`, `ytmusic-menu-popup-renderer` |
+| A narrow window (900px), where the watch page moves its suggestions under the video | `pages.spec.mjs` | The watch page's narrow layout |
+
+Every check uses the fixes in `site/youtube.json` as they are in the repo (see `extension/scripts/remote-config.mjs`), not the ones the website has published, so a change to that file is checked before it goes out.
 
 The overlay check doesn't use a list of YouTube's class names: it looks for anything inside YouTube's player that draws on screen. So it catches new overlays YouTube adds that `ytkn-player.css` doesn't hide yet, and names them.
 
@@ -47,6 +54,13 @@ Each run writes `reports/summary.md`: what passed and what didn't, in words. Eve
 - **Intermittent**: failed for some new visitors and passed for others. Usually YouTube trying a change out on some people, which may soon reach everyone. Run with `YTKN_REPEAT=4` to see how often it happens.
 - **Couldn't be checked**: YouTube wouldn't serve the page (its "confirm you're not a bot" check, or a consent page). That's about where the check ran from, not the extension.
 
+YouTube also refuses some videos one at a time to computers it distrusts ("Sign in to confirm you're human"), while playing others. From GitHub's computers it does this to *Me at the zoo*, the short song the night check ends with; the night then ends by skipping instead, and the summary lists it under **Partly checked**.
+
+The summary also lists:
+
+- **Signs YouTube is changing something**: what the extension itself noticed (see `extension/scripts/youtube-changes.mjs`), such as something of YouTube's it only found by a fallback (`youtube-dom.mjs`). It still works, for now: fix the first way before the fallback stops working too.
+- **New layouts of YouTube's data**: see below.
+
 Every check records which YouTube it got: the web client's version, the player's build, and the experiments that visitor was in (`youtube-experiments.txt` and `youtube-flags.txt` in the HTML report). To find the experiment behind an intermittent failure, compare the flags of a failing run with a passing one: the flags' names usually say what they change.
 
 ## When something breaks
@@ -59,6 +73,25 @@ What to do about YouTube changing beyond fixing what broke is in [plan/hardening
 3. Fix the extension, then run the failing check again with `HEADED=1` to watch it.
 
 Checks call the extension's own code (`Search.page()`, `VideoCards.details()`, `Player.item`…) through `support/extension-world.mjs`, so a failure points at the function that broke, not only at what the page looked like.
+
+## YouTube's data on every commit
+
+When the data checks meet YouTube's data in a layout `tests/fixtures/` doesn't have (a new kind of card, a new shape of search results), they keep it in `reports/fixtures/` (see `support/youtube-fixtures.mjs`), and the summary lists it. Copy it into `tests/fixtures/` and commit it: from then on, `tests/unit/` checks the extension still reads it, and every other kept layout, in plain Node, in milliseconds, on every commit (`.github/workflows/checks.yml`). Some people get older layouts for months while YouTube tries new ones out.
+
+```sh
+pnpm test:unit       # from the project's folder; or node --test 'tests/unit/*.test.mjs'
+```
+
+## Signed in
+
+Most nights are run signed in, with Premium: no adverts, a home feed, and other experiments. The `signed-in` project checks that, with a test account's cookies. Run it from your own computer only: YouTube may flag an account a robot uses from GitHub's computers, so never put the cookies on GitHub.
+
+```sh
+node support/save-cookies.mjs ~/.config/karaoke-night/youtube-cookies.json   # once: sign in to the test account (not your own)
+YTKN_COOKIES=~/.config/karaoke-night/youtube-cookies.json npx playwright test --project=signed-in
+```
+
+The cookies are as good as the account's password: keep the file outside the project.
 
 ## Running it on a schedule
 

@@ -1,0 +1,11 @@
+{
+  "about": "Fixes for YouTube's changes, fetched by Karaoke Night once a day: see extension/scripts/remote-config.mjs. Selectors are tried before the ones built into the extension (names as in youtube-dom.mjs); numbers must be in the ranges in remote-config.mjs; off turns a feature off. Anything that fails a check is ignored. The YouTube check runs with this file, so test a change on a branch before it reaches main.",
+  "version": 1,
+  "selectors": {},
+  "numbers": {},
+  "off": {
+    "menuItems": false,
+    "preview": false,
+    "nightPlaylist": false
+  }
+}
