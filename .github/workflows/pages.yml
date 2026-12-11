@@ -3,9 +3,10 @@ name: Pages
 # Publishes the project's web page to GitHub Pages, at
 # https://joshthompson.github.io/karaoke-night/. It's the Chrome Web
 # Store listing's homepage, support page and privacy policy, and has the
-# fixes for YouTube's changes the extension fetches once a day
-# (site/youtube.json, see extension/scripts/remote-config.mjs). Runs when
-# the page, that file or the pictures it uses change, or by hand.
+# fixes for YouTube's changes the extension fetches once a day, and when
+# the Kiosk opens if they're an hour old (site/youtube.json, see
+# extension/scripts/remote-config.mjs). Runs when the page, that file or
+# the pictures it uses change, or by hand.
 
 on:
   push:

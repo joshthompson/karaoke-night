@@ -83,7 +83,7 @@ function init() {
     onStart: ({ card, watchPage }) => addVideoFromMenu(card, watchPage, { start: true }),
   })
 
-  // The fixes for YouTube's changes, if they're a day old (see remote-config.mjs)
+  // The fixes for YouTube's changes, if they're an hour old (see remote-config.mjs)
   if (ViewMode.isKiosk()) chrome.runtime.sendMessage({ type: 'ytkn-check-fixes' }).catch(() => {})
 
   watchHeaders()

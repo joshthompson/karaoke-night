@@ -3,7 +3,8 @@
  * selectors and a few settings, as data, in a small file on the project's
  * website (site/youtube.json, published by the Pages workflow).
  *
- * The background script fetches it once a day and keeps it in storage (see
+ * The background script fetches it once a day, and when Karaoke Controls
+ * opens if it's an hour old, and keeps it in storage (see
  * RemoteConfig.refresh). Pages read it from there (RemoteConfig.load), and
  * youtube-dom.mjs tries its selectors before the ones built into the code.
  * Anything missing, or that fails a sanity check, is left out, and the
@@ -35,6 +36,13 @@ export const REMOTE_CONFIG_STORAGE_KEY = 'ytkn-youtube-config'
 
 /** How often it's fetched again (ms) */
 const REFRESH_EVERY = 24 * 60 * 60 * 1000
+
+/**
+ * How old it can be when Karaoke Controls opens (ms): sooner than a day, so
+ * a fix published on the afternoon of a party reaches that night. A request
+ * to GitHub Pages, never YouTube.
+ */
+export const KIOSK_REFRESH_EVERY = 60 * 60 * 1000
 
 /** The file's format. One with another number is ignored, for a later extension. */
 const FORMAT = 1
@@ -130,16 +138,17 @@ export const RemoteConfig = {
   },
 
   /**
-   * For the background script: fetches the file again if it's a day old.
-   * Fetched with no cookies or credentials, so GitHub Pages sees only that
-   * someone asked for it, from which IP address (see the privacy policy).
-   * @param {{ force?: boolean }=} options
+   * For the background script: fetches the file again if it's a day old,
+   * or as old as olderThan says. Fetched with no cookies or credentials, so
+   * GitHub Pages sees only that someone asked for it, from which IP address
+   * (see the privacy policy).
+   * @param {{ force?: boolean, olderThan?: number }=} options olderThan in ms
    * @returns {Promise<void>}
    */
-  async refresh({ force = false } = {}) {
+  async refresh({ force = false, olderThan = REFRESH_EVERY } = {}) {
     const stored = (await chrome.storage.local.get(REMOTE_CONFIG_STORAGE_KEY))[REMOTE_CONFIG_STORAGE_KEY]
     const started = Date.now()
-    if (!force && stored?.fetchedAt && started - stored.fetchedAt < REFRESH_EVERY) return
+    if (!force && stored?.fetchedAt && started - stored.fetchedAt < olderThan) return
     let data
     try {
       const response = await fetch(REMOTE_CONFIG_URL, { cache: 'no-cache', credentials: 'omit' })
