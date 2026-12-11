@@ -71,9 +71,16 @@ export const WAYS = {
    * hasn't loaded at all (so one left behind can't stop a song that plays)
    */
   unavailablePage: [
-    root => [...root.querySelectorAll('ytd-watch-flexy yt-playability-error-supported-renderers')]
-      .find(screen => !screen.hidden && screen.getBoundingClientRect().height > 0 && screen.textContent.trim()
-        && !(YouTubeDom.mainVideo()?.readyState > 0)),
+    root => {
+      const screens = [...root.querySelectorAll('ytd-watch-flexy yt-playability-error-supported-renderers')]
+      // (Not measured: the Player's own layout can leave it no room)
+      const showing = screens.filter(screen => !screen.closest('[hidden]'))
+      const said = showing.filter(screen => screen.textContent.trim())
+      // A video that's loaded means the screen's left over from before
+      const found = YouTubeDom.mainVideo()?.readyState > 0 ? undefined : said[0]
+      missed.unavailablePage = found ? '' : !screens.length ? 'none' : !showing.length ? 'hidden' : !said.length ? 'empty' : 'video loaded'
+      return found
+    },
     'ytd-watch-flexy[player-unavailable]',
   ],
   /** What that says */
@@ -249,6 +256,9 @@ export const YouTubeDom = {
   },
 }
 
+/** @type {Record<string, string>} Why a thing's first way last missed, where it says (see WAYS) */
+const missed = {}
+
 /**
  * Remembers which way found a thing, and notes it when that was a fallback
  * @template T
@@ -260,7 +270,8 @@ export const YouTubeDom = {
 function foundBy(name, index, result) {
   if (found[name] !== index) {
     found[name] = index
-    if (index > 0) YouTubeChanges.note('fallback', name)
+    // (With why the first way missed, where it says)
+    if (index > 0) YouTubeChanges.note('fallback', missed[name] ? `${name} (${missed[name]})` : name)
   }
   return result
 }

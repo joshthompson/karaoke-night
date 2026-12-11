@@ -22,7 +22,7 @@ const BLOCKED_TEXT = [
   // YouTube Music, to a headless browser (which says it's headless): it
   // works in a headed one (HEADED=1), and isn't disguised, as the tests
   // don't hide what they are from YouTube
-  [/not optimi[sz]ed for your browser/i, 'YouTube Music doesn\'t serve a headless browser'],
+  [/not optimi[sz]ed for your browser|nicht für deinen Browser optimiert/i, 'YouTube Music doesn\'t serve a headless browser'],
 ]
 
 /**
