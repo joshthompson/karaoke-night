@@ -132,7 +132,7 @@
     "description": "Tooltip of the (i) by Key"
   },
   "lyrics": {
-    "message": "Verzögerung",
+    "message": "Versatz",
     "description": "Label: delays the lyrics (+) or the music (−) so they line up. Short: it sits above a − value + control"
   },
   "lyricsTitle": {
@@ -158,7 +158,7 @@
     }
   },
   "lyricsChange": {
-    "message": "Verzögerung $TIME$",
+    "message": "Versatz $TIME$",
     "description": "In a queued song's details: its delay (see lyrics)",
     "placeholders": {
       "time": {
@@ -496,7 +496,7 @@
     "description": "Setting (a switch): keep each song's Delay (see lyrics) for the next time that video is queued. Keep it short."
   },
   "settingRememberOffsetInfo": {
-    "message": "Die Verzögerung jedes Songs für das nächste Mal behalten, wenn er eingereiht wird.",
+    "message": "Den Versatz jedes Songs für das nächste Mal behalten, wenn er eingereiht wird.",
     "description": "Explains settingRememberOffset (an (i) tip)"
   },
   "settingSkipQuietEnds": {

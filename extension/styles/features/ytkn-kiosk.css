@@ -215,8 +215,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       --ytkn-tile-pad: 6px;
       --ytkn-tile-side: 4px;
       --ytkn-step-button: 24px;
-      justify-content: center;
-      gap: 4px;
+      row-gap: 4px;
       padding: var(--ytkn-tile-pad) var(--ytkn-tile-side);
     }
 
@@ -1715,34 +1714,50 @@ a.ytkn-kiosk-icon-btn {
 
   /* Speed, key and delay, side by side: each its name over its − value +.
      The same space (--ytkn-tile-pad) above the name and the ⓘ, which share
-     a line, and below the − value +; the ⓘ right over the + */
+     a line, and below the − value +; the ⓘ right over the +.
+     The name's centred in the card, unless it's too long for that: then it
+     moves over, rather than running under the ⓘ (in some languages, e.g.
+     Russian's "Тональность" for key), and only then breaks onto two lines */
   &.ytkn-kiosk-setting-stepper {
     --ytkn-tile-pad: 8px;
     --ytkn-tile-side: 6px;
     --ytkn-step-button: 32px;
     position: relative;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas:
+      ". name info"
+      "stepper stepper stepper";
+    align-content: center;
+    row-gap: 6px;
+    column-gap: 0;
     padding: var(--ytkn-tile-pad) var(--ytkn-tile-side);
     text-align: center;
 
     > span {
+      grid-area: name;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
       min-height: 20px;
       line-height: 20px;
+      overflow-wrap: break-word;
+      hyphens: auto;
     }
 
     > .ytkn-info.ytkn-info {
-      top: var(--ytkn-tile-pad);
-      /* (the stepper's 2px padding, then half its + button, less half the ⓘ) */
-      inset-inline-end: calc(var(--ytkn-tile-side) + 2px + var(--ytkn-step-button) / 2 - 10px);
+      grid-area: info;
+      position: static;
+      justify-self: end;
+      align-self: start;
+      /* (the stepper's 2px padding, then half its + button, less half the
+         ⓘ; and a little room from a long name) */
+      margin-inline: 4px calc(2px + var(--ytkn-step-button) / 2 - 10px);
     }
 
     .ytkn-kiosk-stepper {
-      align-self: stretch;
+      grid-area: stepper;
       justify-content: space-between;
     }
 
