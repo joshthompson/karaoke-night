@@ -1,0 +1,26 @@
+Turn any night into karaoke night with YouTube.
+
+Karaoke Night splits karaoke across two screens. On your laptop, Karaoke Controls let you search for songs, line them up and choose who's singing. On the big screen (a TV, projector or second monitor), the Player shows each song full screen for everyone to sing along to, then moves on to the next one by itself.
+
+WHAT YOU CAN DO
+• Search YouTube for karaoke versions of songs and add them to the queue
+• Choose who's singing, including duets and "Everyone" for group songs
+• Drag songs around the queue, or mix up singers so everyone gets a turn
+• Change the key or speed of a song to suit the singer
+• Show an intro card with a countdown before each song, and who's up next
+• Watch a live preview of the big screen from the controls
+• Look back at the night's history and stats: who sang most, the busiest hour and more
+
+GETTING STARTED
+1. Click the Karaoke Night icon in Chrome's toolbar and choose Start karaoke.
+2. In Karaoke Controls, press Open Player and drag the Player window to your TV or projector.
+3. Add some songs and start singing!
+There's a step-by-step setup guide with pictures in the extension's popup.
+
+GOOD TO KNOW
+• Songs play from YouTube. Without YouTube Premium, YouTube may show adverts before songs, and someone has to press Skip on the big screen. For a smooth night with no interruptions, we suggest YouTube Premium.
+• Everything stays in your browser. Karaoke Night doesn't collect or send any of your data.
+• Made for home use: parties with friends and family.
+• Free and open source: github.com/joshthompson/yt-karaoke-night
+
+Karaoke Night (for YouTube) is an independent project. It isn't made or endorsed by YouTube or Google.
