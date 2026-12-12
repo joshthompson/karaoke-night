@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  One of the store's 1280×800 screenshots: the extension's own pictures
+  (made first, at /raw/<lang>/) with words around them, from captions.json
+  (served as /words.json, for the language being made).
+  - n: which screenshot, 1 to 5
+  - lang: the language, as a folder of _locales/
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; width: 1280px; height: 800px; overflow: hidden; position: relative; color: #f4efff;
+    font-family: "SF Pro Display", system-ui, "Noto Sans", "Hiragino Sans", "PingFang TC", "Apple SD Gothic Neo", "Thonburi", "Kohinoor Devanagari", "Geeza Pro", sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #2c1450 0%, #140a26 60%, #0d0619 100%);
+  }
+  .pixel { image-rendering: pixelated }
+  header { text-align: center; padding: 52px 60px 0 }
+  h1 { margin: 0; font-size: 50px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15 }
+  h1 em { font-style: normal; color: #b98cff }
+  p.sub { margin: 14px auto 0; max-width: 1000px; font-size: 23px; line-height: 1.4; color: #c3b6dd }
+  .shot {
+    position: absolute; left: 50%; translate: -50% 0; top: 232px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .08);
+  }
+  .shot img { display: block; width: 100% }
+  .sparkle {
+    position: absolute; width: 12px; height: 12px;
+    background: linear-gradient(#ffe066 0 0) center / 4px 12px no-repeat, linear-gradient(#ffe066 0 0) center / 12px 4px no-repeat;
+  }
+
+  /* The first: the name, and the setup guide's picture of the room */
+  .hero { display: flex; align-items: center; gap: 56px; height: 100%; padding: 0 70px }
+  .hero .text { flex: 0 0 380px }
+  .hero .logo { width: 112px; height: 112px }
+  .hero h1 { font-size: 60px; line-height: 1.02; margin-top: 22px }
+  .hero .for { font-size: 26px; color: #c3b6dd; margin-top: 8px; font-weight: 600 }
+  .hero p.sub { margin: 28px 0 0; text-align: start; font-size: 24px }
+  .hero .art { flex: 1; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .08) }
+  .hero .art img { display: block; width: 100% }
+</style>
+</head>
+<body>
+<script type="module">
+  const params = new URLSearchParams(location.search)
+  const lang = params.get('lang') || 'en'
+  const n = Number(params.get('n'))
+  const words = await (await fetch('/words.json')).json()
+  document.documentElement.lang = lang.replace('_', '-')
+  if (['ar', 'fa', 'he', 'ur'].includes(lang.split('_')[0])) document.documentElement.dir = 'rtl'
+
+  const escape = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
+  // *These words* stand out
+  const marked = text => escape(text).replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  const raw = `/raw/${lang}`
+
+  // [caption, picture, width]
+  const SHOTS = {
+    2: ['controls', `<img src="${raw}/controls.png">`, 1100],
+    3: ['titleCard', `<img src="${raw}/title-card.png">`, 1000],
+    4: ['keyAndSpeed', `<img src="${raw}/player-panel.png">`, 'fit'],
+    5: ['stats', `<img src="${raw}/stats.png">`, 1100],
+  }
+
+  if (n === 1) {
+    document.body.innerHTML = `
+      <div class="hero">
+        <div class="text">
+          <img class="logo pixel" src="/extension/assets/logo.png">
+          <h1>${escape(words.name.title)}</h1>
+          <div class="for">${escape(words.name.rest)}</div>
+          <p class="sub">${marked(words.hero)}</p>
+        </div>
+        <div class="art"><img class="pixel" src="/extension/assets/setup/room.png"></div>
+      </div>
+      <i class="sparkle" style="left: 60px; top: 70px"></i>
+      <i class="sparkle" style="left: 1200px; top: 720px"></i>
+      <i class="sparkle" style="left: 470px; top: 650px"></i>`
+  } else {
+    const [key, picture, width] = SHOTS[n]
+    document.body.innerHTML = `
+      <header><h1>${marked(words[key].title)}</h1><p class="sub">${marked(words[key].text)}</p></header>
+      <div class="shot">${picture}</div>
+      <i class="sparkle" style="left: 70px; top: 64px"></i>
+      <i class="sparkle" style="left: 1196px; top: 120px"></i>`
+    const shot = document.querySelector('.shot')
+    const image = shot.querySelector('img')
+    await image.decode()
+    // Below the words, however many lines they take
+    const top = Math.max(232, document.querySelector('header').getBoundingClientRect().bottom + 48)
+    shot.style.top = `${top}px`
+    // The close-up's shown whole, as big as fits
+    shot.style.width = `${width === 'fit' ? Math.min(640, (800 - top - 32) * image.naturalWidth / image.naturalHeight) : width}px`
+  }
+  await Promise.all([...document.images].map(image => image.decode().catch(() => {})))
+  await document.fonts.ready
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

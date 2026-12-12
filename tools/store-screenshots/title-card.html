@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- The Player's title card before a song, at 1280×720. See fake-extension.js for the query parameters. -->
+<html>
+<head>
+<meta charset="utf-8">
+<script src="fake-extension.js"></script>
+<link rel="stylesheet" href="/extension/styles/variables.css">
+<link rel="stylesheet" href="/extension/styles/youtube.css">
+<style>
+  body { margin: 0; font-family: Roboto, Arial, sans-serif }
+  .stage { position: relative; width: 1280px; height: 720px; container-type: size; font-size: 6cqh }
+</style>
+</head>
+<body>
+<div class="stage"></div>
+<script type="module">
+  const { titleCardHtml } = await import('/extension/scripts/title-card.mjs')
+  const { localize } = await import('/extension/scripts/i18n.mjs')
+  const stage = document.querySelector('.stage')
+  stage.innerHTML = titleCardHtml({
+    id: 'i0', name: 'Jamie + Remi', speed: 1, active: true, position: 0,
+    video: { id: 'song0', title: 'Moonlight Disco Party (Karaoke)', url: '/watch?v=song0', image: '/thumbs/song0.png', duration: 222 },
+  })
+  localize(stage)
+  await document.fonts.ready
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

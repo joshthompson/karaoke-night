@@ -1,0 +1,142 @@
+{
+  "en": {
+    "hero": "Karaoke at home on two screens: one to run the night, one for everyone to sing along to.",
+    "controls": { "title": "Line up songs *and singers*", "text": "Search YouTube, choose who’s singing and run the whole night from your laptop." },
+    "titleCard": { "title": "A big intro for *every singer*", "text": "The big screen shows who’s up next, with a fanfare to bring them on." },
+    "keyAndSpeed": { "title": "Change the *key* or *speed*", "text": "Make any song fit the singer. Pause, skip and restart from the controls, too." },
+    "stats": { "title": "Fun stats *from the night*", "text": "Who sang most, the busiest hour, and the songs everyone keeps coming back to." }
+  },
+  "ar": {
+    "hero": "كاريوكي في البيت على شاشتين: واحدة لإدارة السهرة، وأخرى ليغنّي معها الجميع.",
+    "controls": { "title": "رتّب الأغاني *والمغنّين*", "text": "ابحث في YouTube، واختر من سيغنّي، وأدِر السهرة كلها من حاسوبك." },
+    "titleCard": { "title": "تقديم كبير *لكل مغنٍّ*", "text": "تعرض الشاشة الكبيرة من سيغنّي تاليًا، مع موسيقى احتفالية لاستقباله." },
+    "keyAndSpeed": { "title": "غيّر *الطبقة* أو *السرعة*", "text": "اجعل أي أغنية تناسب المغنّي. وأوقِفها مؤقتًا أو تخطَّها أو أعِدها من البداية أيضًا." },
+    "stats": { "title": "إحصاءات ممتعة *من السهرة*", "text": "من غنّى أكثر، وأكثر ساعة ازدحامًا، والأغاني التي يعود إليها الجميع." }
+  },
+  "de": {
+    "hero": "Karaoke zu Hause auf zwei Bildschirmen: einer, um den Abend zu steuern, einer zum Mitsingen für alle.",
+    "controls": { "title": "Songs *und Sänger* planen", "text": "Auf YouTube suchen, auswählen, wer singt, und den ganzen Abend vom Laptop aus steuern." },
+    "titleCard": { "title": "Ein großer Auftritt *für jeden*", "text": "Der große Bildschirm zeigt, wer als Nächstes dran ist – mit einer Fanfare zum Auftritt." },
+    "keyAndSpeed": { "title": "*Tonart* oder *Tempo* ändern", "text": "So passt jeder Song zur Stimme. Pausieren, überspringen und neu starten geht auch." },
+    "stats": { "title": "Lustige Statistiken *vom Abend*", "text": "Wer am meisten gesungen hat, die vollste Stunde und die Songs, die immer wieder kommen." }
+  },
+  "es": {
+    "hero": "Karaoke en casa con dos pantallas: una para dirigir la noche y otra para que todos canten.",
+    "controls": { "title": "Organiza canciones *y cantantes*", "text": "Busca en YouTube, elige quién canta y dirige toda la noche desde tu portátil." },
+    "titleCard": { "title": "Una gran entrada *para cada cantante*", "text": "La pantalla grande anuncia a quien canta después, con una fanfarria para recibirle." },
+    "keyAndSpeed": { "title": "Cambia el *tono* o la *velocidad*", "text": "Adapta cualquier canción a quien canta. Y pausa, salta o vuelve a empezar desde los controles." },
+    "stats": { "title": "Estadísticas divertidas *de la noche*", "text": "Quién cantó más, la hora con más ambiente y las canciones a las que todos vuelven." }
+  },
+  "fr": {
+    "hero": "Le karaoké à la maison sur deux écrans : un pour animer la soirée, un pour que tout le monde chante.",
+    "controls": { "title": "Programmez chansons *et chanteurs*", "text": "Cherchez sur YouTube, choisissez qui chante et animez toute la soirée depuis votre ordinateur." },
+    "titleCard": { "title": "Une grande entrée *pour chaque chanteur*", "text": "Le grand écran annonce qui chante ensuite, avec une fanfare pour l’accueillir." },
+    "keyAndSpeed": { "title": "Changez la *tonalité* ou la *vitesse*", "text": "Adaptez chaque chanson à la voix. Mettez en pause, passez ou recommencez depuis les commandes." },
+    "stats": { "title": "Les stats amusantes *de la soirée*", "text": "Qui a le plus chanté, l’heure la plus animée et les chansons que tout le monde redemande." }
+  },
+  "hi": {
+    "hero": "घर पर दो स्क्रीन वाला कराओके: एक से पूरी शाम चलाइए, दूसरी पर सब साथ गाएँ।",
+    "controls": { "title": "गाने *और गायक* तय करें", "text": "YouTube पर खोजें, चुनें कि कौन गाएगा, और पूरी शाम अपने लैपटॉप से चलाएँ।" },
+    "titleCard": { "title": "*हर गायक* की शानदार एंट्री", "text": "बड़ी स्क्रीन बताती है कि अगला कौन है, स्वागत की धुन के साथ।" },
+    "keyAndSpeed": { "title": "*स्केल* या *स्पीड* बदलें", "text": "हर गाने को गायक की आवाज़ के हिसाब से ढालें। रोकें, आगे बढ़ें या फिर से शुरू करें।" },
+    "stats": { "title": "शाम के *मज़ेदार आंकड़े*", "text": "किसने सबसे ज़्यादा गाया, सबसे व्यस्त घंटा, और वे गाने जिन पर सब लौटते हैं।" }
+  },
+  "id": {
+    "hero": "Karaoke di rumah dengan dua layar: satu untuk mengatur acara, satu untuk dinyanyikan bersama.",
+    "controls": { "title": "Atur lagu *dan penyanyi*", "text": "Cari di YouTube, pilih siapa yang bernyanyi, dan atur seluruh acara dari laptop Anda." },
+    "titleCard": { "title": "Sambutan meriah *untuk setiap penyanyi*", "text": "Layar besar menampilkan siapa yang tampil berikutnya, lengkap dengan fanfare." },
+    "keyAndSpeed": { "title": "Ubah *nada* atau *kecepatan*", "text": "Sesuaikan lagu apa pun dengan penyanyinya. Jeda, lewati, dan ulangi dari kontrol juga." },
+    "stats": { "title": "Statistik seru *dari malam ini*", "text": "Siapa yang paling sering bernyanyi, jam paling ramai, dan lagu yang terus diulang." }
+  },
+  "it": {
+    "hero": "Il karaoke a casa su due schermi: uno per gestire la serata, uno per far cantare tutti.",
+    "controls": { "title": "Metti in fila canzoni *e cantanti*", "text": "Cerca su YouTube, scegli chi canta e gestisci tutta la serata dal tuo portatile." },
+    "titleCard": { "title": "Un grande ingresso *per ogni cantante*", "text": "Il grande schermo mostra chi tocca dopo, con una fanfara ad accoglierlo." },
+    "keyAndSpeed": { "title": "Cambia *tonalità* o *velocità*", "text": "Adatta ogni canzone a chi canta. E metti in pausa, salta o ricomincia dai comandi." },
+    "stats": { "title": "Statistiche divertenti *della serata*", "text": "Chi ha cantato di più, l’ora più animata e le canzoni a cui tutti tornano." }
+  },
+  "ja": {
+    "hero": "おうちカラオケを2つの画面で。1つで進行を、もう1つでみんなで歌おう。",
+    "controls": { "title": "曲と*歌う人*を並べよう", "text": "YouTube で曲を探して、歌う人を選んで、ノートパソコンから夜をまるごと進行。" },
+    "titleCard": { "title": "*歌う人ごと*に華やかな紹介", "text": "大きな画面に次に歌う人を表示。ファンファーレでお出迎え。" },
+    "keyAndSpeed": { "title": "*キー*や*速さ*を変えよう", "text": "どの曲も歌う人に合わせられます。一時停止、スキップ、最初からも手元で。" },
+    "stats": { "title": "その夜の*楽しい統計*", "text": "いちばん歌った人、いちばん盛り上がった時間、みんなが何度も歌う曲。" }
+  },
+  "ko": {
+    "hero": "두 화면으로 즐기는 홈 노래방: 하나로 진행하고, 하나로 다 함께 노래해요.",
+    "controls": { "title": "노래와 *가수* 순서 정하기", "text": "YouTube에서 찾고, 누가 부를지 고르고, 노트북으로 밤새 진행하세요." },
+    "titleCard": { "title": "*모든 가수*를 위한 멋진 소개", "text": "큰 화면에 다음 차례가 누구인지 팡파르와 함께 보여 줘요." },
+    "keyAndSpeed": { "title": "*키*나 *속도* 바꾸기", "text": "어떤 노래든 부르는 사람에게 맞춰 보세요. 일시정지, 건너뛰기, 처음부터도 가능해요." },
+    "stats": { "title": "그날 밤의 *재미있는 통계*", "text": "누가 가장 많이 불렀는지, 가장 붐빈 시간, 모두가 다시 찾는 노래까지." }
+  },
+  "nl": {
+    "hero": "Karaoke thuis op twee schermen: één om de avond te regelen, één om samen mee te zingen.",
+    "controls": { "title": "Zet nummers *en zangers* klaar", "text": "Zoek op YouTube, kies wie er zingt en regel de hele avond vanaf je laptop." },
+    "titleCard": { "title": "Een groots intro *voor elke zanger*", "text": "Het grote scherm laat zien wie er nu aan de beurt is, met een fanfare erbij." },
+    "keyAndSpeed": { "title": "Verander de *toonsoort* of het *tempo*", "text": "Laat elk nummer bij de zanger passen. Pauzeren, overslaan en opnieuw beginnen kan ook." },
+    "stats": { "title": "Leuke statistieken *van de avond*", "text": "Wie het meest zong, het drukste uur en de nummers waar iedereen naar terugkeert." }
+  },
+  "pl": {
+    "hero": "Karaoke w domu na dwóch ekranach: na jednym prowadzisz wieczór, przy drugim wszyscy śpiewają.",
+    "controls": { "title": "Ułóż piosenki *i śpiewaków*", "text": "Szukaj w YouTube, wybieraj, kto śpiewa, i prowadź cały wieczór z laptopa." },
+    "titleCard": { "title": "Wielkie wejście *dla każdego*", "text": "Duży ekran pokazuje, kto śpiewa następny, z fanfarą na powitanie." },
+    "keyAndSpeed": { "title": "Zmień *tonację* lub *tempo*", "text": "Dopasuj każdą piosenkę do głosu. Pauzuj, pomijaj i zaczynaj od nowa." },
+    "stats": { "title": "Zabawne statystyki *z wieczoru*", "text": "Kto śpiewał najwięcej, najgorętsza godzina i piosenki, do których wszyscy wracają." }
+  },
+  "pt_BR": {
+    "hero": "Karaokê em casa com duas telas: uma para comandar a noite, outra para todo mundo cantar junto.",
+    "controls": { "title": "Organize músicas *e cantores*", "text": "Pesquise no YouTube, escolha quem canta e comande a noite toda do seu notebook." },
+    "titleCard": { "title": "Uma grande entrada *para cada cantor*", "text": "A tela grande mostra quem é o próximo, com uma fanfarra para recebê-lo." },
+    "keyAndSpeed": { "title": "Mude o *tom* ou a *velocidade*", "text": "Deixe qualquer música do jeito de quem canta. Pause, pule e recomece pelos controles." },
+    "stats": { "title": "Estatísticas divertidas *da noite*", "text": "Quem cantou mais, o horário mais animado e as músicas que todo mundo repete." }
+  },
+  "pt_PT": {
+    "hero": "Karaoke em casa com dois ecrãs: um para gerir a noite, outro para todos cantarem.",
+    "controls": { "title": "Organize músicas *e cantores*", "text": "Pesquise no YouTube, escolha quem canta e gira a noite toda a partir do seu portátil." },
+    "titleCard": { "title": "Uma grande entrada *para cada cantor*", "text": "O ecrã grande mostra quem é o próximo, com uma fanfarra a recebê-lo." },
+    "keyAndSpeed": { "title": "Mude o *tom* ou a *velocidade*", "text": "Ajuste qualquer música a quem canta. Pause, avance e recomece a partir dos controlos." },
+    "stats": { "title": "Estatísticas divertidas *da noite*", "text": "Quem cantou mais, a hora mais animada e as músicas a que todos voltam." }
+  },
+  "ru": {
+    "hero": "Караоке дома на двух экранах: на одном ведёте вечер, под другой поют все вместе.",
+    "controls": { "title": "Выстраивайте песни *и певцов*", "text": "Ищите на YouTube, выбирайте, кто поёт, и ведите весь вечер с ноутбука." },
+    "titleCard": { "title": "Яркий выход *для каждого певца*", "text": "Большой экран показывает, кто поёт следующим, под торжественные фанфары." },
+    "keyAndSpeed": { "title": "Меняйте *тональность* и *скорость*", "text": "Подстройте любую песню под голос. Пауза, пропуск и перезапуск тоже под рукой." },
+    "stats": { "title": "Забавная статистика *вечера*", "text": "Кто пел больше всех, самый оживлённый час и песни, к которым все возвращаются." }
+  },
+  "sv": {
+    "hero": "Karaoke hemma på två skärmar: en för att styra kvällen, en som alla sjunger med till.",
+    "controls": { "title": "Köa låtar *och sångare*", "text": "Sök på YouTube, välj vem som sjunger och styr hela kvällen från din laptop." },
+    "titleCard": { "title": "Ett stort intro *för varje sångare*", "text": "Den stora skärmen visar vem som står på tur, med en fanfar som välkomnar dem." },
+    "keyAndSpeed": { "title": "Ändra *tonart* eller *hastighet*", "text": "Få varje låt att passa sångaren. Pausa, hoppa över och börja om från kontrollerna." },
+    "stats": { "title": "Rolig statistik *från kvällen*", "text": "Vem som sjöng mest, den livligaste timmen och låtarna alla återvänder till." }
+  },
+  "th": {
+    "hero": "คาราโอเกะที่บ้านบนสองจอ: จอหนึ่งไว้คุมงาน อีกจอไว้ให้ทุกคนร้องตาม",
+    "controls": { "title": "จัดคิวเพลง *และคนร้อง*", "text": "ค้นหาใน YouTube เลือกคนร้อง แล้วคุมงานทั้งคืนจากแล็ปท็อปของคุณ" },
+    "titleCard": { "title": "เปิดตัวสุดอลังการ *ให้ทุกคนที่ร้อง*", "text": "จอใหญ่บอกว่าใครร้องคนต่อไป พร้อมเสียงแตรต้อนรับ" },
+    "keyAndSpeed": { "title": "ปรับ *คีย์* หรือ *ความเร็ว*", "text": "ปรับทุกเพลงให้เข้ากับคนร้อง หยุดชั่วคราว ข้าม และเริ่มใหม่ได้จากแผงควบคุม" },
+    "stats": { "title": "สถิติสนุก ๆ *ของคืนนี้*", "text": "ใครร้องมากที่สุด ชั่วโมงที่คึกคักที่สุด และเพลงที่ทุกคนวนกลับมาร้อง" }
+  },
+  "tr": {
+    "hero": "İki ekranda evde karaoke: biri geceyi yönetmek, diğeri herkesin birlikte söylemesi için.",
+    "controls": { "title": "Şarkıları *ve şarkıcıları* sıraya koy", "text": "YouTube’da ara, kimin söyleyeceğini seç ve tüm geceyi dizüstü bilgisayarından yönet." },
+    "titleCard": { "title": "*Her şarkıcıya* görkemli bir giriş", "text": "Büyük ekran sıradaki kişiyi bir fanfarla karşılayarak gösterir." },
+    "keyAndSpeed": { "title": "*Tonu* veya *hızı* değiştir", "text": "Her şarkıyı söyleyene uydur. Duraklat, atla ve baştan başlat da elinin altında." },
+    "stats": { "title": "Geceden *eğlenceli istatistikler*", "text": "En çok kim söyledi, en hareketli saat ve herkesin tekrar tekrar döndüğü şarkılar." }
+  },
+  "vi": {
+    "hero": "Karaoke tại nhà trên hai màn hình: một để điều khiển cuộc vui, một để mọi người cùng hát.",
+    "controls": { "title": "Xếp bài hát *và người hát*", "text": "Tìm trên YouTube, chọn người hát và điều khiển cả buổi tối từ máy tính xách tay." },
+    "titleCard": { "title": "Màn giới thiệu hoành tráng *cho mỗi người hát*", "text": "Màn hình lớn cho biết ai hát tiếp theo, kèm tiếng kèn chào đón." },
+    "keyAndSpeed": { "title": "Đổi *tông* hoặc *tốc độ*", "text": "Chỉnh bài hát nào cũng hợp với người hát. Tạm dừng, bỏ qua và hát lại ngay trên bảng điều khiển." },
+    "stats": { "title": "Thống kê vui *của buổi tối*", "text": "Ai hát nhiều nhất, giờ sôi động nhất và những bài ai cũng muốn hát lại." }
+  },
+  "zh_TW": {
+    "hero": "在家用兩個螢幕唱 KTV：一個主持整晚，一個讓大家一起跟著唱。",
+    "controls": { "title": "排好歌曲*和歌手*", "text": "在 YouTube 上搜尋、選好誰來唱，用筆電主持整個晚上。" },
+    "titleCard": { "title": "*每位歌手*都有盛大登場", "text": "大螢幕會顯示下一位是誰，還有號角聲迎接上台。" },
+    "keyAndSpeed": { "title": "調整*音調*或*速度*", "text": "讓每首歌都適合歌手。暫停、跳過和重新開始也都在控制面板上。" },
+    "stats": { "title": "今晚的*趣味統計*", "text": "誰唱得最多、最熱鬧的時段，還有大家一唱再唱的歌。" }
+  }
+}

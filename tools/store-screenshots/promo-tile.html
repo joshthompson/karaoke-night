@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- The store's 440×280 promo tile: the logo and name over the setup guide's picture of the room. lang: the language. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; width: 440px; height: 280px; overflow: hidden; position: relative; color: #fff; background: #140a26;
+    font-family: "SF Pro Display", system-ui, "Noto Sans", "Hiragino Sans", "PingFang TC", "Apple SD Gothic Neo", "Thonburi", "Kohinoor Devanagari", "Geeza Pro", sans-serif;
+  }
+  .art { position: absolute; right: 0; bottom: 0; width: 448px; height: 252px; background: url('/extension/assets/setup/room.png') 0 0 / 100% 100% no-repeat; image-rendering: pixelated }
+  .fade { position: absolute; inset: 0; background: linear-gradient(90deg, #140a26 0 120px, rgb(20 10 38 / .85) 150px, rgb(20 10 38 / 0) 200px), linear-gradient(#140a26 0 20px, rgb(20 10 38 / 0) 70px) }
+  .text { position: absolute; left: 26px; top: 50%; translate: 0 -50%; max-width: 200px }
+  .logo { width: 64px; height: 64px; image-rendering: pixelated; display: block }
+  h1 { margin: 14px 0 0; font-size: 38px; line-height: 1; font-weight: 800; letter-spacing: -.01em }
+  .for { margin-top: 6px; font-size: 17px; font-weight: 600; color: #c9b3ff }
+</style>
+</head>
+<body>
+<div class="art"></div><div class="fade"></div>
+<div class="text"><img class="logo" src="/extension/assets/logo.png"><h1>Karaoke<br>Night</h1><div class="for"></div></div>
+<script type="module">
+  const lang = new URLSearchParams(location.search).get('lang') || 'en'
+  document.documentElement.lang = lang.replace('_', '-')
+  const words = await (await fetch('/words.json')).json()
+  document.querySelector('.for').textContent = words.name.rest
+  await Promise.all([...document.images].map(image => image.decode().catch(() => {})))
+  await document.fonts.ready
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

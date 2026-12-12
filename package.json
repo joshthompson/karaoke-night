@@ -8,6 +8,7 @@
     "test:unit": "node --test 'tests/unit/*.test.mjs'",
     "build:site": "sh tools/build-site.sh",
     "preview:site": "sh tools/build-site.sh && python3 -m http.server 8000 -d dist/site",
+    "store:pictures": "node tools/make-store-screenshots.mjs",
     "test:youtube:setup": "npm --prefix tests run setup",
     "test:youtube": "npm --prefix tests test",
     "test:youtube:report": "npm --prefix tests run report"

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  Karaoke Controls (the Kiosk), as on YouTube, with a song playing on the
+  Player. See fake-extension.js for the query parameters, and:
+  - tab: the tab to show (queue, history, singers or stats)
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<script src="fake-extension.js"></script>
+<style>
+  body { margin: 0; font-family: Roboto, Arial, sans-serif }
+  .ytkn-kiosk-preview-placeholder { display: none !important }
+  /* What the Player's showing: a made-up karaoke video */
+  .fake-video {
+    position: fixed; z-index: 2147483000; overflow: hidden; border-radius: 12px; box-sizing: border-box;
+    background: #000 url('/extension/assets/title-card.png') center / cover; image-rendering: pixelated;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6%;
+    font-family: Roboto, system-ui, sans-serif; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .02em;
+  }
+  .fake-video::before { content: ''; position: absolute; inset: 0; background: rgb(10 3 24 / .35) }
+  .fake-video p {
+    position: relative; margin: .15em 0; font-size: var(--lyric); image-rendering: auto;
+    text-shadow: 0 0 .12em #000, 0 .06em 0 #000, 0 -.06em 0 #000, .06em 0 0 #000, -.06em 0 0 #000;
+  }
+  .fake-video b { color: #7ad7ff }
+</style>
+</head>
+<body>
+<ytd-app></ytd-app>
+<script type="module">
+  const params = new URLSearchParams(location.search)
+  for (const href of chrome.runtime.getManifest().content_scripts.flatMap(script => script.css ?? [])) {
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = chrome.runtime.getURL(href)
+    document.head.append(link)
+  }
+
+  const { Utils } = await import('/extension/scripts/utils.mjs')
+  Utils.videoImage = id => `/thumbs/${id}.png`
+  // The preview would go to the song's page on YouTube: the fake video stands in for it
+  Utils.youtubeNavigate = () => {}
+  const { State } = await import('/extension/scripts/state.mjs')
+  const { PlayerLink } = await import('/extension/scripts/player-link.mjs')
+  const { Kiosk } = await import('/extension/scripts/views/kiosk.mjs')
+
+  // The first song's 1:14 in, and playing
+  const started = Date.now() - 74000
+  const playing = () => {
+    PlayerLink.status = {
+      itemId: 'i0', time: (Date.now() - started) / 1000, duration: 222, paused: false, buffering: false, rate: 1,
+      titleCard: false, ad: false, keyProblem: null, at: Date.now(),
+    }
+  }
+  playing()
+  const tick = async () => { playing(); Kiosk.run(await State.load()) }
+  await tick()
+  setInterval(tick, 200)
+
+  document.querySelector(`[ytkn-tab=${params.get('tab') || 'queue'}]`)?.click()
+
+  const fake = document.createElement('div')
+  fake.className = 'fake-video'
+  fake.innerHTML = '<p><b>Under the disco</b> moonlight</p><p>we sing until the morning</p>'
+  document.body.append(fake)
+  const place = () => {
+    const slot = document.querySelector('.ytkn-kiosk-preview-slot')?.getBoundingClientRect()
+    if (!slot) return
+    Object.assign(fake.style, { left: `${slot.left}px`, top: `${slot.top}px`, width: `${slot.width}px`, height: `${slot.height}px` })
+    fake.style.setProperty('--lyric', `${slot.height * 0.085}px`)
+  }
+  place()
+  setInterval(place, 200)
+
+  await new Promise(resolve => setTimeout(resolve, 600))
+
+  // Words too long for their place, for the screenshot script to warn about:
+  // a name over its ⓘ (the speed, key and delay cards)
+  window.tooLong = [...document.querySelectorAll('.ytkn-info')].flatMap(info => {
+    const label = info.parentElement.querySelector(':scope > span')
+    if (!label) return []
+    const words = document.createRange()
+    words.selectNodeContents(label)
+    const text = [...words.getClientRects()].filter(rect => rect.width)
+    const button = info.getBoundingClientRect()
+    const over = text.some(rect => rect.right > button.left && rect.left < button.right && rect.bottom > button.top && rect.top < button.bottom)
+    // (Its own words, not the notes hidden in it)
+    const name = [...label.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim()
+    return over ? [`“${name}” runs under its ⓘ`] : []
+  })
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

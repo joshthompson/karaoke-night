@@ -87,7 +87,7 @@ extension/      The extension (Manifest V3): load this folder unpacked
   popup.html    The toolbar popup
   setup.html    The setup guide
 site/           The website (GitHub Pages)
-store/          Chrome Web Store screenshots and promo tile
+store/          Chrome Web Store screenshots, promo tiles and description, in each language (store/<language>/)
 tests/          Checks the extension against live YouTube (not part of the extension)
 tools/          Build, publishing and art scripts (not part of the extension)
 ```
@@ -123,6 +123,13 @@ pnpm preview:site  # builds the website and serves it at http://localhost:8000
 ```
 
 Raise `version` in `extension/manifest.json` before building a zip for a store update: the store won't take the same version twice.
+
+The store's screenshots and promo tiles (small and marquee) are made from the extension itself, in every language in `extension/_locales/`, into `store/<language>/`. Make them again after changing how Karaoke Controls or the title card look, or the words around them (in `tools/store-screenshots/captions.json`). It needs Google Chrome, and never touches YouTube: the songs and singers are made up.
+
+```sh
+pnpm store:pictures         # every language
+pnpm store:pictures de fr   # just these
+```
 
 `tests/` checks the extension still works on live YouTube, which can change (or try a change out on some visitors) at any time. It runs twice a day on GitHub and opens an issue when something breaks. To run it yourself: `pnpm test:youtube:setup` once, then `pnpm test:youtube`. See [tests/README.md](tests/README.md).
 
