@@ -1,0 +1,30 @@
+Förvandla vilken kväll som helst till karaokekväll med YouTube.
+
+Karaoke Night delar upp karaokekvällen på två skärmar. På din dator kan du i Karaokestyrning söka efter låtar, lägga dem i kö och välja vem som sjunger, utan att alla behöver se dig leta. På den stora skärmen (en tv, projektor eller extra skärm) visar Spelaren varje låt i helskärm så att alla kan sjunga med, och går sedan vidare till nästa av sig själv.
+
+DET HÄR KAN DU GÖRA
+• Sök på YouTube efter karaokeversioner av låtar, eller välj bland färdiga karaokespellistor
+• Välj vem som sjunger, även duetter och "Alla" för gruppsånger. Varje sångare får sitt eget pixelart-djur
+• Dra låtar i kön, eller använd Blanda sångare så att alla får sin tur
+• Ändra tonart eller hastighet på en låt så att den passar sångaren, innan den börjar eller medan den spelas
+• Följer inte texten med musiken? Med Fördröjning hålls texten eller musiken tillbaka tills de stämmer överens
+• Karaokevärdläge: före varje låt visar den stora skärmen vem som står på tur med en fanfar, och en röst kan annonsera sångaren högt
+• Se en live-förhandsvisning av den stora skärmen från styrningen och spela, pausa eller hoppa över därifrån
+• Se tillbaka på kvällens Historik och Statistik: vem som sjöng mest, mest hektiska timmen och låtarna som alla ständigt återkommer till
+• Avsluta kvällen med utmärkelser på den stora skärmen
+• Testa Experiment i Inställningar: sångarnas djur på scenen medan de sjunger, och Önskelåtar från gästernas telefoner med en QR-kod på den stora skärmen (kräver ett YouTube-konto)
+• Ljust och mörkt tema, på 20 språk
+
+KOM IGÅNG
+1. Klicka på Karaoke Night-ikonen i Chromes verktygsfält och välj Starta karaoke.
+2. Tryck på Öppna Spelaren i Karaokestyrning och dra Spelarens fönster till din tv eller projektor. Gör det helskärm och klicka på det en gång så att webbläsaren tillåter ljud.
+3. Lägg till sångare, köa några låtar och börja sjunga!
+I tilläggets popup finns en steg-för-steg-guide med bilder för installationen.
+
+BRA ATT VETA
+• Låtarna spelas från YouTube. Utan YouTube Premium kan YouTube visa reklam före låtarna, och någon måste trycka på Hoppa över på den stora skärmen. För en smidig kväll utan avbrott rekommenderar vi YouTube Premium.
+• Karaoke Night samlar inte in några uppgifter om dig. Din kö, dina sångare och din historik stannar i webbläsaren.
+• Gjort för hemmabruk: fester med vänner och familj.
+• Gratis och öppen källkod: github.com/joshthompson/karaoke-night
+
+Karaoke Night (för YouTube) är ett oberoende projekt. Det görs eller stöds inte av YouTube eller Google.

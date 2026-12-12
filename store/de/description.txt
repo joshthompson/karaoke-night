@@ -1,0 +1,30 @@
+Mach aus jedem Abend einen Karaoke-Abend – mit YouTube.
+
+Karaoke Night teilt Karaoke auf zwei Bildschirme auf. Auf deinem Laptop kannst du mit der Karaoke-Steuerung Songs suchen, in die Warteschlange legen und festlegen, wer singt – ohne dass dir alle beim Suchen zusehen. Auf dem großen Bildschirm (Fernseher, Beamer oder zweiter Monitor) zeigt der Player jeden Song im Vollbild zum Mitsingen und springt danach von selbst zum nächsten.
+
+DAS KANNST DU TUN
+• YouTube nach Karaoke-Versionen von Songs durchsuchen oder aus fertigen Karaoke-Playlists wählen
+• Festlegen, wer singt – auch Duette und „Alle“ für Gruppensongs. Jeder Sänger bekommt sein eigenes Pixel-Art-Tier
+• Songs in der Warteschlange verschieben oder die Sänger mischen, damit jeder drankommt
+• Tonart oder Tempo eines Songs an den Sänger anpassen, vor dem Start oder währenddessen
+• Text und Musik laufen auseinander? Mit dem Versatz verzögerst du den Text oder die Musik, bis beides passt
+• Karaoke-Moderationsmodus: Vor jedem Song zeigt der große Bildschirm mit einer Fanfare, wer als Nächstes dran ist, und eine Stimme kann es auch laut ansagen
+• Eine Live-Vorschau des großen Bildschirms in der Steuerung ansehen und dort abspielen, pausieren oder überspringen
+• Verlauf und Statistik des Abends ansehen: wer am meisten gesungen hat, die stärkste Stunde und die Songs, zu denen alle immer wieder zurückkehren
+• Den Abend mit Auszeichnungen auf dem großen Bildschirm beenden
+• Die Experimente in den Einstellungen ausprobieren: die Tiere der Singenden auf der Bühne, während sie singen, und Songwünsche vom Handy der Gäste per QR-Code auf dem großen Bildschirm (YouTube-Konto nötig)
+• Heller und dunkler Modus, in 20 Sprachen
+
+LOS GEHT'S
+1. Klicke in der Chrome-Symbolleiste auf das Karaoke-Night-Symbol und wähle Karaoke starten.
+2. Klicke in der Karaoke-Steuerung auf Player öffnen und zieh das Player-Fenster auf deinen Fernseher oder Beamer. Schalte es auf Vollbild und klicke einmal hinein, damit der Browser Ton abspielen darf.
+3. Füge deine Sänger hinzu, stell ein paar Songs in die Warteschlange und sing los!
+Im Popup der Erweiterung findest du eine bebilderte Schritt-für-Schritt-Anleitung zur Einrichtung.
+
+GUT ZU WISSEN
+• Die Songs laufen über YouTube. Ohne YouTube Premium zeigt YouTube eventuell Werbung vor den Songs, und jemand muss auf dem großen Bildschirm auf Überspringen drücken. Für einen reibungslosen Abend ohne Unterbrechungen empfehlen wir YouTube Premium.
+• Karaoke Night sammelt keinerlei Daten von dir. Warteschlange, Sänger und Verlauf bleiben in deinem Browser.
+• Gemacht für zu Hause: Partys mit Freunden und Familie.
+• Kostenlos und Open Source: github.com/joshthompson/karaoke-night
+
+Karaoke Night (für YouTube) ist ein unabhängiges Projekt. Es wird weder von YouTube noch von Google hergestellt oder unterstützt.

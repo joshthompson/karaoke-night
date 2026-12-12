@@ -1,0 +1,30 @@
+YouTube ile her geceyi karaoke gecesine çevir.
+
+Karaoke Night, karaokeyi iki ekrana böler. Dizüstü bilgisayarında Karaoke Kontrolleri ile şarkı arar, sıraya dizer ve kimin söyleyeceğini seçersin; üstelik herkes senin arama yapmanı izlemek zorunda kalmaz. Büyük ekranda (TV, projeksiyon ya da ikinci monitör) ise Oynatıcı her şarkıyı tam ekran gösterir, herkes hep birlikte söyler, sonra da kendiliğinden bir sonraki şarkıya geçer.
+
+NELER YAPABİLİRSİN
+• YouTube'da şarkıların karaoke versiyonlarını ara ya da hazır karaoke çalma listelerinden seç
+• Kimin söyleyeceğini seç; düetler ve toplu şarkılar için "Herkes" de var. Her şarkıcının kendine ait piksel sanatı bir hayvanı olur
+• Şarkıları sırada sürükleyerek yerlerini değiştir ya da "Şarkıcıları karıştır" ile herkese sıra gelsin
+• Şarkının tonunu veya hızını şarkıcıya göre ayarla; şarkı başlamadan önce de, çalarken de
+• Sözler müzikle uyuşmuyor mu? Gecikme, sözler ile müzik birbirini tutturana kadar birini geciktirir
+• Karaoke Sunucu Modu: her şarkıdan önce büyük ekran, fanfar eşliğinde sıradaki kişiyi gösterir; bir ses de onu yüksek sesle anons edebilir
+• Büyük ekranın canlı önizlemesini kontrollerden izle, oradan oynat, duraklat veya atla
+• Gecenin geçmişine ve istatistiklerine göz at: en çok kim söyledi, en hareketli saat hangisiydi, herkesin tekrar tekrar açtığı şarkılar hangileri
+• Geceyi büyük ekranda ödüllerle bitir
+• Ayarlar'daki deneysel özellikleri dene: söyleyenlerin hayvanları şarkı sırasında sahnede, ayrıca misafirlerin telefonlarından QR kodla şarkı istekleri (YouTube hesabı gerekir)
+• Açık ve koyu temalar, 20 dilde
+
+BAŞLAMAK İÇİN
+1. Chrome araç çubuğundaki Karaoke Night simgesine tıkla ve "Karaokeyi başlat"ı seç.
+2. Karaoke Kontrolleri'nde "Oynatıcıyı aç"a bas ve Oynatıcı penceresini TV'ne ya da projeksiyonuna sürükle. Tam ekran yap ve tarayıcı sesi çalmaya izin versin diye bir kez tıkla.
+3. Şarkıcılarını ekle, birkaç şarkıyı sıraya koy ve söylemeye başla!
+Eklentinin açılır penceresinde resimli, adım adım bir kurulum rehberi var.
+
+BİLMEKTE FAYDA VAR
+• Şarkılar YouTube'dan oynatılır. YouTube Premium yoksa YouTube şarkılardan önce reklam gösterebilir ve birinin büyük ekranda "Atla"ya basması gerekir. Kesintisiz, akıcı bir gece için YouTube Premium'u öneririz.
+• Karaoke Night verilerinin hiçbirini toplamaz. Sıran, şarkıcıların ve geçmişin tarayıcında kalır.
+• Ev kullanımı için yapıldı: arkadaş ve aile partileri.
+• Ücretsiz ve açık kaynak: github.com/joshthompson/karaoke-night
+
+Karaoke Night (YouTube için) bağımsız bir projedir. YouTube veya Google tarafından yapılmamıştır ve onaylanmamıştır.

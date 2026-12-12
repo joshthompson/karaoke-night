@@ -1,0 +1,30 @@
+Maak van elke avond een karaokeavond met YouTube.
+
+Karaoke Night verdeelt karaoke over twee schermen. Op je laptop kun je met Karaokebediening nummers zoeken, in de wachtrij zetten en kiezen wie er zingt, zonder dat iedereen je zoekwerk ziet. Op het grote scherm (een tv, beamer of tweede monitor) laat de Speler elk nummer schermvullend zien zodat iedereen kan meezingen, en gaat daarna vanzelf door naar het volgende.
+
+WAT KUN JE DOEN
+• Zoek op YouTube naar karaokeversies van nummers, of kies uit kant-en-klare karaokeplaylists
+• Kies wie er zingt, ook duetten en "Iedereen" voor groepsnummers. Elke zanger krijgt zijn eigen pixelart-dier
+• Sleep nummers door de wachtrij, of gebruik Zangers mixen zodat iedereen aan de beurt komt
+• Pas de toonsoort of het tempo van een nummer aan op de zanger, voordat het begint of terwijl het speelt
+• Lopen de songteksten niet gelijk met de muziek? Met Vertraging houd je de tekst of de muziek net zo lang terug tot ze weer samenvallen
+• Karaoke-presentatormodus: voor elk nummer laat het grote scherm met een fanfare zien wie er aan de beurt is, en een stem kan de zanger hardop aankondigen
+• Bekijk vanuit de bediening een live voorbeeld van het grote scherm, en speel af, pauzeer of sla over
+• Blik terug op de Geschiedenis en Statistieken van de avond: wie het meest zong, het drukste uur en de nummers waar iedereen steeds op terugkomt
+• Sluit de avond af met prijzen op het grote scherm
+• Probeer de Experimenten in de Instellingen: de dieren van de zangers op het podium terwijl ze zingen, en verzoeknummers van de telefoons van gasten met een QR-code op het grote scherm (vereist een YouTube-account)
+• Lichte en donkere thema's, in 20 talen
+
+AAN DE SLAG
+1. Klik op het Karaoke Night-icoon in de werkbalk van Chrome en kies Start karaoke.
+2. Druk in de Karaokebediening op Open Speler en sleep het Speler-venster naar je tv of beamer. Zet het op volledig scherm en klik er één keer op, zodat de browser geluid toestaat.
+3. Voeg je zangers toe, zet een paar nummers in de wachtrij en begin met zingen!
+In de pop-up van de extensie vind je een stapsgewijze installatiegids met plaatjes.
+
+HANDIG OM TE WETEN
+• Nummers worden afgespeeld via YouTube. Zonder YouTube Premium kan YouTube advertenties voor nummers tonen, en moet iemand op het grote scherm op Overslaan drukken. Voor een vlotte avond zonder onderbrekingen raden we YouTube Premium aan.
+• Karaoke Night verzamelt geen gegevens van jou. Je wachtrij, zangers en geschiedenis blijven in je browser.
+• Gemaakt voor thuisgebruik: feestjes met vrienden en familie.
+• Gratis en open source: github.com/joshthompson/karaoke-night
+
+Karaoke Night (voor YouTube) is een onafhankelijk project. Het is niet gemaakt of goedgekeurd door YouTube of Google.

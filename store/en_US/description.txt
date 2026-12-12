@@ -1,0 +1,30 @@
+Turn any night into karaoke night with YouTube.
+
+Karaoke Night splits karaoke across two screens. On your laptop, Karaoke Controls let you search for songs, line them up and choose who's singing, without everyone watching you search. On the big screen (a TV, projector or second monitor), the Player shows each song full screen for everyone to sing along to, then moves on to the next one by itself.
+
+WHAT YOU CAN DO
+• Search YouTube for karaoke versions of songs, or pick from ready-made karaoke playlists
+• Choose who's singing, including duets and "Everyone" for group songs. Each singer gets their own pixel-art animal
+• Drag songs around the queue, or mix up singers so everyone gets a turn
+• Change the key or speed of a song to suit the singer, before it starts or while it plays
+• Lyrics out of time with the music? Delay holds back the lyrics or the music until they match
+• Karaoke Host Mode: before each song, the big screen shows who's up next with a fanfare, and a voice can announce them out loud
+• Watch a live preview of the big screen from the controls, and play, pause or skip from there
+• Look back at the night's history and stats: who sang most, the busiest hour and the songs everyone keeps coming back to
+• End the night with awards on the big screen
+• Try the experiments in Settings: singers' animals on stage while they sing, and song requests from guests' phones with a QR code on the big screen (needs a YouTube account)
+• Light and dark themes, in 20 languages
+
+GETTING STARTED
+1. Click the Karaoke Night icon in Chrome's toolbar and choose Start karaoke.
+2. In Karaoke Controls, press Open Player and drag the Player window to your TV or projector. Make it full screen, and click it once so the browser lets it play sound.
+3. Add your singers, queue some songs and start singing!
+There's a step-by-step setup guide with pictures in the extension's popup.
+
+GOOD TO KNOW
+• Songs play from YouTube. Without YouTube Premium, YouTube may show ads before songs, and someone has to press Skip on the big screen. For a smooth night with no interruptions, we suggest YouTube Premium.
+• Karaoke Night doesn't collect any of your data. Your queue, singers and history stay in your browser.
+• Made for home use: parties with friends and family.
+• Free and open source: github.com/joshthompson/karaoke-night
+
+Karaoke Night (for YouTube) is an independent project. It isn't made or endorsed by YouTube or Google.

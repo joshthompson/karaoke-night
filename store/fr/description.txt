@@ -1,0 +1,30 @@
+Transformez n'importe quelle soirée en soirée karaoké avec YouTube.
+
+Karaoke Night répartit le karaoké sur deux écrans. Sur votre ordinateur portable, les Commandes karaoké vous permettent de chercher des chansons, de les mettre en file d'attente et de choisir qui chante, sans que tout le monde vous regarde chercher. Sur le grand écran (téléviseur, vidéoprojecteur ou second moniteur), le Lecteur affiche chaque chanson en plein écran pour que tout le monde chante, puis passe tout seul à la suivante.
+
+CE QUE VOUS POUVEZ FAIRE
+• Chercher sur YouTube des versions karaoké de chansons, ou piocher dans des playlists karaoké toutes prêtes
+• Choisir qui chante, y compris les duos et « Tout le monde » pour les chansons de groupe. Chaque chanteur a son propre animal en pixel art
+• Faire glisser les chansons dans la file, ou mélanger les chanteurs pour que chacun ait son tour
+• Changer la tonalité ou la vitesse d'une chanson selon le chanteur, avant son début ou pendant la lecture
+• Paroles décalées par rapport à la musique ? Le Décalage retarde les paroles ou la musique jusqu'à ce qu'elles coïncident
+• Mode animateur karaoké : avant chaque chanson, le grand écran annonce qui passe ensuite avec une fanfare, et une voix peut l'annoncer à haute voix
+• Suivre un aperçu en direct du grand écran depuis les commandes, et lancer, mettre en pause ou passer une chanson depuis là
+• Revoir l'historique et les stats de la soirée : qui a le plus chanté, l'heure la plus animée et les chansons que tout le monde redemande
+• Terminer la soirée avec les récompenses sur le grand écran
+• Essayer les expériences dans les Paramètres : les animaux des chanteurs sur scène pendant qu'ils chantent, et des demandes de chansons depuis le téléphone des invités avec un QR code sur le grand écran (compte YouTube requis)
+• Thèmes clair et sombre, en 20 langues
+
+POUR COMMENCER
+1. Cliquez sur l'icône Karaoke Night dans la barre d'outils de Chrome et choisissez Lancer le karaoké.
+2. Dans les Commandes karaoké, appuyez sur Ouvrir le Lecteur et faites glisser la fenêtre du Lecteur vers votre téléviseur ou votre vidéoprojecteur. Passez-la en plein écran et cliquez une fois dessus pour que le navigateur autorise le son.
+3. Ajoutez vos chanteurs, mettez quelques chansons en file et chantez !
+Un guide d'installation pas à pas, avec des images, est disponible dans la fenêtre contextuelle de l'extension.
+
+BON À SAVOIR
+• Les chansons sont lues depuis YouTube. Sans YouTube Premium, YouTube peut afficher des publicités avant les chansons, et quelqu'un doit appuyer sur Passer sur le grand écran. Pour une soirée fluide et sans interruption, nous recommandons YouTube Premium.
+• Karaoke Night ne collecte aucune de vos données. Votre file d'attente, vos chanteurs et votre historique restent dans votre navigateur.
+• Conçu pour un usage domestique : fêtes entre amis et en famille.
+• Gratuit et open source : github.com/joshthompson/karaoke-night
+
+Karaoke Night (pour YouTube) est un projet indépendant. Il n'est ni conçu ni approuvé par YouTube ou Google.

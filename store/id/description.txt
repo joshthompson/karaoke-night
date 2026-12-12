@@ -1,0 +1,30 @@
+Ubah malam apa pun jadi malam karaoke bersama YouTube.
+
+Karaoke Night membagi karaoke ke dua layar. Di laptopmu, Kontrol Karaoke memungkinkanmu mencari lagu, mengantre lagu, dan memilih siapa yang bernyanyi, tanpa membuat semua orang menonton kamu mencari. Di layar besar (TV, proyektor, atau monitor kedua), Player menampilkan setiap lagu layar penuh agar semua bisa ikut bernyanyi, lalu berpindah sendiri ke lagu berikutnya.
+
+YANG BISA KAMU LAKUKAN
+• Cari versi karaoke lagu di YouTube, atau pilih dari playlist karaoke yang sudah jadi
+• Pilih siapa yang bernyanyi, termasuk duet dan "Semua" untuk lagu bersama. Setiap penyanyi punya hewan pixel-art sendiri
+• Geser lagu di antrean, atau acak penyanyi supaya semua kebagian giliran
+• Ubah nada atau kecepatan lagu agar pas dengan penyanyinya, sebelum lagu mulai atau saat lagu berjalan
+• Lirik tidak pas dengan musiknya? Gunakan Tunda untuk menahan lirik atau musik sampai keduanya sinkron
+• Mode Pembawa Acara Karaoke: sebelum setiap lagu, layar besar menampilkan siapa yang tampil berikutnya lengkap dengan fanfare, dan sebuah suara bisa mengumumkannya
+• Lihat pratinjau langsung layar besar dari kontrol, lalu putar, jeda, atau lewati lagu dari sana
+• Lihat kembali riwayat dan statistik malam itu: siapa paling sering bernyanyi, jam paling ramai, dan lagu yang selalu diminta lagi
+• Akhiri malam dengan penghargaan di layar besar
+• Coba eksperimen di Setelan: hewan para penyanyi naik ke panggung saat mereka bernyanyi, dan permintaan lagu dari ponsel tamu lewat kode QR di layar besar (perlu akun YouTube)
+• Tema terang dan gelap, dalam 20 bahasa
+
+CARA MEMULAI
+1. Klik ikon Karaoke Night di toolbar Chrome lalu pilih Mulai karaoke.
+2. Di Kontrol Karaoke, tekan Buka Player dan seret jendela Player ke TV atau proyektormu. Buat layar penuh, lalu klik sekali agar browser mengizinkannya memutar suara.
+3. Tambahkan penyanyi, antre beberapa lagu, dan mulai bernyanyi!
+Ada panduan penyiapan langkah demi langkah dengan gambar di popup ekstensi.
+
+PERLU DIKETAHUI
+• Lagu diputar dari YouTube. Tanpa YouTube Premium, YouTube bisa menampilkan iklan sebelum lagu, dan seseorang harus menekan Lewati di layar besar. Agar malammu lancar tanpa gangguan, kami sarankan YouTube Premium.
+• Karaoke Night tidak mengumpulkan data apa pun darimu. Antrean, penyanyi, dan riwayatmu tetap ada di browser.
+• Dibuat untuk penggunaan di rumah: pesta bersama teman dan keluarga.
+• Gratis dan open source: github.com/joshthompson/karaoke-night
+
+Karaoke Night (untuk YouTube) adalah proyek independen. Aplikasi ini tidak dibuat atau didukung oleh YouTube maupun Google.

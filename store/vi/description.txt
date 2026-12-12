@@ -1,0 +1,30 @@
+Biến mọi buổi tối thành đêm karaoke với YouTube.
+
+Karaoke Night chia karaoke ra hai màn hình. Trên laptop, Điều khiển Karaoke giúp bạn tìm bài, xếp hàng chờ và chọn ai hát mà không để cả nhà phải ngồi xem bạn gõ tìm kiếm. Trên màn hình lớn (TV, máy chiếu hoặc màn hình thứ hai), Trình phát chiếu từng bài toàn màn hình để mọi người cùng hát theo, rồi tự chuyển sang bài kế tiếp.
+
+BẠN CÓ THỂ LÀM GÌ
+• Tìm trên YouTube các bản karaoke của bài hát, hoặc chọn từ những danh sách phát karaoke có sẵn
+• Chọn ai hát, kể cả song ca và "Mọi người" cho những bài cả nhóm cùng hát. Mỗi người hát có một con vật pixel art riêng
+• Kéo thả bài hát trong hàng chờ, hoặc bấm "Xen kẽ người hát" để ai cũng có lượt
+• Đổi tông hoặc tốc độ bài hát cho hợp với người hát, trước khi bắt đầu hay ngay khi đang phát
+• Lời lệch nhịp với nhạc? Độ trễ sẽ giữ lời hoặc nhạc lại cho đến khi khớp nhau
+• Chế độ MC karaoke: trước mỗi bài, màn hình lớn hiện người hát kế tiếp kèm nhạc fanfare, và một giọng nói có thể xướng tên họ
+• Xem bản xem trước trực tiếp của màn hình lớn ngay trong phần điều khiển, rồi phát, tạm dừng hoặc chuyển bài từ đó
+• Xem lại Lịch sử và Thống kê của đêm nhạc: ai hát nhiều nhất, giờ sôi động nhất và những bài ai cũng muốn hát lại
+• Kết thúc buổi tối bằng phần trao giải trên màn hình lớn
+• Dùng thử các tính năng trong Thử nghiệm ở Cài đặt: con vật của người hát xuất hiện trên sân khấu khi họ hát, và yêu cầu bài hát từ điện thoại của khách bằng mã QR trên màn hình lớn (cần tài khoản YouTube)
+• Giao diện sáng và tối, hỗ trợ 20 ngôn ngữ
+
+BẮT ĐẦU
+1. Bấm biểu tượng Karaoke Night trên thanh công cụ của Chrome và chọn "Bắt đầu karaoke".
+2. Trong Điều khiển Karaoke, bấm "Mở Trình phát" rồi kéo cửa sổ Trình phát sang TV hoặc máy chiếu. Bật toàn màn hình và bấm vào đó một lần để trình duyệt cho phép phát âm thanh.
+3. Thêm người hát, xếp vài bài vào hàng chờ và hát thôi!
+Trong cửa sổ bật lên của tiện ích có hướng dẫn cài đặt từng bước kèm hình ảnh.
+
+CẦN BIẾT
+• Bài hát được phát từ YouTube. Nếu không có YouTube Premium, YouTube có thể chèn quảng cáo trước bài hát, và sẽ phải có người bấm "Bỏ qua" trên màn hình lớn. Để buổi tối mượt mà, không bị gián đoạn, chúng tôi khuyên dùng YouTube Premium.
+• Karaoke Night không thu thập bất kỳ dữ liệu nào của bạn. Hàng chờ, người hát và lịch sử đều nằm trong trình duyệt của bạn.
+• Dành cho dùng tại nhà: tiệc tùng cùng bạn bè và gia đình.
+• Miễn phí và mã nguồn mở: github.com/joshthompson/karaoke-night
+
+Karaoke Night (cho YouTube) là một dự án độc lập. Dự án không do YouTube hay Google tạo ra và cũng không được họ xác nhận.
