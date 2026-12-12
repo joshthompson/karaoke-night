@@ -16,6 +16,8 @@
  *    remote-config.mjs): when it starts (with the browser, or when a page
  *    asks it something), if they're a day old, and when the Kiosk opens, if
  *    they're an hour old.
+ * 5. Puts "DEV" on the toolbar icon in an unpacked build (see Config.DEV),
+ *    so it can't be mistaken for the one from the Chrome Web Store.
  *
  * Messages:
  * - { type: 'ytkn-speak', text, voiceName?, lang?, volume? } answers with how it
@@ -38,6 +40,15 @@ import { KIOSK_REFRESH_EVERY, RemoteConfig } from './remote-config.mjs'
 const KIOSK_URL = `https://www.youtube.com/#${Config.KIOSK_HASH}`
 
 RemoteConfig.refresh().catch(error => console.debug('YTKN RemoteConfig', error))
+
+if (Config.DEV) {
+  // The badge is forgotten when the browser closes. Listening for onStartup
+  // wakes this worker with the browser, which puts it back.
+  chrome.action.setBadgeText({ text: 'DEV' })
+  chrome.action.setBadgeBackgroundColor({ color: '#e8590c' })
+  chrome.action.setBadgeTextColor({ color: '#ffffff' })
+  chrome.runtime.onStartup.addListener(() => {})
+}
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   switch (message?.type) {
