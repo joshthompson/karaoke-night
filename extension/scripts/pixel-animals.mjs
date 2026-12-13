@@ -908,6 +908,23 @@ export const PixelAnimals = {
     return url
   },
 
+  /**
+   * A PNG data URL of a mystery singer: an animal's silhouette on a stage
+   * coloured background, for a song nobody's been picked to sing yet (in
+   * the browser only)
+   * @returns {string}
+   */
+  mysteryImageURL() {
+    const key = 'mystery'
+    let url = imageCache.get(key)
+    if (!url) {
+      const pixels = PixelAnimals.pixels(PixelAnimals.seedFromName('Somebody'), false).map(colour => colour && '#8e5cc4')
+      url = pngURL(pixels, SIZE, SIZE, '#3d1060')
+      imageCache.set(key, url)
+    }
+    return url
+  },
+
   /** Standing animals are SIZE wide and this tall (see standingPixels) */
   STANDING_HEIGHT,
 

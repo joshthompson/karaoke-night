@@ -28,8 +28,12 @@ import { YouTubeApi } from './youtube-api.mjs'
  * minutes while it's open, and from the host's refresh button (see
  * loadRequests in kiosk.mjs), one at a time with the other playlists.
  *
- * The host's answers are kept by playlist, so a request queued or turned
- * down doesn't come back. They're kept by video, as that's all the
+ * A request the host's queued or turned down is taken off the playlist (see
+ * answer), with one call to YouTube each time the host answers: queueing
+ * several at once (Auto accept, see acceptRequests in kiosk.mjs) takes them
+ * all off in one. The answers are kept too, by playlist, so a request
+ * doesn't come back if taking it off fails, or YouTube's page of the
+ * playlist hasn't caught up yet. They're kept by video, as that's all the
  * playlist's page gives (not who added it, nor which time it was added).
  */
 
@@ -163,16 +167,41 @@ export const Requests = {
   },
 
   /**
-   * The host's queued or turned down a request: it doesn't come back
+   * The host's queued or turned down requests: they don't come back, and
+   * they're taken off the playlist on YouTube
    * @param {string} playlistId
-   * @param {string} videoId
+   * @param {string[]} videoIds
    */
-  async answer(playlistId, videoId) {
+  async answer(playlistId, videoIds) {
+    if (!videoIds.length) return
     const answered = await loadAnswered()
-    const list = (answered[playlistId] ?? []).filter(id => id !== videoId)
-    answered[playlistId] = [...list, videoId].slice(-MAX_ANSWERED)
+    const list = (answered[playlistId] ?? []).filter(id => !videoIds.includes(id))
+    answered[playlistId] = [...list, ...videoIds].slice(-MAX_ANSWERED)
     await Storage.set({ [Config.REQUESTS_STORAGE_KEY]: answered })
+    await removeVideos(playlistId, videoIds)
   },
+}
+
+/**
+ * Takes videos off a playlist on YouTube, in one call, as YouTube's own
+ * "Save to playlist" does when a playlist's unticked. The host owns the
+ * playlist, so it can take off what guests added.
+ * @param {string} playlistId
+ * @param {string[]} videoIds
+ * @returns {Promise<boolean>} Whether they're off
+ */
+async function removeVideos(playlistId, videoIds) {
+  try {
+    const result = await YouTubeApi.call('browse/edit_playlist', {
+      playlistId,
+      actions: videoIds.map(id => ({ action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID', removedVideoId: id })),
+    })
+    if (result?.status === 'STATUS_SUCCEEDED') return true
+    console.log('YTKN Requests: couldn\'t take requests off the playlist', result)
+  } catch (error) {
+    console.log('YTKN Requests: couldn\'t take requests off the playlist', error)
+  }
+  return false
 }
 
 /** @returns {Promise<Record<string, string[]>>} The requests answered, by playlist */

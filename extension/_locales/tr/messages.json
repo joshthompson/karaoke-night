@@ -543,6 +543,14 @@
     "message": "Konuklar Oynatıcıdaki QR kodunu tarayıp YouTube hesaplarıyla telefonlarından şarkı ekler. Onlar için oynatma listesini, aramanın en üstündeki İstekler bölümünden YouTube hesabınızda siz oluşturursunuz; liste gece bitince silinir. Şarkıları da orada görünür; sıraya eklemek ya da kaldırmak size kalır.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Otomatik kabul et",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Konukların istediği şarkılar, henüz söyleyen olmadan doğrudan sıraya girer. Kimin söyleyeceğini istediğin zaman sırada seç ya da mikrofonu kapan söylesin.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Şarkılar sırasında istek kodu",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -550,6 +558,14 @@
   "settingRequestsCodeInfo": {
     "message": "Şarkı istekleri açıkken QR kodu şarkılar çalarken Oynatıcının üst köşesinde küçük olarak kalır; konuklar her an şarkı isteyebilir. Kapalıyken yalnızca şarkı aralarında görünür.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "İstek kodu boyutu",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Oynatıcıdaki istek QR kodunun boyutu: küçükten, normalin yarısı, büyüğe, iki katı.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "İstekler",
@@ -566,6 +582,10 @@
   "requestsNone": {
     "message": "Henüz istek yok. Konuklar şarkı eklemek için Oynatıcıdaki kodu okutur.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Bekleyen istek yok. Konukların eklediği şarkılar doğrudan sıraya girer.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Bu gecenin istek listesini YouTube hesabınızda oluşturun. Ardından konuklar Oynatıcıdaki kodu tarayıp listeye şarkı ekler.",
@@ -2641,6 +2661,48 @@
   "voiceUnnamedSong6": {
     "message": "Sıradaki şarkı $SONG$! Kim üstlenecek?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Bir istek geldi! Bunu kim istedi? Mikrofonu kap!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Az önce bir şarkı isteği geldi! Kim istediyse, mikrofon senin!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Biri bu şarkıyı istedi. İtiraf edip söyleme zamanı!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Biri $SONG$ istedi! Kim söylüyor?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Bir istek: $SONG$! Kim istediyse, sahneye!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "Özel istek üzerine, $SONG$! Mikrofonu kap!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

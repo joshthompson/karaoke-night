@@ -523,6 +523,14 @@
     "message": "แขกสแกนคิวอาร์โค้ดบนเพลเยอร์แล้วเพิ่มเพลงจากมือถือ โดยลงชื่อเข้าใช้ YouTube ไว้ คุณสร้างเพลย์ลิสต์ให้แขกในบัญชี YouTube ของคุณได้จากเพลงที่ขอด้านบนสุดของการค้นหา และเพลย์ลิสต์จะถูกลบเมื่อจบปาร์ตี้ เพลงของพวกเขาจะขึ้นที่นั่นด้วย ให้คุณเพิ่มเข้าคิวหรือลบออก",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "รับเพลงอัตโนมัติ",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "เพลงที่แขกขอจะเข้าคิวทันที โดยยังไม่มีคนร้อง เลือกคนร้องในคิวได้ทุกเมื่อ หรือให้ใครก็ได้ที่หยิบไมค์เป็นคนร้อง",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "โค้ดขอเพลงระหว่างเพลง",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -530,6 +538,14 @@
   "settingRequestsCodeInfo": {
     "message": "เมื่อเปิดการขอเพลง คิวอาร์โค้ดจะอยู่เล็ก ๆ ที่มุมบนของเพลเยอร์ระหว่างที่เพลงเล่น ให้แขกขอเพลงได้ทุกเมื่อ ถ้าปิด จะแสดงแค่ระหว่างเพลง",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "ขนาดโค้ดขอเพลง",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "ขนาดของคิวอาร์โค้ดขอเพลงบนเพลเยอร์ ตั้งแต่เล็ก (ครึ่งหนึ่งของขนาดปกติ) ถึงใหญ่ (สองเท่า)",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "เพลงที่ขอ",
@@ -546,6 +562,10 @@
   "requestsNone": {
     "message": "ยังไม่มีใครขอเพลง แขกสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "ไม่มีเพลงที่ขอรออยู่ เพลงที่แขกเพิ่มจะเข้าคิวทันที",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "สร้างเพลย์ลิสต์เพลงที่ขอของคืนนี้ในบัญชี YouTube ของคุณ แล้วแขกจะสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
@@ -2531,6 +2551,48 @@
   "voiceUnnamedSong6": {
     "message": "ใครจะมาลุยเพลง $SONG$ บ้าง?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "มีคนขอเพลงมา! ใครขอเพลงนี้? หยิบไมค์เลย!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "มีเพลงขอเข้ามาแล้ว! คนที่ขอ ไมค์เป็นของคุณ!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "มีคนขอเพลงนี้ ถึงเวลาออกมายอมรับแล้วร้องเลย!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "มีคนขอเพลง $SONG$! ใครร้องเอ่ย?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "เพลงที่ขอมา $SONG$! คนที่ขอ ขึ้นเวทีเลย!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "ตามคำขอพิเศษ เพลง $SONG$! หยิบไมค์เลย!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

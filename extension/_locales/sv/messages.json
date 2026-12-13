@@ -543,6 +543,14 @@
     "message": "Gästerna skannar en QR-kod på Spelaren och lägger till låtar från mobilen, inloggade på YouTube. Spellistan åt dem skapar du på ditt YouTube-konto under Önskningar, högst upp i sökningen, och den raderas när kvällen är slut. Där visas också deras låtar, så att du kan köa dem eller ta bort dem.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Godkänn automatiskt",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Låtar som gästerna önskar hamnar direkt i kön, utan sångare än. Välj vem som sjunger i kön när du vill, eller låt den som tar mikrofonen sjunga.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Önskekod under låtarna",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -550,6 +558,14 @@
   "settingRequestsCodeInfo": {
     "message": "När Önskelåtar är på stannar QR-koden liten i Spelarens övre hörn medan låtarna spelas, så att gästerna kan önska när som helst. Av: bara mellan låtarna.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Önskekodens storlek",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Hur stor QR-koden för önskningar är på Spelaren: från liten, hälften så stor som vanligt, till stor, dubbelt så stor.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Önskningar",
@@ -566,6 +582,10 @@
   "requestsNone": {
     "message": "Inga önskningar än. Gästerna skannar koden på Spelaren för att lägga till låtar.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Inga önskningar väntar. Låtar som gästerna lägger till hamnar direkt i kön.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Skapa kvällens spellista med önskningar på ditt YouTube-konto. Sedan skannar gästerna koden på Spelaren för att lägga till låtar.",
@@ -2641,6 +2661,48 @@
   "voiceUnnamedSong6": {
     "message": "Vem tar sig an $SONG$?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Här kommer en önskning! Vem önskade den här? Ta mikrofonen!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "En önskelåt har just kommit in! Du som önskade den, mikrofonen är din!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Någon har önskat den här. Dags att erkänna och sjunga!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Någon har önskat $SONG$! Vem sjunger?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "En önskning: $SONG$! Du som önskade den, kom upp på scen!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "På särskild begäran, $SONG$! Ta mikrofonen!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

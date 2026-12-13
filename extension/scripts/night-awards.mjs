@@ -219,7 +219,7 @@ function awards(goes, stats, singerCount) {
   cards.push({
     title: t('awardOpeningAct'),
     names: namesOf(first),
-    winner: Singers.label(first.item.name || Singers.EVERYONE),
+    winner: Singers.label(first.item.name),
     detail: title(first),
     voice: t('voiceAwardOpeningAct', spoken(namesOf(first))),
   })
@@ -243,7 +243,7 @@ function awards(goes, stats, singerCount) {
     cards.push({
       title: t('awardMarathon'),
       names: namesOf(stats.longest),
-      winner: Singers.label(stats.longest.item.name || Singers.EVERYONE),
+      winner: Singers.label(stats.longest.item.name),
       detail: `${Utils.clockString(Stats.seconds(stats.longest))} · ${title(stats.longest)}`,
       voice: t('voiceAwardMarathon', spoken(namesOf(stats.longest))),
     })
@@ -257,7 +257,7 @@ function awards(goes, stats, singerCount) {
     cards.push({
       title: up >= down ? t('awardReachingHigh') : t('awardGoingDeep'),
       names: namesOf(entry),
-      winner: Singers.label(entry.item.name || Singers.EVERYONE),
+      winner: Singers.label(entry.item.name),
       detail: `${up >= down ? tn('awardKeyUp', up) : tn('awardKeyDown', down)} · ${title(entry)}`,
       voice: t(up >= down ? 'voiceAwardReachingHigh' : 'voiceAwardGoingDeep', spoken(namesOf(entry))),
     })
@@ -314,11 +314,11 @@ function cardHtml(card, state, roster) {
 
 /**
  * @param {YTKNHistoryItem} entry
- * @returns {string[]} Who sang it (Everyone, if nobody was named)
+ * @returns {string[]} Who sang it ('' for Somebody, if nobody was picked: see Singers.avatarURL)
  */
 function namesOf(entry) {
   const names = Singers.split(entry.item.name)
-  return names.length ? names : [Singers.EVERYONE]
+  return names.length ? names : ['']
 }
 
 /**
@@ -342,7 +342,7 @@ function everyoneNamed(goes) {
  * @returns {string} e.g. "Sam and Priya", for the voice
  */
 function spoken(names) {
-  return formatList(names.map(name => Singers.isEveryone(name) ? t('everyone') : name))
+  return formatList(names.map(name => Singers.isEveryone(name) ? t('everyone') : name || t('somebody')))
 }
 
 /**

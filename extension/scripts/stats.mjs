@@ -116,7 +116,8 @@ export const Stats = {
       const names = Singers.split(item.name)
       if (names.length > 1) duets += 1
       if (names.some(name => Singers.isEveryone(name))) group += 1
-      for (const name of names.length ? names : [Singers.EVERYONE]) {
+      // (A song nobody was picked for counts for nobody: Somebody isn't on the roster)
+      for (const name of names) {
         const key = name.toLowerCase()
         const singer = singers.get(key) ?? { name, songs: 0, seconds: 0 }
         singer.songs += 1

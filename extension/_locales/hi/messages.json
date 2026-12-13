@@ -543,6 +543,14 @@
     "message": "मेहमान प्लेयर पर QR कोड स्कैन करके अपने फ़ोन से गाने जोड़ते हैं, YouTube में साइन इन करके। उनके लिए प्लेलिस्ट आप खोज के सबसे ऊपर फ़रमाइशें से अपने YouTube खाते पर बनाते हैं, और महफ़िल खत्म होने पर वह हट जाती है। उनके गाने भी वहीं दिखते हैं, ताकि आप उन्हें कतार में डालें या हटा दें।",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "अपने-आप मंज़ूर करें",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "मेहमानों की फ़रमाइश वाले गाने सीधे क्यू में चले जाते हैं, अभी बिना किसी गायक के। जब चाहें क्यू में चुनें कि कौन गाएगा, या जो माइक उठाए वही गाए।",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "गानों के दौरान फ़रमाइश का कोड",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -550,6 +558,14 @@
   "settingRequestsCodeInfo": {
     "message": "गानों की फ़रमाइश चालू होने पर, गाने चलते समय QR कोड प्लेयर के ऊपरी कोने में छोटा दिखता रहता है, ताकि मेहमान कभी भी फ़रमाइश कर सकें। बंद होने पर, यह सिर्फ़ गानों के बीच दिखता है।",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "फ़रमाइश कोड का साइज़",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "प्लेयर पर फ़रमाइश का QR कोड कितना बड़ा दिखे: छोटा, यानी आम साइज़ का आधा, से लेकर बड़ा, यानी दोगुना।",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "फ़रमाइशें",
@@ -566,6 +582,10 @@
   "requestsNone": {
     "message": "अभी कोई फ़रमाइश नहीं। मेहमान गाने जोड़ने के लिए प्लेयर पर कोड स्कैन करते हैं।",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "कोई फ़रमाइश बाकी नहीं। मेहमान जो गाने जोड़ते हैं, वे सीधे क्यू में चले जाते हैं।",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "आज रात की फ़रमाइशों की प्लेलिस्ट अपने YouTube खाते पर बनाएँ। फिर मेहमान प्लेयर पर कोड स्कैन करके उसमें गाने जोड़ते हैं।",
@@ -2641,6 +2661,48 @@
   "voiceUnnamedSong6": {
     "message": "$SONG$ गाने की हिम्मत किसमें है?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "ये रही एक फ़रमाइश! ये किसने माँगा था? माइक उठाइए!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "अभी-अभी एक फ़रमाइश आई है! जिसने माँगा, माइक आपका है!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "किसी ने ये गाना माँगा है। अब सामने आइए और गाइए!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "किसी ने $SONG$ की फ़रमाइश की है! कौन गाएगा?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "एक फ़रमाइश: $SONG$! जिसने माँगा, मंच पर आइए!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "ख़ास फ़रमाइश पर, $SONG$! माइक उठाइए!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

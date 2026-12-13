@@ -523,6 +523,14 @@
     "message": "ゲストは YouTube にログインした状態で、プレーヤーの QR コードを読み取り、スマホから曲を追加します。ゲスト用のプレイリストは、検索の一番上の「リクエスト」からあなたの YouTube アカウントに作成し、お開きにすると削除されます。追加された曲もそこに表示され、キューに入れるか削除するかを選べます。",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "自動で受け付ける",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "ゲストがリクエストした曲は、歌う人が決まらないまますぐキューに入ります。歌う人はいつでもキューで選べます。マイクを取った人が歌っても OK。",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "曲の間もリクエストのコードを表示",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -530,6 +538,14 @@
   "settingRequestsCodeInfo": {
     "message": "曲のリクエストがオンのとき、曲の再生中も QR コードをプレーヤーの上の隅に小さく表示し、ゲストがいつでもリクエストできるようにします。オフにすると、曲と曲の間だけ表示します。",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "リクエストのコードの大きさ",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "プレーヤーに表示するリクエストの QR コードの大きさ。小（いつもの半分）から大（2 倍）まで選べます。",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "リクエスト",
@@ -546,6 +562,10 @@
   "requestsNone": {
     "message": "リクエストはまだありません。ゲストはプレーヤーのコードを読み取って曲を追加します。",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "待っているリクエストはありません。ゲストが追加した曲はすぐキューに入ります。",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "今夜のリクエスト用プレイリストを YouTube アカウントに作成します。ゲストはプレーヤーのコードを読み取って曲を追加できます。",
@@ -2521,6 +2541,48 @@
   "voiceUnnamedSong6": {
     "message": "$SONG$に挑戦するのはだれ？",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "リクエストが来ました！ リクエストしたのはだれ？ マイクをどうぞ！",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "リクエストが届きました！ リクエストした人、マイクはあなたのものです！",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "だれかがこの曲をリクエストしました。名乗り出て歌いましょう！",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "だれかが$SONG$をリクエスト！ だれが歌う？",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "リクエスト曲、$SONG$！ リクエストした人、ステージへどうぞ！",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "リクエストにお応えして、$SONG$！ マイクをどうぞ！",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

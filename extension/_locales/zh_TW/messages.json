@@ -523,6 +523,14 @@
     "message": "賓客登入 YouTube 後，掃描播放器上的 QR 圖碼，就能用手機加入歌曲。點歌播放清單由你在搜尋最上方的「點歌請求」中建立於你的 YouTube 帳戶，並在今晚結束時刪除。他們點的歌也會出現在那裡，由你加入佇列或移除。",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "自動接受",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "賓客點的歌會直接加入已點歌曲，暫時沒有指定誰唱。隨時可以在已點歌曲裡選人來唱，或讓拿到麥克風的人唱。",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "唱歌時也顯示點歌條碼",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -530,6 +538,14 @@
   "settingRequestsCodeInfo": {
     "message": "開啟點歌請求時，歌曲播放期間 QR 圖碼也會小小地留在播放器上方角落，讓賓客隨時點歌。關閉時，只在歌曲之間顯示。",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "點歌圖碼大小",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "播放器上點歌 QR 圖碼的大小：從小（平常的一半）到大（兩倍）。",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "點歌",
@@ -546,6 +562,10 @@
   "requestsNone": {
     "message": "還沒有人點歌。賓客掃描播放器上的圖碼就能加歌。",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "沒有等待中的點歌。賓客加的歌會直接加入已點歌曲。",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "在你的 YouTube 帳戶建立今晚的點歌播放清單。之後賓客掃描播放器上的條碼，就能加入歌曲。",
@@ -2521,6 +2541,48 @@
   "voiceUnnamedSong6": {
     "message": "誰要挑戰 $SONG$？",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "有人點歌囉！這首是誰點的？快拿起麥克風！",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "剛剛有人點歌！點歌的人，麥克風交給你了！",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "有人點了這首歌。該站出來唱囉！",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "有人點了 $SONG$！誰要唱？",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "點歌時間：$SONG$！點歌的人，請上台！",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "應觀眾要求，$SONG$！快拿起麥克風！",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

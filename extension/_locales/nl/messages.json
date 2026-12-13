@@ -543,6 +543,14 @@
     "message": "Gasten scannen een QR-code op de Speler en voegen nummers toe vanaf hun telefoon, ingelogd bij YouTube. De playlist voor hen maak je op je YouTube-account bij Verzoekjes, bovenaan bij het zoeken; hij wordt verwijderd als de avond afloopt. Daar staan ook hun nummers, zodat jij ze in de wachtrij zet of weghaalt.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Automatisch accepteren",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Nummers die gasten aanvragen gaan meteen in de wachtrij, nog zonder zanger. Kies in de wachtrij wanneer je wilt wie zingt, of laat wie de microfoon pakt het zingen.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Verzoekcode tijdens nummers",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -550,6 +558,14 @@
   "settingRequestsCodeInfo": {
     "message": "Met Verzoeknummers aan blijft de QR-code klein in de bovenhoek van de Speler terwijl nummers spelen, zodat gasten altijd iets kunnen aanvragen. Uit: alleen tussen nummers.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Grootte van de verzoekcode",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Hoe groot de QR-code voor verzoekjes op de Speler is: van klein, de helft van normaal, tot groot, twee keer zo groot.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Verzoekjes",
@@ -566,6 +582,10 @@
   "requestsNone": {
     "message": "Nog geen verzoekjes. Gasten scannen de code op de Speler om nummers toe te voegen.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Geen verzoekjes die wachten. Nummers die gasten toevoegen gaan meteen in de wachtrij.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Maak de playlist met verzoekjes voor vanavond op je YouTube-account. Daarna scannen gasten de code op de Speler om er nummers aan toe te voegen.",
@@ -2641,6 +2661,48 @@
   "voiceUnnamedSong6": {
     "message": "Wie waagt zich aan $SONG$?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Hier komt een verzoekje! Wie heeft deze aangevraagd? Pak de microfoon!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Er is net een verzoekje binnengekomen! Wie het heeft aangevraagd: de microfoon is van jou!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Iemand heeft deze aangevraagd. Tijd om op te biechten en te zingen!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Iemand heeft $SONG$ aangevraagd! Wie zingt er?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Een verzoekje: $SONG$! Wie het heeft aangevraagd, kom naar voren!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "Op speciaal verzoek: $SONG$! Pak de microfoon!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

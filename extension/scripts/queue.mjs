@@ -35,7 +35,7 @@ export const Queue = {
       id: Utils.generateID(),
       active: false,
       position: 0,
-      name: 'Everyone',
+      name: '',
       ...item,
     }
     if (first) queue.items.splice(queue.items[0]?.active ? 1 : 0, 0, entry)

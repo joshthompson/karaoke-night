@@ -17,6 +17,10 @@ import { t } from './i18n.mjs'
  * "Everyone" is always on the roster, first, and can't be renamed or removed.
  * Their avatar is a crowd of the other singers' animals. It's stored in
  * English, and shown in the reader's language (see label).
+ *
+ * A song with nobody picked to sing it has '' for its singer, shown as
+ * "Somebody", with a mystery animal: not Everyone, as nobody's said the
+ * whole room's singing it.
  */
 export const Singers = {
   EVERYONE: 'Everyone',
@@ -62,13 +66,15 @@ export const Singers = {
   },
 
   /**
-   * A picture of someone's animal, or for Everyone, a crowd of the roster's
+   * A picture of someone's animal, or for Everyone, a crowd of the roster's,
+   * or for nobody (''), a mystery animal
    * @param {string} name
    * @param {Record<string, number>} avatars
    * @param {string[]=} singers The roster, for Everyone's crowd
    * @returns {string} An image URL
    */
   avatarURL(name, avatars, singers = []) {
+    if (!name.trim()) return PixelAnimals.mysteryImageURL()
     if (!Singers.isEveryone(name)) return PixelAnimals.imageURL(Singers.avatarSeed(name, avatars))
     const seeds = singers.filter(singer => !Singers.isEveryone(singer)).slice(0, 3)
       .map(singer => Singers.avatarSeed(singer, avatars))

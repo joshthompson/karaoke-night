@@ -563,6 +563,14 @@
     "message": "Les invités scannent un QR code sur le Lecteur et ajoutent des chansons depuis leur téléphone, connectés à YouTube. Vous créez leur playlist sur votre compte YouTube depuis Demandes, en haut de la recherche ; elle est supprimée à la fin de la soirée. Leurs chansons y apparaissent aussi, à vous de les mettre dans la file ou de les retirer.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Accepter automatiquement",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Les chansons demandées par les invités vont directement dans la file, sans chanteur pour l'instant. Choisissez qui chante dans la file quand vous voulez, ou laissez chanter celui qui prend le micro.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Code des demandes pendant les chansons",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -570,6 +578,14 @@
   "settingRequestsCodeInfo": {
     "message": "Avec les demandes de chansons activées, le QR code reste en petit dans le coin supérieur du Lecteur pendant les chansons, pour que les invités puissent demander à tout moment. Désactivé, il n'apparaît qu'entre les chansons.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Taille du code des demandes",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "La taille du QR code des demandes sur le Lecteur : de petit, la moitié de sa taille habituelle, à grand, le double.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Demandes",
@@ -586,6 +602,10 @@
   "requestsNone": {
     "message": "Aucune demande pour l'instant. Les invités scannent le code sur le Lecteur pour ajouter des chansons.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Aucune demande en attente. Les chansons ajoutées par les invités vont directement dans la file.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Créez la playlist des demandes de ce soir sur votre compte YouTube. Les invités scannent ensuite le code sur le Lecteur pour y ajouter des chansons.",
@@ -2761,6 +2781,48 @@
   "voiceUnnamedSong6": {
     "message": "Qui s'attaque à $SONG$ ?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Voici une demande ! Qui a demandé celle-ci ? Attrapez le micro !",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Une demande vient d'arriver ! Celui ou celle qui l'a demandée, le micro est à vous !",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Quelqu'un a demandé celle-ci. C'est le moment de se dénoncer et de la chanter !",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Quelqu'un a demandé $SONG$ ! Qui la chante ?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Une demande : $SONG$ ! Celui ou celle qui l'a demandée, montez sur scène !",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "À la demande générale, $SONG$ ! Attrapez le micro !",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

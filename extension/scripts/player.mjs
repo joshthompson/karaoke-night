@@ -292,7 +292,7 @@ async function tick() {
   // shown which it is (see openedOn)
   if (!Player.startedOnce && watchId && queue.items.length === 0) {
     const video = await openedOn(watchId)
-    if (video) queue = await Queue.add({ name: Singers.EVERYONE, speed: 1, lyrics: await LyricsMemory.get(video.id), video })
+    if (video) queue = await Queue.add({ name: '', speed: 1, lyrics: await LyricsMemory.get(video.id), video })
   }
 
   const current = queue.items[0] ?? null
@@ -1146,7 +1146,7 @@ function updateStage(queue, state, onSong) {
   const key = `${current.id}|${current.name}`
   if (loading.getAttribute('ytkn-item') === key) return
   loading.setAttribute('ytkn-item', key)
-  const name = current.name || Singers.EVERYONE
+  const name = current.name ?? ''
   const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(singer => !Singers.isEveryone(singer))]
   // mqdefault, not the hqdefault YouTube preloads (see the Kiosk's preview)
   loading.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id, 'mqdefault')
@@ -1160,7 +1160,8 @@ function updateStage(queue, state, onSong) {
  * seats, in the top corner: big on the empty stage, smaller while the next
  * song loads, and small on the intro's title card and, unless it's turned
  * off (requestsCodeOnSong), while a song plays. Never over a song YouTube
- * can't play (which says what's happening itself).
+ * can't play (which says what's happening itself). Each of those sizes is
+ * scaled by the host's choice of size (requestsCodeSize: half to twice).
  * @param {YTKNState} state
  * @param {boolean} onSong Is a song's video on screen
  * @param {boolean} queued Is there a song to come
@@ -1177,6 +1178,11 @@ function updateRequestsCode(state, onSong, queued) {
   Player.overlayElement.classList.toggle('ytkn-requests-code-shown', !!size)
   if (!size) return
   if (code.getAttribute('ytkn-size') !== size) code.setAttribute('ytkn-size', size)
+  const scale = String(Math.min(2, Math.max(0.5, Number(state.requestsCodeSize) || 1)))
+  // (On the overlay: who's up next keeps clear of it by as much)
+  if (Player.overlayElement.style.getPropertyValue('--ytkn-code-scale') !== scale) {
+    Player.overlayElement.style.setProperty('--ytkn-code-scale', scale)
+  }
   if (code.getAttribute('ytkn-link') !== state.requestsLink) {
     code.setAttribute('ytkn-link', state.requestsLink)
     code.querySelector('.ytkn-stage-requests-code').innerHTML = qrSvg(state.requestsLink)
@@ -1266,7 +1272,7 @@ function showTitleCard(item, state) {
     setTimeout(startSong, TITLE_CARD_VOICE_LIMIT)
     rememberTonight(item, state).then(fact => {
       if (!stillCurrent()) return
-      Voice.say(Voice.announcement(item.name, item.video.title, fact), state)
+      Voice.say(Voice.announcement(item.name, item.video.title, fact, { request: !!item.request }), state)
         .then(() => setTimeout(startSong, TITLE_CARD_PAUSE))
     })
   }, TITLE_CARD_VOICE_AT)

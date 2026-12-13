@@ -91,12 +91,14 @@ export const Voice = {
   /**
    * What's said before each song: a different line each time, and now and
    * then the song too, when its name is short enough to say. Or something
-   * the host remembers about tonight (see HostMemory.fact).
+   * the host remembers about tonight (see HostMemory.fact). A song guests
+   * requested that nobody's been picked to sing yet has lines of its own.
    * @param {string=} nameString The singers, e.g. "Sam + Priya"
    * @param {string=} videoTitle e.g. "Queen - Bohemian Rhapsody (Karaoke Version)"
    * @param {YTKNFact | null=} fact
+   * @param {{ request?: boolean }=} options request: it came from song requests (see requests.mjs)
    */
-  announcement(nameString, videoTitle, fact = null) {
+  announcement(nameString, videoTitle, fact = null, { request = false } = {}) {
     const names = formatNames(nameString)
     if (fact && names) {
       const line = pickFresh(fact.key, names, fact.other ? formatNames(fact.other) : formatNumber(fact.count ?? 0))
@@ -108,6 +110,8 @@ export const Voice = {
       return pickFresh(song && Math.random() < SONG_CHANCE ? 'voiceEveryoneSong' : 'voiceEveryone', names, song)
     }
     const withSong = song && (!names || Math.random() < SONG_CHANCE)
+    // A guest's request, waiting for a singer
+    if (!names && request) return pickFresh(withSong ? 'voiceRequestSong' : 'voiceRequest', names, song)
     const lines = names
       ? (withSong ? 'voiceNamedSong' : 'voiceNamed')
       : (withSong ? 'voiceUnnamedSong' : 'voiceUnnamed')

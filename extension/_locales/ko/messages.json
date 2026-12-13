@@ -523,6 +523,14 @@
     "message": "손님은 YouTube에 로그인한 채로 플레이어의 QR 코드를 스캔해 휴대폰으로 노래를 추가해요. 손님용 재생목록은 검색 맨 위의 신청곡에서 내 YouTube 계정에 만들고, 밤이 끝나면 삭제돼요. 추가된 노래도 거기에 나와서, 대기열에 넣거나 지울 수 있어요.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "자동으로 받기",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "손님이 신청한 노래는 부를 사람 없이 바로 대기열에 들어가요. 부를 사람은 대기열에서 언제든 고를 수 있고, 마이크를 잡는 사람이 불러도 돼요.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "노래 중에도 신청 코드 표시",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -530,6 +538,14 @@
   "settingRequestsCodeInfo": {
     "message": "노래 신청이 켜져 있으면 노래가 나오는 동안에도 QR 코드가 플레이어 위쪽 모서리에 작게 남아 있어, 손님이 언제든 신청할 수 있어요. 끄면 노래 사이에만 나와요.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "신청 코드 크기",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "플레이어에 나오는 신청 QR 코드의 크기예요. 작게(평소의 절반)부터 크게(두 배)까지 고를 수 있어요.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "신청곡",
@@ -546,6 +562,10 @@
   "requestsNone": {
     "message": "아직 신청곡이 없습니다. 손님은 플레이어의 코드를 스캔해 노래를 추가합니다.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "기다리는 신청곡이 없습니다. 손님이 추가한 노래는 바로 대기열에 들어갑니다.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "오늘 밤 신청곡 재생목록을 내 YouTube 계정에 만드세요. 그러면 손님이 플레이어의 코드를 스캔해 노래를 추가할 수 있어요.",
@@ -2521,6 +2541,48 @@
   "voiceUnnamedSong6": {
     "message": "$SONG$ 도전할 분은 누구인가요?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "신청곡이 왔어요! 누가 신청했나요? 마이크를 잡으세요!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "방금 신청곡이 들어왔어요! 신청하신 분, 마이크는 당신 거예요!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "누군가 이 노래를 신청했어요. 이제 나와서 불러 주세요!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "$SONG$ 신청이 들어왔어요! 누가 부를까요?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "신청곡, $SONG$! 신청하신 분, 무대로 나오세요!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "특별 신청곡, $SONG$! 마이크를 잡으세요!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

@@ -623,6 +623,14 @@
     "message": "يمسح الضيوف رمز QR على المشغّل ويضيفون الأغاني من هواتفهم، بعد تسجيل الدخول إلى YouTube. تنشئ لهم قائمة تشغيل في حسابك على YouTube من الطلبات أعلى لوحة البحث، وتُحذف عند انتهاء السهرة. تظهر أغانيهم هناك أيضًا، لتضيفها إلى قائمة الانتظار أو تحذفها.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "قبول تلقائي",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "تذهب الأغاني التي يطلبها الضيوف مباشرةً إلى قائمة الانتظار، دون مغنٍّ بعد. اختر من سيغنّي من قائمة الانتظار متى شئت، أو دع من يمسك الميكروفون يغنّيها.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "رمز الطلبات أثناء الأغاني",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -630,6 +638,14 @@
   "settingRequestsCodeInfo": {
     "message": "عند تشغيل طلبات الأغاني، يبقى رمز QR صغيرًا في الزاوية العليا من المشغّل أثناء الأغاني، ليطلب الضيوف أغنية في أي وقت. عند إيقافه، يظهر بين الأغاني فقط.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "حجم رمز الطلبات",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "حجم رمز QR للطلبات على المشغّل: من صغير، نصف حجمه المعتاد، إلى كبير، ضعف حجمه.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "الطلبات",
@@ -646,6 +662,10 @@
   "requestsNone": {
     "message": "لا طلبات بعد. يمسح الضيوف الرمز على المشغّل لإضافة أغانٍ.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "لا طلبات بانتظار الرد. تذهب الأغاني التي يضيفها الضيوف مباشرةً إلى قائمة الانتظار.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "أنشئ قائمة طلبات الليلة في حسابك على YouTube. بعدها يمسح الضيوف الرمز على المشغّل ليضيفوا إليها الأغاني.",
@@ -3121,6 +3141,48 @@
   "voiceUnnamedSong6": {
     "message": "من سيتحدّى $SONG$؟",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "وصل طلب! من طلب هذه الأغنية؟ الميكروفون بانتظاركم!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "وصل طلب أغنية للتو! من طلبها، الميكروفون لك!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "أحدهم طلب هذه الأغنية. حان وقت الاعتراف والغناء!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "أحدهم طلب $SONG$! من سيغنّي؟",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "طلب خاص: $SONG$! من طلبها، تفضّل إلى المسرح!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "بناءً على طلبكم، $SONG$! الميكروفون بانتظاركم!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

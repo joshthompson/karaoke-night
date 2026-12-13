@@ -523,6 +523,14 @@
     "message": "Tamu memindai kode QR di Player dan menambahkan lagu dari ponsel mereka, dalam keadaan login ke YouTube. Kamu membuat playlist untuk mereka di akun YouTube kamu dari Permintaan, di bagian atas pencarian, dan playlist dihapus saat malam selesai. Lagu mereka juga muncul di sana, untuk kamu masukkan ke antrean atau hapus.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Terima otomatis",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Lagu yang diminta tamu langsung masuk antrean, belum ada penyanyinya. Pilih penyanyinya di antrean kapan saja, atau biarkan siapa pun yang pegang mikrofon menyanyikannya.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Kode permintaan saat lagu diputar",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -530,6 +538,14 @@
   "settingRequestsCodeInfo": {
     "message": "Saat Permintaan lagu aktif, kode QR tetap kecil di sudut atas Player selama lagu diputar, agar tamu bisa meminta lagu kapan saja. Jika nonaktif, kode hanya muncul di antara lagu.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Ukuran kode permintaan",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Seberapa besar kode QR permintaan di Player: dari kecil, setengah ukuran biasanya, sampai besar, dua kali lipat.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Permintaan",
@@ -546,6 +562,10 @@
   "requestsNone": {
     "message": "Belum ada permintaan. Tamu memindai kode di Player untuk menambahkan lagu.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Tidak ada permintaan yang menunggu. Lagu yang ditambahkan tamu langsung masuk antrean.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Buat playlist permintaan malam ini di akun YouTube kamu. Setelah itu tamu memindai kode di Player untuk menambahkan lagu.",
@@ -2521,6 +2541,48 @@
   "voiceUnnamedSong6": {
     "message": "Siapa yang mau menantang $SONG$?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Ada permintaan! Siapa yang minta lagu ini? Ambil mikrofonnya!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Permintaan lagu baru masuk! Yang minta, mikrofonnya punyamu!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Seseorang minta lagu ini. Saatnya mengaku dan menyanyikannya!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Seseorang minta $SONG$! Siapa yang nyanyi?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Ada permintaan: $SONG$! Yang minta, ayo maju!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "Atas permintaan khusus, $SONG$! Ambil mikrofonnya!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

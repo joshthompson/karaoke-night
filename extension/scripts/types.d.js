@@ -19,6 +19,8 @@
  * @property {string} requestsLink - Tonight's requests playlist's invite link, once it's made: the Player's QR code
  * @property {string} requestsPlaylist - Tonight's requests playlist's ID, once it's made
  * @property {boolean} requestsCodeOnSong - With song requests on, their QR code stays on the Player, small in its top corner, while songs play (not just between them)
+ * @property {number} requestsCodeSize - How big song requests' QR code is on the Player, against its usual size: 0.5 (small) to 2 (large), 1 for medium
+ * @property {boolean} requestsAutoAccept - With song requests on, each song guests request goes straight into the queue, with nobody singing it yet (see acceptRequests in kiosk.mjs)
  * @property {string[]} requestsToDelete - Requests playlists that are done with, still to be deleted from YouTube (see Requests.sync)
  * @property {string[] | null} playlists - The playlists in the search panel, by ID, or null for the defaults (see playlists.mjs)
  * @property {string[]} hiddenPlaylists - Seasonal playlists that have been removed, so they don't come back each year
@@ -39,7 +41,8 @@
  * An item from the queue
  * @typedef {Object} YTKNQueueItem
  * @property {string} id - Unique ID for this item
- * @property {string} name - Name of singer
+ * @property {string} name - Name of singer, or '' when nobody's been picked (shown as Somebody)
+ * @property {boolean=} request - Came from song requests (see requests.mjs): the host announces it as a request while nobody's been picked to sing it
  * @property {number} speed - Playback speed
  * @property {number=} pitch - Key change in semitones (0 or missing for the original key)
  * @property {number=} lyrics - Seconds to move the lyrics against the music: negative for earlier, positive for later (see lyrics.mjs)

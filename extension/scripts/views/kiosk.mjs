@@ -315,6 +315,14 @@ function build() {
             </span>
             <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="requestsCodeOnSong" />
           </label>
+          <!-- Under it, while it's on: from half to twice its usual size, medium in the middle (see codeSizeValue) -->
+          <div class="ytkn-kiosk-setting ytkn-kiosk-setting-range ytkn-kiosk-suboption" ytkn-requests-size-option>
+            <span class="ytkn-kiosk-setting-name">
+              <span>${t('settingRequestsCodeSize')}</span>
+              ${InfoButton(t('settingRequestsCodeSizeInfo'), { inline: true })}
+            </span>
+            <input type="range" min="-1" max="1" step="0.25" ytkn-action="requests-code-size" aria-label="${t('settingRequestsCodeSize')}" />
+          </div>
           <div class="ytkn-kiosk-setting ytkn-kiosk-intro">
             <span class="ytkn-kiosk-setting-name">
               <span id="ytkn-intro-label">${t('settingIntro')}</span>
@@ -380,6 +388,9 @@ function build() {
       loadRequests({ asked: true })
       Requests.sync()
     }
+    // Auto accept turned on: what's waiting goes into the queue too
+    else if (state.requestsAutoAccept && !old.requestsAutoAccept) acceptRequests(requests.videos ?? [])
+    else if (state.requestsAutoAccept !== old.requestsAutoAccept) renderRequests()
   })
   colourScheme.addEventListener('change', renderSettings)
 
@@ -723,7 +734,7 @@ function bindSearch(element) {
     const list = source === 'again' ? recentSongs : source === 'playlist' ? ui.playlist?.videos : source === 'requests' ? requests.videos : ui.results
     const video = list?.[index]
     // (A request's answered once it's queued: it doesn't come back)
-    if (video) addToQueue(video, row, source === 'requests' ? () => answerRequest(video.id) : undefined)
+    if (video) addToQueue(video, row, source === 'requests' ? { request: true, onAdded: () => answerRequests([video.id]) } : {})
   })
   results.addEventListener('scroll', () => maybeLoadMore(results), { passive: true })
   // Home shares out the room it has, so fits again when that changes
@@ -1172,7 +1183,7 @@ async function resultsAction(action, id, container) {
   }
   if (action === 'refresh-requests') return loadRequests({ asked: true })
   if (action === 'make-requests') return Requests.make()
-  if (action === 'dismiss-request' && id) return answerRequest(id)
+  if (action === 'dismiss-request' && id) return answerRequests([id])
 }
 
 /** Back to the search panel's Home: out of any list or playlist, and the search cleared */
@@ -1331,9 +1342,9 @@ function resultRow(video, index, source) {
  * @param {HTMLElement=} row
  * @param {() => void=} onAdded Once it's queued
  */
-function addToQueue(video, row, onAdded) {
+function addToQueue(video, row, { request = false, onAdded } = {}) {
   AddItemModal(video, async item => {
-    await Queue.add(item)
+    await Queue.add(request ? { ...item, request } : item)
     onAdded?.()
     // With one panel at a time, show where it went
     if (oneColumn.matches && Kiosk.element) {
@@ -1397,7 +1408,8 @@ async function loadRequests({ asked = false } = {}) {
       requests = { playlist: '', videos: null, loading: false, problem: null, at: 0 }
       return Requests.lost(playlist)
     }
-    requests = { ...requests, videos, loading: false, problem: null }
+    requests = { ...requests, videos: videos.filter(video => !answering.has(video.id)), loading: false, problem: null }
+    if (state.requestsAutoAccept) acceptRequests(requests.videos)
   } catch (error) {
     if (requests.playlist !== playlist) return
     const checking = error instanceof YouTubeCheckError
@@ -1414,14 +1426,47 @@ function renderRequests() {
 }
 
 /**
- * A request's been queued or turned down: it goes, and doesn't come back
- * @param {string} videoId
+ * The requests being answered in this tab: left out of what's fetched in the
+ * meantime, so none is queued twice
+ * @type {Set<string>}
  */
-async function answerRequest(videoId) {
-  if (!requests.playlist) return
-  requests = { ...requests, videos: requests.videos?.filter(video => video.id !== videoId) ?? null }
+const answering = new Set()
+
+/**
+ * Requests have been queued or turned down: they go, from here and from the
+ * playlist on YouTube, and don't come back
+ * @param {string[]} videoIds
+ * @param {string=} playlist The playlist they're from (the one listed, unless said)
+ */
+async function answerRequests(videoIds, playlist = requests.playlist) {
+  if (!playlist || !videoIds.length) return
+  videoIds.forEach(id => answering.add(id))
+  if (requests.playlist === playlist) {
+    requests = { ...requests, videos: requests.videos?.filter(video => !videoIds.includes(video.id)) ?? null }
+    renderRequests()
+  }
+  await Requests.answer(playlist, videoIds)
+}
+
+/**
+ * Auto accept (requestsAutoAccept): requests go straight into the queue, the
+ * oldest first, with nobody singing them yet. They're marked as requests, so
+ * the host announces them as one (see Voice.announcement) until someone's
+ * picked.
+ * @param {YTKNVideo[]} videos Newest first, as the requests are listed
+ */
+async function acceptRequests(videos) {
+  const playlist = requests.playlist
+  const waiting = videos.filter(video => !answering.has(video.id))
+  if (!playlist || !waiting.length) return
+  waiting.forEach(video => answering.add(video.id))
+  requests = { ...requests, videos: requests.videos?.filter(video => !answering.has(video.id)) ?? null }
   renderRequests()
-  await Requests.answer(requests.playlist, videoId)
+  for (const video of [...waiting].reverse()) {
+    await Queue.add({ name: '', speed: 1, lyrics: await LyricsMemory.get(video.id), video, request: true })
+  }
+  console.log(`YTKN Requests: accepted ${waiting.length}`)
+  await answerRequests(waiting.map(video => video.id), playlist)
 }
 
 /**
@@ -1485,7 +1530,7 @@ function requestRowsHtml(state) {
   if (requests.problem === 'checking') return empty(t('youtubeCheckTitle'))
   if (requests.problem === 'failed' && !requests.videos?.length) return empty(t('requestsFailed'))
   if (!requests.videos) return empty(t('loading'))
-  if (!requests.videos.length) return empty(t('requestsNone'))
+  if (!requests.videos.length) return empty(t(state.requestsAutoAccept ? 'requestsNoneAuto' : 'requestsNone'))
   return requests.videos.map((video, i) => requestRowHtml(video, i)).join('')
 }
 
@@ -2184,6 +2229,9 @@ function bindPlayer(element) {
   element.querySelectorAll('[ytkn-setting]').forEach(input => input.addEventListener('change', () => {
     State.update({ [input.getAttribute('ytkn-setting')]: input.checked })
   }))
+  element.querySelector('[ytkn-action=requests-code-size]').addEventListener('input', event => {
+    State.update({ requestsCodeSize: 2 ** parseFloat(event.target.value) })
+  })
   bindVoice(element)
 
   // With no Player open, pressing anywhere on the preview opens one
@@ -2390,6 +2438,11 @@ async function renderSettings() {
   })
   // The requests code's only there with song requests on
   element.querySelector('[ytkn-requests-option]').classList.toggle('ytkn-hidden', !state.requests)
+  // Its size, under the switch that keeps it on during songs, while that's on
+  element.querySelector('[ytkn-requests-size-option]').classList.toggle('ytkn-hidden', !state.requests || !state.requestsCodeOnSong)
+  const codeSize = element.querySelector('[ytkn-action=requests-code-size]')
+  if (document.activeElement !== codeSize) codeSize.value = String(codeSizeValue(state.requestsCodeSize))
+  codeSize.setAttribute('aria-valuetext', formatNumber(2 ** Number(codeSize.value), { style: 'percent', maximumFractionDigits: 0 }))
   // Which voice only matters when there is one
   element.querySelector('[ytkn-voice-option]').classList.toggle('ytkn-hidden', intro !== 'voice')
   const voiceSelect = element.querySelector('[ytkn-action=voice-name]')
@@ -2403,6 +2456,17 @@ async function renderSettings() {
     mute.setAttribute('aria-pressed', String(muted))
     setTip(mute, muted ? t('unmute') : t('mute'))
   }
+}
+
+/**
+ * Where the requests code's size is on its slider: by doubling, so medium
+ * (its usual size) is in the middle, small (half) at one end and large
+ * (twice) at the other
+ * @param {number=} size
+ * @returns {number} -1 to 1
+ */
+function codeSizeValue(size = 1) {
+  return Math.min(1, Math.max(-1, Math.log2(size > 0 ? size : 1)))
 }
 
 /** The volume to turn back up to after muting (until it's known, full) */

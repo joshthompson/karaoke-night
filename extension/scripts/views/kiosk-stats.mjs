@@ -312,7 +312,7 @@ function awards(stats, sessions) {
       ${detail ? `<span class="ytkn-stats-award-detail">${detail}</span>` : ''}
     </div>
   `)
-  const who = entry => Utils.safeText(Singers.label(entry.item.name || Singers.EVERYONE))
+  const who = entry => Utils.safeText(Singers.label(entry.item.name))
   const title = entry => Utils.safeText(entry.item.video.title)
 
   if (sessions?.length > 1) {

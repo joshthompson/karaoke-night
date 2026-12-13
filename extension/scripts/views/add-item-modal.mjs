@@ -19,6 +19,7 @@ const SPEED_STEP = 0.05
  *
  * Singers are picked by tapping them (several for a duet). Everyone is a
  * group of its own, so picking it clears the others and the other way round.
+ * With nobody picked, it's Somebody's song (see Singers.label).
  * Someone new can be typed in, and joins the roster when the song is queued.
  *
  * @param {YTKNVideo} video
@@ -194,7 +195,7 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
   modalElement.querySelector('form').addEventListener('submit', event => {
     event.preventDefault()
     addTyped()
-    const name = picked.join(Config.SINGER_LIST_SPLIT) || Singers.EVERYONE
+    const name = picked.join(Config.SINGER_LIST_SPLIT)
     success?.({ name, speed, pitch, lyrics, video, active: false })
     LyricsMemory.set(video.id, lyrics)
     modalElement.remove()

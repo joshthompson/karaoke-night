@@ -583,6 +583,14 @@
     "message": "Гости сканируют QR-код на Плеере и добавляют песни с телефона, войдя в YouTube. Плейлист для них вы создаёте в своём аккаунте YouTube в разделе «Заявки» вверху поиска, и он удаляется, когда вечер заканчивается. Там же появляются их песни: вы ставите их в очередь или убираете.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Принимать автоматически",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Песни, которые заказывают гости, сразу попадают в очередь, пока без исполнителя. Выберите, кто поёт, в очереди когда угодно, или пусть поёт тот, кто схватит микрофон.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Код заявок во время песен",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -590,6 +598,14 @@
   "settingRequestsCodeInfo": {
     "message": "Когда заявки на песни включены, QR-код остаётся маленьким в верхнем углу Плеера во время песен, чтобы гости могли попросить песню в любой момент. Если выключить, он появляется только между песнями.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Размер кода заявок",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Насколько большой QR-код заявок на Плеере: от маленького, вдвое меньше обычного, до большого, вдвое больше.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Заявки",
@@ -606,6 +622,10 @@
   "requestsNone": {
     "message": "Заявок пока нет. Гости сканируют код на Плеере, чтобы добавить песни.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Нет ожидающих заявок. Песни, которые добавляют гости, сразу попадают в очередь.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Создайте плейлист с заявками на этот вечер в своём аккаунте YouTube. Потом гости сканируют код на Плеере и добавляют в него песни.",
@@ -2881,6 +2901,48 @@
   "voiceUnnamedSong6": {
     "message": "Кто возьмётся за песню $SONG$?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "А вот и заявка! Кто её заказал? Хватайте микрофон!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Только что пришла заявка! Кто её заказал, микрофон ваш!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Кто-то заказал эту песню. Пора признаться и спеть!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Кто-то заказал $SONG$! Кто поёт?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Заявка: $SONG$! Кто заказал, выходите на сцену!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "По особой просьбе: $SONG$! Хватайте микрофон!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

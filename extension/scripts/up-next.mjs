@@ -26,9 +26,10 @@ export function upNextHtml(queue, state, remaining, shown = SHOWN) {
   const more = queue.items.length - 1 - upNext.length
   const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(name => !Singers.isEveryone(name))]
   const avatars = state.avatars ?? {}
-  // Everyone's avatar is a crowd; a duet shows both singers' animals
+  // Everyone's avatar is a crowd; a duet shows both singers' animals; nobody, a mystery animal
   const faces = name => {
     const names = Singers.isEveryone(name) ? [name] : Singers.split(name).slice(0, 2)
+    if (!names.length) names.push('')
     return `<span class="ytkn-up-next-faces">${names.map(singer =>
       `<img src="${Singers.avatarURL(singer, avatars, roster)}" alt="" />`).join('')}</span>`
   }
@@ -36,7 +37,7 @@ export function upNextHtml(queue, state, remaining, shown = SHOWN) {
     ? `<span class="ytkn-up-next-empty">${t('nothingQueuedYet')}</span>`
     : upNext.map((item, i) => `
         <span class="ytkn-up-next-item">
-          ${faces(item.name || Singers.EVERYONE)}
+          ${faces(item.name ?? '')}
           <span class="ytkn-up-next-name">${Utils.safeText(Singers.label(item.name))}</span>
           <span class="ytkn-up-next-time">${i === 0 && waits[1] < 60 ? t('upNextNext') : Utils.minutesString(waits[i + 1])}</span>
         </span>

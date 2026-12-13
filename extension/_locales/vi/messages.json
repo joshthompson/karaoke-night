@@ -523,6 +523,14 @@
     "message": "Khách quét mã QR trên Trình phát và thêm bài hát từ điện thoại, khi đã đăng nhập YouTube. Bạn tạo danh sách phát cho khách trong tài khoản YouTube của mình từ mục Yêu cầu ở đầu phần tìm kiếm, và danh sách sẽ bị xóa khi đêm kết thúc. Bài của họ cũng hiện ở đó, để bạn thêm vào hàng chờ hoặc xóa.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Tự động nhận",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Bài khách yêu cầu sẽ vào thẳng hàng chờ, chưa có ai hát. Chọn người hát trong hàng chờ bất cứ lúc nào, hoặc để ai cầm mic thì người đó hát.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Mã yêu cầu trong lúc hát",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -530,6 +538,14 @@
   "settingRequestsCodeInfo": {
     "message": "Khi bật Yêu cầu bài hát, mã QR vẫn hiện nhỏ ở góc trên Trình phát trong lúc phát bài, để khách yêu cầu bài bất cứ lúc nào. Khi tắt, mã chỉ hiện giữa các bài.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Cỡ mã yêu cầu",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Mã QR yêu cầu trên Trình phát lớn cỡ nào: từ nhỏ, bằng một nửa cỡ thường, đến lớn, gấp đôi.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Yêu cầu",
@@ -546,6 +562,10 @@
   "requestsNone": {
     "message": "Chưa có yêu cầu nào. Khách quét mã trên Trình phát để thêm bài hát.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Không có yêu cầu nào đang chờ. Bài khách thêm sẽ vào thẳng hàng chờ.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Tạo danh sách phát yêu cầu của đêm nay trong tài khoản YouTube của bạn. Sau đó khách quét mã trên Trình phát để thêm bài.",
@@ -2521,6 +2541,48 @@
   "voiceUnnamedSong6": {
     "message": "Ai sẽ chinh phục $SONG$ đây?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Có yêu cầu rồi! Ai yêu cầu bài này đây? Cầm mic lên nào!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Vừa có một yêu cầu bài hát! Ai yêu cầu thì mic là của bạn!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Có người yêu cầu bài này. Đến lúc nhận và hát thôi!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Có người yêu cầu $SONG$! Ai hát đây?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Một yêu cầu: $SONG$! Ai yêu cầu thì lên sân khấu nào!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "Theo yêu cầu đặc biệt, $SONG$! Cầm mic lên nào!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",

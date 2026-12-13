@@ -344,6 +344,16 @@
   font-size: 14px;
 }
 
+/* A sub option, under the setting it belongs to (Auto accept, under Song requests) */
+.ytkn-settings-suboption {
+  min-height: 40px;
+  padding-inline-start: 24px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 /* A row with a button (Restore), not a switch */
 div.ytkn-settings-row {
   cursor: default;

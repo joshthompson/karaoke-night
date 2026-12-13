@@ -583,6 +583,14 @@
     "message": "Goście skanują kod QR na Odtwarzaczu i dodają piosenki z telefonu, zalogowani w YouTube. Playlistę dla nich tworzysz na swoim koncie YouTube w sekcji Prośby na górze wyszukiwania; jest usuwana, gdy wieczór się kończy. Tam też pojawiają się ich piosenki, możesz je dodać do kolejki albo usunąć.",
     "description": "Explains settingRequests (an (i) tip). The Player is the screen everyone watches; the search panel is where the host finds songs. Requests (the heading, see requests) is where the host makes the playlist with a button (requestsMake); it's deleted when the night (the karaoke session) ends."
   },
+  "settingRequestsAutoAccept": {
+    "message": "Przyjmuj automatycznie",
+    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+  },
+  "settingRequestsAutoAcceptInfo": {
+    "message": "Piosenki, o które proszą goście, trafiają prosto do kolejki, na razie bez śpiewającego. Wybierz w kolejce, kto śpiewa, kiedy chcesz, albo niech zaśpiewa ten, kto złapie mikrofon.",
+    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+  },
   "settingRequestsCode": {
     "message": "Kod próśb w trakcie piosenek",
     "description": "Setting (a switch) in Karaoke Controls' live settings, shown while song requests (settingRequests) are on: keep the requests QR code on the Player while songs play. Keep it short."
@@ -590,6 +598,14 @@
   "settingRequestsCodeInfo": {
     "message": "Gdy Prośby o piosenki są włączone, kod QR zostaje mały w górnym rogu Odtwarzacza podczas piosenek, żeby goście mogli prosić o piosenkę w każdej chwili. Wyłączony: tylko między piosenkami.",
     "description": "Tooltip of the (i) by settingRequestsCode"
+  },
+  "settingRequestsCodeSize": {
+    "message": "Rozmiar kodu próśb",
+    "description": "Setting (a slider) in Karaoke Controls' live settings, under settingRequestsCode and shown while that's on: how big the requests QR code is on the Player. Keep it short."
+  },
+  "settingRequestsCodeSizeInfo": {
+    "message": "Jak duży jest kod QR próśb na Odtwarzaczu: od małego, o połowę mniejszego niż zwykle, do dużego, dwa razy większego.",
+    "description": "Tooltip of the (i) by settingRequestsCodeSize. The slider goes from half the code's usual size to twice it, with its usual size in the middle."
   },
   "requests": {
     "message": "Prośby",
@@ -606,6 +622,10 @@
   "requestsNone": {
     "message": "Na razie brak próśb. Goście skanują kod na Odtwarzaczu, żeby dodać piosenki.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
+  },
+  "requestsNoneAuto": {
+    "message": "Brak oczekujących próśb. Piosenki dodane przez gości trafiają prosto do kolejki.",
+    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
   },
   "requestsMakeText": {
     "message": "Utwórz dzisiejszą playlistę z prośbami na swoim koncie YouTube. Potem goście skanują kod na Odtwarzaczu, żeby dodawać do niej piosenki.",
@@ -2881,6 +2901,48 @@
   "voiceUnnamedSong6": {
     "message": "Kto zmierzy się z piosenką $SONG$?",
     "description": "See voiceUnnamedSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequest1": {
+    "message": "Mamy prośbę! Kto o nią prosił? Łapcie mikrofon!",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. Any number of lines, numbered without gaps."
+  },
+  "voiceRequest2": {
+    "message": "Właśnie przyszła prośba o piosenkę! Kto o nią prosił, mikrofon jest twój!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequest3": {
+    "message": "Ktoś poprosił o tę piosenkę. Czas się przyznać i zaśpiewać!",
+    "description": "See voiceRequest1"
+  },
+  "voiceRequestSong1": {
+    "message": "Ktoś poprosił o $SONG$! Kto zaśpiewa?",
+    "description": "Said out loud before a song a guest requested (see settingRequests) that nobody's been picked to sing yet. $SONG$ is the song. Any number of lines, numbered without gaps.",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong2": {
+    "message": "Prośba: $SONG$! Kto o nią prosił, zapraszamy na scenę!",
+    "description": "See voiceRequestSong1",
+    "placeholders": {
+      "song": {
+        "content": "$2",
+        "example": "Queen, Bohemian Rhapsody"
+      }
+    }
+  },
+  "voiceRequestSong3": {
+    "message": "Na specjalne życzenie: $SONG$! Łapcie mikrofon!",
+    "description": "See voiceRequestSong1",
     "placeholders": {
       "song": {
         "content": "$2",
