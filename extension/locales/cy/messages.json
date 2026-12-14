@@ -3167,8 +3167,8 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Mae hynny'n gweithio hefyd. Agorwch y Chwaraeydd sgrin lawn, a newidiwch i Rheolyddion Carioci pan fydd angen ychwanegu caneuon.",
-    "description": "Setup guide"
+    "message": "Mae hynny'n gweithio hefyd. Dechreuwch gydag <strong>Un sgrin</strong>: mae'r caneuon yn llenwi'r sgrin, ac mae'r Rheolyddion Carioci yn agor wrth eu hochr pan fydd eu hangen.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
     "message": "Hysbyseb ar y sgrin fawr, gyda dau anifail picsel yn aros iddi orffen",
@@ -3834,5 +3834,133 @@
   "turnedOffReload": {
     "message": "Ail-lwytho'r dudalen",
     "description": "Button under turnedOffBody"
+  },
+  "popupHowManyScreens": {
+    "message": "Faint o sgriniau?",
+    "description": "Popup, above the two ways to start karaoke (screensTwo and screensOne)"
+  },
+  "screensTwo": {
+    "message": "Dwy sgrin",
+    "description": "Popup button that starts karaoke the usual way: Karaoke Controls on this screen, the Player on a TV or projector. Also the button in one screen mode's Karaoke Controls that goes back to two"
+  },
+  "screensTwoText": {
+    "message": "Rheolyddion Carioci yma, y caneuon ar deledu neu daflunydd",
+    "description": "Under screensTwo in the popup"
+  },
+  "screensOne": {
+    "message": "Un sgrin",
+    "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
+  },
+  "screensOneText": {
+    "message": "Y caneuon a'r Rheolyddion Carioci gyda'i gilydd, ar un sgrin",
+    "description": "Under screensOne in the popup"
+  },
+  "oneScreenUse": {
+    "message": "Defnyddio un sgrin",
+    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+  },
+  "oneScreenUseTitle": {
+    "message": "Chwaraewch y caneuon yma, gyda'r Rheolyddion Carioci wrth eu hochr",
+    "description": "Tooltip of oneScreenUse"
+  },
+  "oneScreenTwoTitle": {
+    "message": "Agorwch y Rheolyddion Carioci mewn ffenestr eu hunain, ar gyfer ail sgrin",
+    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
+  },
+  "oneScreenHide": {
+    "message": "Yn ôl at y gân",
+    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
+  },
+  "oneScreenAdd": {
+    "message": "Ychwanegu cân",
+    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+  },
+  "oneScreenSkipTitle": {
+    "message": "Hepgor y gân hon?",
+    "description": "Asked before skipping a song in one screen mode, where anyone walking past could press it"
+  },
+  "oneScreenSkipText": {
+    "message": "Bydd $TITLE$ yn stopio i bawb, a bydd y gân nesaf yn dechrau.",
+    "description": "Under oneScreenSkipTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Total Eclipse of the Heart"
+      }
+    }
+  },
+  "oneScreenSkip": {
+    "message": "Hepgor",
+    "description": "Button that skips the song, answering oneScreenSkipTitle"
+  },
+  "oneScreenAddedNow": {
+    "message": "Wedi ychwanegu! Mae'n dechrau nawr",
+    "description": "Notice on the screen in one screen mode after someone adds a song to an empty queue"
+  },
+  "oneScreenAddedNext": {
+    "message": "Wedi ychwanegu! Chi sydd nesaf",
+    "description": "Notice on the screen in one screen mode after someone adds a song that's next in the queue"
+  },
+  "oneScreenAddedWait": {
+    "message": "Wedi ychwanegu! Amser aros bras: $TIME$",
+    "description": "Notice on the screen in one screen mode after someone adds a song. $TIME$ is roughly how long until it's on, e.g. 12 min",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 min"
+      }
+    }
+  },
+  "oneScreenRequestAdded": {
+    "message": "Mae $NAME$ wedi ychwanegu $TITLE$",
+    "description": "Notice on the screen in one screen mode: a guest's song request went straight into the queue (Auto accept). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAddedSomeone": {
+    "message": "Cais am gân wedi'i ychwanegu: $TITLE$",
+    "description": "As oneScreenRequestAdded, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAsked": {
+    "message": "Mae $NAME$ wedi gofyn am $TITLE$",
+    "description": "Notice on the screen in one screen mode: a new song request, waiting in Karaoke Controls. Pressing it opens them. $NAME$ is the guest's YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAskedSomeone": {
+    "message": "Cais am gân: $TITLE$",
+    "description": "As oneScreenRequestAsked, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "addMore": {
+    "message": "Cyflymder, cywair ac oedi",
+    "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
   }
 }

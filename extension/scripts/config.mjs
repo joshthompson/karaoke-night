@@ -29,6 +29,9 @@ export const Config = {
   KIOSK_HASH: 'ytkn-kiosk',
   KIOSK_STORAGE_KEY: 'ytkn-kiosk',
   PLAYER_TAB_STORAGE_KEY: 'ytkn-player',
+  /** One screen: the Player, with Karaoke Controls in a drawer beside the song (see one-screen.mjs) */
+  ONE_SCREEN_HASH: 'ytkn-one',
+  ONE_SCREEN_STORAGE_KEY: 'ytkn-one',
   PLAYER_STATUS_STORAGE_KEY: 'ytkn-player-status',
   PLAYER_COMMAND_STORAGE_KEY: 'ytkn-player-command',
   PLAYER_POSITION_STORAGE_KEY: 'ytkn-player-position',

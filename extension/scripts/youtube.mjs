@@ -227,7 +227,7 @@ function runDisconnect() {
     try { stop() } catch (error) { console.debug('YTKN shutdown', error) }
   }
   Dom.cleanup()
-  document.querySelectorAll('.ytkn-page-header, [ytkn-menu-item], dialog.ytkn-modal, .ytkn-info-tip').forEach(element => element.remove())
+  document.querySelectorAll('.ytkn-page-header, [ytkn-menu-item], dialog.ytkn-modal, .ytkn-info-tip, .ytkn-one-notices').forEach(element => element.remove())
   if (karaokeTab) TurnedOff.show()
 }
 

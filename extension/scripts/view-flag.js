@@ -1,19 +1,28 @@
 /**
  * Runs at document_start, before YouTube can rewrite the URL, and remembers
  * which karaoke view this tab was opened as. Must match Config.KIOSK_HASH,
- * Config.PLAYER_HASH and the Config.*_STORAGE_KEY values used by ViewMode.
+ * Config.PLAYER_HASH, Config.ONE_SCREEN_HASH and the Config.*_STORAGE_KEY
+ * values used by ViewMode.
  *
  * - #ytkn-kiosk (from the extension menu): the karaoke Kiosk
- * - #ytkn-play (from the Kiosk): the Player
+ * - #ytkn-play (from the Kiosk): the Player. A one screen Player goes to
+ *   each song with it too, and stays one screen.
+ * - #ytkn-one (from the extension menu): one screen, the Player with
+ *   Karaoke Controls in a drawer beside the song (see one-screen.mjs)
  */
 if (window.location.hash === '#ytkn-kiosk') {
   sessionStorage.setItem('ytkn-kiosk', '1')
   sessionStorage.removeItem('ytkn-player')
+  sessionStorage.removeItem('ytkn-one')
   // The hash stays: the Kiosk keeps it on the address (see markAddress in kiosk.mjs)
 } else if (window.location.hash === '#ytkn-play') {
   // A window opened from the Kiosk starts with a copy of the Kiosk's
   // sessionStorage, so the hash wins
   sessionStorage.setItem('ytkn-player', '1')
+  sessionStorage.removeItem('ytkn-kiosk')
+} else if (window.location.hash === '#ytkn-one') {
+  sessionStorage.setItem('ytkn-player', '1')
+  sessionStorage.setItem('ytkn-one', '1')
   sessionStorage.removeItem('ytkn-kiosk')
 }
 

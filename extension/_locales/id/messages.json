@@ -2387,8 +2387,8 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Bisa juga. Buka Player layar penuh, dan pindah ke Kontrol Karaoke saat perlu menambah lagu.",
-    "description": "Setup guide"
+    "message": "Bisa juga. Mulai dengan <strong>Satu layar</strong>: lagu memenuhi layar, dan Kontrol Karaoke terbuka di sampingnya saat dibutuhkan.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
     "message": "Iklan di layar besar, dengan dua hewan piksel menunggu iklannya selesai",
@@ -3054,5 +3054,133 @@
   "turnedOffReload": {
     "message": "Muat ulang halaman",
     "description": "Button under turnedOffBody"
+  },
+  "popupHowManyScreens": {
+    "message": "Berapa layar?",
+    "description": "Popup, above the two ways to start karaoke (screensTwo and screensOne)"
+  },
+  "screensTwo": {
+    "message": "Dua layar",
+    "description": "Popup button that starts karaoke the usual way: Karaoke Controls on this screen, the Player on a TV or projector. Also the button in one screen mode's Karaoke Controls that goes back to two"
+  },
+  "screensTwoText": {
+    "message": "Kontrol Karaoke di sini, lagu di TV atau proyektor",
+    "description": "Under screensTwo in the popup"
+  },
+  "screensOne": {
+    "message": "Satu layar",
+    "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
+  },
+  "screensOneText": {
+    "message": "Lagu dan Kontrol Karaoke jadi satu, di satu layar",
+    "description": "Under screensOne in the popup"
+  },
+  "oneScreenUse": {
+    "message": "Pakai satu layar",
+    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+  },
+  "oneScreenUseTitle": {
+    "message": "Putar lagu di sini, dengan Kontrol Karaoke di sampingnya",
+    "description": "Tooltip of oneScreenUse"
+  },
+  "oneScreenTwoTitle": {
+    "message": "Buka Kontrol Karaoke di jendela sendiri, untuk layar kedua",
+    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
+  },
+  "oneScreenHide": {
+    "message": "Kembali ke lagu",
+    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
+  },
+  "oneScreenAdd": {
+    "message": "Tambah lagu",
+    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+  },
+  "oneScreenSkipTitle": {
+    "message": "Lewati lagu ini?",
+    "description": "Asked before skipping a song in one screen mode, where anyone walking past could press it"
+  },
+  "oneScreenSkipText": {
+    "message": "$TITLE$ berhenti untuk semua orang, dan lagu berikutnya dimulai.",
+    "description": "Under oneScreenSkipTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Total Eclipse of the Heart"
+      }
+    }
+  },
+  "oneScreenSkip": {
+    "message": "Lewati",
+    "description": "Button that skips the song, answering oneScreenSkipTitle"
+  },
+  "oneScreenAddedNow": {
+    "message": "Ditambahkan! Mulai sekarang",
+    "description": "Notice on the screen in one screen mode after someone adds a song to an empty queue"
+  },
+  "oneScreenAddedNext": {
+    "message": "Ditambahkan! Giliranmu berikutnya",
+    "description": "Notice on the screen in one screen mode after someone adds a song that's next in the queue"
+  },
+  "oneScreenAddedWait": {
+    "message": "Ditambahkan! Giliranmu sekitar $TIME$ lagi",
+    "description": "Notice on the screen in one screen mode after someone adds a song. $TIME$ is roughly how long until it's on, e.g. 12 min",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 min"
+      }
+    }
+  },
+  "oneScreenRequestAdded": {
+    "message": "$NAME$ menambahkan $TITLE$",
+    "description": "Notice on the screen in one screen mode: a guest's song request went straight into the queue (Auto accept). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAddedSomeone": {
+    "message": "Permintaan lagu ditambahkan: $TITLE$",
+    "description": "As oneScreenRequestAdded, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAsked": {
+    "message": "$NAME$ meminta $TITLE$",
+    "description": "Notice on the screen in one screen mode: a new song request, waiting in Karaoke Controls. Pressing it opens them. $NAME$ is the guest's YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAskedSomeone": {
+    "message": "Permintaan lagu: $TITLE$",
+    "description": "As oneScreenRequestAsked, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "addMore": {
+    "message": "Kecepatan, nada, dan tunda",
+    "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
   }
 }

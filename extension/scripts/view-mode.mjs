@@ -5,8 +5,11 @@ import { Config } from './config.mjs'
  * - Kiosk: the host's controls. Never plays any sound.
  * - player: the screen for the audience. Plays the songs, and follows the
  *   queue and the Kiosk's commands.
+ * - one screen: the Player, with Karaoke Controls in a drawer beside the
+ *   song, for a night with just the one screen (see one-screen.mjs). It's
+ *   the Player as far as everything else is concerned.
  *
- * Both are remembered per tab in sessionStorage (rather than the URL) because
+ * They're remembered per tab in sessionStorage (rather than the URL) because
  * YouTube rewrites URLs and drops hashes as it navigates.
  */
 /** @type {Set<() => void>} See ViewMode.onChange */
@@ -34,6 +37,7 @@ export const ViewMode = {
   setKiosk(open) {
     if (open) {
       sessionStorage.setItem(Config.KIOSK_STORAGE_KEY, '1')
+      sessionStorage.removeItem(Config.ONE_SCREEN_STORAGE_KEY)
       ViewMode.setPlayer(false)
     } else {
       sessionStorage.removeItem(Config.KIOSK_STORAGE_KEY)
@@ -61,13 +65,42 @@ export const ViewMode = {
    */
   setPlayer(open) {
     if (open) sessionStorage.setItem(Config.PLAYER_TAB_STORAGE_KEY, '1')
-    else sessionStorage.removeItem(Config.PLAYER_TAB_STORAGE_KEY)
+    else {
+      sessionStorage.removeItem(Config.PLAYER_TAB_STORAGE_KEY)
+      sessionStorage.removeItem(Config.ONE_SCREEN_STORAGE_KEY)
+    }
+    changed()
+  },
+
+  /** Is this tab one screen: the Player, with Karaoke Controls in a drawer (opened with #ytkn-one) */
+  isOneScreen() {
+    if (window.location.hash === `#${Config.ONE_SCREEN_HASH}` && sessionStorage.getItem(Config.ONE_SCREEN_STORAGE_KEY) !== '1') {
+      sessionStorage.removeItem(Config.KIOSK_STORAGE_KEY)
+      sessionStorage.setItem(Config.ONE_SCREEN_STORAGE_KEY, '1')
+      ViewMode.setPlayer(true)
+    }
+    return ViewMode.isPlayer() && sessionStorage.getItem(Config.ONE_SCREEN_STORAGE_KEY) === '1'
+  },
+
+  /**
+   * Makes this tab one screen (it becomes the Player too), or just the
+   * Player again
+   * @param {boolean} on
+   */
+  setOneScreen(on) {
+    if (on) {
+      sessionStorage.removeItem(Config.KIOSK_STORAGE_KEY)
+      sessionStorage.setItem(Config.ONE_SCREEN_STORAGE_KEY, '1')
+      sessionStorage.setItem(Config.PLAYER_TAB_STORAGE_KEY, '1')
+    } else {
+      sessionStorage.removeItem(Config.ONE_SCREEN_STORAGE_KEY)
+    }
     changed()
   },
 
   /**
-   * Calls back when this tab becomes the Kiosk or the Player, or stops being
-   * either: only the two of them run all the time (see youtube.mjs)
+   * Calls back when this tab becomes the Kiosk, the Player or one screen,
+   * or stops being any: only the two of them run all the time (see youtube.mjs)
    * @param {() => void} listener
    */
   onChange(listener) {

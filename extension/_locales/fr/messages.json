@@ -2699,8 +2699,8 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Ça marche aussi. Ouvrez le Lecteur en plein écran et repassez aux Commandes karaoké quand vous voulez ajouter des chansons.",
-    "description": "Setup guide"
+    "message": "Ça marche aussi. Commencez par <strong>Un écran</strong> : les chansons remplissent l'écran, et les Commandes karaoké s'ouvrent à côté quand vous en avez besoin.",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
     "message": "Une publicité sur le grand écran, avec deux animaux en pixel art qui attendent qu'elle se termine",
@@ -3366,5 +3366,133 @@
   "turnedOffReload": {
     "message": "Recharger la page",
     "description": "Button under turnedOffBody"
+  },
+  "popupHowManyScreens": {
+    "message": "Combien d'écrans ?",
+    "description": "Popup, above the two ways to start karaoke (screensTwo and screensOne)"
+  },
+  "screensTwo": {
+    "message": "Deux écrans",
+    "description": "Popup button that starts karaoke the usual way: Karaoke Controls on this screen, the Player on a TV or projector. Also the button in one screen mode's Karaoke Controls that goes back to two"
+  },
+  "screensTwoText": {
+    "message": "Commandes karaoké ici, les chansons sur une télé ou un projecteur",
+    "description": "Under screensTwo in the popup"
+  },
+  "screensOne": {
+    "message": "Un écran",
+    "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
+  },
+  "screensOneText": {
+    "message": "Les chansons et les Commandes karaoké réunies sur un seul écran",
+    "description": "Under screensOne in the popup"
+  },
+  "oneScreenUse": {
+    "message": "Utiliser un seul écran",
+    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+  },
+  "oneScreenUseTitle": {
+    "message": "Lire les chansons ici, avec les Commandes karaoké à côté",
+    "description": "Tooltip of oneScreenUse"
+  },
+  "oneScreenTwoTitle": {
+    "message": "Ouvrir les Commandes karaoké dans leur propre fenêtre, pour un second écran",
+    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
+  },
+  "oneScreenHide": {
+    "message": "Retour à la chanson",
+    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
+  },
+  "oneScreenAdd": {
+    "message": "Ajouter une chanson",
+    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+  },
+  "oneScreenSkipTitle": {
+    "message": "Passer cette chanson ?",
+    "description": "Asked before skipping a song in one screen mode, where anyone walking past could press it"
+  },
+  "oneScreenSkipText": {
+    "message": "$TITLE$ s'arrête pour tout le monde et la chanson suivante démarre.",
+    "description": "Under oneScreenSkipTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Total Eclipse of the Heart"
+      }
+    }
+  },
+  "oneScreenSkip": {
+    "message": "Passer",
+    "description": "Button that skips the song, answering oneScreenSkipTitle"
+  },
+  "oneScreenAddedNow": {
+    "message": "Ajoutée ! Elle démarre maintenant",
+    "description": "Notice on the screen in one screen mode after someone adds a song to an empty queue"
+  },
+  "oneScreenAddedNext": {
+    "message": "Ajoutée ! C'est à vous ensuite",
+    "description": "Notice on the screen in one screen mode after someone adds a song that's next in the queue"
+  },
+  "oneScreenAddedWait": {
+    "message": "Ajoutée ! Vous passez dans environ $TIME$",
+    "description": "Notice on the screen in one screen mode after someone adds a song. $TIME$ is roughly how long until it's on, e.g. 12 min",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 min"
+      }
+    }
+  },
+  "oneScreenRequestAdded": {
+    "message": "$NAME$ a ajouté $TITLE$",
+    "description": "Notice on the screen in one screen mode: a guest's song request went straight into the queue (Auto accept). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAddedSomeone": {
+    "message": "Demande de chanson ajoutée : $TITLE$",
+    "description": "As oneScreenRequestAdded, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAsked": {
+    "message": "$NAME$ a demandé $TITLE$",
+    "description": "Notice on the screen in one screen mode: a new song request, waiting in Karaoke Controls. Pressing it opens them. $NAME$ is the guest's YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAskedSomeone": {
+    "message": "Demande de chanson : $TITLE$",
+    "description": "As oneScreenRequestAsked, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "addMore": {
+    "message": "Vitesse, tonalité et décalage",
+    "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
   }
 }

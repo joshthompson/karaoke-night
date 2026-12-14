@@ -478,3 +478,74 @@ div.ytkn-settings-row {
     cursor: default;
   }
 }
+
+/*
+ * One screen (see one-screen.mjs): adding a song over the drawer, at the
+ * end of the screen, rather than in the middle over the song, which carries
+ * on beside it. Its speed, key and lyrics are tucked away under More.
+ */
+.ytkn-modal.ytkn-add-modal.ytkn-add-drawer {
+  width: var(--ytkn-drawer-width, 400px);
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin-block: 0;
+  margin-inline: auto 0;
+  border-radius: 0;
+  overflow-y: auto;
+
+  &::backdrop {
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .ytkn-add-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ytkn-add-thumb {
+    width: 100%;
+  }
+
+  /* Who's singing: big enough to tap */
+  .ytkn-add-singer {
+    min-height: 48px;
+  }
+
+  .ytkn-add-actions {
+    margin-block-start: auto;
+  }
+}
+
+.ytkn-add-more {
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--c-muted);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .ytkn-icon {
+      transition: rotate 0.15s ease;
+    }
+  }
+
+  &[open] summary {
+    margin-block-end: 12px;
+
+    .ytkn-icon {
+      rotate: 90deg;
+    }
+  }
+}
+
+.ytkn-add-drawer .ytkn-add {
+  box-sizing: border-box;
+  min-height: 100%;
+}

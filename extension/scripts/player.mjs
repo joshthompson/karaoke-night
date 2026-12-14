@@ -15,7 +15,7 @@ import { Voice } from './voice.mjs'
 import { History } from './history.mjs'
 import { HostMemory } from './host-memory.mjs'
 import { Stats } from './stats.mjs'
-import { localize, onLanguageChange, t } from './i18n.mjs'
+import { formatNumber, localize, onLanguageChange, t } from './i18n.mjs'
 import { TabTitle } from './tab-title.mjs'
 import { VideoDelay } from './video-delay.mjs'
 import { clampLyrics, LyricsMemory } from './lyrics.mjs'
@@ -31,6 +31,7 @@ import { YouTubeDom } from './youtube-dom.mjs'
 import { YouTubeChanges } from './youtube-changes.mjs'
 import { RemoteConfig } from './remote-config.mjs'
 import { Search } from './search.mjs'
+import { OneScreen } from './one-screen.mjs'
 
 /**
  * Drives YouTube's own player for karaoke, full screen, in the player tab
@@ -178,8 +179,10 @@ export const Player = {
    * Close the Player's window (or its tab, if it's in a window with others).
    * Only the background script can be sure to: a page can only close a
    * window it opened itself, or one that hasn't been anywhere else yet.
+   * One screen is the host's own tab, which stays, as YouTube.
    */
   async close() {
+    if (ViewMode.isOneScreen()) return Player.exit()
     try {
       await chrome.runtime.sendMessage({ type: 'ytkn-close-tab' })
     } catch {
@@ -215,6 +218,7 @@ export const Player = {
 
   exit() {
     ViewMode.setPlayer(false)
+    OneScreen.stop()
     PlayerLink.closed()
     stopSong()
     syncAdjustments(null)
@@ -240,6 +244,8 @@ window.addEventListener('pagehide', () => {
 // rather than on the next tick, which a background tab only gets once a second
 Queue.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
 State.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
+// One screen's drawer opened or closed: the song makes room for it, or fills the screen again
+OneScreen.onChange(() => ViewMode.isPlayer() && Player.run(true))
 // The card theme ready before the next song's intro (so it isn't held up)
 State.addChangeListener((state, old) => {
   if (ViewMode.isPlayer() && state.cardTheme !== old?.cardTheme) CardThemes.prepare(state)
@@ -1032,8 +1038,10 @@ function applyLayout(container, state) {
   }
 
   const root = document.documentElement
+  const oneScreen = ViewMode.isOneScreen()
   root.classList.add('ytkn-player-stage')
   root.classList.toggle('ytkn-player-active', !!container)
+  root.classList.toggle('ytkn-one-screen', oneScreen)
   if (container) {
     Player.containerElement = container
     container.classList.add('ytkn-player-container')
@@ -1041,17 +1049,26 @@ function applyLayout(container, state) {
   // For the styles that lift it out of YouTube's layout (see ytkn-player.css)
   Utils.markAncestors(container, 'ytkn-around-player')
 
-  const rectKey = `${window.innerWidth},${window.innerHeight},${!!container}`
+  // One screen: the song beside the drawer, when it's open (at the end of
+  // the line: on the right, or the left in a right-to-left language)
+  const drawer = OneScreen.sharedWidth()
+  const rtl = getComputedStyle(root).direction === 'rtl'
+  const rectKey = `${window.innerWidth},${window.innerHeight},${!!container},${drawer},${rtl}`
   if (rectKey !== lastRect) {
     lastRect = rectKey
     root.style.setProperty('--ytkn-player-top', '0px')
-    root.style.setProperty('--ytkn-player-left', '0px')
-    root.style.setProperty('--ytkn-player-width', `${window.innerWidth}px`)
+    root.style.setProperty('--ytkn-player-left', `${rtl ? drawer : 0}px`)
+    root.style.setProperty('--ytkn-player-width', `${window.innerWidth - drawer}px`)
     root.style.setProperty('--ytkn-player-height', `${window.innerHeight}px`)
     // YouTube sizes the video when the window resizes
     window.dispatchEvent(new Event('resize'))
   }
 
+  // (Its buttons are one screen's, or not)
+  if (Player.overlayElement && Player.overlayElement.classList.contains('ytkn-one-screen-overlay') !== oneScreen) {
+    Player.overlayElement.remove()
+    Player.overlayElement = null
+  }
   if (!Player.overlayElement?.isConnected) createOverlay()
   // Not on the empty stage between songs, nor over a song YouTube can't
   // play: they say what's happening themselves
@@ -1062,7 +1079,7 @@ function applyLayout(container, state) {
 function removeLayout() {
   if (!Player.containerElement && !Player.overlayElement) return
   const root = document.documentElement
-  root.classList.remove('ytkn-player-active', 'ytkn-player-stage')
+  root.classList.remove('ytkn-player-active', 'ytkn-player-stage', 'ytkn-one-screen')
   Player.containerElement?.classList.remove('ytkn-player-container')
   Player.containerElement = null
   Utils.markAncestors(null, 'ytkn-around-player')
@@ -1107,37 +1124,64 @@ function createOverlay() {
       </div>
       <div class="ytkn-up-next"></div>
       <div class="ytkn-stage-key-prompt ytkn-hidden">${t('playerKeyPrompt')}</div>
-      <div class="ytkn-stage-toolbar">
+      ${ViewMode.isOneScreen() ? oneScreenToolbarHtml() : `<div class="ytkn-stage-toolbar">
         <button class="ytkn-stage-btn" ytkn-action="play" title="${t('playPause')}">${Icon('pause')}</button>
         <button class="ytkn-stage-btn" ytkn-action="next" title="${t('nextSong')}">${Icon('next')}</button>
         <button class="ytkn-stage-btn" ytkn-action="fullscreen" title="${t('fullScreen')}">${Icon('fullscreen')}</button>
         <button class="ytkn-stage-btn" ytkn-action="exit" title="${t('closePlayer')}">${Icon('close')}</button>
-      </div>
+      </div>`}
     </div>
   `)
+  overlay.classList.toggle('ytkn-one-screen-overlay', ViewMode.isOneScreen())
   document.body.append(localize(overlay))
   Player.overlayElement = overlay
   bindTips(overlay)
 
   overlay.querySelector('[ytkn-action=play]').addEventListener('click', () => Player.togglePlay())
-  // During the intro it skips just that, to the song
+  // During the intro it skips just that, to the song. On one screen, where
+  // anyone walking past could press it, it asks first (see OneScreen.skip).
   overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => {
     if (Player.titleCardActive) Player.skipIntro()
+    else if (ViewMode.isOneScreen()) OneScreen.skip()
     else Player.skip()
   })
   overlay.querySelector('[ytkn-action=fullscreen]').addEventListener('click', () => Player.toggleFullscreen())
-  overlay.querySelector('[ytkn-action=exit]').addEventListener('click', () => Player.close())
+  overlay.querySelector('[ytkn-action=exit]')?.addEventListener('click', () => Player.close())
+  overlay.querySelector('[ytkn-action=add]')?.addEventListener('click', () => OneScreen.open('search', { focus: true }))
+  overlay.querySelector('[ytkn-action=queue]')?.addEventListener('click', () => OneScreen.open('queue'))
 
-  // Show the toolbar and cursor only while the mouse moves
+  // Show the toolbar and cursor only while the mouse moves (or the screen's touched)
   let idleTimer
   const wake = () => {
     overlay.classList.add('ytkn-awake')
     clearTimeout(idleTimer)
     idleTimer = setTimeout(() => overlay.classList.remove('ytkn-awake'), 2500)
   }
-  document.addEventListener('mousemove', () => {
-    if (overlay.isConnected) wake()
-  })
+  for (const type of ['mousemove', 'pointerdown']) {
+    document.addEventListener(type, () => {
+      if (overlay.isConnected) wake()
+    })
+  }
+}
+
+/**
+ * One screen's floating bar, in place of the Player's toolbar: Add a song
+ * first, for guests who walk up to add themselves, then the queue, play or
+ * pause, skip (which asks first) and full screen. It's always there while
+ * no song's on screen, so the empty stage has a way in.
+ */
+function oneScreenToolbarHtml() {
+  return `
+    <div class="ytkn-stage-toolbar ytkn-one-bar">
+      <button class="ytkn-one-add" ytkn-action="add">${Icon('add')}<span>${t('oneScreenAdd')}</span></button>
+      <button class="ytkn-stage-btn ytkn-one-queue" ytkn-action="queue" title="${t('kioskViewQueue')}">
+        ${Icon('queue')}<span class="ytkn-one-count"></span>
+      </button>
+      <button class="ytkn-stage-btn" ytkn-action="play" title="${t('playPause')}">${Icon('pause')}</button>
+      <button class="ytkn-stage-btn" ytkn-action="next" title="${t('nextSong')}">${Icon('next')}</button>
+      <button class="ytkn-stage-btn" ytkn-action="fullscreen" title="${t('fullScreen')}">${Icon('fullscreen')}</button>
+    </div>
+  `
 }
 
 let lastOverlayUpdate = 0
@@ -1158,6 +1202,14 @@ function updateOverlay(queue, state, onSong) {
   const icon = Player.videoElement?.paused ? Icon('play') : Icon('pause')
   if (playButton.innerHTML !== icon) playButton.innerHTML = icon
 
+  // One screen's bar: how many songs are queued, and a dot for requests waiting
+  const count = Player.overlayElement.querySelector('.ytkn-one-count')
+  if (count) {
+    const text = queue.items.length ? formatNumber(queue.items.length) : ''
+    if (count.textContent !== text) count.textContent = text
+    count.classList.toggle('ytkn-one-count-requests', OneScreen.requestsWaiting > 0)
+  }
+
   if (!state.upNextBanner) return
   const banner = Player.overlayElement.querySelector('.ytkn-up-next')
   const video = Player.videoElement
@@ -1176,6 +1228,8 @@ function updateOverlay(queue, state, onSong) {
  */
 function updateStage(queue, state, onSong) {
   const current = queue.items[0]
+  // One screen's bar stays up while there's no song to look at
+  Player.overlayElement.classList.toggle('ytkn-one-bar-shown', !onSong)
   updateErrorCard(current)
   updateRequestsCode(state, onSong, !!current)
   Player.overlayElement.querySelector('.ytkn-stage-waiting').classList.toggle('ytkn-hidden', onSong || !!current)

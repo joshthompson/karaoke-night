@@ -52,6 +52,7 @@ export const State = {
     sessionStart: 0,
     sessionKeptAt: 0,
     endWithAwards: true,
+    screens: 'two',
     asleep: false,
     awakeSince: 0,
   },

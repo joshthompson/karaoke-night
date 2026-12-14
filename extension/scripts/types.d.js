@@ -32,6 +32,7 @@
  * @property {boolean} asleep - The session's had no song for a long while, so the Kiosk and Player have stopped running till someone uses them (see sleep.mjs)
  * @property {number} awakeSince - When the session was last turned on, woken or opened in the Kiosk or Player, or 0
  * @property {boolean} endWithAwards - How the session was last ended: with tonight's awards on the Player, or just ended (see endNight in player.mjs)
+ * @property {'two' | 'one'} screens - How karaoke was last started: Karaoke Controls and the Player on two screens, or one screen with Karaoke Controls in a drawer beside the song (see one-screen.mjs). Starting from the popup, or opening Karaoke Controls with none open, does the same again
  */
 
 /**

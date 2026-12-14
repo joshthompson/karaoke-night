@@ -9,7 +9,8 @@
  * 2. Opens Karaoke Controls (the Kiosk) for the popup and the header button:
  *    switching to it if it's open in a tab already, turning the tab that
  *    asked into it if that's just YouTube's home page, or else opening it
- *    in a new tab.
+ *    in a new tab. Or one screen, the Player with Karaoke Controls in a
+ *    drawer (see one-screen.mjs), the same way.
  * 3. Opens the setup guide, an extension page, for the Kiosk's Help button,
  *    and closes the Player's window for its close button.
  * 4. Fetches the fixes for YouTube's changes from the website (see
@@ -24,8 +25,9 @@
  *   ended ('end', 'interrupted', 'cancelled' or 'error') once it's said
  * - { type: 'ytkn-stop-speaking' } stops anything being said
  * - { type: 'ytkn-voices' } answers with the voices: { name, lang, remote }[]
- * - { type: 'ytkn-open-kiosk', tabId? } opens the Kiosk (see openKiosk),
- *   answering 'switched', 'here' or 'opened'
+ * - { type: 'ytkn-open-kiosk', tabId?, screens?, newWindow? } opens the
+ *   Kiosk, or one screen (see openKiosk), answering 'switched', 'here' or
+ *   'opened'
  * - { type: 'ytkn-kiosk-here' } from an open Kiosk, when asked where it is
  * - { type: 'ytkn-open-setup' } opens the setup guide in a new tab, next to
  *   the one asking (the Kiosk's Help button)
@@ -38,6 +40,7 @@ import { Config } from './config.mjs'
 import { KIOSK_REFRESH_EVERY, RemoteConfig } from './remote-config.mjs'
 
 const KIOSK_URL = `https://www.youtube.com/#${Config.KIOSK_HASH}`
+const ONE_SCREEN_URL = `https://www.youtube.com/#${Config.ONE_SCREEN_HASH}`
 
 RemoteConfig.refresh().catch(error => console.debug('YTKN RemoteConfig', error))
 
@@ -65,7 +68,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         .map(voice => ({ name: voice.voiceName, lang: voice.lang ?? '', remote: !!voice.remote }))))
       return true
     case 'ytkn-open-kiosk':
-      openKiosk(message.tabId ?? sender.tab?.id).then(sendResponse)
+      openKiosk(message.tabId ?? sender.tab?.id, { screens: message.screens, newWindow: !!message.newWindow }).then(sendResponse)
       return true
     case 'ytkn-kiosk-here':
       if (sender.tab) kioskFound?.(sender.tab)
@@ -113,11 +116,17 @@ function speak({ text, voiceName, lang, volume }) {
 /* Opening the Kiosk */
 
 /**
+ * Karaoke Controls, or one screen (which has them in its drawer): switched
+ * to if either's open already. If not, as karaoke was last started (see
+ * YTKNState.screens), unless it's said which.
  * @param {number=} fromTabId The tab it was asked for from: the YouTube tab
  * whose header button was pressed, or the tab in front for the popup
+ * @param {{ screens?: 'one' | 'two', newWindow?: boolean }=} options
+ *   newWindow: Karaoke Controls in a window of their own, to drag to a
+ *   second screen (one screen going back to two)
  * @returns {Promise<'switched' | 'here' | 'opened'>}
  */
-async function openKiosk(fromTabId) {
+async function openKiosk(fromTabId, { screens, newWindow = false } = {}) {
   const kiosk = await findKiosk()
   if (kiosk?.id !== undefined) {
     await chrome.tabs.update(kiosk.id, { active: true })
@@ -125,19 +134,38 @@ async function openKiosk(fromTabId) {
     return 'switched'
   }
 
+  if (newWindow) {
+    await chrome.windows.create({ url: KIOSK_URL, focused: true })
+    return 'opened'
+  }
+  screens ??= await lastScreens()
+
   // A tab that's just showing YouTube's home page turns into the Kiosk itself,
   // rather than being left behind doing nothing (see kiosk.mjs)
   const from = fromTabId === undefined ? null : await chrome.tabs.get(fromTabId).catch(() => null)
-  if (from && await chrome.tabs.sendMessage(from.id, { type: 'ytkn-become-kiosk' }).catch(() => false)) {
+  if (from && await chrome.tabs.sendMessage(from.id, { type: 'ytkn-become-kiosk', screens }).catch(() => false)) {
     await chrome.tabs.update(from.id, { active: true })
     return 'here'
   }
 
   await chrome.tabs.create({
-    url: KIOSK_URL,
+    url: screens === 'one' ? ONE_SCREEN_URL : KIOSK_URL,
     ...(from && { windowId: from.windowId, index: from.index + 1, openerTabId: from.id }),
   })
   return 'opened'
+}
+
+/**
+ * How karaoke was last started: on two screens or one (see YTKNState.screens)
+ * @returns {Promise<'one' | 'two'>}
+ */
+async function lastScreens() {
+  try {
+    const stored = (await chrome.storage.local.get(Config.STATE_STORAGE_KEY))[Config.STATE_STORAGE_KEY]
+    return JSON.parse(stored)?.screens === 'one' ? 'one' : 'two'
+  } catch {
+    return 'two'
+  }
 }
 
 /** @type {((tab: chrome.tabs.Tab) => void) | null} Waiting to hear from an open Kiosk */

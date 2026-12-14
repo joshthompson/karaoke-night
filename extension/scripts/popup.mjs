@@ -61,14 +61,26 @@ async function render() {
     : t('popupNoSession')
 
   const actions = document.getElementById('actions')
+  // Starting: on two screens or one (see one-screen.mjs), the way it was
+  // last time standing out
+  const choice = (screens, picture) => `
+    <button class="screen-choice ${state.screens === screens ? 'screen-choice-last' : ''}" ytkn-action="start" ytkn-screens="${screens}">
+      <img src="./assets/setup/${picture}.png" alt="" />
+      <strong>${t(screens === 'one' ? 'screensOne' : 'screensTwo')}</strong>
+      <small>${t(screens === 'one' ? 'screensOneText' : 'screensTwoText')}</small>
+    </button>`
   actions.innerHTML = state.on
     ? `
       <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">${t('openKaraokeControls')}</button>
       <button class="ytkn-btn" ytkn-action="end">${t('popupEndSession')}</button>`
     : `
-      <button class="ytkn-btn ytkn-btn-primary" ytkn-action="open-kiosk">${t('startKaraoke')}</button>`
+      <p class="screens-ask">${t('popupHowManyScreens')}</p>
+      <div class="screens">${choice('two', 'kiosk')}${choice('one', 'display')}</div>`
 
   actions.querySelector('[ytkn-action=open-kiosk]')?.addEventListener('click', () => openKiosk())
+  actions.querySelectorAll('[ytkn-action=start]').forEach(button => button.addEventListener('click', () => {
+    openKiosk(/** @type {'one' | 'two'} */ (button.getAttribute('ytkn-screens')))
+  }))
 
   actions.querySelector('[ytkn-action=end]')?.addEventListener('click', async () => {
     // Tonight's song requests playlist is deleted the next time a Kiosk
@@ -82,14 +94,17 @@ async function render() {
 }
 
 /**
- * Starts the session and switches to the Kiosk: the background script finds
- * it, turns the tab in front into it if that's just YouTube's home page, or
- * opens it in a new tab (see openKiosk in background.mjs)
+ * Starts the session and switches to the Kiosk (or one screen): the
+ * background script finds it, turns the tab in front into it if that's just
+ * YouTube's home page, or opens it in a new tab (see openKiosk in
+ * background.mjs)
+ * @param {'one' | 'two'=} screens How to start, remembered for next time.
+ *   Opening Karaoke Controls with none open: as last time.
  */
-async function openKiosk() {
-  await State.update({ on: true })
+async function openKiosk(screens) {
+  await State.update(screens ? { on: true, screens } : { on: true })
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
-  await chrome.runtime.sendMessage({ type: 'ytkn-open-kiosk', tabId: tab?.id })
+  await chrome.runtime.sendMessage({ type: 'ytkn-open-kiosk', tabId: tab?.id, screens })
   window.close()
 }
 

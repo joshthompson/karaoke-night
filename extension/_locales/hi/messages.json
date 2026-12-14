@@ -2543,8 +2543,8 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "वह भी चलेगा। प्लेयर को फ़ुल स्क्रीन में खोलें, और गाने जोड़ने हों तो कराओके कंट्रोल पर आ जाएँ।",
-    "description": "Setup guide"
+    "message": "वह भी चलेगा। <strong>एक स्क्रीन</strong> से शुरू करें: गाने पूरी स्क्रीन पर चलते हैं, और ज़रूरत पड़ने पर कराओके कंट्रोल उनके बगल में खुल जाते हैं।",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
     "message": "बड़ी स्क्रीन पर विज्ञापन, और दो पिक्सल जानवर उसके खत्म होने का इंतज़ार करते हुए",
@@ -3210,5 +3210,133 @@
   "turnedOffReload": {
     "message": "पेज फिर से लोड करें",
     "description": "Button under turnedOffBody"
+  },
+  "popupHowManyScreens": {
+    "message": "कितनी स्क्रीन?",
+    "description": "Popup, above the two ways to start karaoke (screensTwo and screensOne)"
+  },
+  "screensTwo": {
+    "message": "दो स्क्रीन",
+    "description": "Popup button that starts karaoke the usual way: Karaoke Controls on this screen, the Player on a TV or projector. Also the button in one screen mode's Karaoke Controls that goes back to two"
+  },
+  "screensTwoText": {
+    "message": "कराओके कंट्रोल यहाँ, गाने TV या प्रोजेक्टर पर",
+    "description": "Under screensTwo in the popup"
+  },
+  "screensOne": {
+    "message": "एक स्क्रीन",
+    "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
+  },
+  "screensOneText": {
+    "message": "गाने और कराओके कंट्रोल, एक ही स्क्रीन पर",
+    "description": "Under screensOne in the popup"
+  },
+  "oneScreenUse": {
+    "message": "एक स्क्रीन इस्तेमाल करें",
+    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+  },
+  "oneScreenUseTitle": {
+    "message": "गाने यहीं चलाएँ, कराओके कंट्रोल उनके बगल में",
+    "description": "Tooltip of oneScreenUse"
+  },
+  "oneScreenTwoTitle": {
+    "message": "दूसरी स्क्रीन के लिए कराओके कंट्रोल को अलग विंडो में खोलें",
+    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
+  },
+  "oneScreenHide": {
+    "message": "गाने पर वापस जाएँ",
+    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
+  },
+  "oneScreenAdd": {
+    "message": "गाना जोड़ें",
+    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+  },
+  "oneScreenSkipTitle": {
+    "message": "यह गाना छोड़ें?",
+    "description": "Asked before skipping a song in one screen mode, where anyone walking past could press it"
+  },
+  "oneScreenSkipText": {
+    "message": "$TITLE$ सबके लिए रुक जाएगा, और अगला गाना शुरू होगा।",
+    "description": "Under oneScreenSkipTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Total Eclipse of the Heart"
+      }
+    }
+  },
+  "oneScreenSkip": {
+    "message": "छोड़ें",
+    "description": "Button that skips the song, answering oneScreenSkipTitle"
+  },
+  "oneScreenAddedNow": {
+    "message": "जुड़ गया! अभी शुरू हो रहा है",
+    "description": "Notice on the screen in one screen mode after someone adds a song to an empty queue"
+  },
+  "oneScreenAddedNext": {
+    "message": "जुड़ गया! अगला नंबर आपका है",
+    "description": "Notice on the screen in one screen mode after someone adds a song that's next in the queue"
+  },
+  "oneScreenAddedWait": {
+    "message": "जुड़ गया! आपका नंबर करीब $TIME$ में आएगा",
+    "description": "Notice on the screen in one screen mode after someone adds a song. $TIME$ is roughly how long until it's on, e.g. 12 min",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 min"
+      }
+    }
+  },
+  "oneScreenRequestAdded": {
+    "message": "$NAME$ ने $TITLE$ जोड़ा",
+    "description": "Notice on the screen in one screen mode: a guest's song request went straight into the queue (Auto accept). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAddedSomeone": {
+    "message": "फ़रमाइश जुड़ी: $TITLE$",
+    "description": "As oneScreenRequestAdded, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAsked": {
+    "message": "$NAME$ ने $TITLE$ की फ़रमाइश की",
+    "description": "Notice on the screen in one screen mode: a new song request, waiting in Karaoke Controls. Pressing it opens them. $NAME$ is the guest's YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAskedSomeone": {
+    "message": "फ़रमाइश: $TITLE$",
+    "description": "As oneScreenRequestAsked, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "addMore": {
+    "message": "स्पीड, स्केल और देरी",
+    "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
   }
 }

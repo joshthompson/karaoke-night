@@ -33,6 +33,7 @@ import { NightAwards } from '../night-awards.mjs'
 import { celebrate } from './kiosk-logo.mjs'
 import { upNextHtml } from '../up-next.mjs'
 import { StorageMethod } from '../storage.mjs'
+import { OneScreen } from '../one-screen.mjs'
 import { formatAgo, formatNumber, lang, localize, onLanguageChange, t, tn } from '../i18n.mjs'
 import { pictureKey } from '../youtube-data.mjs'
 
@@ -44,6 +45,10 @@ import { pictureKey } from '../youtube-data.mjs'
  * The Kiosk never plays anything itself. The songs play on the player
  * screen (another tab or window, opened from here), which the Kiosk controls
  * through the queue, the state and PlayerLink.
+ *
+ * On one screen (see one-screen.mjs), the Kiosk is a drawer at the side of
+ * the Player's own tab instead, one panel at a time, without the preview:
+ * the song's right there beside it.
  */
 export const Kiosk = {
   /** @type {HTMLElement | null} */
@@ -87,17 +92,28 @@ export const Kiosk = {
    * @param {YTKNState} state
    */
   run(state) {
-    const shouldShow = state.on && ViewMode.isKiosk()
+    const oneScreen = ViewMode.isOneScreen()
+    const shouldShow = state.on && (ViewMode.isKiosk() || oneScreen)
     if (!shouldShow) {
       if (!Kiosk.element) return
+      const drawer = isDrawer()
       destroy()
-      // The night's been ended somewhere else (the popup, say): home too
-      if (!state.on) leaveForYouTubeHome()
+      // The night's been ended somewhere else (the popup, say): home too.
+      // (On one screen the Player does that, after tonight's awards.)
+      if (!state.on && !drawer) leaveForYouTubeHome()
       return
     }
+    // Changed between the Kiosk and one screen's drawer: built again as the other
+    if (Kiosk.element && isDrawer() !== oneScreen) destroy()
     if (!Kiosk.element || !Kiosk.element.isConnected) {
       build()
       askAboutSession()
+    }
+    // One screen's drawer is in the Player's tab: the Player has its address,
+    // its title, and its sound
+    if (oneScreen) {
+      updateLive()
+      return
     }
     // #ytkn-kiosk on the address before the logo goes on the tab: Chrome
     // remembers a page's icon by its address, and this keeps it off
@@ -179,15 +195,18 @@ let upNextElement = null
 let upNextFit = null
 
 /** Change listener ids to remove on destroy */
-let listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null, youtubeChanges: null }
+let listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null, youtubeChanges: null, layout: null, drawer: null }
 let queueSignature = ''
 
 function build() {
   document.querySelector('.ytkn-kiosk')?.remove()
-  document.documentElement.classList.add('ytkn-kiosk-open')
+  const drawer = ViewMode.isOneScreen()
+  document.documentElement.classList.add(drawer ? 'ytkn-kiosk-drawer-built' : 'ytkn-kiosk-open')
+  // On one screen, search is where a guest starts
+  if (drawer) ui.view = 'search'
 
   const element = Utils.stringToDOM(`
-    <div class="ytkn-kiosk" ytkn-view="${ui.view}">
+    <div class="ytkn-kiosk ${drawer ? 'ytkn-kiosk-drawer' : ''}" ytkn-view="${ui.view}" ytkn-layout="${layoutName(drawer)}">
       <nav class="ytkn-kiosk-rail">
         <button type="button" class="ytkn-kiosk-logo" ytkn-action="logo" title="${t('extName')}">${LogoColourSvg()}</button>
         <!-- Only on narrow screens, which show one panel at a time -->
@@ -196,12 +215,16 @@ function build() {
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="queue">${Icon('queue')}<span>${t('kioskViewQueue')}</span></button>
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="player">${Icon('play')}<span>${t('kioskViewPlaying')}</span></button>
         </div>
+        ${drawer ? `<button type="button" class="ytkn-kiosk-icon-btn ytkn-kiosk-drawer-close" ytkn-action="close-drawer" title="${t('oneScreenHide')}" aria-label="${t('oneScreenHide')}">${Icon('close')}</button>` : ''}
         <div class="ytkn-kiosk-rail-spacer"></div>
         <div class="ytkn-kiosk-actions">
           <button class="ytkn-kiosk-rail-btn" ytkn-action="settings" title="${t('kioskSettings')}">${Icon('settings')}<span>${t('kioskSettings')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="help" title="${t('popupSetupTitle')}">${Icon('help')}<span>${t('kioskHelp')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
-          <button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>
+          <!-- One screen's drawer: back to two screens, in place of leaving for YouTube -->
+          ${drawer
+            ? `<button class="ytkn-kiosk-rail-btn" ytkn-action="two-screens" title="${t('oneScreenTwoTitle')}">${Icon('open')}<span>${t('screensTwo')}</span></button>`
+            : `<button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>`}
           <!-- Last, on its own, and asks first (see endNight) -->
           <button class="ytkn-kiosk-rail-btn ytkn-kiosk-end" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('stop')}<span>${t('kioskEnd')}</span></button>
         </div>
@@ -348,6 +371,14 @@ function build() {
   Kiosk.element = element
   bindTips(element)
   listeners.levels = Levels.listen(showLevels)
+  // How many columns: one, two or three, for the window's width, or one for one screen's drawer
+  listeners.layout = () => element.setAttribute('ytkn-layout', layoutName(drawer))
+  oneColumnQuery.addEventListener('change', listeners.layout)
+  twoColumnQuery.addEventListener('change', listeners.layout)
+  if (drawer) {
+    element.inert = !OneScreen.isOpen()
+    listeners.drawer = OneScreen.onChange(drawerChanged)
+  }
 
   // Messages over the preview. It lives outside the Kiosk so it can sit
   // above the pinned YouTube player.
@@ -478,7 +509,7 @@ function destroy() {
   if (Kiosk.element) markAddress(false)
   Kiosk.element?.remove()
   Kiosk.element = null
-  document.documentElement.classList.remove('ytkn-kiosk-open')
+  document.documentElement.classList.remove('ytkn-kiosk-open', 'ytkn-kiosk-drawer-built')
   if (listeners.queue !== null) Queue.removeChangeListener(listeners.queue)
   if (listeners.state !== null) State.removeChangeListener(listeners.state)
   if (listeners.resize !== null) window.removeEventListener('resize', listeners.resize)
@@ -487,7 +518,12 @@ function destroy() {
   listeners.requests?.()
   clearInterval(listeners.requestsCheck)
   listeners.youtubeChanges?.()
-  listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null, youtubeChanges: null }
+  if (listeners.layout) {
+    oneColumnQuery.removeEventListener('change', listeners.layout)
+    twoColumnQuery.removeEventListener('change', listeners.layout)
+  }
+  listeners.drawer?.()
+  listeners = { queue: null, state: null, resize: null, levels: null, fit: null, requests: null, requestsCheck: null, youtubeChanges: null, layout: null, drawer: null }
   colourScheme.removeEventListener('change', renderSettings)
   KioskPreview.release()
   placeholderElement?.remove()
@@ -502,18 +538,21 @@ function destroy() {
 // a Kiosk is open, so it can switch to it rather than open another
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace !== StorageMethod || !changes[Config.KIOSK_PING_STORAGE_KEY] || !Kiosk.element) return
+  // (Not one screen that's just gone back to two, its drawer still going)
+  if (!ViewMode.isKiosk() && !ViewMode.isOneScreen()) return
   chrome.runtime.sendMessage({ type: 'ytkn-kiosk-here' }).catch(() => {})
 })
 
 // With no Kiosk open, a tab that's just showing YouTube's home page becomes
-// the Kiosk, rather than a new tab opening and this one being left behind.
-// Not a search, a video or anything else someone might want to come back to,
-// and not the Player (which opens on the home page too).
+// the Kiosk (or one screen), rather than a new tab opening and this one being
+// left behind. Not a search, a video or anything else someone might want to
+// come back to, and not the Player (which opens on the home page too).
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type !== 'ytkn-become-kiosk') return
   const home = window.location.hostname === 'www.youtube.com' && window.location.pathname === '/'
     && !ViewMode.isPlayer() && !ViewMode.isKiosk()
-  if (home) Kiosk.open()
+  if (home && message.screens === 'one') ViewMode.setOneScreen(true)
+  else if (home) Kiosk.open()
   sendResponse(home)
 })
 
@@ -545,7 +584,60 @@ function resolvedTheme(state) {
 /* Rail */
 
 /** Narrow enough for one column, which shows one panel at a time (see ytkn-kiosk.css) */
-const oneColumn = window.matchMedia('(max-width: 720px)')
+const oneColumnQuery = window.matchMedia('(max-width: 720px)')
+/** Narrow enough for two columns, search beside the queue and the player */
+const twoColumnQuery = window.matchMedia('(max-width: 1100px)')
+
+/**
+ * How many columns the Kiosk has (its ytkn-layout, which ytkn-kiosk.css
+ * lays it out by): for the window's width, or one for one screen's drawer
+ * @param {boolean} drawer
+ * @returns {'one' | 'two' | 'three'}
+ */
+function layoutName(drawer) {
+  if (drawer || oneColumnQuery.matches) return 'one'
+  return twoColumnQuery.matches ? 'two' : 'three'
+}
+
+/** Does the Kiosk show one panel at a time */
+function oneColumn() {
+  return Kiosk.element?.getAttribute('ytkn-layout') === 'one'
+}
+
+/** Is the Kiosk one screen's drawer, at the side of the Player */
+function isDrawer() {
+  return !!Kiosk.element?.classList.contains('ytkn-kiosk-drawer')
+}
+
+/**
+ * One screen's drawer opened or closed (see OneScreen): to a panel, if one's
+ * asked for; with nobody using it a while, back to search's Home for the
+ * next guest
+ * @param {import('../one-screen.mjs').YTKNDrawerChange} change
+ */
+function drawerChanged({ open, view, focus, reset }) {
+  const element = Kiosk.element
+  if (!element || !isDrawer()) return
+  element.inert = !open
+  if (reset) {
+    goHome()
+    showView(element, 'search')
+  }
+  if (view) {
+    if (view === 'queue' && ui.tab !== 'queue') {
+      ui.tab = 'queue'
+      ui.confirmClearHistory = false
+      queueSignature = ''
+      renderTabs()
+      renderList()
+    }
+    showView(element, view)
+  }
+  if (focus) {
+    // (Once it's no longer inert, and showing)
+    requestAnimationFrame(() => element.querySelector('.ytkn-kiosk-search-form input')?.focus())
+  }
+}
 
 /**
  * Shows a panel, when there's only room for one
@@ -568,12 +660,15 @@ function bindRail(element) {
   })
   showView(element, ui.view)
 
-  element.querySelector('[ytkn-action=exit]').addEventListener('click', () => Kiosk.close())
+  element.querySelector('[ytkn-action=exit]')?.addEventListener('click', () => Kiosk.close())
+  // One screen's drawer: closed, back to the song; or back to two screens
+  element.querySelector('[ytkn-action=close-drawer]')?.addEventListener('click', () => OneScreen.close())
+  element.querySelector('[ytkn-action=two-screens]')?.addEventListener('click', () => OneScreen.useTwoScreens())
   // The logo's a little party, and the way back to the search's Home
   const logo = element.querySelector('[ytkn-action=logo]')
   logo.addEventListener('click', () => {
     celebrate(logo)
-    if (oneColumn.matches) showView(element, 'search')
+    if (oneColumn()) showView(element, 'search')
     goHome()
   })
   // The setup guide, in a tab of its own (an extension page, which only the
@@ -599,6 +694,13 @@ function bindRail(element) {
 async function endNight() {
   const end = await confirmEnd()
   if (!end) return
+  // On one screen, the Player shows the awards in this tab, then goes to
+  // YouTube's home page itself
+  if (isDrawer()) {
+    await State.update({ on: false, endWithAwards: end.awards, ...Requests.ended(await State.load()) })
+    Requests.sync()
+    return
+  }
   Kiosk.close()
   await State.update({ on: false, endWithAwards: end.awards, ...Requests.ended(await State.load()) })
   await leaveForYouTubeHome()
@@ -1350,11 +1452,18 @@ function resultRow(video, index, source) {
  * @param {() => void=} onAdded Once it's queued
  */
 function addToQueue(video, row, { request = false, onAdded } = {}) {
+  const drawer = isDrawer()
   AddItemModal(video, async item => {
-    await Queue.add(request ? { ...item, request } : item)
+    const queue = await Queue.add(request ? { ...item, request } : item)
     onAdded?.()
+    // One screen: when they're on, and the drawer's done with, ready for the next guest
+    if (drawer && isDrawer()) {
+      OneScreen.notice(addedNotice(queue))
+      OneScreen.close({ reset: true })
+      return
+    }
     // With one panel at a time, show where it went
-    if (oneColumn.matches && Kiosk.element) {
+    if (oneColumn() && Kiosk.element) {
       if (ui.tab !== 'queue') {
         ui.tab = 'queue'
         ui.confirmClearHistory = false
@@ -1369,7 +1478,23 @@ function addToQueue(video, row, { request = false, onAdded } = {}) {
       row.classList.add('ytkn-kiosk-added')
       setTimeout(() => row.classList.remove('ytkn-kiosk-added'), 1500)
     }
-  }, { requester: request ? video.requester : undefined })
+  }, { requester: request ? video.requester : undefined, compact: drawer })
+}
+
+/**
+ * What a guest's told on one screen when they've added a song: when it's on
+ * @param {YTKNQueue} queue With their song last
+ * @returns {string}
+ */
+function addedNotice(queue) {
+  const index = queue.items.length - 1
+  if (index === 0) return t('oneScreenAddedNow')
+  const status = PlayerLink.live()
+  const remaining = status?.itemId && status.itemId === queue.items[0]?.id && status.duration
+    ? (status.duration - status.time - Config.VIDEO_END_BUFFER) / (status.rate || 1)
+    : undefined
+  const wait = Queue.waitTimes(queue, remaining)[index]
+  return wait < 60 ? t('oneScreenAddedNext') : t('oneScreenAddedWait', Utils.minutesString(wait))
 }
 
 /* Song requests (see requests.mjs) */
@@ -1420,6 +1545,7 @@ async function loadRequests({ asked = false } = {}) {
     }
     requests = { ...requests, videos: videos.filter(video => !answering.has(video.id)), loading: false, problem: null }
     if (state.requestsAutoAccept) acceptRequests(requests.videos)
+    else noticeRequests(requests.videos, false)
   } catch (error) {
     if (requests.playlist !== playlist) return
     const checking = error instanceof YouTubeCheckError
@@ -1458,8 +1584,41 @@ function checkRequestsAtEnd(queue, state, status) {
   loadRequests()
 }
 
+/** The requests one screen's told everyone about, so each is only the once (see noticeRequests) */
+const noticedRequests = new Set()
+
+/**
+ * One screen: new song requests on the screen, along the top of the song,
+ * once each. Waiting for someone to queue them, pressing one opens them;
+ * with Auto accept, it says they're in the queue.
+ * @param {YTKNVideo[]} videos Newest first
+ * @param {boolean} added They went straight into the queue
+ */
+function noticeRequests(videos, added) {
+  if (!isDrawer()) return
+  // The first look tonight (or since this tab became one screen) isn't news
+  const first = !noticedRequests.size && !added
+  const fresh = videos.filter(video => !noticedRequests.has(video.id))
+  fresh.forEach(video => noticedRequests.add(video.id))
+  if (first) return
+  for (const video of [...fresh].reverse()) {
+    const name = video.requester?.name
+    const text = added
+      ? (name ? t('oneScreenRequestAdded', name, video.title) : t('oneScreenRequestAddedSomeone', video.title))
+      : (name ? t('oneScreenRequestAsked', name, video.title) : t('oneScreenRequestAskedSomeone', video.title))
+    OneScreen.notice(text, {
+      picture: video.requester?.picture,
+      onClick: added ? () => OneScreen.open('queue') : () => {
+        goHome()
+        OneScreen.open('search')
+      },
+    })
+  }
+}
+
 /** Shows the requests again, wherever they are: on Home, or open in full */
 function renderRequests() {
+  OneScreen.requestsWaiting = requests.videos?.length ?? 0
   if (Kiosk.element && !ui.query && !ui.playlist && (ui.list === null || ui.list === 'requests')) renderResults()
 }
 
@@ -1503,6 +1662,7 @@ async function acceptRequests(videos) {
   for (const video of [...waiting].reverse()) {
     await Queue.add({ name: '', speed: 1, lyrics: await LyricsMemory.get(video.id), video, request: true })
   }
+  noticeRequests(waiting, true)
   console.log(`YTKN Requests: accepted ${waiting.length}`)
   await answerRequests(waiting.map(video => video.id), playlist)
 }
@@ -2419,6 +2579,21 @@ function showLevels({ itemId, bars }) {
 
 /* Preview and controls (right panel) */
 
+/**
+ * This screen plays the songs itself, with Karaoke Controls in a drawer
+ * beside them (see one-screen.mjs). Only while no Player's open, so the
+ * songs never play in two places. The page loads again as one screen, so
+ * nothing's left over from the preview (which keeps its copy of the song
+ * muted).
+ */
+async function useOneScreen() {
+  if (PlayerLink.live()) return
+  await State.update({ screens: 'one' })
+  // (view-flag.js makes it one screen, from the address, as it loads)
+  history.replaceState(history.state, '', `/#${Config.ONE_SCREEN_HASH}`)
+  window.location.reload()
+}
+
 /** The queue item playing on the Player, if one is open */
 function playingId() {
   return PlayerLink.live()?.itemId ?? null
@@ -2434,6 +2609,8 @@ let openedPlayer = null
  * projector. If it's already open, just brings it to the front.
  */
 async function openPlayer() {
+  // (One screen is the Player)
+  if (ViewMode.isOneScreen()) return
   if (PlayerLink.live()) {
     // An empty URL finds the window without reloading it
     window.open('', Config.PLAYER_WINDOW_NAME)?.focus()
@@ -2470,9 +2647,11 @@ function bindPlayer(element) {
     // With the intro on, the song waits for its title card again
     expect({ time: 0, paused: !!(await State.load()).titleCards })
   })
-  // During a song's intro it skips just that, to the song (as on the Player)
+  // During a song's intro it skips just that, to the song (as on the Player).
+  // On one screen, where anyone walking past could press it, it asks first.
   element.querySelector('[ytkn-action=next]').addEventListener('click', () => {
     if (PlayerLink.live()?.titleCard) PlayerLink.send('skip-intro')
+    else if (isDrawer()) OneScreen.skip()
     else Queue.removeItem(0)
   })
   element.querySelector('[ytkn-action=stage]').addEventListener('click', () => openPlayer())
@@ -2535,8 +2714,10 @@ function bindPlayer(element) {
   })
   bindIntro(element)
 
-  // With no Player open, pressing anywhere on the preview opens one
+  // With no Player open, pressing anywhere on the preview opens one (or
+  // its Use one screen button makes this screen it)
   placeholderElement.addEventListener('click', event => {
+    if (event.target.closest('[ytkn-action=one-screen]')) return useOneScreen()
     if (event.target.closest('[ytkn-action=start]') || !PlayerLink.live()) openPlayer()
   })
 }
@@ -2782,7 +2963,8 @@ let waitingSong = null
  * @returns {import('./kiosk-preview.mjs').YTKNPreviewTarget | null}
  */
 function previewTarget(current, status, loaded, ad) {
-  if (!current) return null
+  // (One screen has the song itself, beside the drawer)
+  if (!current || isDrawer()) return null
   if (!loaded || ad) return { videoId: current.video.id, time: loaded ? status.time : 0, paused: true, rate: 1 }
   // Hold the preview still while the Player loads more of the song
   const paused = status.paused || status.titleCard || status.buffering
@@ -2834,7 +3016,10 @@ async function updateLive(now = false) {
   if (!status) {
     message = `
       <span>${current ? t('previewReady') : t('previewAddSongs')}</span>
-      <button class="ytkn-kiosk-start" ytkn-action="start">${Icon('fullscreen')} ${t('openPlayer')}</button>`
+      <span class="ytkn-kiosk-start-actions">
+        <button class="ytkn-kiosk-start" ytkn-action="start">${Icon('fullscreen')} ${t('openPlayer')}</button>
+        <button class="ytkn-kiosk-start ytkn-kiosk-start-quiet" ytkn-action="one-screen" title="${t('oneScreenUseTitle')}">${t('oneScreenUse')}</button>
+      </span>`
   } else if (!current) {
     message = `${LogoColourSvg()}<span>${t('previewQueueEmpty')}</span>`
   } else if (status.songError?.itemId === current.id) {

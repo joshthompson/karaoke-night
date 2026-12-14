@@ -24,14 +24,18 @@ const SPEED_STEP = 0.05
  *
  * @param {YTKNVideo} video
  * @param {YTKNQueueItemCallback=} success
- * @param {{ submitLabel?: string, item?: YTKNQueueItem, requester?: YTKNRequester }=} options submitLabel: in place of "Add to queue".
+ * @param {{ submitLabel?: string, item?: YTKNQueueItem, requester?: YTKNRequester, compact?: boolean }=} options submitLabel: in place of "Add to queue".
  *   item: a song in the queue, to start from its singers and settings.
  *   requester: the guest who asked for it, with song requests (see
  *   withRequesters in requests.mjs): their picture and name are shown, to
- *   tell which of the singers they are
+ *   tell which of the singers they are.
+ *   compact: for one screen's drawer (see one-screen.mjs), over it rather
+ *   than the song: who's singing, then the speed, key and lyrics tucked
+ *   away (most guests leave them be), and no Preview, which would play the
+ *   song somewhere else
  * @returns {Promise<HTMLDialogElement>}
  */
-export async function AddItemModal(video, success, { submitLabel = t('addToQueue'), item, requester } = {}) {
+export async function AddItemModal(video, success, { submitLabel = t('addToQueue'), item, requester, compact = false } = {}) {
   const [state, roster, avatars, rememberedLyrics] = await Promise.all([
     State.load(), Singers.list(), Singers.avatars(), LyricsMemory.get(video.id),
   ])
@@ -79,6 +83,7 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
         <input class="ytkn-add-input" name="new-singer" placeholder="${t('addSomeoneElse')}" autocomplete="off" />
       </section>
 
+      ${compact ? `<details class="ytkn-add-more"><summary>${Icon('chevron')} ${t('addMore')}</summary>` : ''}
       <section class="ytkn-add-settings">
         <div class="ytkn-add-setting">
           ${InfoButton(t('speedInfo'))}
@@ -108,11 +113,12 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
           </div>
         </div>
       </section>
+      ${compact ? '</details>' : ''}
 
       <footer class="ytkn-add-actions">
-        <a class="ytkn-add-btn ytkn-add-btn-quiet" href="${Utils.safeText(video.url)}" target="_blank" rel="noopener" title="${t('addPreviewTitle')}">
+        ${compact ? '' : `<a class="ytkn-add-btn ytkn-add-btn-quiet" href="${Utils.safeText(video.url)}" target="_blank" rel="noopener" title="${t('addPreviewTitle')}">
           ${Icon('play')} ${t('addPreview')}
-        </a>
+        </a>`}
         <span class="ytkn-add-spacer"></span>
         <button type="button" class="ytkn-add-btn" ytkn-action="dismiss">${t('cancel')}</button>
         <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${Utils.safeText(submitLabel)}</button>
@@ -120,6 +126,7 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
     </form>
   `, 'ytkn-add-modal')
   modalElement.classList.add('ytkn-themed')
+  if (compact) modalElement.classList.add('ytkn-add-drawer')
   modalElement.setAttribute('ytkn-theme', Theme.resolve(state))
 
   const singersElement = modalElement.querySelector('.ytkn-add-singers')

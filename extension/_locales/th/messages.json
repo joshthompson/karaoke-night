@@ -2387,8 +2387,8 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "แบบนั้นก็ได้ เปิดเพลเยอร์แบบเต็มจอ แล้วสลับไปที่แผงควบคุมคาราโอเกะเมื่อต้องการเพิ่มเพลง",
-    "description": "Setup guide"
+    "message": "แบบนั้นก็ได้ เริ่มด้วย<strong>จอเดียว</strong> เพลงจะเต็มจอ และแผงควบคุมคาราโอเกะจะเปิดอยู่ข้างๆ เมื่อคุณต้องการ",
+    "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
     "message": "โฆษณาบนจอใหญ่ มีสัตว์พิกเซลสองตัวรอให้โฆษณาจบ",
@@ -3064,5 +3064,133 @@
   "turnedOffReload": {
     "message": "โหลดหน้าใหม่",
     "description": "Button under turnedOffBody"
+  },
+  "popupHowManyScreens": {
+    "message": "ใช้กี่จอ?",
+    "description": "Popup, above the two ways to start karaoke (screensTwo and screensOne)"
+  },
+  "screensTwo": {
+    "message": "สองจอ",
+    "description": "Popup button that starts karaoke the usual way: Karaoke Controls on this screen, the Player on a TV or projector. Also the button in one screen mode's Karaoke Controls that goes back to two"
+  },
+  "screensTwoText": {
+    "message": "แผงควบคุมคาราโอเกะอยู่ที่นี่ ส่วนเพลงขึ้นบนทีวีหรือโปรเจกเตอร์",
+    "description": "Under screensTwo in the popup"
+  },
+  "screensOne": {
+    "message": "จอเดียว",
+    "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
+  },
+  "screensOneText": {
+    "message": "เพลงและแผงควบคุมคาราโอเกะอยู่ในจอเดียวกัน",
+    "description": "Under screensOne in the popup"
+  },
+  "oneScreenUse": {
+    "message": "ใช้จอเดียว",
+    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+  },
+  "oneScreenUseTitle": {
+    "message": "เล่นเพลงที่นี่ โดยมีแผงควบคุมคาราโอเกะอยู่ข้างๆ",
+    "description": "Tooltip of oneScreenUse"
+  },
+  "oneScreenTwoTitle": {
+    "message": "เปิดแผงควบคุมคาราโอเกะในหน้าต่างแยก สำหรับจอที่สอง",
+    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
+  },
+  "oneScreenHide": {
+    "message": "กลับไปที่เพลง",
+    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
+  },
+  "oneScreenAdd": {
+    "message": "เพิ่มเพลง",
+    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+  },
+  "oneScreenSkipTitle": {
+    "message": "ข้ามเพลงนี้ไหม?",
+    "description": "Asked before skipping a song in one screen mode, where anyone walking past could press it"
+  },
+  "oneScreenSkipText": {
+    "message": "$TITLE$ จะหยุดสำหรับทุกคน แล้วเพลงถัดไปจะเริ่มเล่น",
+    "description": "Under oneScreenSkipTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Total Eclipse of the Heart"
+      }
+    }
+  },
+  "oneScreenSkip": {
+    "message": "ข้าม",
+    "description": "Button that skips the song, answering oneScreenSkipTitle"
+  },
+  "oneScreenAddedNow": {
+    "message": "เพิ่มแล้ว! เริ่มเล่นเลย",
+    "description": "Notice on the screen in one screen mode after someone adds a song to an empty queue"
+  },
+  "oneScreenAddedNext": {
+    "message": "เพิ่มแล้ว! ถัดไปคือเพลงของคุณ",
+    "description": "Notice on the screen in one screen mode after someone adds a song that's next in the queue"
+  },
+  "oneScreenAddedWait": {
+    "message": "เพิ่มแล้ว! อีกประมาณ $TIME$ ถึงคิวคุณ",
+    "description": "Notice on the screen in one screen mode after someone adds a song. $TIME$ is roughly how long until it's on, e.g. 12 min",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12 min"
+      }
+    }
+  },
+  "oneScreenRequestAdded": {
+    "message": "$NAME$ เพิ่ม $TITLE$ แล้ว",
+    "description": "Notice on the screen in one screen mode: a guest's song request went straight into the queue (Auto accept). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAddedSomeone": {
+    "message": "เพิ่มเพลงที่ขอแล้ว: $TITLE$",
+    "description": "As oneScreenRequestAdded, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAsked": {
+    "message": "$NAME$ ขอเพลง $TITLE$",
+    "description": "Notice on the screen in one screen mode: a new song request, waiting in Karaoke Controls. Pressing it opens them. $NAME$ is the guest's YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      },
+      "title": {
+        "content": "$2",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "oneScreenRequestAskedSomeone": {
+    "message": "ขอเพลง: $TITLE$",
+    "description": "As oneScreenRequestAsked, when YouTube doesn't say who asked",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Dancing Queen"
+      }
+    }
+  },
+  "addMore": {
+    "message": "ความเร็ว คีย์ และดีเลย์",
+    "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
   }
 }

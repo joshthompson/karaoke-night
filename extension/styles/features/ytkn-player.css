@@ -719,3 +719,159 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
     animation: none;
   }
 }
+
+/*
+ * One screen (see one-screen.mjs): the floating bar in place of the
+ * toolbar, with Add a song first, for guests who walk up. It comes up while
+ * the mouse moves (or the screen's touched), and stays up while there's no
+ * song to look at (ytkn-one-bar-shown). Not while the drawer's open: that
+ * has it all.
+ */
+.ytkn-one-screen-overlay.ytkn-one-bar-shown .ytkn-one-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html.ytkn-drawer-open .ytkn-one-screen-overlay .ytkn-one-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ytkn-one-bar {
+  align-items: center;
+  bottom: 20px;
+  inset-inline-end: 20px;
+}
+
+.ytkn-one-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding-block: 0;
+  padding-inline: 20px 26px;
+  border: none;
+  border-radius: 28px;
+  background: #9455ff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  color: var(--ytkn-white);
+  font: 500 18px Roboto, Arial, sans-serif;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  .ytkn-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* How many songs are queued, on the queue button, and a dot for song requests waiting */
+.ytkn-one-queue {
+  position: relative;
+}
+
+.ytkn-one-count {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--ytkn-white);
+  color: #1a1024;
+  font: 700 12px/20px Roboto, Arial, sans-serif;
+  text-align: center;
+
+  &:empty:not(.ytkn-one-count-requests) {
+    display: none;
+  }
+
+  &.ytkn-one-count-requests::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -3px;
+    inset-inline-start: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff5c86;
+  }
+}
+
+/* Notices (OneScreen.notice): a song added, a song request. At the start of
+   the top, under who's up next, clear of the requests code in the other
+   corner and of the lyrics further down, and beside the drawer when it's
+   open (--ytkn-drawer-shared). */
+.ytkn-one-notices {
+  position: fixed;
+  inset-block-start: 9vh;
+  inset-inline-start: 2vh;
+  z-index: calc(2147483000 + 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(520px, calc(100vw - var(--ytkn-drawer-shared, 0px) - 4vh));
+  pointer-events: none;
+}
+
+html.ytkn-drawer-open .ytkn-one-notices:dir(rtl) {
+  inset-inline-start: calc(var(--ytkn-drawer-shared, 0px) + 2vh);
+}
+
+.ytkn-one-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding-block: 10px;
+  padding-inline: 12px 18px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(12 8 22 / 0.82);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(12px);
+  color: var(--ytkn-white);
+  font: 500 clamp(14px, 2.2vh, 22px) Roboto, Arial, sans-serif;
+  text-align: start;
+  animation: ytkn-one-notice-in 0.3s ease-out both;
+
+  img {
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &.ytkn-one-notice-action {
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:hover {
+      background: rgb(40 24 70 / 0.9);
+    }
+  }
+}
+
+@keyframes ytkn-one-notice-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytkn-one-notice {
+    animation: none;
+  }
+}

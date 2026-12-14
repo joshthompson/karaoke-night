@@ -90,6 +90,64 @@ h1 {
 
 }
 
+/* Starting karaoke: on two screens or one, side by side. The way it was
+   started last time is outlined. */
+.screens-ask {
+  margin: 0;
+  color: var(--ytkn-grey-700);
+  font-size: var(--ytkn-text-4);
+}
+
+.screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ytkn-spacing-xsmall);
+}
+
+.screen-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 6px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--ytkn-border-radius-small);
+  background: #21133b;
+  color: #c3b6dd;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: #2c1a4d;
+  }
+
+  &.screen-choice-last {
+    border-color: #9455ff;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-block-end: 4px;
+    border-radius: 6px;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  strong {
+    padding-inline: 4px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  small {
+    padding-inline: 4px;
+    font-size: var(--ytkn-text-4);
+    line-height: 1.3;
+  }
+}
+
 /* Opens the setup guide (setup.html) */
 .setup-card {
   display: flex;

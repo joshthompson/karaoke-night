@@ -12,6 +12,7 @@ Karaoke Night (for YouTube) is a Chrome extension for hosting karaoke at home ([
 - **Singers with their own pixel animals.** Everyone you add gets a little singing animal. **Everyone** is always there for songs the whole room sings together, and duets work too.
 - **Change the key and speed.** Song too high? Drop it a couple of semitones. Too fast? Slow it down. Do it when you add the song, or while it's playing.
 - **A Player for the big screen.** Each song plays full screen with nothing in the way of the words. An intro card shows who's up, and a bar along the top shows who's next. Between songs, there's a little pixel-art stage.
+- **Or just one screen.** Start with **One screen** and the songs fill the screen, with Karaoke Controls in a panel that slides out beside them. Guests walk up, press **Add a song**, pick themselves, and the panel tucks itself away again.
 - **Karaoke Controls to run it all.** Search, the queue, controls, volume, a small preview of the big screen, and light and dark themes. They work on a big screen, a laptop or a phone-sized window.
 - **Stats.** Who's sung most, the busiest moments of the night, the most sung songs and a few awards, for this session and all time.
 - **Add songs from anywhere on YouTube.** Choose **Add to karaoke** from any video's **⋮** menu.
@@ -47,6 +48,18 @@ The extension has a friendly, illustrated guide: click the extension's icon and 
 5. **Queue songs and sing!** Search on the left; the **Karaoke** button finds karaoke versions.
 
 Both screens need to be on the same computer: they talk to each other inside Chrome. Karaoke Controls are silent; all the sound comes from the Player, so plug the speakers into whatever plays it.
+
+### Just one screen
+
+A TV on its own, or a laptop everyone gathers round: click the extension's icon and choose **One screen** (or press **Use one screen** in Karaoke Controls, before opening the Player). The song fills the screen, and Karaoke Controls slide out beside it, with the song shrinking to make room rather than being covered.
+
+- Move the mouse (or touch the screen) for the bar: **Add a song**, the queue, play and pause, skip and full screen. With no song on, it stays up.
+- Adding a song starts with who's singing; speed, key and lyrics are tucked under **Speed, key and lyrics**. Once it's added, the screen says when they're on, and the panel closes for the next person.
+- After a minute with nobody using it, the panel closes and starts afresh.
+- Skipping asks first, as anyone walking past could press it.
+- Song requests show along the top of the screen as they come in.
+- Keys: `Space` play and pause, `N` skip, `/` search, `Q` the queue, `Esc` close the panel.
+- **Two screens** at the bottom of the panel goes back: this screen carries on as the Player, and Karaoke Controls open in a window of their own.
 
 ## Using Karaoke Controls
 
@@ -97,7 +110,7 @@ tools/          Build, publishing and art scripts (not part of the extension)
 In `extension/scripts/`:
 
 - `init.js` loads `youtube.mjs` on youtube.com, which sets up everything else.
-- `views/kiosk.mjs`: Karaoke Controls (called the kiosk in the code). `player.mjs`: the Player.
+- `views/kiosk.mjs`: Karaoke Controls (called the kiosk in the code). `player.mjs`: the Player. `one-screen.mjs`: one screen, where the Player's tab builds Karaoke Controls as a drawer beside the song (`#ytkn-one`).
 - Karaoke Controls and the Player talk through `chrome.storage.local` (`queue.mjs`, `state.mjs`, `history.mjs`, `player-link.mjs`).
 - `pitch.mjs` changes the key with Web Audio, using the SoundTouch audio worklet in `vendor/`. `jingle.mjs` plays the title card's fanfare, also made with Web Audio.
 - `pixel-animals.mjs` draws the animals from a number (the seed), so the same seed always draws the same animal.
