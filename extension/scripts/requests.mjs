@@ -7,7 +7,7 @@ import { YouTubeApi } from './youtube-api.mjs'
 import { PlaylistCover } from './playlist-cover.mjs'
 
 /**
- * Song requests (an experiment): guests add songs to a collaborative
+ * Song requests: guests add songs to a collaborative
  * YouTube playlist from their phones, by scanning the Player's QR code of
  * its invite link, in YouTube's own app. The Kiosk lists what they've
  * added, for the host to queue (picking who's singing) or turn down.

@@ -613,7 +613,7 @@
   },
   "settingRequests": {
     "message": "ขอเพลง",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "แขกสแกนคิวอาร์โค้ดบนเพลเยอร์แล้วเพิ่มเพลงจากมือถือ โดยลงชื่อเข้าใช้ YouTube ไว้ คุณสร้างเพลย์ลิสต์ให้แขกในบัญชี YouTube ของคุณได้จากเพลงที่ขอด้านบนสุดของการค้นหา และเพลย์ลิสต์จะถูกลบเมื่อจบปาร์ตี้ เพลงของพวกเขาจะขึ้นที่นั่นด้วย ให้คุณเพิ่มเข้าคิวหรือลบออก",
@@ -1153,8 +1153,21 @@
   "settingStageAnimalsInfo": {
     "message": "เมื่อเพลงเริ่ม สัตว์ของคนที่กำลังร้องจะเดินถือไมค์เข้ามาที่มุมล่างของเพลเยอร์และโยกตามจังหวะ (สำหรับทุกคน สูงสุด 8 คน) เมื่อเพลงจบจะส่งเสียงเชียร์ ตัวเล็กและไม่บังเนื้อเพลง"
   },
+  "settingsSongs": {
+    "message": "เพลง",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "เพลย์ลิสต์",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "ความสนุก",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "ฟีเจอร์ทดลอง"
+    "message": "ฟีเจอร์ทดลอง",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "โหมดพิธีกรคาราโอเกะ",

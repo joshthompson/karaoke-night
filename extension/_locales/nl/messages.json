@@ -633,7 +633,7 @@
   },
   "settingRequests": {
     "message": "Verzoeknummers",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Gasten scannen een QR-code op de Speler en voegen nummers toe vanaf hun telefoon, ingelogd bij YouTube. De playlist voor hen maak je op je YouTube-account bij Verzoekjes, bovenaan bij het zoeken; hij wordt verwijderd als de avond afloopt. Daar staan ook hun nummers, zodat jij ze in de wachtrij zet of weghaalt.",
@@ -1203,8 +1203,21 @@
   "settingStageAnimalsInfo": {
     "message": "Als een liedje begint, lopen de dieren van wie er zingt met de microfoon in de hand de onderste hoeken van de Speler in en wiegen mee op de muziek (bij Iedereen tot 8 van de zangers). Als het liedje afgelopen is, juichen ze. Ze blijven klein en uit de buurt van de tekst."
   },
+  "settingsSongs": {
+    "message": "Nummers",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Playlists",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Plezier",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Experimenten"
+    "message": "Experimenten",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Karaoke-presentatormodus",

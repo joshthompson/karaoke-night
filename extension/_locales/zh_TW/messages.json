@@ -613,7 +613,7 @@
   },
   "settingRequests": {
     "message": "點歌請求",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "賓客登入 YouTube 後，掃描播放器上的 QR 圖碼，就能用手機加入歌曲。點歌播放清單由你在搜尋最上方的「點歌請求」中建立於你的 YouTube 帳戶，並在今晚結束時刪除。他們點的歌也會出現在那裡，由你加入佇列或移除。",
@@ -1153,8 +1153,21 @@
   "settingStageAnimalsInfo": {
     "message": "歌曲開始時，正在唱的人的動物會拿著麥克風走進播放器下方的角落，跟著音樂搖擺（「大家」時，最多 8 位歌手）。歌曲結束時牠們會歡呼。牠們很小，不會擋住歌詞。"
   },
+  "settingsSongs": {
+    "message": "歌曲",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "播放清單",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "趣味",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "實驗功能"
+    "message": "實驗功能",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "卡拉OK主持人模式",

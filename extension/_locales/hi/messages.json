@@ -633,7 +633,7 @@
   },
   "settingRequests": {
     "message": "गानों की फ़रमाइश",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "मेहमान प्लेयर पर QR कोड स्कैन करके अपने फ़ोन से गाने जोड़ते हैं, YouTube में साइन इन करके। उनके लिए प्लेलिस्ट आप खोज के सबसे ऊपर फ़रमाइशें से अपने YouTube खाते पर बनाते हैं, और महफ़िल खत्म होने पर वह हट जाती है। उनके गाने भी वहीं दिखते हैं, ताकि आप उन्हें कतार में डालें या हटा दें।",
@@ -1203,8 +1203,21 @@
   "settingStageAnimalsInfo": {
     "message": "गाना शुरू होते ही, जो गा रहे हैं उनके जानवर हाथ में माइक लिए प्लेयर के नीचे के कोनों में चलकर आते हैं और संगीत पर झूमते हैं (\"सब लोग\" के लिए, ज़्यादा से ज़्यादा 8 गाने वाले)। गाना खत्म होने पर सब तालियाँ बजाते हैं। ये छोटे रहते हैं और बोलों के रास्ते में नहीं आते।"
   },
+  "settingsSongs": {
+    "message": "गाने",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "प्लेलिस्ट",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "मज़ा",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "प्रयोग"
+    "message": "प्रयोग",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "कराओके होस्ट मोड",

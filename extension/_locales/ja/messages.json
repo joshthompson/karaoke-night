@@ -613,7 +613,7 @@
   },
   "settingRequests": {
     "message": "曲のリクエスト",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "ゲストは YouTube にログインした状態で、プレーヤーの QR コードを読み取り、スマホから曲を追加します。ゲスト用のプレイリストは、検索の一番上の「リクエスト」からあなたの YouTube アカウントに作成し、お開きにすると削除されます。追加された曲もそこに表示され、キューに入れるか削除するかを選べます。",
@@ -1153,8 +1153,21 @@
   "settingStageAnimalsInfo": {
     "message": "曲が始まると、歌う人の動物がマイクを持ってプレーヤーの下の隅に歩いて登場し、音楽に合わせて揺れます（「みんな」の場合は、歌う人の中から最大8人）。曲が終わると歓声を上げます。小さく表示され、歌詞の邪魔はしません。"
   },
+  "settingsSongs": {
+    "message": "曲",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "プレイリスト",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "お楽しみ",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "試験運用中の機能"
+    "message": "試験運用中の機能",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "カラオケ司会モード",

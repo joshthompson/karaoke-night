@@ -1,8 +1,8 @@
 export const Config = {
   /**
-   * An unpacked build, loaded from the folder: experimental features (see
-   * the Kiosk's settings) only show in these. The Chrome Web Store adds an
-   * update_url to the manifest of every build it installs.
+   * An unpacked build, loaded from the folder (see background.mjs). The
+   * Chrome Web Store adds an update_url to the manifest of every build it
+   * installs.
    */
   DEV: !('update_url' in chrome.runtime.getManifest()),
   /** How often the Kiosk and Player run (ordinary YouTube tabs don't: see youtube.mjs) */

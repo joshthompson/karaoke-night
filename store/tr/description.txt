@@ -12,7 +12,7 @@ NELER YAPABİLİRSİN
 • Büyük ekranın canlı önizlemesini kontrollerden izle, oradan oynat, duraklat veya atla
 • Gecenin geçmişine ve istatistiklerine göz at: en çok kim söyledi, en hareketli saat hangisiydi, herkesin tekrar tekrar açtığı şarkılar hangileri
 • Geceyi büyük ekranda ödüllerle bitir
-• Ayarlar'daki deneysel özellikleri dene: söyleyenlerin hayvanları şarkı sırasında sahnede, ayrıca misafirlerin telefonlarından QR kodla şarkı istekleri (YouTube hesabı gerekir)
+• Söyleyenlerin hayvanlarını şarkı sırasında sahneye çıkar, misafirlerin telefonlarından büyük ekrandaki QR kodla şarkı isteklerini al (YouTube hesabı gerekir)
 • Açık ve koyu temalar, 20 dilde
 
 BAŞLAMAK İÇİN

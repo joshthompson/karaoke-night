@@ -402,7 +402,7 @@ div.ytkn-settings-row {
   }
 }
 
-/* A section of its own: Karaoke Host Mode's, and Experiments, at the bottom */
+/* Each group of settings starts with one (Experiments' only while there are some) */
 .ytkn-settings-heading {
   margin: 12px 0 0;
   padding: 12px 4px 4px;

@@ -12,7 +12,7 @@ BẠN CÓ THỂ LÀM GÌ
 • Xem bản xem trước trực tiếp của màn hình lớn ngay trong phần điều khiển, rồi phát, tạm dừng hoặc chuyển bài từ đó
 • Xem lại Lịch sử và Thống kê của đêm nhạc: ai hát nhiều nhất, giờ sôi động nhất và những bài ai cũng muốn hát lại
 • Kết thúc buổi tối bằng phần trao giải trên màn hình lớn
-• Dùng thử các tính năng trong Thử nghiệm ở Cài đặt: con vật của người hát xuất hiện trên sân khấu khi họ hát, và yêu cầu bài hát từ điện thoại của khách bằng mã QR trên màn hình lớn (cần tài khoản YouTube)
+• Đưa con vật của người hát lên sân khấu khi họ hát, và nhận yêu cầu bài hát từ điện thoại của khách bằng mã QR trên màn hình lớn (cần tài khoản YouTube)
 • Giao diện sáng và tối, hỗ trợ 20 ngôn ngữ
 
 BẮT ĐẦU

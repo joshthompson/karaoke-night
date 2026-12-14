@@ -613,7 +613,7 @@
   },
   "settingRequests": {
     "message": "Permintaan lagu",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Tamu memindai kode QR di Player dan menambahkan lagu dari ponsel mereka, dalam keadaan login ke YouTube. Kamu membuat playlist untuk mereka di akun YouTube kamu dari Permintaan, di bagian atas pencarian, dan playlist dihapus saat malam selesai. Lagu mereka juga muncul di sana, untuk kamu masukkan ke antrean atau hapus.",
@@ -1153,8 +1153,21 @@
   "settingStageAnimalsInfo": {
     "message": "Saat lagu mulai, hewan dari yang sedang bernyanyi berjalan masuk ke sudut bawah Player dengan mikrofon di tangan, lalu bergoyang mengikuti musik (untuk Semua, sampai 8 penyanyi). Saat lagu selesai, mereka bersorak. Ukurannya kecil dan tidak menutupi lirik."
   },
+  "settingsSongs": {
+    "message": "Lagu",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Playlist",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Seru-seruan",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Eksperimen"
+    "message": "Eksperimen",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Mode Pembawa Acara Karaoke",

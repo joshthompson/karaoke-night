@@ -16,21 +16,25 @@ import { Voice } from '../voice.mjs'
 /**
  * The Kiosk's settings, behind the rail's Settings button. Each switch
  * saves as it's flipped. The language, first, is the popup's language menu
- * too: picking one opens the settings again in it. Karaoke Host Mode's own settings (how its title
- * card looks, and its voice) have a section of their own, and so do
- * experiments (new things still being tried out), at the bottom. (Song
- * requests' Auto accept is a switch in the Kiosk's Requests heading.)
+ * too: picking one opens the settings again in it. The rest are in groups,
+ * each under a heading: songs (guests' requests, and how songs play),
+ * playlists, and fun (the animals on stage, and Karaoke Host Mode's title
+ * card and voice).
+ * Last come experiments, new things still being tried out: a setting in
+ * group 'experiments' goes there, and the heading only shows while there's
+ * one (there's none just now). (Song requests' Auto accept is a switch in
+ * the Kiosk's Requests heading.)
  *
  * @param {() => void=} onPlaylistsChange Called when the default playlists are restored
  */
 const SETTINGS = [
-  { key: 'rememberOffsets', label: 'settingRememberOffset', info: 'settingRememberOffsetInfo' },
-  { key: 'skipQuietEnds', label: 'settingSkipQuietEnds', info: 'settingSkipQuietEndsInfo' },
-  // Made on the user's YouTube account, so only when they're signed in
-  { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true },
-  { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', experiment: true },
   // Its playlist's made on the user's YouTube account (see requests.mjs)
-  { key: 'requests', label: 'settingRequests', info: 'settingRequestsInfo', needsSignIn: true, experiment: true },
+  { key: 'requests', label: 'settingRequests', info: 'settingRequestsInfo', needsSignIn: true, group: 'songs' },
+  { key: 'rememberOffsets', label: 'settingRememberOffset', info: 'settingRememberOffsetInfo', group: 'songs' },
+  { key: 'skipQuietEnds', label: 'settingSkipQuietEnds', info: 'settingSkipQuietEndsInfo', group: 'songs' },
+  // Made on the user's YouTube account, so only when they're signed in
+  { key: 'autoPlaylist', label: 'settingAutoPlaylist', info: 'settingAutoPlaylistInfo', needsSignIn: true, group: 'playlists' },
+  { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', group: 'fun' },
 ]
 
 export async function SettingsModal(onPlaylistsChange) {
@@ -51,7 +55,10 @@ export async function SettingsModal(onPlaylistsChange) {
         ${state[setting.key] && !unavailable(setting) ? 'checked' : ''} ${unavailable(setting) ? 'disabled' : ''} />
     </label>
   `
-  const experiments = SETTINGS.filter(setting => setting.experiment)
+  /** @param {string} group */
+  const switchRows = group => SETTINGS.filter(setting => setting.group === group).map(switchRow).join('')
+  /** @param {string} key */
+  const heading = key => `<h3 class="ytkn-settings-heading">${t(key)}</h3>`
   const modal = Modal(`
     <form class="ytkn-add ytkn-settings">
       <h2 class="ytkn-confirm-title">${t('kioskSettings')}</h2>
@@ -70,7 +77,10 @@ export async function SettingsModal(onPlaylistsChange) {
           ${Icon('down')}
         </div>
       </div>
-      ${SETTINGS.filter(setting => !setting.experiment).map(switchRow).join('')}
+      ${heading('settingsSongs')}
+      ${switchRows('songs')}
+      ${heading('settingsPlaylists')}
+      ${switchRows('playlists')}
       <!-- (Only once some of the default playlists have been removed: there's nothing to restore till then) -->
       ${Playlists.removedDefaults(state) ? `
         <div class="ytkn-settings-row">
@@ -82,7 +92,8 @@ export async function SettingsModal(onPlaylistsChange) {
           </span>
           <button type="button" class="ytkn-add-btn" ytkn-restore-playlists>${t('settingRestore')}</button>
         </div>` : ''}
-      <h3 class="ytkn-settings-heading">${t('settingIntro')}</h3>
+      ${heading('settingsFun')}
+      ${switchRows('fun')}
       <!-- Automatic, the themes that come with it (those with a season only
            in it), and the host's own, which they can add (a .zip) and remove -->
       <div class="ytkn-settings-row">
@@ -112,7 +123,7 @@ export async function SettingsModal(onPlaylistsChange) {
         </div>
         <button type="button" class="ytkn-add-btn" ytkn-action="test-voice" title="${t('voiceTestTitle')}">${t('voiceTest')}</button>
       </div>
-      ${experiments.length ? `<h3 class="ytkn-settings-heading">${t('settingsExperiments')}</h3>${experiments.map(switchRow).join('')}` : ''}
+      ${SETTINGS.some(setting => setting.group === 'experiments') ? `${heading('settingsExperiments')}${switchRows('experiments')}` : ''}
       <footer class="ytkn-add-actions">
         <span class="ytkn-add-spacer"></span>
         <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${t('done')}</button>

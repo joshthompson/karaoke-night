@@ -653,7 +653,7 @@
   },
   "settingRequests": {
     "message": "Pedidos de música",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Os convidados escaneiam um QR code no Player e adicionam músicas pelo celular, conectados ao YouTube. Você cria a playlist deles na sua conta do YouTube em Pedidos, no topo da busca, e ela é apagada quando a noite acaba. As músicas deles também aparecem ali, para você pôr na fila ou remover.",
@@ -1253,8 +1253,21 @@
   "settingStageAnimalsInfo": {
     "message": "Quando a música começa, os bichinhos de quem canta entram nos cantos de baixo do Player, de microfone na mão, e balançam no ritmo (em Todos, até 8 dos cantores). Quando a música acaba, eles comemoram. Ficam pequenos e longe da letra."
   },
+  "settingsSongs": {
+    "message": "Músicas",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Playlists",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Diversão",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Experimentos"
+    "message": "Experimentos",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Modo apresentador de karaokê",

@@ -16,8 +16,8 @@
  * @property {Record<string, number>} sungResets - When each singer's "sung" count was last cleared, by lower case name
  * @property {boolean} rememberOffsets - Keep each video's Delay for the next time it's queued (see LyricsMemory)
  * @property {boolean} skipQuietEnds - End a song that goes silent near the end of its video, rather than play the silence out (see songOver in player.mjs)
- * @property {boolean} autoPlaylist - Experimental, dev builds only: add each song queued to a playlist of the night on the user's YouTube account (see night-playlist.mjs)
- * @property {boolean} requests - Experiment: guests request songs by adding them to a collaborative YouTube playlist, made for the night on the host's account (see requests.mjs)
+ * @property {boolean} autoPlaylist - Add each song queued to a playlist of the night on the user's YouTube account (see night-playlist.mjs)
+ * @property {boolean} requests - Guests request songs by adding them to a collaborative YouTube playlist, made for the night on the host's account (see requests.mjs)
  * @property {string} requestsLink - Tonight's requests playlist's invite link, once it's made: the Player's QR code
  * @property {string} requestsPlaylist - Tonight's requests playlist's ID, once it's made
  * @property {boolean} requestsCodeOnSong - With song requests on, their QR code stays on the Player, small in its top corner, while songs play (not just between them)

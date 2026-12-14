@@ -633,7 +633,7 @@
   },
   "settingRequests": {
     "message": "Önskelåtar",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Gästerna skannar en QR-kod på Spelaren och lägger till låtar från mobilen, inloggade på YouTube. Spellistan åt dem skapar du på ditt YouTube-konto under Önskningar, högst upp i sökningen, och den raderas när kvällen är slut. Där visas också deras låtar, så att du kan köa dem eller ta bort dem.",
@@ -1203,8 +1203,21 @@
   "settingStageAnimalsInfo": {
     "message": "När en låt börjar kliver djuren för dem som sjunger in i Spelarens nedre hörn med mikrofonen i handen och gungar i takt (för Alla upp till 8 av sångarna). När låten är slut jublar de. De är små och håller sig undan texten."
   },
+  "settingsSongs": {
+    "message": "Låtar",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Spellistor",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Kul",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Experiment"
+    "message": "Experiment",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Karaokevärdläge",

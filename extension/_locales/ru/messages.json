@@ -673,7 +673,7 @@
   },
   "settingRequests": {
     "message": "Заявки на песни",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Гости сканируют QR-код на Плеере и добавляют песни с телефона, войдя в YouTube. Плейлист для них вы создаёте в своём аккаунте YouTube в разделе «Заявки» вверху поиска, и он удаляется, когда вечер заканчивается. Там же появляются их песни: вы ставите их в очередь или убираете.",
@@ -1303,8 +1303,21 @@
   "settingStageAnimalsInfo": {
     "message": "Когда начинается песня, животные тех, кто поёт, выходят с микрофонами в нижние углы Плеера и покачиваются в такт (для «Все» — до 8 певцов). Когда песня заканчивается, они ликуют. Они маленькие и не закрывают текст."
   },
+  "settingsSongs": {
+    "message": "Песни",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Плейлисты",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Развлечения",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Эксперименты"
+    "message": "Эксперименты",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Режим ведущего караоке",

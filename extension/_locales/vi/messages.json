@@ -613,7 +613,7 @@
   },
   "settingRequests": {
     "message": "Yêu cầu bài hát",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Khách quét mã QR trên Trình phát và thêm bài hát từ điện thoại, khi đã đăng nhập YouTube. Bạn tạo danh sách phát cho khách trong tài khoản YouTube của mình từ mục Yêu cầu ở đầu phần tìm kiếm, và danh sách sẽ bị xóa khi đêm kết thúc. Bài của họ cũng hiện ở đó, để bạn thêm vào hàng chờ hoặc xóa.",
@@ -1153,8 +1153,21 @@
   "settingStageAnimalsInfo": {
     "message": "Khi bài hát bắt đầu, con vật của người đang hát bước ra hai góc dưới Trình phát, tay cầm micro, đung đưa theo nhạc (với Mọi người, tối đa 8 người hát). Khi bài hát kết thúc, chúng reo hò. Chúng nhỏ và không che lời bài hát."
   },
+  "settingsSongs": {
+    "message": "Bài hát",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Danh sách phát",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Vui chơi",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Thử nghiệm"
+    "message": "Thử nghiệm",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Chế độ MC karaoke",

@@ -673,7 +673,7 @@
   },
   "settingRequests": {
     "message": "Prośby o piosenki",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Goście skanują kod QR na Odtwarzaczu i dodają piosenki z telefonu, zalogowani w YouTube. Playlistę dla nich tworzysz na swoim koncie YouTube w sekcji Prośby na górze wyszukiwania; jest usuwana, gdy wieczór się kończy. Tam też pojawiają się ich piosenki, możesz je dodać do kolejki albo usunąć.",
@@ -1303,8 +1303,21 @@
   "settingStageAnimalsInfo": {
     "message": "Gdy zaczyna się piosenka, zwierzątka śpiewających wchodzą z mikrofonami w dolne rogi Odtwarzacza i kołyszą się w rytm muzyki (przy Wszyscy do 8 śpiewających). Na koniec wiwatują. Są małe i nie zasłaniają tekstu."
   },
+  "settingsSongs": {
+    "message": "Piosenki",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Playlisty",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Zabawa",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Eksperymenty"
+    "message": "Eksperymenty",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Tryb prowadzącego karaoke",

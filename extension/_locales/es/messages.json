@@ -653,7 +653,7 @@
   },
   "settingRequests": {
     "message": "Peticiones de canciones",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Los invitados escanean un código QR en el Reproductor y añaden canciones desde el móvil, con su sesión de YouTube iniciada. Tú creas la lista para ellos en tu cuenta de YouTube desde Peticiones, arriba en la búsqueda, y se borra cuando termina la noche. Ahí aparecen también sus canciones, para que las pongas en la cola o las quites.",
@@ -1253,8 +1253,21 @@
   "settingStageAnimalsInfo": {
     "message": "Cuando empieza una canción, los animales de quienes cantan entran a las esquinas de abajo del Reproductor, micrófono en mano, y se balancean al ritmo (con Todos, hasta 8 de los cantantes). Cuando termina, aplauden. Son pequeños y no tapan la letra."
   },
+  "settingsSongs": {
+    "message": "Canciones",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Listas",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Diversión",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Experimentos"
+    "message": "Experimentos",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Modo presentador de karaoke",

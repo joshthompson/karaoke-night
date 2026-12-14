@@ -653,7 +653,7 @@
   },
   "settingRequests": {
     "message": "Richieste di canzoni",
-    "description": "Setting (a switch, in Experiments): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
+    "description": "Setting (a switch, under settingsSongs): guests ask for songs from their phones, by adding them to a YouTube playlist made for the night (see settingRequestsInfo)"
   },
   "settingRequestsInfo": {
     "message": "Gli ospiti scansionano un codice QR sul Player e aggiungono canzoni dal telefono, con l'accesso a YouTube. La playlist per loro la crei tu sul tuo account YouTube da Richieste, in cima alla ricerca, e viene eliminata a fine serata. Lì compaiono anche le loro canzoni, da mettere in coda o togliere.",
@@ -1253,8 +1253,21 @@
   "settingStageAnimalsInfo": {
     "message": "Quando inizia una canzone, gli animali di chi canta entrano negli angoli in basso del Player, microfono in mano, e ondeggiano a tempo (per Tutti, fino a 8 cantanti). Alla fine esultano. Restano piccoli e lontani dal testo."
   },
+  "settingsSongs": {
+    "message": "Canzoni",
+    "description": "Heading in the Kiosk's settings, over settingRequests and the settings for how songs play (settingRememberOffset, settingSkipQuietEnds). Keep it short."
+  },
+  "settingsPlaylists": {
+    "message": "Playlist",
+    "description": "Heading in the Kiosk's settings, over settingAutoPlaylist and settingDefaultPlaylists. Keep it short."
+  },
+  "settingsFun": {
+    "message": "Divertimento",
+    "description": "Heading in the Kiosk's settings, over the playful ones: settingStageAnimals, settingCardTheme and settingVoice. Keep it short."
+  },
   "settingsExperiments": {
-    "message": "Esperimenti"
+    "message": "Esperimenti",
+    "description": "Heading of the section at the bottom of the Kiosk's settings for new things still being tried out (it only shows while there are some). Keep it short."
   },
   "settingIntro": {
     "message": "Modalità presentatore",
