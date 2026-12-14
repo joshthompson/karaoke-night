@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<!-- The Player's title card before a song, at 1280×720. See fake-extension.js for the query parameters. -->
+<!-- The Player's title card before a song, at 1280×720, in its card theme. See fake-extension.js for the query parameters, and here: themeZip (a theme's .zip to add first, and show), last (the last song of the night). -->
 <html>
 <head>
 <meta charset="utf-8">
 <script src="fake-extension.js"></script>
 <link rel="stylesheet" href="/extension/styles/variables.css">
 <link rel="stylesheet" href="/extension/styles/youtube.css">
+<link rel="stylesheet" href="/extension/styles/features/ytkn-card-themes.css">
 <style>
   body { margin: 0; font-family: Roboto, Arial, sans-serif }
   .stage { position: relative; width: 1280px; height: 720px; container-type: size; font-size: 6cqh }
@@ -15,12 +16,23 @@
 <div class="stage"></div>
 <script type="module">
   const { titleCardHtml } = await import('/extension/scripts/title-card.mjs')
+  const { CardThemes } = await import('/extension/scripts/card-themes.mjs')
+  const { ThemeStore } = await import('/extension/scripts/theme-store.mjs')
   const { localize } = await import('/extension/scripts/i18n.mjs')
+  const { State } = await import('/extension/scripts/state.mjs')
+  const params = new URLSearchParams(location.search)
+  if (params.get('themeZip')) {
+    const theme = await ThemeStore.add(await (await fetch(params.get('themeZip'))).blob())
+    await CardThemes.refresh()
+    await State.update({ cardTheme: theme.id })
+  }
+  const state = await State.load()
+  await CardThemes.prepare(state)
   const stage = document.querySelector('.stage')
   stage.innerHTML = titleCardHtml({
-    id: 'i0', name: 'Jamie + Remi', speed: 1, active: true, position: 0,
+    id: 'i0', name: 'Jamie + Remi', speed: 1, active: true, position: 0, last: params.has('last'),
     video: { id: 'song0', title: 'Moonlight Disco Party (Karaoke)', url: '/watch?v=song0', image: '/thumbs/song0.png', duration: 222 },
-  })
+  }, state)
   localize(stage)
   await document.fonts.ready
   document.body.setAttribute('ready', '')

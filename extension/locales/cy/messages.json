@@ -471,6 +471,9 @@
     "message": "Y wobr nesaf",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Cau’r gwobrau"
+  },
   "awardOpeningAct": {
     "message": "Agor y noson",
     "description": "Award: whoever sang the first song of the night"
@@ -482,6 +485,27 @@
   "awardBestDuo": {
     "message": "Deuawd orau",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Trysor cudd"
+  },
+  "awardCrowdPleaser": {
+    "message": "Ffefryn y dorf"
+  },
+  "awardClosingAct": {
+    "message": "Cau'r noson"
+  },
+  "awardShortAndSweet": {
+    "message": "Byr a melys"
+  },
+  "awardSocialButterfly": {
+    "message": "Pili-pala cymdeithasol"
+  },
+  "awardRequestHero": {
+    "message": "Arwr y ceisiadau"
+  },
+  "awardEncore": {
+    "message": "Eto!"
   },
   "voiceAwardsStart": {
     "message": "Am noson! Mae'n amser am wobrau'r noson.",
@@ -540,6 +564,78 @@
   "voiceAwardBestDuo": {
     "message": "Deuawd orau'r noson: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "Am drysor cudd y noson, cân does bron neb wedi'i chlywed: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Ffefryn y dorf, am lwyddiant mwyaf y noson: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "Ac yn cau'r noson, $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Byr a melys, am y gân fyrraf: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Ein pili-pala cymdeithasol, a ganodd gyda'r mwyaf o bobl: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "Am ganu'r mwyaf o'ch ceisiadau, ein harwr y ceisiadau: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Eto! Am ganu cân roedden ni wedi'i chlywed heno'n barod: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "Mae gwobr cythraul cyflymder, am ganu gyflymaf, yn mynd i $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -663,9 +759,11 @@
     "message": "Dim ceisiadau eto. Mae gwesteion yn sganio'r cod ar y Chwaraeydd i ychwanegu caneuon.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Dim ceisiadau'n aros. Mae caneuon mae gwesteion yn eu hychwanegu'n mynd yn syth i'r ciw.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Mae derbyn yn awtomatig ymlaen"
+  },
+  "requestsAutoOnText": {
+    "message": "Mae caneuon mae gwesteion yn eu hychwanegu yn mynd yn syth i’r ciw. Dewiswch yno pwy sy’n eu canu."
   },
   "requestsMakeText": {
     "message": "Crëwch restr chwarae ceisiadau heno ar eich cyfrif YouTube. Wedyn mae gwesteion yn sganio'r cod ar y Chwaraeydd i ychwanegu caneuon ati.",
@@ -716,6 +814,9 @@
   "requestsStepInvite": {
     "message": "Cael y ddolen wahodd i'r gwesteion",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Ychwanegu clawr y rhestr chwarae"
   },
   "requestsSignedOut": {
     "message": "Mewngofnodwch i YouTube i dderbyn ceisiadau am ganeuon.",
@@ -989,6 +1090,21 @@
     "message": "Golygu",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Newid rhwng hyd y gân a’r amser sy’n weddill"
+  },
+  "queueRequest": {
+    "message": "Cais gan westai"
+  },
+  "queueLastSong": {
+    "message": "Cân olaf"
+  },
+  "queueMarkLast": {
+    "message": "Gwneud hon yn gân olaf y noson"
+  },
+  "queueUnmarkLast": {
+    "message": "Peidio â gorffen y noson ar ôl y gân hon"
+  },
   "moveUp": {
     "message": "Symud i fyny",
     "description": "Tooltip"
@@ -1044,6 +1160,46 @@
   "historyRemove": {
     "message": "Tynnu o'r hanes",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Pob sesiwn"
+  },
+  "historyOpenSession": {
+    "message": "Gweld caneuon a gwobrau’r sesiwn hon"
+  },
+  "historyAwards": {
+    "message": "Gwobrau"
+  },
+  "historyAwardPrevious": {
+    "message": "Y wobr flaenorol"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ o $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Dangos ar y Chwaraeydd"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Dangos y gwobrau hyn ar y Chwaraeydd eto. Bydd y gân sy’n chwarae yn oedi."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Agor y Chwaraeydd a dangos y gwobrau hyn arno"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Nid yn ystod cyflwyniad cân: arhoswch iddo orffen"
+  },
+  "playlistCoverRequests": {
+    "message": "Rhestr ceisiadau"
   },
   "singerAddPlaceholder": {
     "message": "Ychwanegu canwr…",
@@ -1257,6 +1413,78 @@
   "settingIntroInfo": {
     "message": "Fel cael cyflwynydd: cyn pob cân, mae'r Chwaraeydd yn dangos cerdyn teitl gyda ffanffer yn dweud pwy sydd nesaf. Gyda \"Cerdyn + llais\", caiff ei gyhoeddi'n uchel hefyd.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Thema’r cerdyn"
+  },
+  "settingCardThemeInfo": {
+    "message": "Sut mae’r cerdyn cyn pob cân yn edrych. Mae Awtomatig yn dangos thema’r tymor adeg Calan Gaeaf a’r Nadolig, a cherdyn clasurol Karaoke Night weddill y flwyddyn. Gallwch ychwanegu eich thema eich hun fel ffeil .zip."
+  },
+  "cardThemeAutomatic": {
+    "message": "Awtomatig ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Eich themâu"
+  },
+  "cardThemeAdd": {
+    "message": "Ychwanegu thema…"
+  },
+  "cardThemeGuide": {
+    "message": "Sut i wneud eich thema cerdyn eich hun (yn agor canllaw ar y wefan, yn Saesneg)"
+  },
+  "cardThemeRemove": {
+    "message": "Tynnu"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Tynnu $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "Wedi ychwanegu $THEME$.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "Wedi tynnu $THEME$.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Nid thema cerdyn yw hwnna. Dylai fod yn ffeil .zip gyda theme.json ynddi."
+  },
+  "themeErrorTooBig": {
+    "message": "Mae’r thema yna’n rhy fawr. Gall ei ffeiliau fod yn 5 MB ar y mwyaf."
+  },
+  "themeErrorBroken": {
+    "message": "Mae camgymeriad yn y thema yna, felly does dim modd ei defnyddio. Gall pwy bynnag a’i gwnaeth weld beth yng nghonsol y porwr."
+  },
+  "titleCardSingerLabel": {
+    "message": "canwr :"
+  },
+  "titleCardSongLabel": {
+    "message": "teitl y gân :"
+  },
+  "titleCardVolume": {
+    "message": "Sain"
   },
   "introOff": {
     "message": "Diffodd",
@@ -2226,6 +2454,222 @@
       }
     }
   },
+  "awardViews_zero": {
+    "message": "$COUNT$ gwyliad",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_one": {
+    "message": "$COUNT$ gwyliad",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_two": {
+    "message": "$COUNT$ wyliad",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_few": {
+    "message": "$COUNT$ gwyliad",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_many": {
+    "message": "$COUNT$ gwyliad",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ gwyliad",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_zero": {
+    "message": "Canu gyda $COUNT$ person",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "Canu gyda $COUNT$ person",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_two": {
+    "message": "Canu gyda $COUNT$ berson",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_few": {
+    "message": "Canu gyda $COUNT$ pherson",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_many": {
+    "message": "Canu gyda $COUNT$ pherson",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Canu gyda $COUNT$ person",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_zero": {
+    "message": "$COUNT$ cais",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ cais",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_two": {
+    "message": "$COUNT$ gais",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_few": {
+    "message": "$COUNT$ chais",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_many": {
+    "message": "$COUNT$ chais",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ cais",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_zero": {
+    "message": "Wedi'i chanu $COUNT$ gwaith",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "Wedi'i chanu $COUNT$ waith",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_two": {
+    "message": "Wedi'i chanu $COUNT$ waith",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_few": {
+    "message": "Wedi'i chanu $COUNT$ gwaith",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_many": {
+    "message": "Wedi'i chanu $COUNT$ gwaith",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Wedi'i chanu $COUNT$ gwaith",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_zero": {
     "message": "$COUNT$ i bawb",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -2363,6 +2807,9 @@
   "titleCardPresenting": {
     "message": "Yn cyflwyno",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Cân olaf y noson"
   },
   "titleCardPerformedBy": {
     "message": "Perfformiwyd gan",
@@ -3221,6 +3668,15 @@
   "voiceQueueEmpty8": {
     "message": "Does dim byd yn y ciw. Ai nawr yw'r amser i ddewis y gân ryfedd 'na does neb arall yn ei hoffi?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "A dyma gân olaf y noson!"
+  },
+  "voiceLastSong2": {
+    "message": "Dyma gân olaf y noson, felly rhowch bopeth iddi!"
+  },
+  "voiceLastSong3": {
+    "message": "Cân olaf y noson, bawb!"
   },
   "voiceCheer1": {
     "message": "Cymeradwyaeth i $NAME$! Nawr, pwy sy'n nesaf?",

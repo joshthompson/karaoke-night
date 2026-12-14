@@ -38,8 +38,9 @@ const BRIGHTS = ['#ff7ad9', '#7ad7ff', '#ffe066', '#9dff8a']
  * @param {ReturnType<typeof createCanvas>} canvas
  */
 function standing(canvas, seed, left, top) {
+  // (Its first row is headroom, above the picture's: see PixelAnimals.pixels)
   PixelAnimals.standingPixels(seed).forEach((colour, i) => {
-    if (colour) canvas.set(left + (i % PixelAnimals.SIZE), top + Math.floor(i / PixelAnimals.SIZE), colour)
+    if (colour) canvas.set(left + (i % PixelAnimals.SIZE), top - 1 + Math.floor(i / PixelAnimals.SIZE), colour)
   })
 }
 

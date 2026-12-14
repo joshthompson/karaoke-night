@@ -71,11 +71,13 @@ export const Singers = {
    * @param {string} name
    * @param {Record<string, number>} avatars
    * @param {string[]=} singers The roster, for Everyone's crowd
+   * @param {boolean=} headroom Someone's animal a row taller, so the outline
+   *   along its top shows (see PixelAnimals.pixels)
    * @returns {string} An image URL
    */
-  avatarURL(name, avatars, singers = []) {
+  avatarURL(name, avatars, singers = [], headroom = false) {
     if (!name.trim()) return PixelAnimals.mysteryImageURL()
-    if (!Singers.isEveryone(name)) return PixelAnimals.imageURL(Singers.avatarSeed(name, avatars))
+    if (!Singers.isEveryone(name)) return PixelAnimals.imageURL(Singers.avatarSeed(name, avatars), headroom)
     const seeds = singers.filter(singer => !Singers.isEveryone(singer)).slice(0, 3)
       .map(singer => Singers.avatarSeed(singer, avatars))
     // Make up the numbers with stand-ins

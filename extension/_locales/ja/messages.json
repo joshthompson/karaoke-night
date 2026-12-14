@@ -371,6 +371,9 @@
     "message": "次のアワード",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "アワードを閉じる"
+  },
   "awardOpeningAct": {
     "message": "オープニングアクト",
     "description": "Award: whoever sang the first song of the night"
@@ -382,6 +385,27 @@
   "awardBestDuo": {
     "message": "ベストデュオ",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "隠れた名曲賞"
+  },
+  "awardCrowdPleaser": {
+    "message": "みんなの人気者賞"
+  },
+  "awardClosingAct": {
+    "message": "トリ"
+  },
+  "awardShortAndSweet": {
+    "message": "短くて甘い賞"
+  },
+  "awardSocialButterfly": {
+    "message": "社交家賞"
+  },
+  "awardRequestHero": {
+    "message": "リクエスト王"
+  },
+  "awardEncore": {
+    "message": "アンコール！"
   },
   "voiceAwardsStart": {
     "message": "最高の夜でした！さあ、今夜のアワードの発表です。",
@@ -440,6 +464,78 @@
   "voiceAwardBestDuo": {
     "message": "今夜のベストデュオは、$NAME$！",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "今夜の隠れた名曲賞、ほとんど誰も知らない曲を歌ったのは、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "今夜いちばんのヒット曲で、みんなの人気者賞は、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "そして今夜のトリは、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "いちばん短い曲で、短くて甘い賞は、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "いちばん多くの人と歌った社交家賞は、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "みんなのリクエストをいちばん多く歌ったリクエスト王は、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "アンコール！今夜もう聴いた曲をもう一度歌ったのは、$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "いちばん速く歌ったスピード王は、$NAME$！",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -563,9 +659,11 @@
     "message": "リクエストはまだありません。ゲストはプレーヤーのコードを読み取って曲を追加します。",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "待っているリクエストはありません。ゲストが追加した曲はすぐキューに入ります。",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "自動受け付けがオンです"
+  },
+  "requestsAutoOnText": {
+    "message": "ゲストが追加した曲はそのままキューに入ります。歌う人はキューで選べます。"
   },
   "requestsMakeText": {
     "message": "今夜のリクエスト用プレイリストを YouTube アカウントに作成します。ゲストはプレーヤーのコードを読み取って曲を追加できます。",
@@ -616,6 +714,9 @@
   "requestsStepInvite": {
     "message": "ゲスト用の招待リンクを取得中",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "プレイリストのカバーを追加中"
   },
   "requestsSignedOut": {
     "message": "曲のリクエストを受け付けるには YouTube にログインしてください。",
@@ -839,6 +940,21 @@
     "message": "編集",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "曲の長さと残り時間を切り替える"
+  },
+  "queueRequest": {
+    "message": "ゲストのリクエスト"
+  },
+  "queueLastSong": {
+    "message": "ラストソング"
+  },
+  "queueMarkLast": {
+    "message": "今夜のラストソングにする"
+  },
+  "queueUnmarkLast": {
+    "message": "この曲で終わりにしない"
+  },
   "moveUp": {
     "message": "上へ",
     "description": "Tooltip"
@@ -894,6 +1010,46 @@
   "historyRemove": {
     "message": "履歴から削除",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "一覧に戻る"
+  },
+  "historyOpenSession": {
+    "message": "この回の曲とアワードを見る"
+  },
+  "historyAwards": {
+    "message": "アワード"
+  },
+  "historyAwardPrevious": {
+    "message": "前のアワード"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ / $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "プレーヤーで流す"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "このアワードをもう一度プレーヤーに表示します。再生中の曲は一時停止します。"
+  },
+  "historyPlayAwardsOpen": {
+    "message": "プレーヤーを開いて、このアワードを表示する"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "曲のイントロ中は使えません。終わるまでお待ちください"
+  },
+  "playlistCoverRequests": {
+    "message": "リクエストプレイリスト"
   },
   "singerAddPlaceholder": {
     "message": "歌う人を追加…",
@@ -1007,6 +1163,78 @@
   "settingIntroInfo": {
     "message": "司会者がいるような演出です。曲の前に、プレーヤーがファンファーレ付きのタイトルカードで次に歌う人を紹介します。「カード＋声」では読み上げもします。",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "カードのテーマ"
+  },
+  "settingCardThemeInfo": {
+    "message": "曲の前に出るカードの見た目です。「自動」にすると、ハロウィンとクリスマスの時期は季節のテーマ、それ以外はクラシックな Karaoke Night のカードになります。自作のテーマを .zip ファイルで追加することもできます。"
+  },
+  "cardThemeAutomatic": {
+    "message": "自動（$THEME$）",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "あなたのテーマ"
+  },
+  "cardThemeAdd": {
+    "message": "テーマを追加…"
+  },
+  "cardThemeGuide": {
+    "message": "自分だけのカードのテーマを作るには（ウェブサイトの英語のガイドが開きます）"
+  },
+  "cardThemeRemove": {
+    "message": "削除"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "$THEME$ を削除",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ を追加しました。",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ を削除しました。",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "カードのテーマではありません。theme.json が入った .zip ファイルを選んでください。"
+  },
+  "themeErrorTooBig": {
+    "message": "テーマが大きすぎます。ファイルの合計は 5 MB までです。"
+  },
+  "themeErrorBroken": {
+    "message": "このテーマには誤りがあるため使えません。作った人はブラウザのコンソールで内容を確認できます。"
+  },
+  "titleCardSingerLabel": {
+    "message": "歌う人 :"
+  },
+  "titleCardSongLabel": {
+    "message": "曲名 :"
+  },
+  "titleCardVolume": {
+    "message": "音量"
   },
   "introOff": {
     "message": "なし",
@@ -1726,6 +1954,42 @@
       }
     }
   },
+  "awardViews_other": {
+    "message": "$COUNT$回視聴",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "$COUNT$人と歌った",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "リクエスト$COUNT$曲",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "$COUNT$回歌われた",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_other": {
     "message": "みんなで$COUNT$曲",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -1813,6 +2077,9 @@
   "titleCardPresenting": {
     "message": "お届けするのは",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "今夜のラストソング"
   },
   "titleCardPerformedBy": {
     "message": "歌",
@@ -2621,6 +2888,15 @@
   "voiceQueueEmpty8": {
     "message": "キューは空です。ほかのだれも選ばない、あのマニアックな曲を入れるチャンスかも？",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "そしてこれが今夜のラストソング！"
+  },
+  "voiceLastSong2": {
+    "message": "今夜のラストソング、思いっきりいきましょう！"
+  },
+  "voiceLastSong3": {
+    "message": "みなさん、今夜のラストソングです！"
   },
   "voiceCheer1": {
     "message": "$NAME$さんに大きな拍手を！さて、次はだれ？",

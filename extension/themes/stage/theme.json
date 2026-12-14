@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "id": "stage",
+  "name": "Stage",
+  "names": {
+    "ar": "المسرح",
+    "cy": "Llwyfan",
+    "de": "Bühne",
+    "es": "Escenario",
+    "fr": "Scène",
+    "hi": "मंच",
+    "id": "Panggung",
+    "it": "Palco",
+    "ja": "ステージ",
+    "ko": "무대",
+    "nl": "Podium",
+    "pl": "Scena",
+    "pt_BR": "Palco",
+    "pt_PT": "Palco",
+    "ru": "Сцена",
+    "sv": "Scen",
+    "th": "เวที",
+    "tr": "Sahne",
+    "vi": "Sân khấu",
+    "zh_TW": "舞台"
+  },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    {
+      "family": "Pixelify Sans",
+      "file": "assets/fonts/pixelify-sans.woff2",
+      "weight": "400 700"
+    }
+  ],
+  "cover": {
+    "layers": [
+      {
+        "image": "assets/scene.png"
+      },
+      {
+        "image": "assets/curtain.png",
+        "x": -460,
+        "y": 0,
+        "width": 640,
+        "height": 720
+      },
+      {
+        "image": "assets/curtain.png",
+        "x": 1100,
+        "y": 0,
+        "width": 640,
+        "height": 720,
+        "flip": true
+      },
+      {
+        "rect": [
+          200,
+          170,
+          880,
+          290
+        ],
+        "radius": 10,
+        "fill": "#140c22",
+        "stroke": "#f5c542",
+        "strokeWidth": 10,
+        "glow": "#ffd84a",
+        "glowBlur": 30
+      },
+      {
+        "text": "brand",
+        "x": 640,
+        "y": 255,
+        "maxWidth": 720,
+        "size": 72,
+        "font": "Pixelify Sans",
+        "weight": "700",
+        "fill": "#ffd84a",
+        "outline": "#3a1408",
+        "outlineWidth": 6
+      },
+      {
+        "text": "line",
+        "x": 640,
+        "y": 370,
+        "maxWidth": 800,
+        "size": 108,
+        "font": "Pixelify Sans",
+        "weight": "700",
+        "fill": "#ffffff",
+        "outline": "#140c22",
+        "outlineWidth": 8,
+        "uppercase": true
+      },
+      {
+        "image": "assets/valance.png",
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 96
+      },
+      {
+        "image": "assets/audience.png",
+        "x": 0,
+        "y": 560,
+        "width": 1280,
+        "height": 160
+      }
+    ]
+  }
+}

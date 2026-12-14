@@ -391,6 +391,9 @@
     "message": "अगला अवॉर्ड",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "अवॉर्ड बंद करें"
+  },
   "awardOpeningAct": {
     "message": "शुरुआत",
     "description": "Award: whoever sang the first song of the night"
@@ -402,6 +405,27 @@
   "awardBestDuo": {
     "message": "बेस्ट जोड़ी",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "छुपा रत्न"
+  },
+  "awardCrowdPleaser": {
+    "message": "सबका चहेता"
+  },
+  "awardClosingAct": {
+    "message": "समापन"
+  },
+  "awardShortAndSweet": {
+    "message": "छोटा और मीठा"
+  },
+  "awardSocialButterfly": {
+    "message": "सोशल तितली"
+  },
+  "awardRequestHero": {
+    "message": "फ़रमाइशों का हीरो"
+  },
+  "awardEncore": {
+    "message": "वन्स मोर!"
   },
   "voiceAwardsStart": {
     "message": "क्या शानदार रात थी! अब बारी है अवॉर्ड की।",
@@ -460,6 +484,78 @@
   "voiceAwardBestDuo": {
     "message": "आज रात की बेस्ट जोड़ी: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "आज रात के छुपे रत्न के लिए, एक ऐसा गाना जो शायद ही किसी ने सुना हो: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "सबका चहेता अवॉर्ड, आज रात के सबसे बड़े हिट के लिए, जाता है $NAME$ को!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "और आज रात का समापन किया $NAME$ ने!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "छोटा और मीठा, सबसे छोटे गाने के लिए: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "हमारी सोशल तितली, जिसने सबसे ज़्यादा लोगों के साथ गाया: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "आपकी सबसे ज़्यादा फ़रमाइशें गाने के लिए, फ़रमाइशों का हीरो: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "वन्स मोर! आज रात पहले सुना हुआ गाना फिर से गाने के लिए: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "स्पीड का बादशाह अवॉर्ड, सबसे तेज़ गाने के लिए, जाता है $NAME$ को!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -583,9 +679,11 @@
     "message": "अभी कोई फ़रमाइश नहीं। मेहमान गाने जोड़ने के लिए प्लेयर पर कोड स्कैन करते हैं।",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "कोई फ़रमाइश बाकी नहीं। मेहमान जो गाने जोड़ते हैं, वे सीधे क्यू में चले जाते हैं।",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "अपने-आप मंज़ूरी चालू है"
+  },
+  "requestsAutoOnText": {
+    "message": "मेहमान जो गाने जोड़ते हैं, वे सीधे कतार में चले जाते हैं। वहीं चुनें कि उन्हें कौन गाएगा।"
   },
   "requestsMakeText": {
     "message": "आज रात की फ़रमाइशों की प्लेलिस्ट अपने YouTube खाते पर बनाएँ। फिर मेहमान प्लेयर पर कोड स्कैन करके उसमें गाने जोड़ते हैं।",
@@ -636,6 +734,9 @@
   "requestsStepInvite": {
     "message": "मेहमानों के लिए न्योते का लिंक ले रहे हैं",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "प्लेलिस्ट का कवर लगा रहे हैं"
   },
   "requestsSignedOut": {
     "message": "गानों की फ़रमाइश लेने के लिए YouTube में साइन इन करें।",
@@ -869,6 +970,21 @@
     "message": "बदलें",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "गाने की लंबाई और बचे हुए समय के बीच बदलें"
+  },
+  "queueRequest": {
+    "message": "किसी मेहमान की फ़रमाइश"
+  },
+  "queueLastSong": {
+    "message": "आखिरी गाना"
+  },
+  "queueMarkLast": {
+    "message": "इसे आज रात का आखिरी गाना बनाएँ"
+  },
+  "queueUnmarkLast": {
+    "message": "इस गाने के बाद रात खत्म न करें"
+  },
   "moveUp": {
     "message": "ऊपर करें",
     "description": "Tooltip"
@@ -924,6 +1040,46 @@
   "historyRemove": {
     "message": "हिस्ट्री से हटाएँ",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "सारे सेशन"
+  },
+  "historyOpenSession": {
+    "message": "इस सेशन के गाने और अवॉर्ड देखें"
+  },
+  "historyAwards": {
+    "message": "अवॉर्ड"
+  },
+  "historyAwardPrevious": {
+    "message": "पिछला अवॉर्ड"
+  },
+  "historyAwardCount": {
+    "message": "$COUNT$ में से $INDEX$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "प्लेयर पर दिखाएँ"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "ये अवॉर्ड प्लेयर पर फिर से दिखाएँ। चल रहा गाना रुक जाएगा।"
+  },
+  "historyPlayAwardsOpen": {
+    "message": "प्लेयर खोलें और उस पर ये अवॉर्ड दिखाएँ"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "गाने के इंट्रो के दौरान नहीं: उसके खत्म होने तक रुकें"
+  },
+  "playlistCoverRequests": {
+    "message": "फ़रमाइशों की प्लेलिस्ट"
   },
   "singerAddPlaceholder": {
     "message": "गायक जोड़ें…",
@@ -1057,6 +1213,78 @@
   "settingIntroInfo": {
     "message": "जैसे कोई होस्ट हो: हर गाने से पहले प्लेयर एक टाइटल कार्ड और धुन के साथ दिखाता है कि अगली बारी किसकी है। \"कार्ड + आवाज़\" से यह ज़ोर से भी बोला जाता है।",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "कार्ड की थीम"
+  },
+  "settingCardThemeInfo": {
+    "message": "हर गाने से पहले कार्ड कैसा दिखे। अपने-आप हैलोवीन और क्रिसमस के आसपास मौसम की थीम दिखाता है, और बाकी साल क्लासिक Karaoke Night कार्ड। आप अपनी थीम .zip फ़ाइल के रूप में जोड़ सकते हैं।"
+  },
+  "cardThemeAutomatic": {
+    "message": "अपने-आप ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "आपकी थीमें"
+  },
+  "cardThemeAdd": {
+    "message": "थीम जोड़ें…"
+  },
+  "cardThemeGuide": {
+    "message": "अपनी कार्ड थीम कैसे बनाएँ (वेबसाइट पर अंग्रेज़ी में गाइड खुलेगी)"
+  },
+  "cardThemeRemove": {
+    "message": "हटाएँ"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "$THEME$ हटाएँ",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ जोड़ दी गई।",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ हटा दी गई।",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "यह कार्ड की थीम नहीं है। यह एक .zip फ़ाइल होनी चाहिए जिसमें theme.json हो।"
+  },
+  "themeErrorTooBig": {
+    "message": "यह थीम बहुत बड़ी है। इसकी फ़ाइलें कुल 5 MB तक ही हो सकती हैं।"
+  },
+  "themeErrorBroken": {
+    "message": "इस थीम में गलती है, इसलिए इसे इस्तेमाल नहीं किया जा सकता। जिसने इसे बनाया है, वह ब्राउज़र के कंसोल में देख सकता है कि क्या गलत है।"
+  },
+  "titleCardSingerLabel": {
+    "message": "गायक :"
+  },
+  "titleCardSongLabel": {
+    "message": "गाने का नाम :"
+  },
+  "titleCardVolume": {
+    "message": "आवाज़"
   },
   "introOff": {
     "message": "बंद",
@@ -1826,6 +2054,78 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ व्यू",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ व्यू",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "$COUNT$ व्यक्ति के साथ गाया",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "$COUNT$ लोगों के साथ गाया",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ फ़रमाइश",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ फ़रमाइशें",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "$COUNT$ बार गाया गया",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "$COUNT$ बार गाया गया",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ सबके लिए",
     "description": "A number of songs sung by everyone together (one)",
@@ -1923,6 +2223,9 @@
   "titleCardPresenting": {
     "message": "पेश है",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "आज रात का आखिरी गाना"
   },
   "titleCardPerformedBy": {
     "message": "प्रस्तुति",
@@ -2741,6 +3044,15 @@
   "voiceQueueEmpty8": {
     "message": "क्यू में कुछ नहीं है। क्या आखिरकार वो अजीब गाना चुनने का वक़्त आ गया, जो किसी और को पसंद नहीं?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "और यह है आज रात का आखिरी गाना!"
+  },
+  "voiceLastSong2": {
+    "message": "यह आज रात का आखिरी गाना है, तो जान लगा दो!"
+  },
+  "voiceLastSong3": {
+    "message": "आज रात का आखिरी गाना, दोस्तों!"
   },
   "voiceCheer1": {
     "message": "$NAME$ के लिए तालियाँ! अब अगला कौन?",

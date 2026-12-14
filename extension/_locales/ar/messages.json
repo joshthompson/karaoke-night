@@ -471,6 +471,9 @@
     "message": "الجائزة التالية",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "إغلاق الجوائز"
+  },
   "awardOpeningAct": {
     "message": "افتتاح السهرة",
     "description": "Award: whoever sang the first song of the night"
@@ -482,6 +485,27 @@
   "awardBestDuo": {
     "message": "أفضل ثنائي",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "اكتشاف نادر"
+  },
+  "awardCrowdPleaser": {
+    "message": "محبوب الجمهور"
+  },
+  "awardClosingAct": {
+    "message": "ختام السهرة"
+  },
+  "awardShortAndSweet": {
+    "message": "قصيرة وحلوة"
+  },
+  "awardSocialButterfly": {
+    "message": "الفراشة الاجتماعية"
+  },
+  "awardRequestHero": {
+    "message": "بطل الطلبات"
+  },
+  "awardEncore": {
+    "message": "مرة أخرى!"
   },
   "voiceAwardsStart": {
     "message": "يا لها من ليلة! حان وقت الجوائز.",
@@ -540,6 +564,78 @@
   "voiceAwardBestDuo": {
     "message": "أفضل ثنائي الليلة: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "لأندر أغنية الليلة، أغنية بالكاد سمع بها أحد: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "جائزة محبوب الجمهور، لأشهر أغنية الليلة، تذهب إلى $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "وفي ختام السهرة: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "قصيرة وحلوة، لأقصر أغنية: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "فراشتنا الاجتماعية، التي غنّت مع أكبر عدد من الناس: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "لغناء أكثر طلباتكم، بطل الطلبات: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "مرة أخرى! لغناء أغنية سمعناها الليلة من قبل: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "جائزة شيطان السرعة، لأسرع غناء، تذهب إلى $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -663,9 +759,11 @@
     "message": "لا طلبات بعد. يمسح الضيوف الرمز على المشغّل لإضافة أغانٍ.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "لا طلبات بانتظار الرد. تذهب الأغاني التي يضيفها الضيوف مباشرةً إلى قائمة الانتظار.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "القبول التلقائي مفعّل"
+  },
+  "requestsAutoOnText": {
+    "message": "الأغاني التي يضيفها الضيوف تدخل قائمة الانتظار مباشرة. اختر من يغنيها من هناك."
   },
   "requestsMakeText": {
     "message": "أنشئ قائمة طلبات الليلة في حسابك على YouTube. بعدها يمسح الضيوف الرمز على المشغّل ليضيفوا إليها الأغاني.",
@@ -716,6 +814,9 @@
   "requestsStepInvite": {
     "message": "الحصول على رابط الدعوة للضيوف",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "إضافة غلاف قائمة التشغيل"
   },
   "requestsSignedOut": {
     "message": "سجّل الدخول إلى YouTube لتستقبل طلبات الأغاني.",
@@ -989,6 +1090,21 @@
     "message": "تعديل",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "التبديل بين مدة الأغنية والوقت المتبقي"
+  },
+  "queueRequest": {
+    "message": "طلبها أحد الضيوف"
+  },
+  "queueLastSong": {
+    "message": "آخر أغنية"
+  },
+  "queueMarkLast": {
+    "message": "اجعلها آخر أغنية في السهرة"
+  },
+  "queueUnmarkLast": {
+    "message": "لا تنهِ السهرة بعد هذه الأغنية"
+  },
   "moveUp": {
     "message": "نقل لأعلى",
     "description": "Tooltip"
@@ -1044,6 +1160,46 @@
   "historyRemove": {
     "message": "إزالة من السجلّ",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "كل الجلسات"
+  },
+  "historyOpenSession": {
+    "message": "عرض أغاني هذه الجلسة وجوائزها"
+  },
+  "historyAwards": {
+    "message": "الجوائز"
+  },
+  "historyAwardPrevious": {
+    "message": "الجائزة السابقة"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ من $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "اعرضها على المشغّل"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "اعرض هذه الجوائز على المشغّل مرة أخرى. تتوقف الأغنية الحالية مؤقتًا."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "افتح المشغّل واعرض هذه الجوائز عليه"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "ليس أثناء مقدمة أغنية: انتظر حتى تنتهي"
+  },
+  "playlistCoverRequests": {
+    "message": "قائمة الطلبات"
   },
   "singerAddPlaceholder": {
     "message": "إضافة مغنٍّ…",
@@ -1257,6 +1413,78 @@
   "settingIntroInfo": {
     "message": "كأن لديك مقدّم حفل: قبل كل أغنية، يعرض المشغّل بطاقة عنوان مع لحن افتتاحي تعلن صاحب الدور التالي. ومع «بطاقة + صوت» يُعلَن ذلك بصوت عالٍ أيضًا.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "تصميم البطاقة"
+  },
+  "settingCardThemeInfo": {
+    "message": "شكل البطاقة قبل كل أغنية. «تلقائي» يعرض تصميم الموسم في الهالوين وعيد الميلاد، وبطاقة Karaoke Night الكلاسيكية في باقي السنة. يمكنك إضافة تصميمك الخاص كملف ‎.zip."
+  },
+  "cardThemeAutomatic": {
+    "message": "تلقائي ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "تصميماتك"
+  },
+  "cardThemeAdd": {
+    "message": "إضافة تصميم…"
+  },
+  "cardThemeGuide": {
+    "message": "كيف تصنع تصميم بطاقة خاصًا بك (يفتح دليلًا على الموقع، بالإنجليزية)"
+  },
+  "cardThemeRemove": {
+    "message": "إزالة"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "إزالة $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "تمت إضافة $THEME$.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "تمت إزالة $THEME$.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "هذا ليس تصميم بطاقة. يجب أن يكون ملف ‎.zip بداخله theme.json."
+  },
+  "themeErrorTooBig": {
+    "message": "هذا التصميم كبير جدًا. يجب ألا يتجاوز حجم ملفاته 5 ميغابايت."
+  },
+  "themeErrorBroken": {
+    "message": "في هذا التصميم خطأ، لذا لا يمكن استخدامه. يمكن لمن صنعه معرفة الخطأ في وحدة تحكم المتصفح."
+  },
+  "titleCardSingerLabel": {
+    "message": "المغني :"
+  },
+  "titleCardSongLabel": {
+    "message": "عنوان الأغنية :"
+  },
+  "titleCardVolume": {
+    "message": "الصوت"
   },
   "introOff": {
     "message": "إيقاف",
@@ -2226,6 +2454,222 @@
       }
     }
   },
+  "awardViews_zero": {
+    "message": "$COUNT$ مشاهدة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_one": {
+    "message": "$COUNT$ مشاهدة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_two": {
+    "message": "$COUNT$ مشاهدتان",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_few": {
+    "message": "$COUNT$ مشاهدات",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_many": {
+    "message": "$COUNT$ مشاهدة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ مشاهدة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_zero": {
+    "message": "غنّى مع $COUNT$ شخص",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "غنّى مع $COUNT$ شخص",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_two": {
+    "message": "غنّى مع $COUNT$ شخصين",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_few": {
+    "message": "غنّى مع $COUNT$ أشخاص",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_many": {
+    "message": "غنّى مع $COUNT$ شخصًا",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "غنّى مع $COUNT$ شخص",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_zero": {
+    "message": "$COUNT$ طلب",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ طلب",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_two": {
+    "message": "$COUNT$ طلبان",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_few": {
+    "message": "$COUNT$ طلبات",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_many": {
+    "message": "$COUNT$ طلبًا",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ طلب",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_zero": {
+    "message": "غُنّيت $COUNT$ مرة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "غُنّيت $COUNT$ مرة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_two": {
+    "message": "غُنّيت $COUNT$ مرتين",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_few": {
+    "message": "غُنّيت $COUNT$ مرات",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_many": {
+    "message": "غُنّيت $COUNT$ مرة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "غُنّيت $COUNT$ مرة",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_zero": {
     "message": "لا شيء للجميع",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -2363,6 +2807,9 @@
   "titleCardPresenting": {
     "message": "نقدّم لكم",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "آخر أغنية في السهرة"
   },
   "titleCardPerformedBy": {
     "message": "بأداء",
@@ -3221,6 +3668,15 @@
   "voiceQueueEmpty8": {
     "message": "لا شيء في قائمة الانتظار. هل حان الوقت أخيرًا لتلك الأغنية الغريبة التي لا يحبها أحد غيركم؟",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "وهذه آخر أغنية في السهرة!"
+  },
+  "voiceLastSong2": {
+    "message": "هذه آخر أغنية في السهرة، فلنجعلها مميزة!"
+  },
+  "voiceLastSong3": {
+    "message": "آخر أغنية في السهرة يا جماعة!"
   },
   "voiceCheer1": {
     "message": "تحية كبيرة إلى $NAME$! والآن، من التالي؟",

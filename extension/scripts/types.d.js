@@ -4,11 +4,13 @@
  * @property {boolean} on - Is the karaoke mode active or not
  * @property {Array.<string>} singers - List of singers that can be selected
  * @property {boolean} titleCards - Show the intro title card before each song
+ * @property {string} cardTheme - How the intro title card looks: 'auto' (Automatic: the season's, or the classic card), or a theme's ID (see CardThemes in card-themes.mjs)
  * @property {boolean} voice - Announce the singer (and now and then the song) out loud on the intro title card, and ask for more songs when the queue runs out
  * @property {string} voiceName - The voice to announce with (see voice.mjs), or '' for the best one available
  * @property {boolean} upNextBanner - Show who's up next on the stage
  * @property {boolean} stageAnimals - The singers' animals on the Player during songs (see stage-animals.mjs)
  * @property {number} volume - Player volume, 0 to 1
+ * @property {boolean} timeLeft - The Kiosk shows how long's left of the song after its progress bar, not how long it is
  * @property {'system' | 'light' | 'dark'} theme - The Kiosk's colour scheme
  * @property {Record<string, number>} avatars - Each singer's pixel animal (see pixel-animals.mjs), by lower case name
  * @property {Record<string, number>} sungResets - When each singer's "sung" count was last cleared, by lower case name
@@ -42,6 +44,7 @@
  * @typedef {Object} YTKNQueueItem
  * @property {string} id - Unique ID for this item
  * @property {string} name - Name of singer, or '' when nobody's been picked (shown as Somebody)
+ * @property {boolean=} last - The host's marked it as the last song of the night: while nothing's queued after it, its intro says so, and the night ends with the awards once it's sung (see Queue.isLastSong)
  * @property {boolean=} request - Came from song requests (see requests.mjs): the host announces it as a request while nobody's been picked to sing it
  * @property {number} speed - Playback speed
  * @property {number=} pitch - Key change in semitones (0 or missing for the original key)
@@ -82,6 +85,7 @@
  * @property {string} image - The YouTube video's image URL
  * @property {number | null} duration - The duration in seconds, if known
  * @property {string=} channel - The channel that uploaded the video
+ * @property {number=} views - How many times it had been watched on YouTube when it was found, if YouTube said (see viewCount in youtube-data.mjs)
  */
 
 /**

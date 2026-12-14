@@ -218,6 +218,7 @@ async function fetchDetails(id) {
       ...(video.title && { title: video.title }),
       ...(video.duration > 0 && { duration: video.duration }),
       ...(video.channel && { channel: video.channel }),
+      ...(video.views !== undefined && { views: video.views }),
     }
   } catch {
     return {}

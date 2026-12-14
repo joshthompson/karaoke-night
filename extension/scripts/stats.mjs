@@ -31,6 +31,8 @@ export const SESSION_GAP = 4 * 60 * 60 * 1000
  * @property {YTKNHistoryItem | null} lowest Sung furthest down in key
  * @property {YTKNHistoryItem | null} fastest
  * @property {YTKNHistoryItem | null} longest
+ * @property {YTKNHistoryItem | null} shortest Of those whose length is known
+ * @property {YTKNHistoryItem[]} viewed Songs whose views on YouTube are known (see YTKNVideo.views), fewest first
  * @property {number[]} byHour Songs started in each hour of the day (0 is midnight)
  * @property {number} first When the first song started
  * @property {number} last When the last song started
@@ -55,13 +57,15 @@ export const Stats = {
 
   /**
    * @param {YTKNHistoryItem[]} goes Oldest first
+   * @param {number=} sessionStart When the session going on now started, if the host said (see session.mjs): a new one starts there too
    * @returns {YTKNHistoryItem[][]} Runs of songs without a long break, oldest first
    */
-  sessions(goes) {
+  sessions(goes, sessionStart = 0) {
     /** @type {YTKNHistoryItem[][]} */
     const sessions = []
     goes.forEach((entry, i) => {
-      if (i === 0 || entry.when - goes[i - 1].when > SESSION_GAP) sessions.push([])
+      const started = !!sessionStart && i > 0 && goes[i - 1].when < sessionStart && entry.when >= sessionStart
+      if (i === 0 || started || entry.when - goes[i - 1].when > SESSION_GAP) sessions.push([])
       sessions.at(-1).push(entry)
     })
     return sessions
@@ -106,6 +110,7 @@ export const Stats = {
     let lowest = null
     let fastest = null
     let longest = null
+    let shortest = null
 
     for (const entry of goes) {
       const { item } = entry
@@ -136,6 +141,7 @@ export const Stats = {
       if (pitch < 0 && pitch < (lowest?.item.pitch ?? 0)) lowest = entry
       if ((item.speed ?? 1) > 1 && item.speed > (fastest?.item.speed ?? 1)) fastest = entry
       if (length && length > (longest ? Stats.seconds(longest) : 0)) longest = entry
+      if (length && length < (shortest ? Stats.seconds(shortest) : Infinity)) shortest = entry
     }
 
     return {
@@ -151,6 +157,8 @@ export const Stats = {
       lowest,
       fastest,
       longest,
+      shortest,
+      viewed: goes.filter(entry => Number.isFinite(entry.item.video.views)).sort((a, b) => a.item.video.views - b.item.video.views),
       byHour,
       first: goes[0]?.when ?? 0,
       last: goes.at(-1)?.when ?? 0,

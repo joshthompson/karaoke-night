@@ -67,4 +67,18 @@ export const Storage = {
       throw error
     }
   },
+
+  /**
+   * @param {string | string[]} keys
+   * @returns {Promise<void>}
+   */
+  async remove(keys) {
+    if (!isExtensionAlive()) return
+    try {
+      await chrome.storage[StorageMethod].remove(keys)
+    } catch (error) {
+      if (isInvalidatedError(error)) return
+      throw error
+    }
+  },
 }

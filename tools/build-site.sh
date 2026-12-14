@@ -18,10 +18,12 @@ cp site/*.html site/*.css "$out/"
 # The fixes for YouTube's changes the extension fetches (see remote-config.mjs)
 cp site/youtube.json "$out/"
 cp site/images/* "$out/images/"
+# The example card theme, zipped, to download from themes.html
+node tools/theme-zip.mjs site/themes/neon-sign "$out/themes/neon-sign.zip"
 cp extension/assets/logo.png extension/assets/singing-animals.png extension/assets/bmc-button.svg "$out/images/"
 cp extension/assets/setup/room.png extension/assets/setup/kiosk.png extension/assets/setup/display.png extension/assets/setup/advert.png "$out/images/"
 cp extension/icons/icon-32.png "$out/images/"
 # The store's first screenshot is the picture for links shared on social media
-cp store/screenshot-1.png "$out/images/"
+cp store/en/screenshot-1.png "$out/images/"
 
 echo "Wrote $out"

@@ -1,0 +1,24 @@
+<!-- Blue Screen: an old TV's blue screen, the song and singer on it in white (see theme.css) -->
+<div class="bs-tv">
+  <div class="bs-screen">
+    <div class="bs-osd bs-play">PLAY ▶</div>
+    <div class="bs-osd bs-brand">KARAOKE NIGHT</div>
+
+    <div class="bs-words">
+      <div class="bs-label"><ytkn-text key="titleCardSingerLabel"></ytkn-text></div>
+      <div class="bs-singers"><ytkn-singers></ytkn-singers></div>
+      <div class="bs-label"><ytkn-text key="titleCardSongLabel"></ytkn-text></div>
+      <div class="bs-song"><ytkn-song-lines width="15" at="1" for="2"></ytkn-song-lines></div>
+    </div>
+
+    <ytkn-if last><div class="bs-osd bs-last"><ytkn-text key="lastSongOfNight"></ytkn-text></div></ytkn-if>
+
+    <div class="bs-osd bs-volume">
+      <span class="bs-volume-label"><ytkn-text key="titleCardVolume"></ytkn-text></span>
+      <span class="bs-bars"><ytkn-repeat count="20"><span></span></ytkn-repeat></span>
+    </div>
+
+    <div class="bs-scanlines"></div>
+    <div class="bs-roll"></div>
+  </div>
+</div>

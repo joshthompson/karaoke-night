@@ -96,26 +96,11 @@ export const Voice = {
    * @param {string=} nameString The singers, e.g. "Sam + Priya"
    * @param {string=} videoTitle e.g. "Queen - Bohemian Rhapsody (Karaoke Version)"
    * @param {YTKNFact | null=} fact
-   * @param {{ request?: boolean }=} options request: it came from song requests (see requests.mjs)
+   * @param {{ request?: boolean, last?: boolean }=} options request: it came from song requests (see requests.mjs); last: it's the last song of the night (see Queue.isLastSong)
    */
-  announcement(nameString, videoTitle, fact = null, { request = false } = {}) {
-    const names = formatNames(nameString)
-    if (fact && names) {
-      const line = pickFresh(fact.key, names, fact.other ? formatNames(fact.other) : formatNumber(fact.count ?? 0))
-      if (line) return line
-    }
-    const song = sayableSong(videoTitle)
-    // The whole room's singing: lines of its own
-    if (isEveryone(nameString)) {
-      return pickFresh(song && Math.random() < SONG_CHANCE ? 'voiceEveryoneSong' : 'voiceEveryone', names, song)
-    }
-    const withSong = song && (!names || Math.random() < SONG_CHANCE)
-    // A guest's request, waiting for a singer
-    if (!names && request) return pickFresh(withSong ? 'voiceRequestSong' : 'voiceRequest', names, song)
-    const lines = names
-      ? (withSong ? 'voiceNamedSong' : 'voiceNamed')
-      : (withSong ? 'voiceUnnamedSong' : 'voiceUnnamed')
-    return pickFresh(lines, names, song)
+  announcement(nameString, videoTitle, fact = null, { request = false, last = false } = {}) {
+    const line = introLine(nameString, videoTitle, fact, request)
+    return last ? `${line} ${pickFresh('voiceLastSong', formatNames(nameString), '')}` : line
   },
 
   /**
@@ -146,6 +131,33 @@ onLanguageChange(() => {
   voicesPromise = null
   lastSaid.clear()
 })
+
+/**
+ * The line before a song, as Voice.announcement says
+ * @param {string=} nameString
+ * @param {string=} videoTitle
+ * @param {YTKNFact | null} fact
+ * @param {boolean} request
+ */
+function introLine(nameString, videoTitle, fact, request) {
+  const names = formatNames(nameString)
+  if (fact && names) {
+    const line = pickFresh(fact.key, names, fact.other ? formatNames(fact.other) : formatNumber(fact.count ?? 0))
+    if (line) return line
+  }
+  const song = sayableSong(videoTitle)
+  // The whole room's singing: lines of its own
+  if (isEveryone(nameString)) {
+    return pickFresh(song && Math.random() < SONG_CHANCE ? 'voiceEveryoneSong' : 'voiceEveryone', names, song)
+  }
+  const withSong = song && (!names || Math.random() < SONG_CHANCE)
+  // A guest's request, waiting for a singer
+  if (!names && request) return pickFresh(withSong ? 'voiceRequestSong' : 'voiceRequest', names, song)
+  const lines = names
+    ? (withSong ? 'voiceNamedSong' : 'voiceNamed')
+    : (withSong ? 'voiceUnnamedSong' : 'voiceUnnamed')
+  return pickFresh(lines, names, song)
+}
 
 /**
  * A line from one of the lists, with the names and song filled in

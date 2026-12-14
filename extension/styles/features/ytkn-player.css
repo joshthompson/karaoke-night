@@ -403,9 +403,9 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 
   img {
     display: block;
-    /* 20 by 32 art pixels, at 0.34cqh a pixel */
+    /* 20 by 33 art pixels, at 0.34cqh a pixel */
     width: auto;
-    height: 10.9cqh;
+    height: 11.22cqh;
     image-rendering: pixelated;
     transform-origin: 50% 100%;
     filter: drop-shadow(0 0 0.5cqh rgb(0 0 0 / 0.6));
@@ -607,12 +607,14 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   }
 }
 
-/* Tonight's awards, when the night's ended (see night-awards.mjs): over
-   everything, with the title card's look (its styles are in youtube.css) */
+/* Tonight's awards, when the night's ended (see night-awards.mjs), or a past
+   night's again during one (from the Kiosk's history): over everything,
+   the Player's own layer too (its stage and toolbar), with the title card's
+   look (its styles are in youtube.css) */
 .ytkn-awards {
   position: fixed;
   inset: 0;
-  z-index: 2147483000;
+  z-index: calc(var(--ytkn-player-z, 2147483000) + 2);
   container-type: size;
   background: var(--ytkn-black);
   font-family: Roboto, Arial, sans-serif;
@@ -647,8 +649,10 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   justify-content: center;
   gap: 3cqh;
 
+  /* (As wide as they are: an animal's a row taller than wide, for the
+     outline along its top, and Everyone's crowd is square) */
   img {
-    width: 20cqh;
+    width: auto;
     height: 20cqh;
     image-rendering: pixelated;
     animation: ytkn-awards-bob 0.8s steps(2, jump-none) infinite alternate;
@@ -661,7 +665,6 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 
 /* Three or more: smaller, so they fit */
 .ytkn-awards-animals:has(img:nth-child(3)) img {
-  width: 14cqh;
   height: 14cqh;
 }
 

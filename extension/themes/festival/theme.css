@@ -1,0 +1,319 @@
+/*
+ * Festival (card.html): karaoke on the main stage at sunset, the song up on
+ * the big LED screen. The scene's 320×180 pixels of art (assets/, from
+ * tools/themes/festival/make-art.mjs), and everything's laid out in them:
+ * --u is one. It's in .fest-world, kept in the middle.
+ *
+ * What happens: the screen flickers on, Karaoke Night bouncing along the
+ * top of it, and the song's words light up as they're sung (from 1s, a line
+ * at a time, an LED bouncing along); the singers jump about on the stage,
+ * the lights sweep the sky, the ferris wheel turns, confetti falls, and the
+ * crowd at the front bounces, glow sticks up.
+ */
+& {
+  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  --pink: #ff5fd2;
+  --cyan: #4dd0ff;
+  --yellow: #ffd23f;
+
+  background: linear-gradient(#24164f, #c2457a 55%, #2d1840 75%);
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.fest-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(320 * var(--u));
+  height: calc(180 * var(--u));
+  transform: translate(-50%, -50%);
+
+  > div {
+    position: absolute;
+  }
+}
+
+.fest-scene {
+  inset: 0;
+  background: url('assets/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* The ferris wheel, turning slowly */
+.fest-wheel {
+  left: calc(4 * var(--u));
+  top: calc(46 * var(--u));
+  width: calc(65 * var(--u));
+  height: calc(65 * var(--u));
+  background: url('assets/wheel.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  animation: fest-turn 24s linear infinite;
+}
+
+/* Lights, sweeping the sky from the top of the truss */
+.fest-beams {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  span {
+    --c: rgb(255 95 210 / 0.45);
+    position: absolute;
+    left: calc((78 + var(--ytkn-i) * 54) * var(--u));
+    bottom: calc(166 * var(--u));
+    width: calc(12 * var(--u));
+    height: calc(140 * var(--u));
+    margin-left: calc(-6 * var(--u));
+    background: linear-gradient(to top, var(--c), transparent);
+    clip-path: polygon(40% 100%, 60% 100%, 100% 0, 0 0);
+    transform-origin: 50% 100%;
+    mix-blend-mode: screen;
+    animation: fest-sweep calc(2.6s + var(--ytkn-i) * 0.3s) calc(var(--ytkn-i) * -0.9s) ease-in-out infinite alternate;
+  }
+
+  span:nth-child(even) {
+    --c: rgb(77 208 255 / 0.45);
+    animation-direction: alternate-reverse;
+  }
+}
+
+/* The big screen: the song on it, in LEDs */
+.fest-screen {
+  left: calc(86 * var(--u));
+  top: calc(28 * var(--u));
+  width: calc(148 * var(--u));
+  height: calc(60 * var(--u));
+  box-sizing: border-box;
+  padding: calc(3 * var(--u)) calc(6 * var(--u));
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #2a1650, #120a24 70%);
+  box-shadow: 0 0 calc(12 * var(--u)) rgb(138 90 255 / 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.5 * var(--u));
+  animation: fest-screen-on 0.5s 0.2s steps(5) both;
+}
+
+.fest-brand {
+  font-family: Silkscreen, "Pixelify Sans", system-ui, sans-serif;
+  font-size: calc(7 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--pink);
+  text-transform: uppercase;
+  text-shadow: 0 0 calc(2 * var(--u)) var(--pink);
+
+  .ytkn-word {
+    margin: 0 0.2em;
+  }
+
+  .ytkn-word span {
+    animation: fest-hop 0.5s calc(var(--ytkn-i) * 0.05s) ease-in-out infinite alternate;
+  }
+}
+
+.fest-intro {
+  font-family: Silkscreen, "Pixelify Sans", system-ui, sans-serif;
+  font-size: calc(5 * var(--u));
+  color: var(--cyan);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The song, as karaoke words: white, yellow as they're sung */
+.fest-song {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  margin-top: calc(2 * var(--u));
+  font-size: calc(11 * var(--u));
+  font-weight: 700;
+}
+
+.ytkn-line {
+  max-width: 100%;
+
+  > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: var(--u);
+    margin: calc(-1 * var(--u));
+    color: #fff;
+    text-shadow: 0 0 calc(2 * var(--u)) rgb(255 255 255 / 0.5);
+  }
+
+  > .ytkn-sung {
+    color: var(--yellow);
+    text-shadow: 0 0 calc(3 * var(--u)) var(--yellow);
+  }
+}
+
+/* An LED, bouncing along the line as it's sung */
+.ytkn-ball {
+  z-index: 1;
+  bottom: calc(100% - var(--u));
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  margin-left: calc(-1.5 * var(--u));
+  background: var(--cyan);
+  box-shadow: 0 0 calc(2 * var(--u)) var(--cyan);
+  animation:
+    ytkn-theme-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) linear,
+    fest-bounce 0.25s var(--ytkn-sing-at) cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+
+.fest-by {
+  max-width: 100%;
+  font-size: calc(8 * var(--u));
+  font-weight: 700;
+  color: var(--pink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 calc(2 * var(--u)) rgb(255 95 210 / 0.6);
+
+  small {
+    font-size: calc(6 * var(--u));
+    font-weight: 400;
+    color: #d9c8ff;
+  }
+}
+
+/* The screen's LEDs: a dark grid over it all */
+.fest-leds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent calc(0.3 * var(--u)), rgb(6 4 12 / 0.55) calc(0.5 * var(--u))) 0 0 / calc(0.8 * var(--u)) calc(0.8 * var(--u));
+}
+
+/* The singers, jumping about on the stage */
+.fest-singers {
+  left: 0;
+  right: 0;
+  top: calc(91 * var(--u));
+  display: flex;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+
+  .ytkn-animal {
+    animation:
+      fest-pop 0.4s calc(0.8s + var(--ytkn-i) * 0.1s) cubic-bezier(0.3, 1.5, 0.5, 1) both,
+      fest-jump 0.6s calc(1.2s + var(--ytkn-i) * 0.15s) infinite;
+  }
+
+  img {
+    width: calc(20 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+/* Confetti, spinning down over everything */
+.fest-confetti {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  span {
+    --c: var(--pink);
+    position: absolute;
+    top: calc(-6 * var(--u));
+    left: calc((50 + sin(var(--ytkn-i) * 2.7) * 50) * 1%);
+    width: calc(2 * var(--u));
+    height: calc(3 * var(--u));
+    background: var(--c);
+    animation:
+      fest-fall calc(3s + (sin(var(--ytkn-i) * 1.3) + 1) * 1.2s) calc(var(--ytkn-i) * -0.29s) linear infinite,
+      fest-spin 0.6s calc(var(--ytkn-i) * -0.1s) linear infinite;
+  }
+
+  span:nth-child(5n + 2) { --c: var(--cyan); }
+  span:nth-child(5n + 3) { --c: var(--yellow); }
+  span:nth-child(5n + 4) { --c: #7dff6a; }
+  span:nth-child(5n) { --c: #ff9b3d; }
+}
+
+.fest-crowd {
+  left: 0;
+  right: 0;
+  top: calc(134 * var(--u));
+  height: calc(48 * var(--u));
+  background: url('assets/crowd.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  animation: fest-crowd 0.5s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes fest-turn {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes fest-sweep {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(28deg); }
+}
+
+@keyframes fest-screen-on {
+  0% { filter: brightness(0); }
+  40% { filter: brightness(1.8); }
+  60% { filter: brightness(0.4); }
+  100% { filter: none; }
+}
+
+@keyframes fest-hop {
+  from { transform: none; }
+  to { transform: translateY(calc(-1 * var(--u))); }
+}
+
+@keyframes fest-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-4 * var(--u))); }
+}
+
+@keyframes fest-pop {
+  from { transform: scale(0); }
+  to { transform: none; }
+}
+
+/* A hop, then a moment on the stage */
+@keyframes fest-jump {
+  0%, 55%, 100% { translate: 0 0; animation-timing-function: ease-out; }
+  75% { translate: 0 calc(-5 * var(--u)); animation-timing-function: ease-in; }
+}
+
+@keyframes fest-fall {
+  to { top: calc(186 * var(--u)); }
+}
+
+@keyframes fest-spin {
+  0% { transform: scaleX(1) rotate(0); }
+  50% { transform: scaleX(0.2) rotate(90deg); }
+  100% { transform: scaleX(1) rotate(180deg); }
+}
+
+@keyframes fest-crowd {
+  from { transform: none; }
+  to { transform: translateY(calc(-2 * var(--u))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fest-wheel,
+  .fest-beams span,
+  .fest-screen,
+  .fest-brand .ytkn-word span,
+  .fest-singers .ytkn-animal,
+  .fest-crowd {
+    animation: none;
+  }
+
+  .fest-confetti {
+    display: none;
+  }
+}

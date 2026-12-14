@@ -153,6 +153,15 @@ class Picture {
   constructor() {
     /** @type {(string | null)[]} */
     this.pixels = new Array(SIZE * SIZE).fill(null)
+    /**
+     * The row above the picture, for the outline of anything that reaches
+     * its top (ears, hats): shown where there's room for it (see
+     * PixelAnimals.pixels' headroom)
+     * @type {(string | null)[]}
+     */
+    this.above = new Array(SIZE).fill(null)
+    /** @type {Set<number>} The sparkle or note in the corner: not the animal */
+    this.decor = new Set()
   }
 
   /**
@@ -167,14 +176,38 @@ class Picture {
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
           const nx = x + dx
           const ny = y + dy
+          if (ny === -1 && nx >= 0 && nx < SIZE) this.above[nx] = INK
           if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue
-          if (!layer.pixels.has(ny * SIZE + nx)) this.pixels[ny * SIZE + nx] = INK
+          if (!layer.pixels.has(ny * SIZE + nx)) this.set(ny * SIZE + nx, INK)
         }
       }
     }
-    for (const [index, colour] of layer.pixels) this.pixels[index] = css(colour)
+    for (const [index, colour] of layer.pixels) this.set(index, css(colour))
   }
 
+  /** (Anything drawn over the decor is the animal's) */
+  set(index, colour) {
+    this.pixels[index] = colour
+    this.decor.delete(index)
+  }
+
+  /**
+   * A dark line along the top of the animal, wherever it hasn't one: over
+   * what isn't outlined (a flower crown, a headband), and what reaches the
+   * top of the picture (in the row above)
+   */
+  closeTop() {
+    const open = []
+    this.pixels.forEach((colour, index) => {
+      if (!colour || colour === INK || this.decor.has(index)) return
+      const above = index - SIZE
+      if (above < 0 ? !this.above[index] : !this.pixels[above] || this.decor.has(above)) open.push(above)
+    })
+    for (const index of open) {
+      if (index < 0) this.above[index + SIZE] = INK
+      else this.set(index, INK)
+    }
+  }
 }
 
 // --- Species ----------------------------------------------------------------
@@ -680,7 +713,10 @@ function draw(seed, decor = true) {
   } else {
     decorLayer.art(random() < 0.5 ? 0 : 16, 1, ['.##', '.#.', '.#.', '##.', '##.'], { '#': decorColour })
   }
-  if (decor) picture.add(decorLayer)
+  if (decor) {
+    picture.add(decorLayer)
+    for (const index of decorLayer.pixels.keys()) picture.decor.add(index)
+  }
 
   // Hair and manes, behind everything
   const back = new Layer()
@@ -766,14 +802,18 @@ function draw(seed, decor = true) {
     .rect(9, 16, 2, 4, mic)
     .dot(8, 17, look.fur).dot(11, 17, look.fur).dot(8, 18, look.fur).dot(11, 18, look.fur)
   picture.add(micLayer)
+  picture.closeTop()
 
   return { species: species.name, genre: genre.name, picture, background: css(background) }
 }
 
 /** A standing animal's legs, in pixels (see standingPixels) */
 const LEGS = 6
-/** Standing animals are SIZE wide and this tall: the picture, then a body and legs */
-const STANDING_HEIGHT = SIZE + 5 + LEGS + 1
+/**
+ * Standing animals are SIZE wide and this tall: the picture, with its row of
+ * headroom (see PixelAnimals.pixels), then a body and legs
+ */
+const STANDING_HEIGHT = 1 + SIZE + 5 + LEGS + 1
 
 /**
  * The animal's commonest colour in some rows, other than its outline: fur on
@@ -846,34 +886,34 @@ export const PixelAnimals = {
 
   /**
    * The animal's pixels, a row at a time: hex colours, or null where it's
-   * see-through (only without the background)
+   * see-through (only without the background). SIZE x SIZE, or with
+   * headroom a row taller: a row on top, so the outline along the top of its
+   * head (or hat, or ears) is never cut off.
    * @param {number} seed
    * @param {boolean=} background On its coloured square, with a sparkle or note
+   * @param {boolean=} headroom
    * @returns {(string | null)[]}
    */
-  pixels(seed, background = true) {
+  pixels(seed, background = true, headroom = false) {
     const animal = draw(seed, background)
-    return background ? animal.picture.pixels.map(colour => colour ?? animal.background) : animal.picture.pixels
+    const pixels = headroom ? [...animal.picture.above, ...animal.picture.pixels] : animal.picture.pixels
+    return background ? pixels.map(colour => colour ?? animal.background) : pixels
   },
 
   /**
    * A PNG data URL of the animal on its background (in the browser only)
    * @param {number} seed
+   * @param {boolean=} headroom A row taller, so the top of its outline shows
+   *   (see pixels)
    * @returns {string}
    */
-  imageURL(seed) {
-    let url = imageCache.get(seed)
-    if (url) return url
-    const canvas = document.createElement('canvas')
-    canvas.width = SIZE
-    canvas.height = SIZE
-    const context = canvas.getContext('2d')
-    PixelAnimals.pixels(seed).forEach((colour, index) => {
-      context.fillStyle = colour
-      context.fillRect(index % SIZE, Math.floor(index / SIZE), 1, 1)
-    })
-    url = canvas.toDataURL('image/png')
-    imageCache.set(seed, url)
+  imageURL(seed, headroom = false) {
+    const key = headroom ? `headroom:${seed}` : seed
+    let url = imageCache.get(key)
+    if (!url) {
+      url = pngURL(PixelAnimals.pixels(seed, true, headroom), SIZE, SIZE + (headroom ? 1 : 0))
+      imageCache.set(key, url)
+    }
     return url
   },
 
@@ -894,10 +934,12 @@ export const PixelAnimals = {
     const context = canvas.getContext('2d')
     context.fillStyle = '#5a1a85'
     context.fillRect(0, 0, canvas.width, canvas.height)
+    // (Where each animal's top row goes: there's room above it for the row
+    // of headroom, its outline)
     const places = [[1, 7], [19, 7], [10, 20]]
     seeds.slice(0, 3).forEach((seed, i) => {
-      const [left, top] = places[i]
-      PixelAnimals.pixels(seed, false).forEach((colour, index) => {
+      const [left, top] = [places[i][0], places[i][1] - 1]
+      PixelAnimals.pixels(seed, false, true).forEach((colour, index) => {
         if (!colour) return
         context.fillStyle = colour
         context.fillRect(left + (index % SIZE), top + Math.floor(index / SIZE), 1, 1)
@@ -936,30 +978,32 @@ export const PixelAnimals = {
    * @returns {(string | null)[]}
    */
   standingPixels(seed) {
-    const animal = PixelAnimals.pixels(seed, false)
+    // (A row of headroom on top, so it's a row taller)
+    const animal = PixelAnimals.pixels(seed, false, true)
+    const top = SIZE + 1
     /** @type {(string | null)[]} */
     const pixels = Array(SIZE * STANDING_HEIGHT).fill(null)
     const set = (x, y, colour) => {
       if (x >= 0 && x < SIZE) pixels[y * SIZE + x] = colour
     }
-    const shirt = commonest(animal, 17, 19)
+    const shirt = commonest(animal, 18, 20)
     const shade = darker(shirt, 0.7)
     // How wide the shoulders are, along the bottom row
-    const bottom = [...Array(SIZE).keys()].filter(x => animal[(SIZE - 1) * SIZE + x])
+    const bottom = [...Array(SIZE).keys()].filter(x => animal[(top - 1) * SIZE + x])
     const [from, to] = [Math.min(...bottom), Math.max(...bottom)]
     const waist = Math.round((to - from) * 0.15)
     for (let y = 0; y < 5; y++) {
       for (let x = from + waist; x <= to - waist; x++) {
         const edge = x === from + waist || x === to - waist
-        set(x, SIZE + y, edge ? '#0b0712' : y === 4 ? shade : shirt)
+        set(x, top + y, edge ? '#0b0712' : y === 4 ? shade : shirt)
       }
     }
     const middle = Math.round((from + to) / 2)
     for (let y = 5; y < 5 + LEGS; y++) {
-      for (const x of [middle - 3, middle - 2, middle + 1, middle + 2]) set(x, SIZE + y, '#2b2340')
+      for (const x of [middle - 3, middle - 2, middle + 1, middle + 2]) set(x, top + y, '#2b2340')
     }
     for (const x of [middle - 4, middle - 3, middle - 2, middle + 1, middle + 2, middle + 3]) {
-      set(x, SIZE + 5 + LEGS, '#120c1c')
+      set(x, top + 5 + LEGS, '#120c1c')
     }
     animal.forEach((colour, index) => {
       if (colour) pixels[index] = colour

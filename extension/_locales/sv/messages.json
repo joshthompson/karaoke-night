@@ -391,6 +391,9 @@
     "message": "Nästa utmärkelse",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Stäng utmärkelserna"
+  },
   "awardOpeningAct": {
     "message": "Öppningsakten",
     "description": "Award: whoever sang the first song of the night"
@@ -402,6 +405,27 @@
   "awardBestDuo": {
     "message": "Bästa duo",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Dold pärla"
+  },
+  "awardCrowdPleaser": {
+    "message": "Publikfavorit"
+  },
+  "awardClosingAct": {
+    "message": "Avslutningsakten"
+  },
+  "awardShortAndSweet": {
+    "message": "Kort och gott"
+  },
+  "awardSocialButterfly": {
+    "message": "Social fjäril"
+  },
+  "awardRequestHero": {
+    "message": "Önskehjälte"
+  },
+  "awardEncore": {
+    "message": "Extranummer!"
   },
   "voiceAwardsStart": {
     "message": "Vilken kväll! Dags för kvällens utmärkelser.",
@@ -460,6 +484,78 @@
   "voiceAwardBestDuo": {
     "message": "Kvällens bästa duo: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "För kvällens dolda pärla, en låt som nästan ingen har hört: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Publikfavoriten, för kvällens största hit, är $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "Och kvällen avslutades av $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Kort och gott, för den kortaste låten: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Vår sociala fjäril, som sjöng med flest personer: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "För flest sjungna önskningar, vår önskehjälte: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Extranummer! För en låt vi redan hade hört i kväll: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "Fartdåren, för det snabbaste sjungandet, är $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -583,9 +679,11 @@
     "message": "Inga önskningar än. Gästerna skannar koden på Spelaren för att lägga till låtar.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Inga önskningar väntar. Låtar som gästerna lägger till hamnar direkt i kön.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Godkänn automatiskt är på"
+  },
+  "requestsAutoOnText": {
+    "message": "Låtar som gästerna lägger till hamnar direkt i kön. Välj där vem som sjunger dem."
   },
   "requestsMakeText": {
     "message": "Skapa kvällens spellista med önskningar på ditt YouTube-konto. Sedan skannar gästerna koden på Spelaren för att lägga till låtar.",
@@ -636,6 +734,9 @@
   "requestsStepInvite": {
     "message": "Hämtar inbjudningslänken till gästerna",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Lägger till spellistans omslag"
   },
   "requestsSignedOut": {
     "message": "Logga in på YouTube för att ta emot önskelåtar.",
@@ -869,6 +970,21 @@
     "message": "Redigera",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Växla mellan låtens längd och tiden som är kvar"
+  },
+  "queueRequest": {
+    "message": "Önskad av en gäst"
+  },
+  "queueLastSong": {
+    "message": "Sista låten"
+  },
+  "queueMarkLast": {
+    "message": "Gör den här till kvällens sista låt"
+  },
+  "queueUnmarkLast": {
+    "message": "Avsluta inte kvällen efter den här låten"
+  },
   "moveUp": {
     "message": "Flytta upp",
     "description": "Tooltip"
@@ -924,6 +1040,46 @@
   "historyRemove": {
     "message": "Ta bort från historiken",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Alla sessioner"
+  },
+  "historyOpenSession": {
+    "message": "Se den här sessionens låtar och utmärkelser"
+  },
+  "historyAwards": {
+    "message": "Utmärkelser"
+  },
+  "historyAwardPrevious": {
+    "message": "Föregående utmärkelse"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ av $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Visa på Spelaren"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Visa de här utmärkelserna på Spelaren igen. Låten som spelas pausas."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Öppna Spelaren och visa utmärkelserna där"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Inte under en låts intro: vänta tills det är klart"
+  },
+  "playlistCoverRequests": {
+    "message": "Önskelista"
   },
   "singerAddPlaceholder": {
     "message": "Lägg till en sångare…",
@@ -1057,6 +1213,78 @@
   "settingIntroInfo": {
     "message": "Som att ha en värd: före varje låt visar Spelaren ett titelkort med fanfar om vem som står på tur. Med \"Kort + röst\" ropas det också ut högt.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Korttema"
+  },
+  "settingCardThemeInfo": {
+    "message": "Hur kortet före varje låt ser ut. Automatiskt visar säsongens tema kring halloween och jul, och det klassiska Karaoke Night-kortet resten av året. Du kan lägga till ett eget tema som en .zip-fil."
+  },
+  "cardThemeAutomatic": {
+    "message": "Automatiskt ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Dina teman"
+  },
+  "cardThemeAdd": {
+    "message": "Lägg till tema…"
+  },
+  "cardThemeGuide": {
+    "message": "Så gör du ett eget korttema (öppnar en guide på webbplatsen, på engelska)"
+  },
+  "cardThemeRemove": {
+    "message": "Ta bort"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Ta bort $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ har lagts till.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ har tagits bort.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Det där är inget korttema. Det ska vara en .zip-fil med en theme.json i."
+  },
+  "themeErrorTooBig": {
+    "message": "Temat är för stort. Filerna får vara högst 5 MB sammanlagt."
+  },
+  "themeErrorBroken": {
+    "message": "Temat har ett fel och kan inte användas. Den som gjorde det kan se vad i webbläsarens konsol."
+  },
+  "titleCardSingerLabel": {
+    "message": "sångare :"
+  },
+  "titleCardSongLabel": {
+    "message": "låttitel :"
+  },
+  "titleCardVolume": {
+    "message": "Volym"
   },
   "introOff": {
     "message": "Av",
@@ -1826,6 +2054,78 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ visning",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ visningar",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "Sjöng med $COUNT$ person",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Sjöng med $COUNT$ personer",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ önskning",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ önskningar",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "Sjungen $COUNT$ gång",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Sjungen $COUNT$ gånger",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ för alla",
     "description": "A number of songs sung by everyone together (one)",
@@ -1923,6 +2223,9 @@
   "titleCardPresenting": {
     "message": "Presenterar",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Kvällens sista låt"
   },
   "titleCardPerformedBy": {
     "message": "Framförs av",
@@ -2741,6 +3044,15 @@
   "voiceQueueEmpty8": {
     "message": "Inget i kön. Är det äntligen dags för den där konstiga låten som ingen annan gillar?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "Och det här är kvällens sista låt!"
+  },
+  "voiceLastSong2": {
+    "message": "Det här är kvällens sista låt, så ge allt!"
+  },
+  "voiceLastSong3": {
+    "message": "Kvällens sista låt, allihop!"
   },
   "voiceCheer1": {
     "message": "Ett stort applåd för $NAME$! Nu, vem är nästa?",

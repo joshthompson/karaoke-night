@@ -411,6 +411,9 @@
     "message": "Premio successivo",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Chiudi i premi"
+  },
   "awardOpeningAct": {
     "message": "Apertura",
     "description": "Award: whoever sang the first song of the night"
@@ -422,6 +425,27 @@
   "awardBestDuo": {
     "message": "Miglior duo",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Chicca nascosta"
+  },
+  "awardCrowdPleaser": {
+    "message": "Beniamino del pubblico"
+  },
+  "awardClosingAct": {
+    "message": "Chiusura"
+  },
+  "awardShortAndSweet": {
+    "message": "Breve ma intensa"
+  },
+  "awardSocialButterfly": {
+    "message": "Farfalla sociale"
+  },
+  "awardRequestHero": {
+    "message": "Eroe delle richieste"
+  },
+  "awardEncore": {
+    "message": "Bis!"
   },
   "voiceAwardsStart": {
     "message": "Che serata! È il momento dei premi.",
@@ -480,6 +504,78 @@
   "voiceAwardBestDuo": {
     "message": "Il miglior duo della serata: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "Per la chicca nascosta della serata, una canzone che quasi nessuno conosce: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Il beniamino del pubblico, per il più grande successo della serata, è $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "E a chiudere la serata è stato $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Breve ma intensa, per la canzone più corta: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "La nostra farfalla sociale, che ha cantato con più persone: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "Per aver cantato più richieste, il nostro eroe delle richieste: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Bis! Per una canzone che avevamo già sentito stasera: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "Il premio Supersonico, per aver cantato più veloce, va a $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -603,9 +699,11 @@
     "message": "Ancora nessuna richiesta. Gli ospiti scansionano il codice sul Player per aggiungere canzoni.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Nessuna richiesta in attesa. Le canzoni aggiunte dagli ospiti finiscono subito in coda.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Accetta automaticamente è attivo"
+  },
+  "requestsAutoOnText": {
+    "message": "I brani aggiunti dagli ospiti vanno direttamente in coda. Scegli lì chi li canta."
   },
   "requestsMakeText": {
     "message": "Crea la playlist delle richieste di stasera sul tuo account YouTube. Poi gli ospiti scansionano il codice sul Player per aggiungerci canzoni.",
@@ -656,6 +754,9 @@
   "requestsStepInvite": {
     "message": "Recupero del link d'invito per gli ospiti",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Aggiunta della copertina della playlist"
   },
   "requestsSignedOut": {
     "message": "Accedi a YouTube per ricevere richieste di canzoni.",
@@ -899,6 +1000,21 @@
     "message": "Modifica",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Passa dalla durata della canzone al tempo che manca"
+  },
+  "queueRequest": {
+    "message": "Richiesta da un ospite"
+  },
+  "queueLastSong": {
+    "message": "Ultima canzone"
+  },
+  "queueMarkLast": {
+    "message": "Rendila l'ultima canzone della serata"
+  },
+  "queueUnmarkLast": {
+    "message": "Non chiudere la serata dopo questa canzone"
+  },
   "moveUp": {
     "message": "Sposta su",
     "description": "Tooltip"
@@ -954,6 +1070,46 @@
   "historyRemove": {
     "message": "Rimuovi dalla cronologia",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Tutte le sessioni"
+  },
+  "historyOpenSession": {
+    "message": "Vedi le canzoni e i premi di questa sessione"
+  },
+  "historyAwards": {
+    "message": "Premi"
+  },
+  "historyAwardPrevious": {
+    "message": "Premio precedente"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ di $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Mostra nel Player"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Mostra di nuovo questi premi nel Player. La canzone in corso va in pausa."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Apri il Player e mostra questi premi"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Non durante l'intro di una canzone: aspetta che finisca"
+  },
+  "playlistCoverRequests": {
+    "message": "Playlist delle richieste"
   },
   "singerAddPlaceholder": {
     "message": "Aggiungi un cantante…",
@@ -1107,6 +1263,78 @@
   "settingIntroInfo": {
     "message": "Come avere un presentatore: prima di ogni canzone, il Player mostra un cartello con una fanfara che annuncia a chi tocca. Con Cartello + voce, viene annunciato anche ad alta voce.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Stile del cartello"
+  },
+  "settingCardThemeInfo": {
+    "message": "L’aspetto del cartello prima di ogni brano. Automatico usa lo stile di stagione intorno a Halloween e Natale, e il cartello classico di Karaoke Night nel resto dell’anno. Puoi aggiungere uno stile tuo come file .zip."
+  },
+  "cardThemeAutomatic": {
+    "message": "Automatico ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "I tuoi stili"
+  },
+  "cardThemeAdd": {
+    "message": "Aggiungi uno stile…"
+  },
+  "cardThemeGuide": {
+    "message": "Come creare uno stile del cartello tutto tuo (apre una guida sul sito, in inglese)"
+  },
+  "cardThemeRemove": {
+    "message": "Rimuovi"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Rimuovi $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ aggiunto.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ rimosso.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Questo non è uno stile per il cartello. Deve essere un file .zip con dentro un theme.json."
+  },
+  "themeErrorTooBig": {
+    "message": "Questo stile è troppo grande. I suoi file possono arrivare al massimo a 5 MB."
+  },
+  "themeErrorBroken": {
+    "message": "Questo stile contiene un errore, quindi non si può usare. Chi l’ha creato può vedere quale nella console del browser."
+  },
+  "titleCardSingerLabel": {
+    "message": "cantante :"
+  },
+  "titleCardSongLabel": {
+    "message": "titolo :"
+  },
+  "titleCardVolume": {
+    "message": "Volume"
   },
   "introOff": {
     "message": "Off",
@@ -1926,6 +2154,114 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ visualizzazione",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_many": {
+    "message": "$COUNT$ di visualizzazioni",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ visualizzazioni",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "Ha cantato con $COUNT$ persona",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_many": {
+    "message": "Ha cantato con $COUNT$ di persone",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Ha cantato con $COUNT$ persone",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ richiesta",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_many": {
+    "message": "$COUNT$ di richieste",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ richieste",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "Cantata $COUNT$ volta",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_many": {
+    "message": "Cantata $COUNT$ di volte",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Cantata $COUNT$ volte",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ per tutti",
     "description": "A number of songs sung by everyone together (one)",
@@ -2033,6 +2369,9 @@
   "titleCardPresenting": {
     "message": "Ecco a voi",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Ultima canzone della serata"
   },
   "titleCardPerformedBy": {
     "message": "Interpretata da",
@@ -2861,6 +3200,15 @@
   "voiceQueueEmpty8": {
     "message": "Non c'è niente in coda. È finalmente arrivata l'ora di quella canzone strana che non piace a nessun altro?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "Ed ecco l'ultima canzone della serata!"
+  },
+  "voiceLastSong2": {
+    "message": "È l'ultima canzone della serata, diamoci dentro!"
+  },
+  "voiceLastSong3": {
+    "message": "Ultima canzone della serata, gente!"
   },
   "voiceCheer1": {
     "message": "Un applauso per $NAME$! E ora, chi è il prossimo?",

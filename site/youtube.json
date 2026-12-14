@@ -6,6 +6,7 @@
   "off": {
     "menuItems": false,
     "preview": false,
-    "nightPlaylist": false
+    "nightPlaylist": false,
+    "playlistCovers": false
   }
 }

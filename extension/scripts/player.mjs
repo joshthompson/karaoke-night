@@ -5,6 +5,7 @@ import { State } from './state.mjs'
 import { Assets } from './assets.mjs'
 import { ViewMode } from './view-mode.mjs'
 import { titleCardHtml } from './title-card.mjs'
+import { CardThemes } from './card-themes.mjs'
 import { PlayerLink } from './player-link.mjs'
 import { Pitch } from './pitch.mjs'
 import { Icon } from './svg.mjs'
@@ -89,6 +90,8 @@ export const Player = {
       return
     }
     Player.busy = true
+    // (Once: its card theme, ready for the first song's intro)
+    if (!themePrepared) themePrepared = State.load().then(state => CardThemes.prepare(state))
     try {
       do {
         Player.runAgain = false
@@ -224,6 +227,9 @@ export const Player = {
   },
 }
 
+/** @type {Promise<void> | null} */
+let themePrepared = null
+
 // Closed (or reloaded): tell the Kiosk now, rather than let it find out when
 // the status goes stale, while presses of its play button go nowhere
 window.addEventListener('pagehide', () => {
@@ -234,6 +240,10 @@ window.addEventListener('pagehide', () => {
 // rather than on the next tick, which a background tab only gets once a second
 Queue.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
 State.addChangeListener(() => ViewMode.isPlayer() && Player.run(true))
+// The card theme ready before the next song's intro (so it isn't held up)
+State.addChangeListener((state, old) => {
+  if (ViewMode.isPlayer() && state.cardTheme !== old?.cardTheme) CardThemes.prepare(state)
+})
 
 PlayerLink.onCommand(({ action, value }) => {
   if (!ViewMode.isPlayer()) return
@@ -241,7 +251,26 @@ PlayerLink.onCommand(({ action, value }) => {
   if (action === 'restart') Player.restart()
   if (action === 'skip-intro') Player.skipIntro()
   if (action === 'seek') Player.seek(value)
+  if (action === 'play-awards') replayAwards(value)
 })
+
+/**
+ * A night gone by's awards again, from the Kiosk's history: the song
+ * playing pauses for them, and the stage comes back after
+ * @param {{ from: number, to: number, heading: string }} night Its first and last songs' times, and its date
+ */
+async function replayAwards({ from, to, heading }) {
+  // (not over a title card, which would start its song underneath)
+  if (Player.titleCardActive || !ViewMode.isPlayer()) return
+  const [history, state] = await Promise.all([History.load(), State.load()])
+  const goes = Stats.goes(history).filter(entry => entry.when >= from && entry.when <= to)
+  if (!goes.length || Player.titleCardActive) return
+  if (Player.videoElement && !Player.videoElement.paused) {
+    pausedOnPurpose = true
+    Player.videoElement.pause()
+  }
+  NightAwards.show(state, () => {}, { goes, heading })
+}
 
 // Hold each song from the moment YouTube starts playing it until the Player
 // has started it itself (see hold). Media events don't bubble, so this
@@ -297,15 +326,26 @@ async function tick() {
 
   const current = queue.items[0] ?? null
 
+  // Keep up with the host marking it as the last song of the night, or not,
+  // and with songs queued after it
+  if (Player.item && Player.item.id === current?.id) Player.item.last = Queue.isLastSong(queue, current)
+
   // The loaded song is no longer first in the queue (skipped, removed or finished)
   if (Player.item && Player.item.id !== current?.id) {
     const finished = Player.item
     const duringIntro = Player.titleCardActive
+    // (sung to the end, or skipped here, rather than taken out of the queue in the Kiosk)
+    const done = Player.ended
     stopSong()
     if (!current) {
       Player.videoElement?.pause()
-      // The queue's run out: ask for more, unless the song never got going
-      if (state.titleCards && state.voice && !duringIntro) Voice.say(Voice.queueEmpty(finished.name), state)
+      if (finished.last && done && !duringIntro) {
+        // The host said that was the last song: that's the night, with its awards
+        await State.update({ on: false, endWithAwards: true, ...Requests.ended(state) })
+      } else if (state.titleCards && state.voice && !duringIntro) {
+        // The queue's run out: ask for more, unless the song never got going
+        Voice.say(Voice.queueEmpty(finished.name), state)
+      }
     }
   }
 
@@ -1238,12 +1278,20 @@ const TITLE_CARD_SILENT = 3000
  * @param {YTKNQueueItem} item
  * @param {YTKNState} state
  */
-function showTitleCard(item, state) {
+async function showTitleCard(item, state) {
   Player.titleCardActive = true
   Player.videoElement?.pause()
   publishStatus(true)
 
-  const titleCardElement = Utils.stringToDOM(titleCardHtml(item))
+  // The last song of the night says so, if nothing's been queued since
+  const queue = await Queue.load()
+  if (Player.item?.id !== item.id || !Player.titleCardActive) return
+  item = { ...item, last: Queue.isLastSong(queue, item) }
+  // Its theme, ready (it usually is: see prepare)
+  await CardThemes.prepare(state)
+  if (Player.item?.id !== item.id || !Player.titleCardActive) return
+
+  const titleCardElement = Utils.stringToDOM(titleCardHtml(item, state))
   // (under the toolbar, which stays usable)
   Player.overlayElement.querySelector('.ytkn-stage-toolbar').before(titleCardElement)
   showIntroToolbar(true)
@@ -1272,7 +1320,7 @@ function showTitleCard(item, state) {
     setTimeout(startSong, TITLE_CARD_VOICE_LIMIT)
     rememberTonight(item, state).then(fact => {
       if (!stillCurrent()) return
-      Voice.say(Voice.announcement(item.name, item.video.title, fact, { request: !!item.request }), state)
+      Voice.say(Voice.announcement(item.name, item.video.title, fact, { request: !!item.request, last: item.last }), state)
         .then(() => setTimeout(startSong, TITLE_CARD_PAUSE))
     })
   }, TITLE_CARD_VOICE_AT)

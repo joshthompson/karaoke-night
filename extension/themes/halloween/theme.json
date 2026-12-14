@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "halloween",
+  "name": "Halloween",
+  "names": {
+    "ar": "الهالوين", "cy": "Calan Gaeaf", "de": "Halloween", "es": "Halloween", "fr": "Halloween",
+    "hi": "हैलोवीन", "id": "Halloween", "it": "Halloween", "ja": "ハロウィン", "ko": "핼러윈",
+    "nl": "Halloween", "pl": "Halloween", "pt_BR": "Halloween", "pt_PT": "Halloween", "ru": "Хэллоуин",
+    "sv": "Halloween", "th": "ฮาโลวีน", "tr": "Cadılar Bayramı", "vi": "Halloween", "zh_TW": "萬聖節"
+  },
+  "season": { "from": "10-01", "to": "10-31" },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Creepster", "file": "assets/fonts/creepster.woff2" },
+    { "family": "Pixelify Sans", "file": "assets/fonts/pixelify-sans.woff2", "weight": "400 700" }
+  ],
+  "cover": {
+    "layers": [
+      { "image": "assets/scene.png" },
+      { "rect": [110, 160, 760, 300], "radius": 8, "fill": "#1a0b2a", "stroke": "#ff8a1f", "strokeWidth": 10, "glow": "#ff8a1f", "glowBlur": 40 },
+      { "rect": [110, 160, 760, 14], "fill": "#8cff3a" },
+      { "text": "brand", "x": 490, "y": 250, "maxWidth": 660, "size": 86, "font": "Creepster", "fill": "#ff8a1f", "glow": "#ff5a00", "glowBlur": 24 },
+      { "text": "line", "x": 490, "y": 375, "maxWidth": 680, "size": 104, "font": "Pixelify Sans", "weight": "700", "fill": "#ffffff", "outline": "#0c0614", "outlineWidth": 8, "uppercase": true }
+    ]
+  }
+}

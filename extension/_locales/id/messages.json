@@ -371,6 +371,9 @@
     "message": "Penghargaan berikutnya",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Tutup penghargaan"
+  },
   "awardOpeningAct": {
     "message": "Pembuka malam",
     "description": "Award: whoever sang the first song of the night"
@@ -382,6 +385,27 @@
   "awardBestDuo": {
     "message": "Duo terbaik",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Permata tersembunyi"
+  },
+  "awardCrowdPleaser": {
+    "message": "Favorit penonton"
+  },
+  "awardClosingAct": {
+    "message": "Penutup malam"
+  },
+  "awardShortAndSweet": {
+    "message": "Singkat dan manis"
+  },
+  "awardSocialButterfly": {
+    "message": "Kupu-kupu sosial"
+  },
+  "awardRequestHero": {
+    "message": "Pahlawan permintaan"
+  },
+  "awardEncore": {
+    "message": "Lagi! Lagi!"
   },
   "voiceAwardsStart": {
     "message": "Malam yang seru! Saatnya penghargaan.",
@@ -440,6 +464,78 @@
   "voiceAwardBestDuo": {
     "message": "Duo terbaik malam ini: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "Untuk permata tersembunyi malam ini, lagu yang hampir tak pernah didengar orang: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Penghargaan favorit penonton, untuk lagu paling hits malam ini, jatuh kepada $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "Dan yang menutup malam ini: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Singkat dan manis, untuk lagu terpendek: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Kupu-kupu sosial kita, yang bernyanyi dengan paling banyak orang: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "Karena menyanyikan paling banyak permintaan kalian, pahlawan permintaan kita: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Lagi! Lagi! Karena menyanyikan lagu yang sudah kita dengar malam ini: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "Penghargaan raja ngebut, untuk nyanyian tercepat, jatuh kepada $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -563,9 +659,11 @@
     "message": "Belum ada permintaan. Tamu memindai kode di Player untuk menambahkan lagu.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Tidak ada permintaan yang menunggu. Lagu yang ditambahkan tamu langsung masuk antrean.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Terima otomatis aktif"
+  },
+  "requestsAutoOnText": {
+    "message": "Lagu yang ditambahkan tamu langsung masuk antrean. Pilih siapa yang menyanyikannya di sana."
   },
   "requestsMakeText": {
     "message": "Buat playlist permintaan malam ini di akun YouTube kamu. Setelah itu tamu memindai kode di Player untuk menambahkan lagu.",
@@ -616,6 +714,9 @@
   "requestsStepInvite": {
     "message": "Mengambil link undangan untuk tamu",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Menambahkan sampul playlist"
   },
   "requestsSignedOut": {
     "message": "Login ke YouTube untuk menerima permintaan lagu.",
@@ -839,6 +940,21 @@
     "message": "Ubah",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Beralih antara durasi lagu dan sisa waktu"
+  },
+  "queueRequest": {
+    "message": "Diminta oleh tamu"
+  },
+  "queueLastSong": {
+    "message": "Lagu terakhir"
+  },
+  "queueMarkLast": {
+    "message": "Jadikan lagu terakhir malam ini"
+  },
+  "queueUnmarkLast": {
+    "message": "Jangan akhiri malam setelah lagu ini"
+  },
   "moveUp": {
     "message": "Naikkan",
     "description": "Tooltip"
@@ -894,6 +1010,46 @@
   "historyRemove": {
     "message": "Hapus dari riwayat",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Semua sesi"
+  },
+  "historyOpenSession": {
+    "message": "Lihat lagu dan penghargaan sesi ini"
+  },
+  "historyAwards": {
+    "message": "Penghargaan"
+  },
+  "historyAwardPrevious": {
+    "message": "Penghargaan sebelumnya"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ dari $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Tampilkan di Player"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Tampilkan lagi penghargaan ini di Player. Lagu yang sedang diputar akan dijeda."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Buka Player dan tampilkan penghargaan ini"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Tidak saat intro lagu: tunggu sampai selesai"
+  },
+  "playlistCoverRequests": {
+    "message": "Playlist permintaan"
   },
   "singerAddPlaceholder": {
     "message": "Tambah penyanyi…",
@@ -1007,6 +1163,78 @@
   "settingIntroInfo": {
     "message": "Seperti ada pembawa acara: sebelum tiap lagu, Player menampilkan kartu judul dengan fanfare yang menyebut siapa giliran berikutnya. Dengan \"Kartu + suara\", juga diumumkan dengan suara.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Tema kartu"
+  },
+  "settingCardThemeInfo": {
+    "message": "Tampilan kartu sebelum setiap lagu. Otomatis memakai tema musiman di sekitar Halloween dan Natal, dan kartu klasik Karaoke Night di luar itu. Kamu bisa menambahkan temamu sendiri sebagai file .zip."
+  },
+  "cardThemeAutomatic": {
+    "message": "Otomatis ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Temamu"
+  },
+  "cardThemeAdd": {
+    "message": "Tambah tema…"
+  },
+  "cardThemeGuide": {
+    "message": "Cara membuat tema kartu sendiri (membuka panduan di situs web, dalam bahasa Inggris)"
+  },
+  "cardThemeRemove": {
+    "message": "Hapus"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Hapus $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ ditambahkan.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ dihapus.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Itu bukan tema kartu. Harus berupa file .zip yang berisi theme.json."
+  },
+  "themeErrorTooBig": {
+    "message": "Tema itu terlalu besar. Ukuran semua filenya paling banyak 5 MB."
+  },
+  "themeErrorBroken": {
+    "message": "Tema itu ada kesalahannya, jadi tidak bisa dipakai. Pembuatnya bisa melihat letak kesalahannya di konsol browser."
+  },
+  "titleCardSingerLabel": {
+    "message": "penyanyi :"
+  },
+  "titleCardSongLabel": {
+    "message": "judul lagu :"
+  },
+  "titleCardVolume": {
+    "message": "Volume"
   },
   "introOff": {
     "message": "Mati",
@@ -1726,6 +1954,42 @@
       }
     }
   },
+  "awardViews_other": {
+    "message": "$COUNT$ kali ditonton",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Bernyanyi dengan $COUNT$ orang",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ permintaan",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Dinyanyikan $COUNT$ kali",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_other": {
     "message": "$COUNT$ untuk semua",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -1813,6 +2077,9 @@
   "titleCardPresenting": {
     "message": "Mempersembahkan",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Lagu terakhir malam ini"
   },
   "titleCardPerformedBy": {
     "message": "Dinyanyikan oleh",
@@ -2621,6 +2888,15 @@
   "voiceQueueEmpty8": {
     "message": "Antrean kosong. Akhirnya waktunya pilih lagu aneh yang tak disukai siapa pun?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "Dan ini lagu terakhir malam ini!"
+  },
+  "voiceLastSong2": {
+    "message": "Ini lagu terakhir malam ini, jadi berikan yang terbaik!"
+  },
+  "voiceLastSong3": {
+    "message": "Lagu terakhir malam ini, semuanya!"
   },
   "voiceCheer1": {
     "message": "Tepuk tangan buat $NAME$! Nah, siapa berikutnya?",

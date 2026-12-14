@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "festival",
+  "name": "Festival",
+  "names": {
+    "ar": "المهرجان",
+    "cy": "Gŵyl",
+    "de": "Festival",
+    "es": "Festival",
+    "fr": "Festival",
+    "hi": "उत्सव",
+    "id": "Festival",
+    "it": "Festival",
+    "ja": "フェス",
+    "ko": "페스티벌",
+    "nl": "Festival",
+    "pl": "Festiwal",
+    "pt_BR": "Festival",
+    "pt_PT": "Festival",
+    "ru": "Фестиваль",
+    "sv": "Festival",
+    "th": "เทศกาลดนตรี",
+    "tr": "Festival",
+    "vi": "Lễ hội",
+    "zh_TW": "音樂節"
+  },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    {
+      "family": "Silkscreen",
+      "file": "assets/fonts/silkscreen.woff2"
+    },
+    {
+      "family": "Pixelify Sans",
+      "file": "assets/fonts/pixelify-sans.woff2",
+      "weight": "400 700"
+    }
+  ],
+  "cover": {
+    "layers": [
+      {
+        "image": "assets/scene.png"
+      },
+      {
+        "image": "assets/wheel.png",
+        "x": 16,
+        "y": 184,
+        "width": 260,
+        "height": 260
+      },
+      {
+        "rect": [
+          344,
+          112,
+          592,
+          240
+        ],
+        "fill": "#120a24",
+        "glow": "#8a5aff",
+        "glowBlur": 40
+      },
+      {
+        "text": "brand",
+        "x": 640,
+        "y": 170,
+        "maxWidth": 540,
+        "size": 44,
+        "font": "Silkscreen",
+        "fill": "#ff5fd2",
+        "glow": "#ff5fd2",
+        "glowBlur": 14,
+        "uppercase": true
+      },
+      {
+        "text": "line",
+        "x": 640,
+        "y": 270,
+        "maxWidth": 540,
+        "size": 96,
+        "font": "Pixelify Sans",
+        "weight": "700",
+        "fill": "#ffffff",
+        "glow": "#4dd0ff",
+        "glowBlur": 18,
+        "uppercase": true
+      },
+      {
+        "image": "assets/crowd.png",
+        "x": 0,
+        "y": 528,
+        "width": 1280,
+        "height": 192
+      }
+    ]
+  }
+}

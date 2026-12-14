@@ -1,0 +1,79 @@
+/*
+ * What every card theme's card starts from (see card-themes.mjs): the
+ * classic card's look (in youtube.css) left out, and the parts a theme can
+ * use, ready to style. Each theme's own CSS is put on the page as it's
+ * loaded, kept to its card.
+ */
+
+.ytkn-title-card.ytkn-theme-card {
+  overflow: hidden;
+  background: #000;
+  image-rendering: auto;
+
+  &::after {
+    content: none;
+  }
+
+  /* The song's title as karaoke lines (<ytkn-song-lines>): each line's
+     words, then the same again over them (.ytkn-sung), coloured in from the
+     start of the line as it's sung, a ball (.ytkn-ball) bouncing along, if
+     the theme gives it a look */
+  .ytkn-line {
+    position: relative;
+  }
+
+  .ytkn-sung {
+    position: absolute;
+    inset: 0;
+    animation: ytkn-theme-sing var(--ytkn-sing-for) var(--ytkn-sing-at) linear both;
+  }
+
+  .ytkn-ball {
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    animation: ytkn-theme-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) linear;
+  }
+
+  /* A word, a letter at a time (<ytkn-letters>) */
+  .ytkn-word {
+    display: inline-block;
+    white-space: nowrap;
+
+    span {
+      display: inline-block;
+    }
+  }
+
+  /* The singers' animals (<ytkn-animals>) */
+  .ytkn-animal img {
+    display: block;
+    image-rendering: pixelated;
+  }
+}
+
+@keyframes ytkn-theme-sing {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes ytkn-theme-ball-along {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytkn-title-card.ytkn-theme-card .ytkn-sung {
+    animation: none;
+  }
+
+  .ytkn-title-card.ytkn-theme-card .ytkn-ball {
+    display: none;
+  }
+}

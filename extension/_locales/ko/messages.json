@@ -371,6 +371,9 @@
     "message": "다음 어워드",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "어워드 닫기"
+  },
   "awardOpeningAct": {
     "message": "오프닝 무대",
     "description": "Award: whoever sang the first song of the night"
@@ -382,6 +385,27 @@
   "awardBestDuo": {
     "message": "베스트 듀오",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "숨은 명곡"
+  },
+  "awardCrowdPleaser": {
+    "message": "관객의 사랑"
+  },
+  "awardClosingAct": {
+    "message": "엔딩 무대"
+  },
+  "awardShortAndSweet": {
+    "message": "짧고 굵게"
+  },
+  "awardSocialButterfly": {
+    "message": "인싸상"
+  },
+  "awardRequestHero": {
+    "message": "신청곡 히어로"
+  },
+  "awardEncore": {
+    "message": "앙코르!"
   },
   "voiceAwardsStart": {
     "message": "정말 멋진 밤이었어요! 이제 어워드 시간이에요.",
@@ -440,6 +464,78 @@
   "voiceAwardBestDuo": {
     "message": "오늘 밤 베스트 듀오는 $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "오늘 밤의 숨은 명곡, 아무도 잘 모르는 노래를 부른 사람은 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "오늘 밤 최고의 히트곡으로, 관객의 사랑상은 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "그리고 오늘 밤 엔딩 무대는 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "가장 짧은 노래로, 짧고 굵게상은 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "가장 많은 사람과 함께 부른 인싸상은 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "여러분의 신청곡을 가장 많이 부른 신청곡 히어로는 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "앙코르! 오늘 밤 이미 들은 노래를 또 부른 사람은 $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "가장 빠르게 부른 스피드광상은 $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -563,9 +659,11 @@
     "message": "아직 신청곡이 없습니다. 손님은 플레이어의 코드를 스캔해 노래를 추가합니다.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "기다리는 신청곡이 없습니다. 손님이 추가한 노래는 바로 대기열에 들어갑니다.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "자동으로 받기가 켜져 있어요"
+  },
+  "requestsAutoOnText": {
+    "message": "손님이 추가한 노래는 바로 대기열에 들어가요. 부를 사람은 대기열에서 고르세요."
   },
   "requestsMakeText": {
     "message": "오늘 밤 신청곡 재생목록을 내 YouTube 계정에 만드세요. 그러면 손님이 플레이어의 코드를 스캔해 노래를 추가할 수 있어요.",
@@ -616,6 +714,9 @@
   "requestsStepInvite": {
     "message": "손님용 초대 링크 받는 중",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "재생목록 커버 추가 중"
   },
   "requestsSignedOut": {
     "message": "노래 신청을 받으려면 YouTube에 로그인하세요.",
@@ -839,6 +940,21 @@
     "message": "편집",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "곡 길이와 남은 시간 전환"
+  },
+  "queueRequest": {
+    "message": "게스트 신청곡"
+  },
+  "queueLastSong": {
+    "message": "마지막 곡"
+  },
+  "queueMarkLast": {
+    "message": "오늘 밤 마지막 곡으로 정하기"
+  },
+  "queueUnmarkLast": {
+    "message": "이 곡 다음에 끝내지 않기"
+  },
   "moveUp": {
     "message": "위로",
     "description": "Tooltip"
@@ -894,6 +1010,46 @@
   "historyRemove": {
     "message": "기록에서 삭제",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "전체 목록"
+  },
+  "historyOpenSession": {
+    "message": "이 회차의 곡과 어워드 보기"
+  },
+  "historyAwards": {
+    "message": "어워드"
+  },
+  "historyAwardPrevious": {
+    "message": "이전 어워드"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ / $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "플레이어에서 보여주기"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "이 어워드를 플레이어에 다시 보여줘요. 재생 중인 곡은 일시정지돼요."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "플레이어를 열고 이 어워드를 보여줘요"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "곡 인트로 중에는 안 돼요. 끝날 때까지 기다려 주세요"
+  },
+  "playlistCoverRequests": {
+    "message": "신청곡 재생목록"
   },
   "singerAddPlaceholder": {
     "message": "가수 추가…",
@@ -1007,6 +1163,78 @@
   "settingIntroInfo": {
     "message": "진행자가 있는 것처럼: 곡마다 플레이어가 팡파르와 함께 다음 차례가 누구인지 타이틀 카드로 보여줘요. \"카드 + 음성\"을 고르면 소리 내어 안내도 해요.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "카드 테마"
+  },
+  "settingCardThemeInfo": {
+    "message": "노래마다 앞에 나오는 카드의 모습이에요. 자동으로 하면 핼러윈과 크리스마스 무렵에는 계절 테마를, 나머지 기간에는 기본 Karaoke Night 카드를 보여 줘요. 직접 만든 테마를 .zip 파일로 추가할 수도 있어요."
+  },
+  "cardThemeAutomatic": {
+    "message": "자동 ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "내 테마"
+  },
+  "cardThemeAdd": {
+    "message": "테마 추가…"
+  },
+  "cardThemeGuide": {
+    "message": "나만의 카드 테마 만드는 방법 (웹사이트의 영어 안내가 열려요)"
+  },
+  "cardThemeRemove": {
+    "message": "삭제"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "$THEME$ 삭제",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ 테마를 추가했어요.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ 테마를 삭제했어요.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "카드 테마가 아니에요. theme.json이 들어 있는 .zip 파일이어야 해요."
+  },
+  "themeErrorTooBig": {
+    "message": "테마가 너무 커요. 파일을 모두 합쳐 5MB까지만 돼요."
+  },
+  "themeErrorBroken": {
+    "message": "테마에 오류가 있어서 쓸 수 없어요. 만든 사람은 브라우저 콘솔에서 무엇이 잘못됐는지 볼 수 있어요."
+  },
+  "titleCardSingerLabel": {
+    "message": "노래하는 사람 :"
+  },
+  "titleCardSongLabel": {
+    "message": "노래 제목 :"
+  },
+  "titleCardVolume": {
+    "message": "볼륨"
   },
   "introOff": {
     "message": "끔",
@@ -1726,6 +1954,42 @@
       }
     }
   },
+  "awardViews_other": {
+    "message": "조회수 $COUNT$회",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "$COUNT$명과 함께 노래",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "신청곡 $COUNT$곡",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "$COUNT$번 불림",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_other": {
     "message": "모두 함께 $COUNT$곡",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -1813,6 +2077,9 @@
   "titleCardPresenting": {
     "message": "선보입니다",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "오늘 밤 마지막 곡"
   },
   "titleCardPerformedBy": {
     "message": "노래",
@@ -2621,6 +2888,15 @@
   "voiceQueueEmpty8": {
     "message": "대기열이 비었어요. 아무도 안 좋아하는 그 이상한 곡을 드디어 고를 때일까요?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "그리고 이게 오늘 밤 마지막 곡이에요!"
+  },
+  "voiceLastSong2": {
+    "message": "오늘 밤 마지막 곡이에요, 멋지게 마무리해요!"
+  },
+  "voiceLastSong3": {
+    "message": "여러분, 오늘 밤 마지막 곡입니다!"
   },
   "voiceCheer1": {
     "message": "$NAME$님께 큰 박수를! 자, 다음은 누구일까요?",

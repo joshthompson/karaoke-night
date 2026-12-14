@@ -49,7 +49,7 @@ let closingChannel = null
 
 /**
  * skip-intro: cut a song's intro short and start the song
- * @typedef {'toggle-play' | 'restart' | 'seek' | 'skip-intro'} YTKNPlayerAction
+ * @typedef {'toggle-play' | 'restart' | 'seek' | 'skip-intro' | 'play-awards'} YTKNPlayerAction
  */
 
 export const PlayerLink = {

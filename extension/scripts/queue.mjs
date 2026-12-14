@@ -58,6 +58,17 @@ export const Queue = {
   },
 
   /**
+   * Is this the last song of the night: the host's marked it as the last,
+   * and nothing's been queued after it (see the flag in the Kiosk's queue)
+   * @param {YTKNQueue} queue
+   * @param {YTKNQueueItem | null | undefined} item
+   */
+  isLastSong(queue, item) {
+    const end = queue.items.at(-1)
+    return !!item?.last && end?.id === item.id
+  },
+
+  /**
    * Changes a song in the queue, wherever it is now (by its id, as the queue
    * may have moved on since it was picked)
    * @param {string} id

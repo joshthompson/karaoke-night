@@ -1,0 +1,420 @@
+/*
+ * Christmas (card.html): karaoke on a snowy night in the village, by the
+ * tree. The scene's 320×180 pixels of art (assets/scene.png, from
+ * tools/themes/christmas/make-art.mjs), and everything's laid out in them:
+ * --u is one. It's in .xmas-world, kept in the middle; the snow falls over
+ * the whole card.
+ *
+ * What happens: fairy lights twinkle across the top and on the tree, its
+ * star shining; the sign drops in, the letters of Karaoke Night tumbling
+ * after, and the song's words light up gold as they're sung (from 0.8s, a
+ * line at a time, a bauble bouncing along); the singers hop up out of the
+ * snow in their Santa hats, and bob along.
+ */
+& {
+  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  --ink: #2a0a10;
+  --red: #b51f2e;
+  --red-dark: #7d1220;
+  --gold: #ffd84a;
+  --gold-dark: #e0a21c;
+
+  background: linear-gradient(#060b26, #2a4785 73%, #f2f6ff 73%);
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* An outline, a pixel of the art wide, round some words */
+.xmas-sign {
+  --outline: var(--u);
+  --line-colour: var(--ink);
+}
+
+.xmas-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(320 * var(--u));
+  height: calc(180 * var(--u));
+  transform: translate(-50%, -50%);
+
+  > div {
+    position: absolute;
+  }
+}
+
+.xmas-scene {
+  inset: 0;
+  background: url('assets/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* The star on the tree, shining */
+.xmas-star {
+  left: calc(281.5 * var(--u));
+  top: calc(44 * var(--u));
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  background: url('assets/star.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 calc(3 * var(--u)) rgb(255 216 74 / 0.9));
+  animation: xmas-shine 1.6s ease-in-out infinite alternate;
+}
+
+/* Lights on the tree, here and there across it, blinking in turn */
+.xmas-twinkles {
+  inset: 0;
+
+  span {
+    --y: calc(64 + var(--ytkn-i) * 6.8);
+    position: absolute;
+    top: calc(var(--y) * var(--u));
+    left: calc((288 + sin(var(--ytkn-i) * 2.4) * (3 + (var(--y) - 52) * 0.3) * 0.8) * var(--u));
+    width: calc(2 * var(--u));
+    height: calc(2 * var(--u));
+    background: #fff8d0;
+    box-shadow: 0 0 calc(3 * var(--u)) calc(1 * var(--u)) rgb(255 230 140 / 0.7);
+    animation: xmas-blink 1.4s calc(var(--ytkn-i) * -0.37s) steps(1) infinite;
+  }
+}
+
+/* Fairy lights, on two swags of wire across the top */
+.xmas-garland {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(20 * var(--u));
+  display: flex;
+}
+
+.xmas-swag {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+
+  /* The bottom of an ellipse whose middle's along the top */
+  .xmas-wire {
+    position: absolute;
+    top: calc(-12 * var(--u));
+    left: 0;
+    right: 0;
+    height: calc(24 * var(--u));
+    box-sizing: border-box;
+    border: var(--u) solid #17331d;
+    border-radius: 50%;
+  }
+
+  /* So each bulb's on it */
+  span {
+    --t: calc((var(--ytkn-i) + 0.5) / var(--ytkn-n));
+    --c: #ff4a4a;
+    position: absolute;
+    left: calc(var(--t) * 100%);
+    top: calc((12 * sqrt(1 - (2 * var(--t) - 1) * (2 * var(--t) - 1)) - 1) * var(--u));
+    width: calc(3 * var(--u));
+    height: calc(4 * var(--u));
+    margin-left: calc(-1.5 * var(--u));
+    border-top: var(--u) solid #17331d;
+    border-radius: 0 0 calc(1.5 * var(--u)) calc(1.5 * var(--u));
+    background: var(--c);
+    box-shadow: 0 0 calc(4 * var(--u)) var(--u) var(--c);
+    animation: xmas-blink 1.2s calc(var(--ytkn-i) * -0.45s) steps(1) infinite;
+  }
+
+  span:nth-of-type(4n + 2) { --c: #ffd84a; }
+  span:nth-of-type(4n + 3) { --c: #5aff7a; }
+  span:nth-of-type(4n + 4) { --c: #5ab4ff; }
+}
+
+/* The sign: red, with a gold edge, and snow on top */
+.xmas-sign {
+  top: calc(27 * var(--u));
+  left: calc(62 * var(--u));
+  width: calc(186 * var(--u));
+  box-sizing: border-box;
+  padding: calc(10 * var(--u)) calc(9 * var(--u)) calc(7 * var(--u));
+  background: var(--red);
+  border: calc(2 * var(--u)) solid var(--gold);
+  box-shadow:
+    inset 0 0 0 var(--u) var(--red-dark),
+    0 0 0 var(--u) var(--ink),
+    calc(4 * var(--u)) calc(4 * var(--u)) 0 var(--u) rgb(6 11 38 / 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  animation: xmas-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.xmas-snowcap {
+  position: absolute;
+  top: calc(-6 * var(--u));
+  left: calc(-5 * var(--u));
+  right: calc(-5 * var(--u));
+  height: calc(10 * var(--u));
+  background:
+    radial-gradient(circle at 50% 0, #fff calc(4 * var(--u)), transparent calc(4 * var(--u))) 0 calc(4 * var(--u)) / calc(10 * var(--u)) calc(6 * var(--u)) repeat-x,
+    linear-gradient(#fff, #fff) 0 0 / 100% calc(5 * var(--u)) no-repeat;
+  filter: drop-shadow(0 var(--u) 0 #cfdcf3) drop-shadow(0 0 0.5px var(--ink));
+}
+
+.xmas-brand {
+  position: relative;
+  font-size: calc(16 * var(--u));
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--gold);
+  text-shadow:
+    var(--u) 0 var(--ink), calc(-1 * var(--u)) 0 var(--ink), 0 var(--u) var(--ink), 0 calc(-1 * var(--u)) var(--ink),
+    0 calc(2 * var(--u)) var(--ink);
+
+  .ytkn-word {
+    margin: 0 0.12em;
+  }
+
+  .ytkn-word span {
+    animation:
+      xmas-tumble 0.5s calc(0.25s + var(--ytkn-i) * 0.05s) cubic-bezier(0.3, 1.4, 0.5, 1) both,
+      xmas-wave 2.4s calc(1.2s + var(--ytkn-i) * 0.1s) ease-in-out infinite;
+  }
+}
+
+.xmas-intro {
+  position: relative;
+  font-size: calc(7 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd9de;
+}
+
+/* The song, as karaoke words: white, coloured in gold as they're sung */
+.xmas-song {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  max-width: 100%;
+  margin-top: calc(4 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+}
+
+.ytkn-line {
+  max-width: 100%;
+
+  > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: var(--outline);
+    margin: calc(var(--outline) * -1);
+    color: #fff;
+    text-shadow:
+      var(--outline) 0 var(--ink), calc(var(--outline) * -1) 0 var(--ink),
+      0 var(--outline) var(--ink), 0 calc(var(--outline) * -1) var(--ink),
+      var(--outline) var(--outline) var(--ink), calc(var(--outline) * -1) var(--outline) var(--ink),
+      var(--outline) calc(var(--outline) * -1) var(--ink), calc(var(--outline) * -1) calc(var(--outline) * -1) var(--ink);
+  }
+
+  > .ytkn-sung {
+    color: var(--gold);
+  }
+}
+
+/* A bauble, bouncing along the line as it's sung */
+.ytkn-ball {
+  z-index: 1;
+  bottom: calc(100% + var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  margin-left: calc(-3 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff9aa2 0 18%, #e0303a 20% 60%, #8f1420 62%);
+  box-shadow: 0 0 0 calc(0.6 * var(--u)) var(--ink);
+  animation:
+    ytkn-theme-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) linear,
+    xmas-bounce 0.25s var(--ytkn-sing-at) cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(-1.5 * var(--u));
+    left: calc(2 * var(--u));
+    width: calc(2 * var(--u));
+    height: calc(1.5 * var(--u));
+    background: var(--gold);
+  }
+}
+
+.xmas-by {
+  position: relative;
+  max-width: 100%;
+  font-size: calc(10 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-shadow: 0 var(--u) var(--ink);
+
+  small {
+    font-size: calc(7 * var(--u));
+    font-weight: 400;
+    color: #ffd9de;
+  }
+}
+
+/* The last song of the night: a gift tag, hanging off the sign on a
+   string, swinging */
+.xmas-tag {
+  position: absolute;
+  right: calc(-8 * var(--u));
+  top: calc(100% + 2 * var(--u));
+  filter: drop-shadow(var(--u) var(--u) 0 var(--ink));
+  transform-origin: calc(100% - 10 * var(--u)) calc(-4 * var(--u));
+  animation: xmas-swing 2s 1s ease-in-out infinite alternate both;
+
+  /* Its string */
+  &::before {
+    content: '';
+    position: absolute;
+    right: calc(10 * var(--u));
+    top: calc(-6 * var(--u));
+    width: var(--u);
+    height: calc(8 * var(--u));
+    background: var(--gold);
+  }
+
+  span {
+    display: block;
+    max-width: calc(110 * var(--u));
+    padding: calc(3 * var(--u)) calc(6 * var(--u)) calc(3 * var(--u)) calc(9 * var(--u));
+    background: #fff3d6;
+    color: var(--red);
+    font-size: calc(7 * var(--u));
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    clip-path: polygon(calc(5 * var(--u)) 0, 100% 0, 100% 100%, calc(5 * var(--u)) 100%, 0 50%);
+  }
+}
+
+/* The singers' animals, in the snow at the front, in Santa hats */
+.xmas-animals {
+  left: calc(14 * var(--u));
+  top: calc(145 * var(--u));
+  display: flex;
+  gap: calc(5 * var(--u));
+
+  .ytkn-animal {
+    position: relative;
+    animation:
+      xmas-hop-in 0.6s calc(0.9s + var(--ytkn-i) * 0.12s) cubic-bezier(0.3, 1.4, 0.5, 1) both,
+      xmas-bob 0.5s calc(1.5s + var(--ytkn-i) * 0.12s) steps(2, jump-none) infinite alternate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      left: calc(1 * var(--u));
+      top: calc(-6 * var(--u));
+      width: calc(18 * var(--u));
+      height: calc(11 * var(--u));
+      background: url('assets/santa-hat.png') 0 0 / 100% 100%;
+      image-rendering: pixelated;
+    }
+  }
+
+  img {
+    width: calc(20 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+/* Snow, falling over everything: far flakes slow, near ones faster */
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('assets/snow-far.png') 0 0 / calc(160 * var(--u)) calc(90 * var(--u));
+  image-rendering: pixelated;
+  animation: xmas-fall 9s linear infinite;
+}
+
+.xmas-snow-near {
+  background-image: url('assets/snow-near.png');
+  animation-duration: 5s;
+  animation-delay: -2s;
+}
+
+@keyframes xmas-fall {
+  from { background-position: 0 0; }
+  to { background-position: calc(30 * var(--u)) calc(90 * var(--u)); }
+}
+
+@keyframes xmas-blink {
+  0% { opacity: 1; }
+  70% { opacity: 0.35; }
+}
+
+@keyframes xmas-shine {
+  from { filter: drop-shadow(0 0 calc(2 * var(--u)) rgb(255 216 74 / 0.6)); transform: scale(1); }
+  to { filter: drop-shadow(0 0 calc(5 * var(--u)) rgb(255 216 74 / 1)); transform: scale(1.08); }
+}
+
+@keyframes xmas-drop {
+  from { transform: translateY(calc(-150 * var(--u))); }
+  to { transform: none; }
+}
+
+@keyframes xmas-tumble {
+  from { opacity: 0; transform: translateY(calc(-20 * var(--u))) rotate(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes xmas-wave {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(calc(-2 * var(--u))); }
+}
+
+@keyframes xmas-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-5 * var(--u))); }
+}
+
+@keyframes xmas-swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes xmas-hop-in {
+  from { transform: translateY(calc(40 * var(--u))); }
+  to { transform: none; }
+}
+
+@keyframes xmas-bob {
+  from { transform: none; }
+  to { transform: translateY(calc(-1 * var(--u))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow,
+  .xmas-star,
+  .xmas-twinkles span,
+  .xmas-swag span,
+  .xmas-sign,
+  .xmas-brand .ytkn-word span,
+  .xmas-tag,
+  .xmas-animals .ytkn-animal {
+    animation: none;
+  }
+}

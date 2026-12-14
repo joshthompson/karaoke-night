@@ -371,6 +371,9 @@
     "message": "下一個獎項",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "關閉頒獎"
+  },
   "awardOpeningAct": {
     "message": "開場嘉賓",
     "description": "Award: whoever sang the first song of the night"
@@ -382,6 +385,27 @@
   "awardBestDuo": {
     "message": "最佳搭檔",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "遺珠之歌"
+  },
+  "awardCrowdPleaser": {
+    "message": "人氣王"
+  },
+  "awardClosingAct": {
+    "message": "壓軸"
+  },
+  "awardShortAndSweet": {
+    "message": "短小精悍"
+  },
+  "awardSocialButterfly": {
+    "message": "社交蝴蝶"
+  },
+  "awardRequestHero": {
+    "message": "點歌英雄"
+  },
+  "awardEncore": {
+    "message": "安可！"
   },
   "voiceAwardsStart": {
     "message": "好精彩的一晚！現在來頒發今晚的獎項。",
@@ -440,6 +464,78 @@
   "voiceAwardBestDuo": {
     "message": "今晚的最佳搭檔：$NAME$！",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "今晚的遺珠之歌，幾乎沒人聽過的歌：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "今晚最大的熱門歌，人氣王是：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "今晚的壓軸是：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "最短的一首歌，短小精悍獎：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "和最多人一起唱的社交蝴蝶：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "唱了最多大家點播的歌，點歌英雄：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "安可！唱了今晚已經聽過的歌：$NAME$！",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "唱得最快的飆速王：$NAME$！",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -563,9 +659,11 @@
     "message": "還沒有人點歌。賓客掃描播放器上的圖碼就能加歌。",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "沒有等待中的點歌。賓客加的歌會直接加入已點歌曲。",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "自動接受已開啟"
+  },
+  "requestsAutoOnText": {
+    "message": "賓客加入的歌曲會直接進入佇列，可在佇列中選擇由誰來唱。"
   },
   "requestsMakeText": {
     "message": "在你的 YouTube 帳戶建立今晚的點歌播放清單。之後賓客掃描播放器上的條碼，就能加入歌曲。",
@@ -616,6 +714,9 @@
   "requestsStepInvite": {
     "message": "正在取得給賓客的邀請連結",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "正在加上播放清單封面"
   },
   "requestsSignedOut": {
     "message": "登入 YouTube 才能接受點歌。",
@@ -839,6 +940,21 @@
     "message": "編輯",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "切換歌曲長度與剩餘時間"
+  },
+  "queueRequest": {
+    "message": "來賓點播"
+  },
+  "queueLastSong": {
+    "message": "最後一首"
+  },
+  "queueMarkLast": {
+    "message": "設為今晚最後一首"
+  },
+  "queueUnmarkLast": {
+    "message": "這首之後先不結束"
+  },
   "moveUp": {
     "message": "上移",
     "description": "Tooltip"
@@ -894,6 +1010,46 @@
   "historyRemove": {
     "message": "從紀錄中移除",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "所有場次"
+  },
+  "historyOpenSession": {
+    "message": "查看這一場的歌曲和獎項"
+  },
+  "historyAwards": {
+    "message": "獎項"
+  },
+  "historyAwardPrevious": {
+    "message": "上一個獎項"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ / $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "在播放器上播放"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "在播放器上再次顯示這些獎項。正在播放的歌曲會暫停。"
+  },
+  "historyPlayAwardsOpen": {
+    "message": "開啟播放器並在上面顯示這些獎項"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "歌曲開場時無法使用：請等開場結束"
+  },
+  "playlistCoverRequests": {
+    "message": "點歌播放清單"
   },
   "singerAddPlaceholder": {
     "message": "新增歌手…",
@@ -1007,6 +1163,78 @@
   "settingIntroInfo": {
     "message": "就像有位主持人：每首歌開始前，播放器會顯示標題卡並播放開場音效，介紹下一位歌手。選擇「標題卡 + 語音」時，還會大聲唸出來。",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "標題卡主題"
+  },
+  "settingCardThemeInfo": {
+    "message": "每首歌前顯示的標題卡樣式。「自動」會在萬聖節和聖誕節期間使用節日主題，其他時間使用經典的 Karaoke Night 標題卡。你也可以用 .zip 檔加入自己的主題。"
+  },
+  "cardThemeAutomatic": {
+    "message": "自動（$THEME$）",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "你的主題"
+  },
+  "cardThemeAdd": {
+    "message": "加入主題…"
+  },
+  "cardThemeGuide": {
+    "message": "如何製作自己的標題卡主題（在網站上開啟英文指南）"
+  },
+  "cardThemeRemove": {
+    "message": "移除"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "移除「$THEME$」",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "已加入「$THEME$」。",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "已移除「$THEME$」。",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "這不是標題卡主題。必須是內含 theme.json 的 .zip 檔。"
+  },
+  "themeErrorTooBig": {
+    "message": "這個主題太大了。檔案總共最多 5 MB。"
+  },
+  "themeErrorBroken": {
+    "message": "這個主題有錯誤，所以無法使用。製作者可以在瀏覽器的主控台查看錯誤。"
+  },
+  "titleCardSingerLabel": {
+    "message": "演唱者 :"
+  },
+  "titleCardSongLabel": {
+    "message": "歌名 :"
+  },
+  "titleCardVolume": {
+    "message": "音量"
   },
   "introOff": {
     "message": "關閉",
@@ -1726,6 +1954,42 @@
       }
     }
   },
+  "awardViews_other": {
+    "message": "觀看 $COUNT$ 次",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "和 $COUNT$ 個人一起唱",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "點播 $COUNT$ 首",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "唱了 $COUNT$ 次",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_other": {
     "message": "$COUNT$ 首大合唱",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -1813,6 +2077,9 @@
   "titleCardPresenting": {
     "message": "隆重介紹",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "今晚最後一首"
   },
   "titleCardPerformedBy": {
     "message": "演唱者",
@@ -2621,6 +2888,15 @@
   "voiceQueueEmpty8": {
     "message": "沒人點歌了。是不是終於可以點那首只有你喜歡的怪歌了？",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "這就是今晚的最後一首歌！"
+  },
+  "voiceLastSong2": {
+    "message": "這是今晚最後一首歌，大家盡情唱吧！"
+  },
+  "voiceLastSong3": {
+    "message": "各位，今晚最後一首歌來囉！"
   },
   "voiceCheer1": {
     "message": "掌聲送給 $NAME$！好，下一位是誰？",

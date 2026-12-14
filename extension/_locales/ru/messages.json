@@ -431,6 +431,9 @@
     "message": "Следующая награда",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Закрыть награды"
+  },
   "awardOpeningAct": {
     "message": "Открытие вечера",
     "description": "Award: whoever sang the first song of the night"
@@ -442,6 +445,27 @@
   "awardBestDuo": {
     "message": "Лучший дуэт",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Скрытая жемчужина"
+  },
+  "awardCrowdPleaser": {
+    "message": "Любимец публики"
+  },
+  "awardClosingAct": {
+    "message": "Закрытие вечера"
+  },
+  "awardShortAndSweet": {
+    "message": "Коротко и мило"
+  },
+  "awardSocialButterfly": {
+    "message": "Душа компании"
+  },
+  "awardRequestHero": {
+    "message": "Герой заказов"
+  },
+  "awardEncore": {
+    "message": "На бис!"
   },
   "voiceAwardsStart": {
     "message": "Вот это вечер! Время наград.",
@@ -500,6 +524,78 @@
   "voiceAwardBestDuo": {
     "message": "Лучший дуэт вечера: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "За скрытую жемчужину вечера, песню, которую почти никто не слышал: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Любимец публики, за самый большой хит вечера: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "А закрыл вечер — $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Коротко и мило, за самую короткую песню: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Душа компании, спевшая с наибольшим числом людей: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "За больше всего спетых заказов, наш герой заказов: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "На бис! За песню, которую мы сегодня уже слышали: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "Награда скоростного демона, за самое быстрое пение: $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -623,9 +719,11 @@
     "message": "Заявок пока нет. Гости сканируют код на Плеере, чтобы добавить песни.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Нет ожидающих заявок. Песни, которые добавляют гости, сразу попадают в очередь.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Автоприём включён"
+  },
+  "requestsAutoOnText": {
+    "message": "Песни, которые добавляют гости, сразу попадают в очередь. Там можно выбрать, кто их споёт."
   },
   "requestsMakeText": {
     "message": "Создайте плейлист с заявками на этот вечер в своём аккаунте YouTube. Потом гости сканируют код на Плеере и добавляют в него песни.",
@@ -676,6 +774,9 @@
   "requestsStepInvite": {
     "message": "Получаем ссылку-приглашение для гостей",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Добавляем обложку плейлиста"
   },
   "requestsSignedOut": {
     "message": "Войдите в YouTube, чтобы принимать заявки на песни.",
@@ -929,6 +1030,21 @@
     "message": "Изменить",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Переключить: длина песни или оставшееся время"
+  },
+  "queueRequest": {
+    "message": "Заказ гостя"
+  },
+  "queueLastSong": {
+    "message": "Последняя песня"
+  },
+  "queueMarkLast": {
+    "message": "Сделать последней песней вечера"
+  },
+  "queueUnmarkLast": {
+    "message": "Не заканчивать вечер после этой песни"
+  },
   "moveUp": {
     "message": "Выше",
     "description": "Tooltip"
@@ -984,6 +1100,46 @@
   "historyRemove": {
     "message": "Удалить из истории",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Все сеансы"
+  },
+  "historyOpenSession": {
+    "message": "Песни и награды этого сеанса"
+  },
+  "historyAwards": {
+    "message": "Награды"
+  },
+  "historyAwardPrevious": {
+    "message": "Предыдущая награда"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ из $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Показать в Плеере"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Ещё раз показать эти награды в Плеере. Текущая песня встанет на паузу."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Открыть Плеер и показать в нём эти награды"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Не во время заставки песни: дождитесь её окончания"
+  },
+  "playlistCoverRequests": {
+    "message": "Плейлист заказов"
   },
   "singerAddPlaceholder": {
     "message": "Добавить певца…",
@@ -1157,6 +1313,78 @@
   "settingIntroInfo": {
     "message": "Как с ведущим: перед каждой песней Плеер показывает карточку с фанфарами — кто поёт следующим. С вариантом «Карточка + голос» это ещё и объявляется вслух.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Оформление карточки"
+  },
+  "settingCardThemeInfo": {
+    "message": "Как выглядит карточка перед каждой песней. «Автоматически» — это тема сезона на Хэллоуин и Рождество и классическая карточка Karaoke Night в остальное время. Можно добавить свою тему в виде файла .zip."
+  },
+  "cardThemeAutomatic": {
+    "message": "Автоматически ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Ваши темы"
+  },
+  "cardThemeAdd": {
+    "message": "Добавить тему…"
+  },
+  "cardThemeGuide": {
+    "message": "Как сделать свою тему карточки (откроется руководство на сайте, на английском)"
+  },
+  "cardThemeRemove": {
+    "message": "Удалить"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Удалить «$THEME$»",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "Тема «$THEME$» добавлена.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "Тема «$THEME$» удалена.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Это не тема карточки. Нужен файл .zip, в котором есть theme.json."
+  },
+  "themeErrorTooBig": {
+    "message": "Тема слишком большая. Её файлы могут занимать не больше 5 МБ."
+  },
+  "themeErrorBroken": {
+    "message": "В теме ошибка, поэтому её нельзя использовать. Автор темы может посмотреть, в чём дело, в консоли браузера."
+  },
+  "titleCardSingerLabel": {
+    "message": "исполнитель :"
+  },
+  "titleCardSongLabel": {
+    "message": "название песни :"
+  },
+  "titleCardVolume": {
+    "message": "Громкость"
   },
   "introOff": {
     "message": "Выкл.",
@@ -2026,6 +2254,150 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ просмотр",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_few": {
+    "message": "$COUNT$ просмотра",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_many": {
+    "message": "$COUNT$ просмотров",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ просмотра",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "Пел(а) с $COUNT$ человеком",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_few": {
+    "message": "Пел(а) с $COUNT$ людьми",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_many": {
+    "message": "Пел(а) с $COUNT$ людьми",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Пел(а) с $COUNT$ человека",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ заказ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_few": {
+    "message": "$COUNT$ заказа",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_many": {
+    "message": "$COUNT$ заказов",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ заказа",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "Спета $COUNT$ раз",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_few": {
+    "message": "Спета $COUNT$ раза",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_many": {
+    "message": "Спета $COUNT$ раз",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Спета $COUNT$ раза",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ для всех",
     "description": "A number of songs sung by everyone together (one)",
@@ -2143,6 +2515,9 @@
   "titleCardPresenting": {
     "message": "Выступает",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Последняя песня вечера"
   },
   "titleCardPerformedBy": {
     "message": "Исполняет",
@@ -2981,6 +3356,15 @@
   "voiceQueueEmpty8": {
     "message": "В очереди пусто. Может, пора выбрать ту странную песню, которая нравится только вам?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "А это последняя песня вечера!"
+  },
+  "voiceLastSong2": {
+    "message": "Это последняя песня вечера, так что выложитесь по полной!"
+  },
+  "voiceLastSong3": {
+    "message": "Последняя песня вечера, друзья!"
   },
   "voiceCheer1": {
     "message": "Аплодисменты: $NAME$! А теперь кто следующий?",

@@ -371,6 +371,9 @@
     "message": "Giải tiếp theo",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Đóng giải thưởng"
+  },
   "awardOpeningAct": {
     "message": "Mở màn",
     "description": "Award: whoever sang the first song of the night"
@@ -382,6 +385,27 @@
   "awardBestDuo": {
     "message": "Song ca xuất sắc",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Viên ngọc ẩn"
+  },
+  "awardCrowdPleaser": {
+    "message": "Được yêu thích nhất"
+  },
+  "awardClosingAct": {
+    "message": "Khép màn"
+  },
+  "awardShortAndSweet": {
+    "message": "Ngắn mà hay"
+  },
+  "awardSocialButterfly": {
+    "message": "Bướm xã hội"
+  },
+  "awardRequestHero": {
+    "message": "Anh hùng yêu cầu"
+  },
+  "awardEncore": {
+    "message": "Thêm bài nữa!"
   },
   "voiceAwardsStart": {
     "message": "Một đêm tuyệt vời! Đến giờ trao giải rồi.",
@@ -440,6 +464,78 @@
   "voiceAwardBestDuo": {
     "message": "Cặp song ca xuất sắc nhất đêm nay: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "Viên ngọc ẩn của đêm nay, một bài hầu như chưa ai nghe: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Giải được yêu thích nhất, cho bài hit lớn nhất đêm nay, thuộc về $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "Và người khép màn đêm nay: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Ngắn mà hay, cho bài ngắn nhất: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Chú bướm xã hội của chúng ta, hát cùng nhiều người nhất: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "Hát nhiều yêu cầu của mọi người nhất, anh hùng yêu cầu: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Thêm bài nữa! Hát lại một bài đã nghe tối nay: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "Giải thần tốc, cho người hát nhanh nhất, thuộc về $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -563,9 +659,11 @@
     "message": "Chưa có yêu cầu nào. Khách quét mã trên Trình phát để thêm bài hát.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Không có yêu cầu nào đang chờ. Bài khách thêm sẽ vào thẳng hàng chờ.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Tự động nhận đang bật"
+  },
+  "requestsAutoOnText": {
+    "message": "Bài hát khách thêm sẽ vào thẳng hàng đợi. Chọn người hát ở đó."
   },
   "requestsMakeText": {
     "message": "Tạo danh sách phát yêu cầu của đêm nay trong tài khoản YouTube của bạn. Sau đó khách quét mã trên Trình phát để thêm bài.",
@@ -616,6 +714,9 @@
   "requestsStepInvite": {
     "message": "Đang lấy đường liên kết mời cho khách",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Đang thêm ảnh bìa danh sách phát"
   },
   "requestsSignedOut": {
     "message": "Hãy đăng nhập YouTube để nhận yêu cầu bài hát.",
@@ -839,6 +940,21 @@
     "message": "Sửa",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Chuyển giữa độ dài bài hát và thời gian còn lại"
+  },
+  "queueRequest": {
+    "message": "Khách yêu cầu"
+  },
+  "queueLastSong": {
+    "message": "Bài cuối"
+  },
+  "queueMarkLast": {
+    "message": "Đặt làm bài cuối của tối nay"
+  },
+  "queueUnmarkLast": {
+    "message": "Không kết thúc buổi tối sau bài này"
+  },
   "moveUp": {
     "message": "Lên trên",
     "description": "Tooltip"
@@ -894,6 +1010,46 @@
   "historyRemove": {
     "message": "Xóa khỏi lịch sử",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Tất cả các buổi"
+  },
+  "historyOpenSession": {
+    "message": "Xem bài hát và giải thưởng của buổi này"
+  },
+  "historyAwards": {
+    "message": "Giải thưởng"
+  },
+  "historyAwardPrevious": {
+    "message": "Giải trước"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ / $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Phát trên Trình phát"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Hiện lại các giải thưởng này trên Trình phát. Bài đang phát sẽ tạm dừng."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Mở Trình phát và hiện các giải thưởng này"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Không được khi đang phần giới thiệu bài hát: hãy đợi hết"
+  },
+  "playlistCoverRequests": {
+    "message": "Danh sách yêu cầu"
   },
   "singerAddPlaceholder": {
     "message": "Thêm người hát…",
@@ -1007,6 +1163,78 @@
   "settingIntroInfo": {
     "message": "Như có một MC thật: trước mỗi bài, Trình phát hiện thẻ tiêu đề cùng tiếng kèn giới thiệu ai hát tiếp theo. Với Thẻ + giọng, tên còn được đọc to lên.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Giao diện thẻ"
+  },
+  "settingCardThemeInfo": {
+    "message": "Giao diện thẻ trước mỗi bài hát. Tự động dùng giao diện theo mùa vào dịp Halloween và Giáng sinh, và thẻ Karaoke Night cổ điển vào thời gian còn lại trong năm. Bạn có thể thêm giao diện của riêng mình dưới dạng tệp .zip."
+  },
+  "cardThemeAutomatic": {
+    "message": "Tự động ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Giao diện của bạn"
+  },
+  "cardThemeAdd": {
+    "message": "Thêm giao diện…"
+  },
+  "cardThemeGuide": {
+    "message": "Cách tự tạo giao diện thẻ (mở hướng dẫn trên trang web, bằng tiếng Anh)"
+  },
+  "cardThemeRemove": {
+    "message": "Xóa"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Xóa $THEME$",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "Đã thêm $THEME$.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "Đã xóa $THEME$.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Đó không phải giao diện thẻ. Phải là tệp .zip có theme.json bên trong."
+  },
+  "themeErrorTooBig": {
+    "message": "Giao diện đó quá lớn. Tổng dung lượng các tệp tối đa là 5 MB."
+  },
+  "themeErrorBroken": {
+    "message": "Giao diện đó có lỗi nên không dùng được. Người tạo có thể xem lỗi trong bảng điều khiển (console) của trình duyệt."
+  },
+  "titleCardSingerLabel": {
+    "message": "người hát :"
+  },
+  "titleCardSongLabel": {
+    "message": "tên bài hát :"
+  },
+  "titleCardVolume": {
+    "message": "Âm lượng"
   },
   "introOff": {
     "message": "Tắt",
@@ -1726,6 +1954,42 @@
       }
     }
   },
+  "awardViews_other": {
+    "message": "$COUNT$ lượt xem",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Hát cùng $COUNT$ người",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ yêu cầu",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Được hát $COUNT$ lần",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_other": {
     "message": "$COUNT$ bài hát chung",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -1813,6 +2077,9 @@
   "titleCardPresenting": {
     "message": "Xin giới thiệu",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Bài cuối của tối nay"
   },
   "titleCardPerformedBy": {
     "message": "Trình bày",
@@ -2621,6 +2888,15 @@
   "voiceQueueEmpty8": {
     "message": "Chưa có bài nào. Phải chăng đã đến lúc chọn bài hát kỳ quặc mà chẳng ai thích?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "Và đây là bài cuối của tối nay!"
+  },
+  "voiceLastSong2": {
+    "message": "Đây là bài cuối của tối nay, hãy cháy hết mình!"
+  },
+  "voiceLastSong3": {
+    "message": "Bài cuối của tối nay rồi mọi người ơi!"
   },
   "voiceCheer1": {
     "message": "Một tràng pháo tay cho $NAME$! Giờ thì ai tiếp theo?",

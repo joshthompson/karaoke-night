@@ -34,7 +34,8 @@ export function upNextHtml(queue, state, remaining, shown = SHOWN) {
       `<img src="${Singers.avatarURL(singer, avatars, roster)}" alt="" />`).join('')}</span>`
   }
   return `<span class="ytkn-up-next-label">${t('upNext')}</span>` + (upNext.length === 0
-    ? `<span class="ytkn-up-next-empty">${t('nothingQueuedYet')}</span>`
+    // (or, if the host's said so, nothing more to come)
+    ? `<span class="ytkn-up-next-empty">${Queue.isLastSong(queue, queue.items[0]) ? t('lastSongOfNight') : t('nothingQueuedYet')}</span>`
     : upNext.map((item, i) => `
         <span class="ytkn-up-next-item">
           ${faces(item.name ?? '')}

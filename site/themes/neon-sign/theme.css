@@ -1,0 +1,86 @@
+/* & is the card. --u is a pixel of a 320 × 180 screen, so it fits any size */
+& {
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  background: radial-gradient(circle at 50% 40%, #2a0f4a, #0b0414);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+/* A pink neon sign, flickering on */
+.sign {
+  position: absolute;
+  inset: calc(14 * var(--u)) calc(30 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  padding: calc(8 * var(--u));
+  border: calc(2 * var(--u)) solid #ff4fd8;
+  border-radius: calc(12 * var(--u));
+  box-shadow: 0 0 calc(8 * var(--u)) #ff4fd8, inset 0 0 calc(8 * var(--u)) #ff4fd8;
+  animation: flicker 0.8s steps(4) both;
+}
+
+.intro {
+  margin: 0;
+  font-size: calc(8 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7af3ff;
+}
+
+/* The song: white, going yellow as it's sung, a pink ball bouncing along */
+.song {
+  max-width: 100%;
+  font-size: calc(18 * var(--u));
+  font-weight: 800;
+}
+
+.ytkn-line > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ytkn-line > .ytkn-sung {
+  color: #ffe066;
+}
+
+.ytkn-ball {
+  bottom: 100%;
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  margin-left: calc(-2.5 * var(--u));
+  border-radius: 50%;
+  background: #ff4fd8;
+}
+
+.by {
+  margin: 0;
+  font-size: calc(10 * var(--u));
+  color: #ffc6f2;
+}
+
+/* The singers' pixel animals, 20 × 33 each */
+.animals {
+  display: flex;
+  gap: calc(4 * var(--u));
+}
+
+.animals img {
+  width: calc(20 * var(--u));
+  height: calc(33 * var(--u));
+}
+
+@keyframes flicker {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign { animation: none; }
+}

@@ -144,6 +144,14 @@ export function onLanguageChange(callback) {
 }
 
 /**
+ * Stops calling back (see onLanguageChange)
+ * @param {() => void} callback
+ */
+export function offLanguageChange(callback) {
+  listeners.delete(callback)
+}
+
+/**
  * Gives one of our elements on YouTube's page our language and its
  * direction, now and whenever it changes. YouTube's page has its own, from
  * YouTube's language, which isn't necessarily ours. Use it on each of our

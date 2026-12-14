@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "scoop-busaroke",
+  "name": "Scoop Busaroke",
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Remi Pop", "file": "assets/remi-pop.woff2" }
+  ],
+  "cover": {
+    "layers": [
+      { "image": "assets/cover.png" },
+      { "text": "line", "x": 640, "y": 300, "maxWidth": 840, "size": 116, "font": "Remi Pop", "fill": "#ffd23f", "outline": "#e0382f", "outlineWidth": 6, "uppercase": true }
+    ]
+  }
+}

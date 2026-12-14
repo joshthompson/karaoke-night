@@ -1,3 +1,4 @@
+import { AwardsMusic } from './awards-music.mjs'
 import { Config } from './config.mjs'
 import { History } from './history.mjs'
 import { Jingle } from './jingle.mjs'
@@ -15,6 +16,8 @@ import { formatDuration, formatList, localize, t, tn } from './i18n.mjs'
  * thank-you, and then the Player's window closes as it always has (see
  * endNight in player.mjs). The voice reads each award out when Karaoke Host
  * Mode has it on, and the fanfare opens the show when the intro's on at all.
+ * Music plays under it all (see awards-music.mjs), quieter while the voice
+ * talks, and ends on a big chord as the thank-you comes up.
  *
  * Tonight is the session the Kiosk's Stats call "This session" (see
  * Stats.current). Only awards someone won are given, so a short night has a
@@ -31,6 +34,12 @@ const AFTER_VOICE = 900
 const VOICE_LIMIT = 9000
 /** The most animals on one card */
 const MOST_ANIMALS = 6
+/** The most of the extra awards (see extras) given in one night's show */
+const MOST_EXTRAS = 3
+/** The most people to share Social butterfly or Request hero: with more, nobody really won it */
+const MOST_TIED = 2
+/** Songs whose views are known it takes for Deep cut or Crowd pleaser */
+const VIEWED_FOR_AWARD = 3
 /** How long the buttons stay after the mouse last moved (ms) */
 const AWAKE_FOR = 2500
 
@@ -98,30 +107,48 @@ export const NightAwards = {
   },
 
   /**
+   * One card, as the show has it (and the Kiosk's history, for a night gone by)
+   * @param {YTKNAwardCard} card
+   * @param {YTKNState} state
+   * @param {string=} heading Over the awards in place of "Tonight's awards", e.g. the night's date
+   * @returns {string} HTML
+   */
+  cardHtml(card, state, heading = '') {
+    return cardHtml(card, state, rosterOf(state), heading)
+  },
+
+  /**
    * Shows tonight's awards over everything, then calls onDone. Nothing's
    * shown (and false returned) if nobody sang tonight.
+   *
+   * Or, from the Kiosk's history, a night gone by's awards again (replay):
+   * its songs, headed with its date, and then back to the stage, as nothing's
+   * closing.
    * @param {YTKNState} state
    * @param {() => void} onDone When the show's over, or it's been closed
+   * @param {{ goes?: YTKNHistoryItem[], heading?: string }=} replay
    * @returns {Promise<boolean>} Whether it's showing (or was stopped while it got ready)
    */
-  async show(state, onDone) {
+  async show(state, onDone, replay = undefined) {
     NightAwards.stop()
     const started = ++generation
-    const goes = NightAwards.tonight(await History.load(), state)
+    const goes = replay?.goes ?? NightAwards.tonight(await History.load(), state)
     if (started !== generation) return true
     if (!goes.length) return false
-    const playlist = await playlistTitle(state, goes)
+    const playlist = replay ? '' : await playlistTitle(state, goes)
     if (started !== generation) return true
+    const heading = replay?.heading ?? ''
+    const closeLabel = replay ? t('nightAwardsClose') : t('closePlayer')
 
     const cards = NightAwards.cards(goes, playlist)
-    const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(singer => !Singers.isEveryone(singer))]
+    const roster = rosterOf(state)
     const speaking = !!state.titleCards && !!state.voice
     const element = localize(Utils.stringToDOM(`
       <div class="ytkn-awards" role="region" aria-label="${t('nightAwardsHeading')}">
         <div class="ytkn-awards-stage" aria-live="polite"></div>
         <div class="ytkn-awards-toolbar">
           <button class="ytkn-stage-btn" ytkn-action="next" title="${t('nightAwardsNext')}" aria-label="${t('nightAwardsNext')}">${Icon('next')}</button>
-          <button class="ytkn-stage-btn" ytkn-action="close" title="${t('closePlayer')}" aria-label="${t('closePlayer')}">${Icon('close')}</button>
+          <button class="ytkn-stage-btn" ytkn-action="close" title="${closeLabel}" aria-label="${closeLabel}">${Icon('close')}</button>
         </div>
       </div>
     `))
@@ -136,6 +163,7 @@ export const NightAwards = {
       step++
       Voice.stop()
       Jingle.stop()
+      AwardsMusic.stop()
       element.remove()
       if (show?.element === element) show = null
       onDone()
@@ -146,11 +174,17 @@ export const NightAwards = {
       index++
       if (index >= cards.length) return finish()
       const card = cards[index]
-      element.querySelector('.ytkn-awards-stage').innerHTML = cardHtml(card, state, roster)
+      element.querySelector('.ytkn-awards-stage').innerHTML = cardHtml(card, state, roster, heading)
       const last = index === cards.length - 1
+      if (last) AwardsMusic.end()
       const shown = wait(last ? LAST_CARD_TIME : CARD_TIME)
-      const said = speaking && card.voice
-        ? Promise.race([Voice.say(card.voice, state), wait(VOICE_LIMIT)]).then(() => wait(AFTER_VOICE))
+      const talking = speaking && !!card.voice
+      AwardsMusic.duck(talking)
+      const said = talking
+        ? Promise.race([Voice.say(card.voice, state), wait(VOICE_LIMIT)]).then(() => {
+          if (mine === step) AwardsMusic.duck(false)
+          return wait(AFTER_VOICE)
+        })
         : Promise.resolve()
       Promise.all([shown, said]).then(() => {
         if (mine === step) next()
@@ -178,6 +212,8 @@ export const NightAwards = {
     }
     show = { element, cancel }
     if (state.titleCards) Jingle.play(state.volume ?? 1)
+    // (after the fanfare's big chord, if there is one)
+    AwardsMusic.play(state.volume ?? 1, state.titleCards ? 1.6 : 0)
     next()
     return true
   },
@@ -191,6 +227,7 @@ export const NightAwards = {
     if (!show) return
     Voice.stop()
     Jingle.stop()
+    AwardsMusic.stop()
     show.cancel()
     show.element.remove()
     show = null
@@ -285,23 +322,168 @@ function awards(goes, stats, singerCount) {
       voice: t('voiceAwardBestDuo', formatList(best.map(duo => spoken(duo.names)))),
     })
   }
+
+  // And a few of the others, a different few each night
+  const chosen = pick(extras(goes, stats), MOST_EXTRAS, goes[0].when)
+  // (the closing act's last, as the opening act's first)
+  return [...cards, ...chosen.filter(card => !card.closing), ...chosen.filter(card => card.closing)]
+}
+
+/**
+ * The extra awards anyone won tonight: only a few are given each night (see
+ * pick), so each night's show is a little different
+ * @param {YTKNHistoryItem[]} goes Oldest first
+ * @param {YTKNStats} stats
+ * @returns {(YTKNAwardCard & { closing?: boolean })[]}
+ */
+function extras(goes, stats) {
+  /** @type {(YTKNAwardCard & { closing?: boolean })[]} */
+  const cards = []
+  const title = entry => entry.item.video.title
+  /** A card for one song's singers */
+  const forSong = (entry, award, detail, voice) => ({
+    title: t(award),
+    names: namesOf(entry),
+    winner: Singers.label(entry.item.name),
+    detail,
+    voice: t(voice, spoken(namesOf(entry))),
+  })
+  /** A card for some singers, by name */
+  const forSingers = (names, award, detail, voice) => ({
+    title: t(award),
+    names,
+    winner: formatList(names.map(name => Singers.label(name))),
+    detail,
+    voice: t(voice, spoken(names)),
+  })
+  /** The named singers in a song, without Everyone */
+  const singersOf = entry => Singers.split(entry.item.name).filter(name => !Singers.isEveryone(name))
+  /**
+   * Who has the most of something, if anyone has any
+   * @param {Map<string, { name: string, count: number }>} counts By lower case name
+   */
+  const most = counts => {
+    const top = Math.max(0, ...[...counts.values()].map(entry => entry.count))
+    return { top, names: [...counts.values()].filter(entry => entry.count === top).map(entry => entry.name) }
+  }
+
+  // Deep cut, or Crowd pleaser: the song least watched on YouTube, or most,
+  // whichever's further from the night's usual
+  const viewed = stats.viewed
+  if (viewed.length >= VIEWED_FOR_AWARD) {
+    const views = entry => entry.item.video.views
+    const usual = Math.log10(views(viewed[Math.floor(viewed.length / 2)]) + 1)
+    const deep = usual - Math.log10(views(viewed[0]) + 1)
+    const popular = Math.log10(views(viewed.at(-1)) + 1) - usual
+    if (deep || popular) {
+      const entry = deep >= popular ? viewed[0] : viewed.at(-1)
+      cards.push(forSong(entry, deep >= popular ? 'awardDeepCut' : 'awardCrowdPleaser',
+        `${tn('awardViews', views(entry))} · ${title(entry)}`,
+        deep >= popular ? 'voiceAwardDeepCut' : 'voiceAwardCrowdPleaser'))
+    }
+  }
+
+  // Closing act: whoever sang last
+  if (goes.length >= 3) {
+    cards.push({ ...forSong(goes.at(-1), 'awardClosingAct', title(goes.at(-1)), 'voiceAwardClosingAct'), closing: true })
+  }
+
+  // Short and sweet: the shortest song (not the longest too, with all the same length)
+  if (stats.shortest && stats.longest && Stats.seconds(stats.shortest) < Stats.seconds(stats.longest)) {
+    cards.push(forSong(stats.shortest, 'awardShortAndSweet',
+      `${Utils.clockString(Stats.seconds(stats.shortest))} · ${title(stats.shortest)}`, 'voiceAwardShortAndSweet'))
+  }
+
+  // Social butterfly: sang with the most different people (more than one)
+  /** @type {Map<string, { name: string, count: number, with: Set<string> }>} */
+  const partners = new Map()
+  for (const entry of goes) {
+    const names = singersOf(entry)
+    for (const name of names) {
+      const singer = partners.get(name.toLowerCase()) ?? { name, count: 0, with: new Set() }
+      names.filter(other => other !== name).forEach(other => singer.with.add(other.toLowerCase()))
+      singer.count = singer.with.size
+      partners.set(name.toLowerCase(), singer)
+    }
+  }
+  const butterflies = most(partners)
+  if (butterflies.top > 1 && butterflies.names.length <= MOST_TIED) {
+    cards.push(forSingers(butterflies.names, 'awardSocialButterfly', tn('awardPartnerCount', butterflies.top), 'voiceAwardSocialButterfly'))
+  }
+
+  // Request hero: sang the most songs guests asked for (see requests.mjs)
+  /** @type {Map<string, { name: string, count: number }>} */
+  const requests = new Map()
+  for (const entry of goes.filter(entry => entry.item.request)) {
+    for (const name of singersOf(entry)) {
+      const singer = requests.get(name.toLowerCase()) ?? { name, count: 0 }
+      singer.count++
+      requests.set(name.toLowerCase(), singer)
+    }
+  }
+  const heroes = most(requests)
+  if (heroes.top && heroes.names.length <= MOST_TIED) {
+    cards.push(forSingers(heroes.names, 'awardRequestHero', tn('awardRequestCount', heroes.top), 'voiceAwardRequestHero'))
+  }
+
+  // Encore: a song sung more than once tonight, to whoever sang it last
+  const again = stats.topSongs[0]
+  if (again?.count > 1) {
+    const last = goes.findLast(entry => entry.item.video.id === again.video.id)
+    cards.push(forSong(last, 'awardEncore', `${tn('awardSungTimes', again.count)} · ${title(last)}`, 'voiceAwardEncore'))
+  }
+
+  // Speed demon: sung fastest
+  if (stats.fastest) {
+    cards.push(forSong(stats.fastest, 'awardSpeedDemon',
+      `${Utils.speedString(stats.fastest.item.speed)} · ${title(stats.fastest)}`, 'voiceAwardSpeedDemon'))
+  }
   return cards
+}
+
+/**
+ * Some of the cards, the same ones each time for the same night (so its
+ * awards look the same in the Kiosk's history as on the night)
+ * @template T
+ * @param {T[]} cards
+ * @param {number} count
+ * @param {number} seed e.g. when the night's first song was sung
+ * @returns {T[]} In their order
+ */
+function pick(cards, count, seed) {
+  let state = Math.abs(Math.floor(seed)) % 2147483647 || 1
+  const next = () => (state = (state * 16807) % 2147483647)
+  return cards
+    .map((card, i) => ({ card, i, order: next() }))
+    .sort((a, b) => a.order - b.order)
+    .slice(0, count)
+    .sort((a, b) => a.i - b.i)
+    .map(({ card }) => card)
+}
+
+/**
+ * @param {YTKNState} state
+ * @returns {string[]} The roster, for Everyone's picture (see Singers.avatarURL)
+ */
+function rosterOf(state) {
+  return [Singers.EVERYONE, ...(state.singers ?? []).filter(singer => !Singers.isEveryone(singer))]
 }
 
 /**
  * @param {YTKNAwardCard} card
  * @param {YTKNState} state
  * @param {string[]} roster For Everyone's picture
+ * @param {string=} heading In place of "Tonight's awards"
  * @returns {string} HTML
  */
-function cardHtml(card, state, roster) {
+function cardHtml(card, state, roster, heading = '') {
   const animals = card.names.slice(0, MOST_ANIMALS)
-    .map(name => `<img src="${Singers.avatarURL(name, state.avatars ?? {}, roster)}" alt="" />`)
+    .map(name => `<img src="${Singers.avatarURL(name, state.avatars ?? {}, roster, true)}" alt="" />`)
     .join('')
   return `
     <div class="ytkn-title-card ytkn-awards-card">
       <div class="ytkn-title-card-inner">
-        <div class="ytkn-title-card-presenting">― ${card.brand ? 'Karaoke Night' : t('nightAwardsHeading')} ―</div>
+        <div class="ytkn-title-card-presenting">― ${card.brand ? 'Karaoke Night' : heading ? Utils.safeText(heading) : t('nightAwardsHeading')} ―</div>
         <div class="ytkn-title-card-title">${Utils.safeText(card.title)}</div>
         ${animals ? `<div class="ytkn-awards-animals">${animals}</div>` : ''}
         ${card.winner ? `<div class="ytkn-title-card-name">${Utils.safeText(card.winner)}</div>` : ''}

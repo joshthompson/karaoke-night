@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- A playlist's cover picture (see playlist-cover.mjs), at 1280×720: ?kind=night|requests&date=2026-12-13, themeZip (a theme's .zip to add first, and use), and see fake-extension.js for the rest (cardTheme, lang). -->
+<html>
+<head>
+<meta charset="utf-8">
+<script src="fake-extension.js"></script>
+<style>
+  body { margin: 0; background: #000 }
+  canvas { display: block }
+</style>
+</head>
+<body>
+<canvas width="1280" height="720"></canvas>
+<script type="module">
+  const { PlaylistCover } = await import('/extension/scripts/playlist-cover.mjs')
+  const { State } = await import('/extension/scripts/state.mjs')
+  const params = new URLSearchParams(location.search)
+  if (params.get('themeZip')) {
+    const { ThemeStore } = await import('/extension/scripts/theme-store.mjs')
+    const { CardThemes } = await import('/extension/scripts/card-themes.mjs')
+    const theme = await ThemeStore.add(await (await fetch(params.get('themeZip'))).blob())
+    await CardThemes.refresh()
+    await State.update({ cardTheme: theme.id })
+  }
+  const state = await State.load()
+  const date = params.get('date') ? new Date(`${params.get('date')}T20:00`) : new Date()
+  await PlaylistCover.draw(document.querySelector('canvas'), { theme: state.cardTheme, kind: params.get('kind') || 'night', date })
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

@@ -386,6 +386,118 @@ main {
   font-size: 15px;
 }
 
+/* Make a card theme (themes.html) */
+
+.page-wide {
+  max-width: 900px;
+
+  h3 {
+    margin: 22px 0 8px;
+    font-size: 17px;
+  }
+
+  ol {
+    padding-inline-start: 24px;
+  }
+}
+
+.lead-small {
+  font-size: 20px;
+}
+
+.page pre {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.theme-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 28px 0 8px;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+
+  figcaption {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+.example-shot {
+  margin: 0 0 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+}
+
+/* The agent prompt: long, so it scrolls, with a button to copy it */
+.prompt {
+  position: relative;
+
+  pre {
+    max-height: 420px;
+    padding-top: 52px;
+    white-space: pre-wrap;
+  }
+
+  .copy {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 14px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--purple);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--purple-light);
+    }
+  }
+}
+
+.tags {
+  margin: 0 0 16px;
+
+  dt {
+    margin-top: 14px;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    color: var(--muted);
+  }
+}
+
 /* Narrow screens */
 
 @media (max-width: 900px) {

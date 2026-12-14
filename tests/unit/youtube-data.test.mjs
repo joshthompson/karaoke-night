@@ -11,7 +11,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   durationSeconds, extractInitialData, extractJson, firstContinuation, hasUnreadVideos,
-  parsePlayerResponse, parseResults, text,
+  parsePlayerResponse, parseResults, text, viewCount,
 } from '../../extension/scripts/youtube-data.mjs'
 import { expectations, loadFixtures, read } from '../support/youtube-fixtures.mjs'
 
@@ -116,4 +116,25 @@ test('reads a watch page\'s video, and says when it\'s live or refused', () => {
   assert.equal(parsePlayerResponse({ videoDetails: { ...details, isLive: true }, playabilityStatus: { status: 'OK' } }).live, true)
   assert.equal(parsePlayerResponse({ playabilityStatus: { status: 'ERROR' } }).video, null)
   assert.equal(parsePlayerResponse({ playabilityStatus: { status: 'LOGIN_REQUIRED', reason: 'Sign in to confirm you\'re human' } }).status, 'LOGIN_REQUIRED')
+})
+
+test('reads how many views a video has, in any language YouTube writes it in', () => {
+  const cases = {
+    '57,960,703 views': 57960703, '1.234.567 visualizzazioni': 1234567, '57 960 703 vues': 57960703,
+    '1 234 567 vues': 1234567, '5,796万 回視聴': 57960000, '1845812404': 1845812404,
+    // YouTube's short way: roughly
+    '57M views': 57e6, '1.5K views': 1500, '10 Mio.': 1e7, '1,2 k': 1200, '3,4 млн просмотров': 3.4e6,
+    '15万回視聴': 150000, '845 mil visualizaciones': 845000, '1,2 Md de vues': 1.2e9, '2.3 lakh views': 230000,
+    '1,2 tỷ lượt xem': 1.2e9, '1 view': 1,
+    // No number, or one it can't be sure of
+    'No views': undefined, '1,2 zillion views': undefined,
+  }
+  for (const [words, views] of Object.entries(cases)) assert.equal(viewCount(words), views, words)
+})
+
+test('reads the views of the videos in search results, in every layout', () => {
+  for (const fixture of fixtures.filter(fixture => fixture.kind === 'search')) {
+    const { videos } = read(fixture.kind, fixture.data, fixture.url)
+    assert.ok(videos.every(video => Number.isFinite(video.views)), fixture.file)
+  }
 })

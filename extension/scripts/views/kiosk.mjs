@@ -12,10 +12,10 @@ import { Singers } from '../singers.mjs'
 import { State } from '../state.mjs'
 import { Icon, LogoColourSvg } from '../svg.mjs'
 import { Utils } from '../utils.mjs'
-import { Voice } from '../voice.mjs'
 import { ViewMode } from '../view-mode.mjs'
 import { Theme } from '../theme.mjs'
 import { titleCardHtml } from '../title-card.mjs'
+import { CardThemes } from '../card-themes.mjs'
 import { SettingsModal } from './settings-modal.mjs'
 import { AddPlaylistModal } from './add-playlist-modal.mjs'
 import { Playlists } from '../playlists.mjs'
@@ -28,6 +28,7 @@ import { bindTips, InfoButton, setTip } from '../info-tip.mjs'
 import { KioskPreview } from './kiosk-preview.mjs'
 import { YouTubeChanges } from '../youtube-changes.mjs'
 import { KioskStats } from './kiosk-stats.mjs'
+import { Stats } from '../stats.mjs'
 import { NightAwards } from '../night-awards.mjs'
 import { celebrate } from './kiosk-logo.mjs'
 import { upNextHtml } from '../up-next.mjs'
@@ -123,6 +124,8 @@ const ui = {
   tab: 'queue',
   /** Is the History tab asking whether to clear it all */
   confirmClearHistory: false,
+  /** @type {number | null} The night open in the History tab, by when its first song was sung */
+  historySession: null,
   /** Stats for this session or all time (null until picked: this session, if it has songs) */
   statsScope: null,
   editingSinger: null,
@@ -248,9 +251,10 @@ function build() {
           </div>
         </div>
         <div class="ytkn-kiosk-progress">
-          <span class="ytkn-kiosk-time" ytkn-time="current">0:00</span>
+          <!-- Either time switches the second between the song's length and how long's left (see showTimeLeft) -->
+          <button type="button" class="ytkn-kiosk-time" ytkn-time="current" ytkn-action="time-left" title="${t('timeLeftToggle')}">0:00</button>
           <input type="range" min="0" max="100" step="0.1" value="0" ytkn-action="seek" aria-label="${t('seek')}" />
-          <span class="ytkn-kiosk-time" ytkn-time="total">0:00</span>
+          <button type="button" class="ytkn-kiosk-time" ytkn-time="total" ytkn-action="time-left" title="${t('timeLeftToggle')}">0:00</button>
         </div>
         <div class="ytkn-kiosk-controls">
           <button class="ytkn-kiosk-control" ytkn-action="restart" title="${t('restartSong')}">${Icon('restart')}</button>
@@ -332,16 +336,6 @@ function build() {
               ${INTRO_MODES.map(mode => `<button type="button" role="radio" ytkn-intro="${mode.value}" title="${t(mode.title)}">${t(mode.label)}</button>`).join('')}
             </div>
           </div>
-          <div class="ytkn-kiosk-setting ytkn-kiosk-suboption ytkn-kiosk-voice" ytkn-voice-option>
-            <span>${t('settingVoice')}</span>
-            <div class="ytkn-kiosk-select">
-              <select ytkn-action="voice-name" aria-label="${t('settingVoice')}">
-                <option value="">${t('voiceAutomatic')}</option>
-              </select>
-              ${Icon('down')}
-            </div>
-            <button type="button" ytkn-action="test-voice" title="${t('voiceTestTitle')}">${t('voiceTest')}</button>
-          </div>
           </div>
         </div>
       </section>
@@ -381,16 +375,21 @@ function build() {
 
   PlayerLink.load()
   listeners.queue = Queue.addChangeListener(() => updateLive(true))
+  // The card theme ready for the preview of each song's intro
+  State.load().then(state => CardThemes.prepare(state))
   listeners.state = State.addChangeListener((state, old) => {
+    if (state.cardTheme !== old.cardTheme) CardThemes.prepare(state)
     renderSettings()
     if (ui.tab === 'singers') renderList()
     if (state.requests !== old.requests || state.requestsPlaylist !== old.requestsPlaylist) {
       loadRequests({ asked: true })
       Requests.sync()
     }
-    // Auto accept turned on: what's waiting goes into the queue too
-    else if (state.requestsAutoAccept && !old.requestsAutoAccept) acceptRequests(requests.videos ?? [])
-    else if (state.requestsAutoAccept !== old.requestsAutoAccept) renderRequests()
+    else if (state.requestsAutoAccept !== old.requestsAutoAccept) {
+      // Auto accept turned on: what's waiting goes into the queue too
+      if (state.requestsAutoAccept) acceptRequests(requests.videos ?? [])
+      renderRequests()
+    }
   })
   colourScheme.addEventListener('change', renderSettings)
 
@@ -1183,6 +1182,8 @@ async function resultsAction(action, id, container) {
   }
   if (action === 'refresh-requests') return loadRequests({ asked: true })
   if (action === 'make-requests') return Requests.make()
+  // (Turned on, those waiting are queued: see the state listener)
+  if (action === 'toggle-auto-accept') return State.update({ requestsAutoAccept: !(await State.load()).requestsAutoAccept })
   if (action === 'dismiss-request' && id) return answerRequests([id])
 }
 
@@ -1367,8 +1368,10 @@ function addToQueue(video, row, { request = false, onAdded } = {}) {
 
 /* Song requests (see requests.mjs) */
 
-/** How often the Kiosk checks for new requests while it's open (as well as when it opens, and from the refresh button) */
+/** How often the Kiosk checks for new requests while it's open (as well as when it opens, from the refresh button, and as the last song ends: see checkRequestsAtEnd) */
 const REQUESTS_EVERY = 2 * 60 * 1000
+/** How long before the last song in the queue ends to check for requests (s) */
+const REQUESTS_BEFORE_END = 10
 
 /**
  * What's waiting, for the playlist that's set: the songs (null until
@@ -1379,7 +1382,8 @@ let requests = { playlist: '', videos: null, loading: false, problem: null, at: 
 
 /**
  * Fetches the requests playlist again: when the Kiosk opens, every
- * REQUESTS_EVERY, and when the host asks. One at a time, and not while
+ * REQUESTS_EVERY, as the last song ends (see checkRequestsAtEnd), and when
+ * the host asks. One at a time, and not while
  * YouTube wants to check it's a person (see YouTubeCheckError), unless the
  * host asks.
  * @param {{ asked?: boolean }=} options asked: from the refresh button (or the settings)
@@ -1418,6 +1422,34 @@ async function loadRequests({ asked = false } = {}) {
     requests = { ...requests, loading: false, problem: checking ? 'checking' : 'failed' }
   }
   renderRequests()
+}
+
+/** The song requests were last checked for as it ended, so it's only the once (see checkRequestsAtEnd) */
+let requestsCheckedAtEndOf = ''
+
+/**
+ * The song that's on is the last in the queue, and it's nearly over: check
+ * for requests, in case one's come in since the last look, so it's there
+ * before the queue runs out (and with auto accept, it's queued, and plays
+ * next). Once a song, and not if they've just been checked anyway.
+ * @param {YTKNQueue} queue
+ * @param {YTKNState} state
+ * @param {NonNullable<ReturnType<typeof liveStatus>>} status The Player's, for the song that's on
+ */
+function checkRequestsAtEnd(queue, state, status) {
+  const current = queue.items[0]
+  if (!current || queue.items.length > 1 || !status.duration || !Requests.isOn(state)) return
+  // The host's said this is the last song: nothing more's going on
+  if (Queue.isLastSong(queue, current)) return
+  if (requestsCheckedAtEndOf === current.id) return
+  // Where it's got to by now, since the Player said, and how long that leaves
+  const rate = status.rate || 1
+  const time = status.time + (status.paused ? 0 : (Date.now() - status.at) / 1000 * rate)
+  const remaining = (status.duration - Config.VIDEO_END_BUFFER - time) / rate
+  if (remaining > REQUESTS_BEFORE_END) return
+  requestsCheckedAtEndOf = current.id
+  if (Date.now() - requests.at < REQUESTS_BEFORE_END * 1000) return
+  loadRequests()
 }
 
 /** Shows the requests again, wherever they are: on Home, or open in full */
@@ -1470,8 +1502,8 @@ async function acceptRequests(videos) {
 }
 
 /**
- * The requests heading's buttons: how many are waiting, and check for more
- * (once there's a playlist to check)
+ * The requests heading's buttons: how many are waiting, Auto accept's
+ * switch, and check for more (once there's a playlist to check)
  * @param {YTKNState} state
  */
 function requestsButtons(state) {
@@ -1479,8 +1511,14 @@ function requestsButtons(state) {
   const count = requests.videos?.length
     ? `<span class="ytkn-kiosk-count">${formatNumber(requests.videos.length)}</span>`
     : ''
+  const auto = !!state.requestsAutoAccept
   return `
     ${count}
+    <button type="button" class="ytkn-kiosk-auto-accept" role="switch" aria-checked="${auto}" ytkn-results-action="toggle-auto-accept"
+      title="${t('settingRequestsAutoAcceptInfo')}">
+      <span class="ytkn-kiosk-auto-accept-label">${t('settingRequestsAutoAccept')}</span>
+      <span class="ytkn-kiosk-auto-accept-switch"></span>
+    </button>
     <button class="ytkn-kiosk-icon-btn ${requests.loading ? 'ytkn-kiosk-refreshing' : ''}" ytkn-results-action="refresh-requests"
       title="${t('requestsRefresh')}" aria-label="${t('requestsRefresh')}" ${requests.loading ? 'disabled' : ''}>${Icon('restart')}</button>
   `
@@ -1530,7 +1568,15 @@ function requestRowsHtml(state) {
   if (requests.problem === 'checking') return empty(t('youtubeCheckTitle'))
   if (requests.problem === 'failed' && !requests.videos?.length) return empty(t('requestsFailed'))
   if (!requests.videos) return empty(t('loading'))
-  if (!requests.videos.length) return empty(t(state.requestsAutoAccept ? 'requestsNoneAuto' : 'requestsNone'))
+  if (!requests.videos.length && state.requestsAutoAccept) {
+    return `
+      <div class="ytkn-kiosk-empty ytkn-kiosk-auto-on">
+        <strong>${t('requestsAutoOn')}</strong>
+        <span>${t('requestsAutoOnText')}</span>
+      </div>
+    `
+  }
+  if (!requests.videos.length) return empty(t('requestsNone'))
   return requests.videos.map((video, i) => requestRowHtml(video, i)).join('')
 }
 
@@ -1584,6 +1630,10 @@ function bindTabs(element) {
     if (action === 'remove') await Queue.removeItem(index)
     if (action === 'play-next') await Queue.moveTo(index, 1)
     if (action === 'edit') await editQueued(index)
+    if (action === 'last') {
+      const item = (await Queue.load()).items[index]
+      if (item) await Queue.updateItem(item.id, { last: !item.last })
+    }
     if (action === 'redistribute') await Queue.redistribute()
     if (action === 'end-night') await endNight()
     if (action === 'ask-clear-history' || action === 'cancel-clear-history') {
@@ -1633,6 +1683,18 @@ function bindTabs(element) {
       const history = await History.load()
       const entry = sortedHistory(history)[index]
       if (entry) addToQueue(entry.item.video)
+    }
+    if (action === 'open-session' || action === 'close-session') {
+      ui.historySession = action === 'open-session' ? Number(button.getAttribute('ytkn-session')) : null
+      awardCards.state = null
+      await renderList(true)
+      list.scrollTop = 0
+    }
+    if (action === 'award') showAward(awardCards.index + Number(button.getAttribute('ytkn-step')))
+    if (action === 'play-awards' && ui.historySession !== null) {
+      const [history, state] = await Promise.all([History.load(), State.load()])
+      const open = historySessions(history, state).find(session => session.from === ui.historySession)
+      if (open) playAwardsOnPlayer({ from: open.from, to: open.to, heading: open.now ? '' : sessionTitle(open) })
     }
     if (action === 'remove-history') {
       const history = await History.load()
@@ -1729,56 +1791,11 @@ async function renderList(force = false) {
   if (ui.tab === 'singers') return renderSingers(list, force)
   if (ui.tab === 'stats') return renderStats(list, force)
 
-  if (ui.tab === 'history') {
-    const history = await History.load()
-    const entries = sortedHistory(history)
-    const signature = 'history:' + entries.map(e => e.when).join(',') + `|${ui.confirmClearHistory}`
-    if (!force && signature === queueSignature) return
-    queueSignature = signature
-
-    if (entries.length === 0) {
-      ui.confirmClearHistory = false
-      list.innerHTML = `<div class="ytkn-kiosk-empty">${t('historyEmpty')}</div>`
-      return
-    }
-
-    // Clearing asks first: it can't be undone, and the stats and sung counts go with it
-    const header = ui.confirmClearHistory
-      ? `
-        <div class="ytkn-kiosk-confirm" role="alert">
-          <strong>${t('historyClearConfirmTitle')}</strong>
-          <span>${t('historyClearConfirmText')}</span>
-          <span class="ytkn-kiosk-confirm-actions">
-            <button class="ytkn-kiosk-text-btn" ytkn-list-action="cancel-clear-history">${t('cancel')}</button>
-            <button class="ytkn-kiosk-danger-btn" ytkn-list-action="clear-history">${t('historyClear')}</button>
-          </span>
-        </div>`
-      : `
-        <div class="ytkn-kiosk-list-header">
-          <h3 class="ytkn-kiosk-heading">${t('historySung')} <span class="ytkn-kiosk-count">${formatNumber(entries.length)}</span></h3>
-          <button class="ytkn-kiosk-text-btn" ytkn-list-action="ask-clear-history">${t('historyClear')}</button>
-        </div>`
-
-    list.innerHTML = header + entries.map((entry, i) => `
-        <div class="ytkn-kiosk-row">
-          ${thumb(entry.item.video)}
-          <span class="ytkn-kiosk-row-text">
-            <span class="ytkn-kiosk-row-title">${Utils.safeText(entry.item.video.title)}</span>
-            <span class="ytkn-kiosk-row-sub">${Icon('person')} ${Utils.safeText(Singers.label(entry.item.name))} · ${Utils.timeAgoString(entry.when)}</span>
-          </span>
-          <span class="ytkn-kiosk-row-actions ytkn-kiosk-row-actions-visible">
-            <button class="ytkn-kiosk-icon-btn" ytkn-list-action="requeue" ytkn-index="${i}" title="${t('historyQueueAgain')}">${Icon('add')}</button>
-            <button class="ytkn-kiosk-icon-btn" ytkn-list-action="remove-history" ytkn-index="${i}" title="${t('historyRemove')}">${Icon('close')}</button>
-          </span>
-        </div>
-      `).join('')
-    if (ui.confirmClearHistory) list.querySelector('[ytkn-list-action=cancel-clear-history]')?.focus()
-    return
-  }
+  if (ui.tab === 'history') return renderHistory(list, force)
 
   const queue = await Queue.load()
   // Ignore saves that only change the playback position
-  const signature = 'queue:' + queue.items.map(item => `${item.id}|${item.name}|${item.speed}|${item.pitch}|${item.lyrics}`).join(',') + `|${playingId()}`
+  const signature = 'queue:' + queue.items.map(item => `${item.id}|${item.name}|${item.speed}|${item.pitch}|${item.lyrics}|${item.request}|${item.last}`).join(',') + `|${playingId()}`
   if (!force && signature === queueSignature) return
   queueSignature = signature
 
@@ -1803,7 +1820,7 @@ async function renderList(force = false) {
   const [first, ...upNext] = queue.items
 
   list.innerHTML = `
-    ${queueRow(first, 0, counts, true)}
+    ${queueRow(first, 0, counts, true, upNext.length)}
     <div class="ytkn-kiosk-list-header">
       <h3 class="ytkn-kiosk-heading">${t('upNext')} <span class="ytkn-kiosk-count">${formatNumber(upNext.length)}</span></h3>
       ${upNext.length ? `<button class="ytkn-kiosk-text-btn" ytkn-list-action="clear">${t('queueClear')}</button>` : ''}
@@ -1814,6 +1831,226 @@ async function renderList(force = false) {
     ${mixFooter(queue.items)}
   `
   updateWaitTimes()
+}
+
+/* History (middle panel tab) */
+
+/**
+ * The nights in the history, newest first: runs of songs without a long
+ * break, as the Stats have them, with the session going on now apart from
+ * any before it the same evening
+ * @param {YTKNHistory} history
+ * @param {YTKNState} state
+ * @returns {YTKNHistorySession[]}
+ */
+function historySessions(history, state) {
+  const current = new Set(NightAwards.tonight(history, state))
+  return Stats.sessions(Stats.goes(history), state.sessionStart ?? 0)
+    .map(goes => ({ from: goes[0].when, to: goes.at(-1).when, goes, now: current.has(goes.at(-1)) }))
+    .reverse()
+}
+
+/**
+ * @typedef {Object} YTKNHistorySession
+ * @property {number} from When its first song was sung
+ * @property {number} to When its last song was
+ * @property {YTKNHistoryItem[]} goes Its songs, oldest first
+ * @property {boolean} now Is it the session going on now
+ */
+
+/**
+ * @param {YTKNHistorySession} session
+ * @returns {string} e.g. "Sat 12 Dec", or "This session"
+ */
+function sessionTitle(session) {
+  if (session.now) return t('statsThisSession')
+  return new Date(session.from).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short', year: new Date(session.from).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })
+}
+
+/**
+ * @param {YTKNHistorySession} session
+ * @returns {string} e.g. "8:15 pm – 11:40 pm · 14 songs"
+ */
+function sessionDetail(session) {
+  const time = when => new Date(when).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' })
+  const times = session.to - session.from < 60000 ? time(session.from) : `${time(session.from)} – ${time(session.to)}`
+  return `${times} · ${tn('songCount', session.goes.length)}`
+}
+
+/**
+ * The History tab: each night with its songs, newest first, or one night
+ * open, with its awards to look through (and to play on the Player again)
+ * @param {HTMLElement} list
+ * @param {boolean} force
+ */
+async function renderHistory(list, force) {
+  const [history, state] = await Promise.all([History.load(), State.load()])
+  const entries = sortedHistory(history)
+  const sessions = historySessions(history, state)
+  const open = sessions.find(session => session.from === ui.historySession) ?? null
+  if (!open) ui.historySession = null
+  const signature = 'history:' + JSON.stringify([entries.map(e => e.when), ui.confirmClearHistory, ui.historySession, state.sessionStart, lang])
+  if (!force && signature === queueSignature) return
+  queueSignature = signature
+
+  if (entries.length === 0) {
+    ui.confirmClearHistory = false
+    list.innerHTML = `<div class="ytkn-kiosk-empty">${t('historyEmpty')}</div>`
+    return
+  }
+
+  /** A row for each song, by its place in entries (as the actions find it) */
+  const row = i => {
+    const entry = entries[i]
+    return `
+      <div class="ytkn-kiosk-row">
+        ${thumb(entry.item.video)}
+        <span class="ytkn-kiosk-row-text">
+          <span class="ytkn-kiosk-row-title">${Utils.safeText(entry.item.video.title)}</span>
+          <span class="ytkn-kiosk-row-sub">${Icon('person')} ${Utils.safeText(Singers.label(entry.item.name))} ${requestIcon(entry.item)} · ${Utils.timeAgoString(entry.when)}</span>
+        </span>
+        <span class="ytkn-kiosk-row-actions ytkn-kiosk-row-actions-visible">
+          <button class="ytkn-kiosk-icon-btn" ytkn-list-action="requeue" ytkn-index="${i}" title="${t('historyQueueAgain')}">${Icon('add')}</button>
+          <button class="ytkn-kiosk-icon-btn" ytkn-list-action="remove-history" ytkn-index="${i}" title="${t('historyRemove')}">${Icon('close')}</button>
+        </span>
+      </div>`
+  }
+  const inSession = (session, i) => entries[i].when >= session.from && entries[i].when <= session.to
+  const indexes = entries.map((_, i) => i)
+
+  if (open) {
+    const scrollTop = list.scrollTop
+    list.innerHTML = `
+      <div class="ytkn-kiosk-list-header">
+        <button class="ytkn-kiosk-text-btn ytkn-kiosk-session-back" ytkn-list-action="close-session">${Icon('chevron')} ${t('historyAllSessions')}</button>
+      </div>
+      <div class="ytkn-kiosk-session-head">
+        <h3 class="ytkn-kiosk-heading">${Utils.safeText(sessionTitle(open))}</h3>
+        <span class="ytkn-kiosk-hint">${Utils.safeText(sessionDetail(open))}</span>
+      </div>
+      <div class="ytkn-kiosk-awards">
+        <div class="ytkn-kiosk-awards-card"></div>
+        <div class="ytkn-kiosk-awards-bar">
+          <button class="ytkn-kiosk-icon-btn ytkn-kiosk-awards-previous" ytkn-list-action="award" ytkn-step="-1" title="${t('historyAwardPrevious')}">${Icon('chevron')}</button>
+          <span class="ytkn-kiosk-awards-count" aria-live="polite"></span>
+          <button class="ytkn-kiosk-icon-btn" ytkn-list-action="award" ytkn-step="1" title="${t('nightAwardsNext')}">${Icon('chevron')}</button>
+          <button class="ytkn-kiosk-text-btn ytkn-kiosk-awards-play" ytkn-list-action="play-awards">${Icon('play')} ${t('historyPlayAwards')}</button>
+        </div>
+      </div>
+      <div class="ytkn-kiosk-list-header">
+        <h3 class="ytkn-kiosk-heading">${t('historySung')} <span class="ytkn-kiosk-count">${formatNumber(open.goes.length)}</span></h3>
+      </div>
+      ${indexes.filter(i => inSession(open, i)).map(row).join('')}
+    `
+    showAward(0)
+    updateAwardsButton()
+    if (!force) list.scrollTop = scrollTop
+    return
+  }
+
+  // Clearing asks first: it can't be undone, and the stats and sung counts go with it
+  const header = ui.confirmClearHistory
+    ? `
+      <div class="ytkn-kiosk-confirm" role="alert">
+        <strong>${t('historyClearConfirmTitle')}</strong>
+        <span>${t('historyClearConfirmText')}</span>
+        <span class="ytkn-kiosk-confirm-actions">
+          <button class="ytkn-kiosk-text-btn" ytkn-list-action="cancel-clear-history">${t('cancel')}</button>
+          <button class="ytkn-kiosk-danger-btn" ytkn-list-action="clear-history">${t('historyClear')}</button>
+        </span>
+      </div>`
+    : `
+      <div class="ytkn-kiosk-list-header">
+        <h3 class="ytkn-kiosk-heading">${t('historySung')} <span class="ytkn-kiosk-count">${formatNumber(entries.length)}</span></h3>
+        <button class="ytkn-kiosk-text-btn" ytkn-list-action="ask-clear-history">${t('historyClear')}</button>
+      </div>`
+
+  const shown = new Set()
+  const groups = sessions.map(session => {
+    const rows = indexes.filter(i => !shown.has(i) && inSession(session, i))
+    rows.forEach(i => shown.add(i))
+    if (!rows.length) return ''
+    return `
+      <button class="ytkn-kiosk-session" ytkn-list-action="open-session" ytkn-session="${session.from}" title="${t('historyOpenSession')}">
+        <span class="ytkn-kiosk-session-text">
+          <span class="ytkn-kiosk-session-title">${Utils.safeText(sessionTitle(session))}</span>
+          <span class="ytkn-kiosk-session-sub">${Utils.safeText(sessionDetail(session))}</span>
+        </span>
+        <span class="ytkn-kiosk-session-awards">${Icon('trophy')} ${t('historyAwards')}</span>
+        ${Icon('chevron')}
+      </button>
+      ${rows.map(row).join('')}`
+  })
+  // (any the sessions don't have, at the end)
+  const others = indexes.filter(i => !shown.has(i)).map(row).join('')
+
+  list.innerHTML = header + groups.join('') + others
+  if (ui.confirmClearHistory) list.querySelector('[ytkn-list-action=cancel-clear-history]')?.focus()
+}
+
+/** The open night's award cards, as last shown */
+let awardCards = /** @type {{ cards: import('../night-awards.mjs').YTKNAwardCard[], index: number, state: YTKNState | null, heading: string }} */ ({ cards: [], index: 0, state: null, heading: '' })
+
+/**
+ * Shows an award card of the night open in the History tab
+ * @param {number} index From the first (0); a step past either end goes round
+ */
+async function showAward(index) {
+  const box = Kiosk.element?.querySelector('.ytkn-kiosk-awards')
+  if (!box) return
+  if (index === 0 || !awardCards.state) {
+    const [history, state] = await Promise.all([History.load(), State.load()])
+    const open = historySessions(history, state).find(session => session.from === ui.historySession)
+    if (!open || !box.isConnected) return
+    awardCards = { cards: NightAwards.cards(open.goes), index: 0, state, heading: open.now ? '' : sessionTitle(open) }
+  }
+  const { cards } = awardCards
+  awardCards.index = (index + cards.length) % cards.length
+  box.querySelector('.ytkn-kiosk-awards-card').innerHTML = NightAwards.cardHtml(cards[awardCards.index], awardCards.state, awardCards.heading)
+  box.querySelector('.ytkn-kiosk-awards-count').textContent = t('historyAwardCount', formatNumber(awardCards.index + 1), formatNumber(cards.length))
+}
+
+/** Playing the awards on the Player: not in a song's intro, and not again while waiting for a Player it's opened */
+function updateAwardsButton() {
+  const button = Kiosk.element?.querySelector('[ytkn-list-action=play-awards]')
+  if (!button) return
+  const status = PlayerLink.live()
+  button.disabled = !!status?.titleCard || awardsWaiting
+  button.title = !status ? t('historyPlayAwardsOpen') : status.titleCard ? t('historyPlayAwardsIntro') : t('historyPlayAwardsInfo')
+}
+
+/** How long to wait for a Player that's been opened to show a night's awards (ms) */
+const PLAYER_READY_WITHIN = 30000
+/** Is the Kiosk waiting for a Player to be ready, to show a night's awards on it */
+let awardsWaiting = false
+
+/**
+ * A night's awards on the Player, opening it first if it isn't open. A
+ * Player just opened starts the first song in the queue, if there is one:
+ * once that's past its intro (which the awards can't go over), the awards
+ * pause it.
+ * @param {{ from: number, to: number, heading: string }} night
+ */
+async function playAwardsOnPlayer(night) {
+  if (awardsWaiting) return
+  if (!PlayerLink.live()) openPlayer()
+  awardsWaiting = true
+  updateAwardsButton()
+  try {
+    const until = Date.now() + PLAYER_READY_WITHIN
+    while (Date.now() < until) {
+      const status = PlayerLink.live()
+      const first = (await Queue.load()).items[0]
+      if (status && !status.titleCard && (!first || status.itemId === first.id)) {
+        PlayerLink.send('play-awards', night)
+        return
+      }
+      await new Promise(resolve => setTimeout(resolve, 250))
+    }
+  } finally {
+    awardsWaiting = false
+    updateAwardsButton()
+  }
 }
 
 /**
@@ -2036,6 +2273,9 @@ async function editQueued(index) {
  */
 function queueRow(item, index, counts, isFirst, upNextCount = 0) {
   const count = counts.get(item.name) ?? 1
+  // Only the end of the queue can be the last song of the night
+  const isEnd = index === upNextCount
+  const last = isEnd && !!item.last
   return `
     <div class="ytkn-kiosk-row ${isFirst ? 'ytkn-kiosk-row-now' : ''}" ${isFirst ? '' : `draggable="true" ytkn-drag-index="${index}"`}>
       ${isFirst ? '' : `<span class="ytkn-kiosk-drag" title="${t('dragToReorder')}">${Icon('drag')}</span>`}
@@ -2045,6 +2285,8 @@ function queueRow(item, index, counts, isFirst, upNextCount = 0) {
         <span class="ytkn-kiosk-row-sub">
           ${Icon('person')}
           <span class="ytkn-kiosk-singer">${Utils.safeText(Singers.label(item.name))}</span>
+          ${requestIcon(item)}
+          ${last ? `<span class="ytkn-kiosk-last-badge">${Icon('flag')} ${t('queueLastSong')}</span>` : ''}
           ${count > 1 ? `· ${tn('inQueueCount', count)}` : ''}
           ${item.speed && item.speed !== 1 ? `· ${Utils.speedString(item.speed)}` : ''}
           ${item.pitch ? `· ${t('keyChange', Utils.keyString(item.pitch))}` : ''}
@@ -2059,12 +2301,23 @@ function queueRow(item, index, counts, isFirst, upNextCount = 0) {
             <button class="ytkn-kiosk-icon-btn" ytkn-list-action="up" ytkn-index="${index}" title="${t('moveUp')}" ${index <= 1 ? 'disabled' : ''}>${Icon('up')}</button>
             <button class="ytkn-kiosk-icon-btn" ytkn-list-action="down" ytkn-index="${index}" title="${t('moveDown')}" ${index >= upNextCount ? 'disabled' : ''}>${Icon('down')}</button>
           `}
+          ${isEnd ? `<button class="ytkn-kiosk-icon-btn ytkn-kiosk-last-btn" ytkn-list-action="last" ytkn-index="${index}" aria-pressed="${last}" title="${last ? t('queueUnmarkLast') : t('queueMarkLast')}">${Icon('flag')}</button>` : ''}
           <button class="ytkn-kiosk-icon-btn" ytkn-list-action="edit" ytkn-index="${index}" title="${t('queueEdit')}">${Icon('edit')}</button>
           <button class="ytkn-kiosk-icon-btn" ytkn-list-action="remove" ytkn-index="${index}" title="${isFirst ? t('skip') : t('remove')}">${Icon('close')}</button>
         </span>
       </span>
     </div>
   `
+}
+
+/**
+ * A phone by the singer when guests asked for the song (see requests.mjs)
+ * @param {YTKNQueueItem} item
+ */
+function requestIcon(item) {
+  if (!item.request) return ''
+  const label = Utils.safeText(t('queueRequest'))
+  return `<span class="ytkn-kiosk-request" role="img" aria-label="${label}" title="${label}">${Icon('phone')}</span>`
 }
 
 async function updateWaitTimes() {
@@ -2197,9 +2450,15 @@ function bindPlayer(element) {
     const duration = seekDuration()
     if (duration) {
       element.querySelector('[ytkn-time=current]').textContent = Utils.clockString(duration * seek.value / 100)
+      if (showTimeLeft) element.querySelector('[ytkn-time=total]').textContent = timeLeftString(duration * (1 - seek.value / 100), PlayerLink.live()?.rate)
     }
     seek.style.setProperty('--ytkn-progress', `${seek.value}%`)
   })
+  element.querySelectorAll('[ytkn-action=time-left]').forEach(button => button.addEventListener('click', () => {
+    showTimeLeft = !showTimeLeft
+    State.update({ timeLeft: showTimeLeft })
+    updateLive(true)
+  }))
   seek.addEventListener('change', async () => {
     seek.removeAttribute('ytkn-seeking')
     const duration = seekDuration()
@@ -2232,7 +2491,7 @@ function bindPlayer(element) {
   element.querySelector('[ytkn-action=requests-code-size]').addEventListener('input', event => {
     State.update({ requestsCodeSize: 2 ** parseFloat(event.target.value) })
   })
-  bindVoice(element)
+  bindIntro(element)
 
   // With no Player open, pressing anywhere on the preview opens one
   placeholderElement.addEventListener('click', event => {
@@ -2382,40 +2641,14 @@ function introMode(state) {
 }
 
 /**
- * The intro's choices, and its voice. Test speaks straight away, with or
- * without a Player: the voice comes from Chrome's text-to-speech (see
- * voice.mjs), not from this tab, so it sounds just as it will for real.
+ * The intro's choices (its card's theme and its voice are in the settings:
+ * see settings-modal.mjs)
  * @param {HTMLElement} element
  */
-async function bindVoice(element) {
+function bindIntro(element) {
   element.querySelectorAll('[ytkn-intro]').forEach(button => button.addEventListener('click', () => {
     State.update(INTRO_MODES.find(mode => mode.value === button.getAttribute('ytkn-intro')).state)
   }))
-
-  const select = element.querySelector('[ytkn-action=voice-name]')
-  select.addEventListener('change', () => State.update({ voiceName: select.value }))
-  element.querySelector('[ytkn-action=test-voice]').addEventListener('click', async () => {
-    const [state, queue] = await Promise.all([State.load(), Queue.load()])
-    Voice.stop()
-    Voice.say(Voice.announcement(queue.items[0]?.name, queue.items[0]?.video.title), state)
-  })
-
-  // Chrome can take a moment to load its voices, so try again for a while
-  for (let tries = 0; tries < 10 && select.isConnected; tries++) {
-    const voices = await Voice.list()
-    if (voices.length) {
-      const best = Voice.best(voices)
-      select.replaceChildren(
-        new Option(t('voiceAutomaticWith', Voice.label(best)), ''),
-        ...voices.map(voice => new Option(Voice.label(voice), voice.name)),
-      )
-      // Chosen before, but Chrome doesn't have it any more: Automatic is used
-      const state = await State.load()
-      select.value = voices.some(voice => voice.name === state.voiceName) ? state.voiceName : ''
-      return
-    }
-    await new Promise(resolve => setTimeout(resolve, 1000))
-  }
 }
 
 async function renderSettings() {
@@ -2432,6 +2665,10 @@ async function renderSettings() {
   element.querySelectorAll('[ytkn-setting]').forEach(input => {
     input.checked = !!state[input.getAttribute('ytkn-setting')]
   })
+  if (showTimeLeft !== !!state.timeLeft) {
+    showTimeLeft = !!state.timeLeft
+    updateLive(true)
+  }
   const intro = introMode(state)
   element.querySelectorAll('[ytkn-intro]').forEach(button => {
     button.setAttribute('aria-checked', String(button.getAttribute('ytkn-intro') === intro))
@@ -2443,10 +2680,6 @@ async function renderSettings() {
   const codeSize = element.querySelector('[ytkn-action=requests-code-size]')
   if (document.activeElement !== codeSize) codeSize.value = String(codeSizeValue(state.requestsCodeSize))
   codeSize.setAttribute('aria-valuetext', formatNumber(2 ** Number(codeSize.value), { style: 'percent', maximumFractionDigits: 0 }))
-  // Which voice only matters when there is one
-  element.querySelector('[ytkn-voice-option]').classList.toggle('ytkn-hidden', intro !== 'voice')
-  const voiceSelect = element.querySelector('[ytkn-action=voice-name]')
-  if (document.activeElement !== voiceSelect) voiceSelect.value = state.voiceName ?? ''
   const volume = element.querySelector('[ytkn-action=volume]')
   if (document.activeElement !== volume) volume.value = String(state.volume ?? 1)
   const mute = element.querySelector('[ytkn-action=mute]')
@@ -2467,6 +2700,22 @@ async function renderSettings() {
  */
 function codeSizeValue(size = 1) {
   return Math.min(1, Math.max(-1, Math.log2(size > 0 ? size : 1)))
+}
+
+/**
+ * Whether the time after the progress bar is how long's left of the song
+ * (state.timeLeft), not how long it is: tapping either time switches
+ */
+let showTimeLeft = false
+
+/**
+ * How long's left of a song, as the time after the progress bar shows it
+ * when it shows that: e.g. −2:28, in real time, allowing for the song's speed
+ * @param {number} seconds Of the video
+ * @param {number=} rate
+ */
+function timeLeftString(seconds, rate = 1) {
+  return `−${Utils.clockString(seconds / (rate || 1))}`
 }
 
 /** The volume to turn back up to after muting (until it's known, full) */
@@ -2508,8 +2757,9 @@ async function updateLive(now = false) {
   lastLiveUpdate = Date.now()
   const element = Kiosk.element
   if (!element) return
+  updateAwardsButton()
 
-  const queue = await Queue.load()
+  const [queue, state] = await Promise.all([Queue.load(), State.load()])
   // The Kiosk may have closed (or been built again) while that loaded, and
   // likewise after each wait below
   if (Kiosk.element !== element) return
@@ -2517,6 +2767,7 @@ async function updateLive(now = false) {
   const status = liveStatus()
   const loaded = !!status?.itemId && status.itemId === current?.id
   const ad = !!status?.ad
+  if (loaded && !ad) checkRequestsAtEnd(queue, state, status)
 
   // A muted copy of what's on the Player
   const showingVideo = KioskPreview.sync(
@@ -2557,7 +2808,7 @@ async function updateLive(now = false) {
     message = `<span class="ytkn-kiosk-spinner"></span><span>${t('previewLoading', Utils.safeText(current.video.title))}</span>`
   } else if (status.titleCard) {
     // The title card, as the Player's showing it
-    intro = `<div class="ytkn-kiosk-preview-intro">${titleCardHtml(current)}</div>`
+    intro = `<div class="ytkn-kiosk-preview-intro">${titleCardHtml({ ...current, last: Queue.isLastSong(queue, current) }, state)}</div>`
   } else if (status.paused) {
     message = `<span>${Icon('pause')} ${t('previewPaused')}</span>`
     pill = true
@@ -2581,8 +2832,6 @@ async function updateLive(now = false) {
   placeholder.classList.toggle('ytkn-kiosk-preview-with-pill', !!placeholderHtml && pill)
 
   // Who's up next, as the Player shows it, while the song's on show
-  const state = await State.load()
-  if (Kiosk.element !== element) return
   const upNextShown = !!state.upNextBanner && showingVideo && (!message || pill || loading) && !!upNextElement
   upNextElement?.classList.toggle('ytkn-hidden', !upNextShown)
   if (upNextShown) {
@@ -2635,10 +2884,13 @@ async function updateLive(now = false) {
     const [time, duration] = hasVideo ? [status.time, status.duration] : waitingSong ? [waitingSong.time, waitingSong.duration] : [0, 0]
     seek.value = duration ? String(time / duration * 100) : '0'
     element.querySelector('[ytkn-time=current]').textContent = Utils.clockString(time)
+    if (showTimeLeft) element.querySelector('[ytkn-time=total]').textContent = timeLeftString(duration - time, hasVideo ? status.rate : current?.speed)
   }
-  element.querySelector('[ytkn-time=total]').textContent = Utils.clockString(
-    hasVideo ? status.duration : (current?.video.duration ?? 0),
-  )
+  if (!showTimeLeft) {
+    element.querySelector('[ytkn-time=total]').textContent = Utils.clockString(
+      hasVideo ? status.duration : (current?.video.duration ?? 0),
+    )
+  }
   seek.style.setProperty('--ytkn-progress', `${seek.value}%`)
 
   // Controls

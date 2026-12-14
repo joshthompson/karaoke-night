@@ -8,6 +8,8 @@
  * Query parameters:
  * - lang: the language, as a folder of _locales/ (e.g. pt_BR)
  * - theme: the Kiosk's colour scheme, dark (the default) or light
+ * - cardTheme: the title card's theme (see CardThemes in card-themes.mjs), or Automatic
+ * - today: the date it is, e.g. 2026-12-13 (13 June 2026 if not given)
  */
 (() => {
   const params = new URLSearchParams(location.search)
@@ -15,8 +17,10 @@
 
   // It's always Saturday 13 June 2026, 21:40, whenever the pictures are
   // made: an evening for the stats, out of season for the seasonal playlists
+  // and card themes (or the day in ?today=2026-12-13)
   const RealDate = Date
-  const offset = +new RealDate(2026, 5, 13, 21, 40) - RealDate.now()
+  const today = params.get('today')?.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  const offset = +(today ? new RealDate(+today[1], +today[2] - 1, +today[3], 21, 40) : new RealDate(2026, 5, 13, 21, 40)) - RealDate.now()
   window.Date = class extends RealDate {
     constructor(...args) {
       if (args.length) super(...args)
@@ -103,7 +107,7 @@
     'ytkn-state': JSON.stringify({
       on: true, theme: params.get('theme') || 'dark', singers: ['Jamie', 'Remi', 'Link'],
       avatars: { jamie: 172, remi: 446, link: 390 }, titleCards: true, upNextBanner: true, volume: 0.8,
-      sessionStart,
+      sessionStart, ...(params.get('cardTheme') && { cardTheme: params.get('cardTheme') }),
     }),
     'ytkn-queue': JSON.stringify({ items: queue, updatedAt: now }),
     'ytkn-history': JSON.stringify({ items: history.filter(entry => entry.when < now), updatedAt: now }),

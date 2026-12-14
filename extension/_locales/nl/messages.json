@@ -391,6 +391,9 @@
     "message": "Volgende prijs",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Prijzen sluiten"
+  },
   "awardOpeningAct": {
     "message": "De opener",
     "description": "Award: whoever sang the first song of the night"
@@ -402,6 +405,27 @@
   "awardBestDuo": {
     "message": "Beste duo",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Verborgen parel"
+  },
+  "awardCrowdPleaser": {
+    "message": "Publiekslieveling"
+  },
+  "awardClosingAct": {
+    "message": "De afsluiter"
+  },
+  "awardShortAndSweet": {
+    "message": "Kort maar krachtig"
+  },
+  "awardSocialButterfly": {
+    "message": "Sociale vlinder"
+  },
+  "awardRequestHero": {
+    "message": "Verzoekjesheld"
+  },
+  "awardEncore": {
+    "message": "Toegift!"
   },
   "voiceAwardsStart": {
     "message": "Wat een avond! Tijd voor de prijzen.",
@@ -460,6 +484,78 @@
   "voiceAwardBestDuo": {
     "message": "Het beste duo van de avond: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "Voor de verborgen parel van de avond, een nummer dat bijna niemand kent: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "De publiekslieveling, voor de grootste hit van de avond, is $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "En de avond werd afgesloten door $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Kort maar krachtig, voor het kortste nummer: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Onze sociale vlinder, die met de meeste mensen zong: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "Voor de meeste gezongen verzoekjes, onze verzoekjesheld: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Toegift! Voor een nummer dat we vanavond al hadden gehoord: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "De snelheidsduivel, voor het snelste zingen, is $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -583,9 +679,11 @@
     "message": "Nog geen verzoekjes. Gasten scannen de code op de Speler om nummers toe te voegen.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Geen verzoekjes die wachten. Nummers die gasten toevoegen gaan meteen in de wachtrij.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Automatisch accepteren staat aan"
+  },
+  "requestsAutoOnText": {
+    "message": "Nummers die gasten toevoegen, gaan meteen de wachtrij in. Kies daar wie ze zingt."
   },
   "requestsMakeText": {
     "message": "Maak de playlist met verzoekjes voor vanavond op je YouTube-account. Daarna scannen gasten de code op de Speler om er nummers aan toe te voegen.",
@@ -636,6 +734,9 @@
   "requestsStepInvite": {
     "message": "De uitnodigingslink voor gasten ophalen",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "De cover van de playlist toevoegen"
   },
   "requestsSignedOut": {
     "message": "Log in bij YouTube om verzoeknummers aan te nemen.",
@@ -869,6 +970,21 @@
     "message": "Bewerken",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Wisselen tussen de lengte van het nummer en de resterende tijd"
+  },
+  "queueRequest": {
+    "message": "Aangevraagd door een gast"
+  },
+  "queueLastSong": {
+    "message": "Laatste nummer"
+  },
+  "queueMarkLast": {
+    "message": "Maak dit het laatste nummer van de avond"
+  },
+  "queueUnmarkLast": {
+    "message": "De avond na dit nummer toch niet afsluiten"
+  },
   "moveUp": {
     "message": "Omhoog",
     "description": "Tooltip"
@@ -924,6 +1040,46 @@
   "historyRemove": {
     "message": "Uit geschiedenis verwijderen",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Alle sessies"
+  },
+  "historyOpenSession": {
+    "message": "Bekijk de nummers en prijzen van deze sessie"
+  },
+  "historyAwards": {
+    "message": "Prijzen"
+  },
+  "historyAwardPrevious": {
+    "message": "Vorige prijs"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ van $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Op de Speler tonen"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Toon deze prijzen nog een keer op de Speler. Het nummer dat speelt, pauzeert."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Open de Speler en toon deze prijzen erop"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Niet tijdens de intro van een nummer: wacht tot die klaar is"
+  },
+  "playlistCoverRequests": {
+    "message": "Verzoekjesplaylist"
   },
   "singerAddPlaceholder": {
     "message": "Zanger toevoegen…",
@@ -1057,6 +1213,78 @@
   "settingIntroInfo": {
     "message": "Alsof er een presentator is: voor elk nummer toont de Speler een titelkaart met fanfare die zegt wie er aan de beurt is. Met \"Kaart + stem\" wordt het ook hardop aangekondigd.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Kaartthema"
+  },
+  "settingCardThemeInfo": {
+    "message": "Hoe de kaart voor elk nummer eruitziet. Automatisch toont rond Halloween en Kerstmis het thema van het seizoen, en de rest van het jaar de klassieke Karaoke Night-kaart. Je kunt ook je eigen thema toevoegen als .zip-bestand."
+  },
+  "cardThemeAutomatic": {
+    "message": "Automatisch ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Jouw thema's"
+  },
+  "cardThemeAdd": {
+    "message": "Thema toevoegen…"
+  },
+  "cardThemeGuide": {
+    "message": "Zo maak je je eigen kaartthema (opent een handleiding op de website, in het Engels)"
+  },
+  "cardThemeRemove": {
+    "message": "Verwijderen"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "$THEME$ verwijderen",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ toegevoegd.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ verwijderd.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Dat is geen kaartthema. Het moet een .zip-bestand zijn met een theme.json erin."
+  },
+  "themeErrorTooBig": {
+    "message": "Dat thema is te groot. De bestanden mogen samen hooguit 5 MB zijn."
+  },
+  "themeErrorBroken": {
+    "message": "Er zit een fout in dat thema, dus het kan niet worden gebruikt. Wie het heeft gemaakt, kan in de console van de browser zien wat er mis is."
+  },
+  "titleCardSingerLabel": {
+    "message": "zanger :"
+  },
+  "titleCardSongLabel": {
+    "message": "titel :"
+  },
+  "titleCardVolume": {
+    "message": "Volume"
   },
   "introOff": {
     "message": "Uit",
@@ -1826,6 +2054,78 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ weergave",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ weergaven",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "Zong met $COUNT$ persoon",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Zong met $COUNT$ mensen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ verzoekje",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ verzoekjes",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "$COUNT$ keer gezongen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "$COUNT$ keer gezongen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ voor iedereen",
     "description": "A number of songs sung by everyone together (one)",
@@ -1923,6 +2223,9 @@
   "titleCardPresenting": {
     "message": "Presentatie",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Laatste nummer van de avond"
   },
   "titleCardPerformedBy": {
     "message": "Gezongen door",
@@ -2741,6 +3044,15 @@
   "voiceQueueEmpty8": {
     "message": "Niets in de wachtrij. Is het eindelijk tijd voor dat rare nummer dat niemand anders leuk vindt?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "En dat is het laatste nummer van de avond!"
+  },
+  "voiceLastSong2": {
+    "message": "Dit is het laatste nummer van de avond, dus geef alles!"
+  },
+  "voiceLastSong3": {
+    "message": "Laatste nummer van de avond, allemaal!"
   },
   "voiceCheer1": {
     "message": "Applaus voor $NAME$! En wie is er nu aan de beurt?",

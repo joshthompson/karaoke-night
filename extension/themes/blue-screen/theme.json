@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "id": "blue-screen",
+  "name": "Blue Screen",
+  "names": {
+    "ar": "الشاشة الزرقاء",
+    "cy": "Sgrin Las",
+    "de": "Blauer Bildschirm",
+    "es": "Pantalla azul",
+    "fr": "Écran bleu",
+    "hi": "नीली स्क्रीन",
+    "id": "Layar Biru",
+    "it": "Schermo blu",
+    "ja": "ブルースクリーン",
+    "ko": "블루 스크린",
+    "nl": "Blauw scherm",
+    "pl": "Niebieski ekran",
+    "pt_BR": "Tela azul",
+    "pt_PT": "Ecrã azul",
+    "ru": "Синий экран",
+    "sv": "Blå skärm",
+    "th": "จอฟ้า",
+    "tr": "Mavi Ekran",
+    "vi": "Màn hình xanh",
+    "zh_TW": "藍色螢幕"
+  },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    {
+      "family": "VT323",
+      "file": "assets/fonts/vt323.woff2"
+    }
+  ],
+  "cover": {
+    "layers": [
+      {
+        "image": "assets/cover.png",
+        "smooth": true
+      },
+      {
+        "text": "brand",
+        "x": 110,
+        "y": 110,
+        "maxWidth": 900,
+        "size": 64,
+        "font": "VT323",
+        "fill": "#4dff6a",
+        "glow": "#4dff6a",
+        "glowBlur": 12,
+        "uppercase": true,
+        "align": "left",
+        "format": "PLAY ▶  {}"
+      },
+      {
+        "text": "line",
+        "x": 110,
+        "y": 360,
+        "maxWidth": 1060,
+        "size": 170,
+        "font": "VT323",
+        "fill": "#ffffff",
+        "glow": "#9fb4ff",
+        "glowBlur": 14,
+        "uppercase": true,
+        "align": "left"
+      },
+      {
+        "rect": [
+          110,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          150,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          186,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          222,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          258,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          294,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          330,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          366,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          402,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          438,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          474,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          510,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          546,
+          600,
+          26,
+          44
+        ],
+        "fill": "#4dff6a"
+      },
+      {
+        "rect": [
+          582,
+          600,
+          26,
+          44
+        ],
+        "fill": "#1e5a3a"
+      },
+      {
+        "rect": [
+          618,
+          600,
+          26,
+          44
+        ],
+        "fill": "#1e5a3a"
+      },
+      {
+        "rect": [
+          654,
+          600,
+          26,
+          44
+        ],
+        "fill": "#1e5a3a"
+      },
+      {
+        "rect": [
+          690,
+          600,
+          26,
+          44
+        ],
+        "fill": "#1e5a3a"
+      }
+    ]
+  }
+}

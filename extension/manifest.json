@@ -19,7 +19,8 @@
   },
   "permissions": [
     "storage",
-    "tts"
+    "tts",
+    "unlimitedStorage"
   ],
   "background": {
     "service_worker": "scripts/background.mjs",
@@ -53,6 +54,7 @@
         "styles/features/ytkn-modal.css",
         "styles/features/ytkn-page-header.css",
         "styles/features/ytkn-player.css",
+        "styles/features/ytkn-card-themes.css",
         "styles/features/ytkn-kiosk.css",
         "styles/features/ytkn-add-modal.css"
       ],
@@ -65,6 +67,7 @@
     {
       "resources": [
         "assets/*",
+        "themes/*",
         "scripts/*.mjs",
         "scripts/vendor/*.js",
         "styles/features/*.css",

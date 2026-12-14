@@ -23,6 +23,7 @@
  * @property {string} url
  * @property {string} image
  * @property {number} duration Seconds
+ * @property {number=} views How many times it's been watched, if YouTube said: exactly, or roughly (YouTube's own "57M") (see viewCount)
  */
 
 /**
@@ -256,6 +257,7 @@ export function parsePlayerResponse(player) {
       url: `/watch?v=${details.videoId}`,
       image: videoImage(details.videoId),
       duration: Number(details.lengthSeconds) || 0,
+      ...withViews(viewCount(details.viewCount)),
     },
     live: !!details.isLive,
     status,
@@ -298,6 +300,7 @@ function fromVideoRenderer(renderer) {
     url: `/watch?v=${id}`,
     image: videoImage(id),
     duration: durationSeconds(durationText),
+    ...withViews(viewCount(text(renderer.viewCountText))),
   }
 }
 
@@ -331,7 +334,92 @@ function fromLockup(lockup) {
     url: `/watch?v=${id}`,
     image: videoImage(id),
     duration: durationSeconds(durationText),
+    ...withViews(viewCount(text(viewsPart(rows)?.text))),
   }
+}
+
+/**
+ * Where a lockup's rows have its views: by the play icon ("▷ 10 Mio.", in
+ * 2026's), or else first on the second row ("57M views • 5 years ago"). With
+ * only one thing there, it's not sure which it is.
+ * @param {any[]} rows metadataRows
+ * @returns {any} The part, or undefined
+ */
+function viewsPart(rows) {
+  const parts = rows.flatMap(row => row?.metadataParts ?? [])
+  const marked = parts.find(part => /PLAY_ARROW/.test(part?.leadingIcon?.name ?? ''))
+  if (marked) return marked
+  return rows[1]?.metadataParts?.length >= 2 ? rows[1].metadataParts[0] : undefined
+}
+
+/**
+ * @param {number | undefined} views
+ * @returns {{ views?: number }} To spread into a video: nothing if not known
+ */
+function withViews(views) {
+  return views === undefined ? {} : { views }
+}
+
+/** @type {Map<string, number> | null} Each language's short way of writing big numbers ("M", "Mio.", "万"), and what it stands for */
+let compactUnits = null
+
+/**
+ * The short ways of writing big numbers, in any language YouTube might use,
+ * as Intl writes them: YouTube writes views the same way
+ * @returns {Map<string, number>} Lower case
+ */
+function units() {
+  if (compactUnits) return compactUnits
+  // (and some YouTube writes that Intl doesn't)
+  compactUnits = new Map([['lakh', 1e5], ['crore', 1e7], ['nghìn', 1e3], ['tr', 1e6], ['tỷ', 1e9],
+    ['พัน', 1e3], ['หมื่น', 1e4], ['แสน', 1e5], ['ล้าน', 1e6]])
+  const languages = ['en', 'ar', 'cy', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'pt-PT', 'ru', 'sv', 'th', 'tr', 'vi', 'zh-TW', 'zh-CN', 'uk', 'cs', 'da', 'fi', 'no', 'ro', 'hu', 'el', 'he', 'ms', 'fil']
+  for (const language of languages) {
+    let format
+    try {
+      format = new Intl.NumberFormat(language, { notation: 'compact', numberingSystem: 'latn' })
+    } catch {
+      continue
+    }
+    for (let power = 3; power <= 12; power++) {
+      const parts = format.formatToParts(10 ** power)
+      const unit = parts.find(part => part.type === 'compact')?.value
+      const shown = Number(parts.filter(part => part.type === 'integer').map(part => part.value).join(''))
+      if (unit && shown && !compactUnits.has(unit.toLowerCase())) compactUnits.set(unit.toLowerCase(), 10 ** power / shown)
+    }
+  }
+  return compactUnits
+}
+
+/**
+ * How many views YouTube's text says, in whatever language it's in:
+ * "57,960,703 views", "1.234 Aufrufe", "5,796万 回視聴", or short, "57M
+ * views", "10 Mio.", "1,2 k" (those only roughly)
+ * @param {string | number | undefined} views
+ * @returns {number | undefined} undefined if it doesn't say (or "No views": no number)
+ */
+export function viewCount(views) {
+  if (typeof views === 'number') return Number.isFinite(views) ? views : undefined
+  // (spaces are between thousands only when there are digits after them: "57 960 703 vues")
+  const match = String(views ?? '').match(/(\d(?:[\d.,']|[\s\u00a0\u202f](?=\d))*)[\s\u00a0\u202f]*([^\d\s\u00a0\u202f]*)/u)
+  if (!match) return undefined
+  const [, number, after] = match
+  const word = after.toLowerCase()
+  // A short way, if what follows the number is one (the longest it could be)
+  const unit = [...units().keys()].filter(key => word === key || (word.startsWith(key) && !/\p{Script=Latin}|\p{Script=Cyrillic}/u.test(word[key.length])))
+    .sort((a, b) => b.length - a.length)[0]
+  const digits = number.trim()
+  // A decimal point (or comma), with a digit or two after it: "1,2"
+  const decimal = /\d[.,]\d{1,2}$/.test(digits)
+  if (unit) {
+    // (without the separators between thousands: "5,796万")
+    const value = Number(digits.replace(/[.,'\s\u00a0\u202f](?=\d{3}(?:\D|$))/g, '').replace(',', '.'))
+    return Number.isFinite(value) ? Math.round(value * units().get(unit)) : undefined
+  }
+  // A short way this doesn't know: it can't be sure how many
+  if (decimal) return undefined
+  const whole = Number(digits.replace(/\D/g, ''))
+  return Number.isFinite(whole) ? whole : undefined
 }
 
 /**

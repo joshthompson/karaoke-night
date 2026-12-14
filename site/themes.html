@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Make a card theme · Karaoke Night (for YouTube)</title>
+    <meta name="description" content="Make your own look for Karaoke Night's title card: a few files of HTML and CSS, zipped and added in the settings. With an example, a full guide, and a prompt for an AI agent to help." />
+    <link rel="icon" href="./images/icon-32.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page page-wide">
+      <a class="back" href="./"><img class="pixel" src="./images/logo.png" alt="" /> Karaoke Night</a>
+      <h1>Make a card theme</h1>
+      <p class="lead-small">Before each song, the Player shows a title card with the song and who's singing. A card theme changes how it looks. Karaoke Night comes with a few, and you can make your own: a few files of HTML and CSS, zipped up and added in the settings.</p>
+
+      <div class="theme-gallery">
+        <figure><img src="./images/theme-christmas.jpg" alt="The Christmas card: a snowy village at night, a red sign with the song, and the singers in Santa hats" loading="lazy" /><figcaption>Christmas</figcaption></figure>
+        <figure><img src="./images/theme-halloween.jpg" alt="The Halloween card: a haunted house under an orange moon, a slime-dripping sign, and the singers in witches' hats" loading="lazy" /><figcaption>Halloween</figcaption></figure>
+        <figure><img src="./images/theme-blue-screen.jpg" alt="The Blue Screen card: an old TV's blue screen, with the singer and song in white and a green volume bar" loading="lazy" /><figcaption>Blue Screen</figcaption></figure>
+        <figure><img src="./images/theme-stage.jpg" alt="The Stage card: red curtains open on a stage, the song on a sign, the singers at the mic" loading="lazy" /><figcaption>Stage</figcaption></figure>
+        <figure><img src="./images/theme-festival.jpg" alt="The Festival card: a main stage at sunset with the song on a big screen, a ferris wheel and a crowd" loading="lazy" /><figcaption>Festival</figcaption></figure>
+      </div>
+
+      <h2 id="add">Adding a theme</h2>
+      <ol>
+        <li>In Karaoke Controls, open <strong>Settings</strong>.</li>
+        <li>Under <strong>Card theme</strong>, choose <strong>Add a theme…</strong> and pick the theme's .zip file.</li>
+        <li>It's picked straight away, and listed under <strong>Your themes</strong>. It stays in your browser, so you only add it once. To take it away again, pick it and choose <strong>Remove</strong>.</li>
+      </ol>
+
+      <h2 id="agent">Make one with an AI agent</h2>
+      <p>The quickest way to make your own is to ask an AI agent, such as Claude, to make it with you. Copy this prompt into a chat, and it'll ask you what you'd like, then make the files and tell you how to add them. An agent that can run code (such as Claude Code) can draw pixel art for it too.</p>
+      <div class="prompt">
+        <button type="button" class="copy" data-copy="agent-prompt">Copy the prompt</button>
+        <pre id="agent-prompt" tabindex="0">You&#x27;re helping me make a card theme for Karaoke Night (for YouTube), a Chrome extension for hosting karaoke at home. A card theme changes the title card: the screen shown for a few seconds before each song, with the song&#x27;s title and who&#x27;s singing. A theme is a folder of plain files (no JavaScript), zipped and added in the extension&#x27;s settings.
+
+Start by asking me what I&#x27;d like: the idea or occasion, the mood, colours, and whether I want pixel art, illustration or just shapes and text. Then make the theme, following everything below exactly, and finish by telling me how to zip it and add it.
+
+## The files
+
+my-theme/
+  theme.json     (required)
+  card.html      (required)
+  theme.css
+  assets/        pictures and fonts, any folders
+
+Limits: 5 MB in all, at most 200 files. Only these kinds of file are kept: .html .css .json .txt .md .png .jpg .jpeg .gif .webp .svg .woff2 .woff .ttf .otf.
+
+## theme.json
+
+{
+  &quot;format&quot;: 1,
+  &quot;id&quot;: &quot;my-theme&quot;,
+  &quot;name&quot;: &quot;My Theme&quot;,
+  &quot;names&quot;: { &quot;de&quot;: &quot;Mein Thema&quot; },
+  &quot;card&quot;: &quot;card.html&quot;,
+  &quot;style&quot;: &quot;theme.css&quot;,
+  &quot;fonts&quot;: [{ &quot;family&quot;: &quot;My Font&quot;, &quot;file&quot;: &quot;assets/my-font.woff2&quot;, &quot;weight&quot;: &quot;400 700&quot; }],
+  &quot;strings&quot;: { &quot;brand&quot;: { &quot;en&quot;: &quot;Merry Karaoke&quot;, &quot;de&quot;: &quot;Frohes Karaoke&quot; } },
+  &quot;cover&quot;: { &quot;layers&quot;: [] }
+}
+
+- format is always 1. id: lowercase letters, numbers and dashes, up to 40. name: up to 40 characters.
+- names (optional): the name in other languages, keyed de, es, fr, pt_BR, zh_TW and so on.
+- card defaults to card.html; style defaults to theme.css if it exists.
+- fonts: every font the CSS uses must be listed here (@font-face in the CSS is ignored). weight is optional (&quot;700&quot;, or &quot;400 700&quot; for a variable font); style is &quot;normal&quot; or &quot;italic&quot;. Only use fonts whose licence allows it (such as the SIL Open Font License), and include the licence file.
+- strings (optional): my own words, shown with &lt;ytkn-text key=&quot;brand&quot;&gt;. &quot;en&quot; is required.
+- cover (optional): see &quot;The playlists&#x27; cover&quot; below.
+- Don&#x27;t add a &quot;season&quot;: only the extension&#x27;s own themes can have one.
+
+## card.html
+
+The card is a box the size of the video (usually 16:9, but not always). Put normal HTML in it, plus these tags, which the extension fills in:
+
+- &lt;ytkn-song&gt;: the song&#x27;s title as plain text.
+- &lt;ytkn-song-lines width=&quot;15&quot; at=&quot;0.6&quot; for=&quot;2.6&quot;&gt;: the title as karaoke lines (one, or two if it&#x27;s longer than width, roughly the number of capital Ms on a line). Each line is div.ytkn-line containing three things: span.ytkn-ball, a plain div of the words, and div.ytkn-sung with the same words. .ytkn-sung is coloured in from left to right as the line is &quot;sung&quot;, starting at &quot;at&quot; seconds and taking &quot;for&quot; seconds over all the lines. .ytkn-ball moves along the line as it&#x27;s sung, and shows only if the theme gives it a size and look.
+- &lt;ytkn-singers&gt;: who&#x27;s singing, such as &quot;Jamie + Remi&quot; (can be long: up to several names).
+- &lt;ytkn-text key=&quot;...&quot;&gt;: words in the host&#x27;s language. The keys are mine from &quot;strings&quot;, or one of: intro (&quot;Presenting&quot;, or &quot;Last song of the night&quot; on the last song), titleCardPresenting, titleCardPerformedBy (&quot;Performed by&quot;), lastSongOfNight, titleCardSingerLabel (&quot;singer :&quot;), titleCardSongLabel (&quot;song title :&quot;), titleCardVolume (&quot;Volume&quot;).
+- &lt;ytkn-letters&gt;Karaoke Night&lt;/ytkn-letters&gt; (or with key=&quot;...&quot;): the words one letter at a time, for animating: each word is span.ytkn-word, each letter a span with the CSS variable --ytkn-i (0, 1, 2...).
+- &lt;ytkn-animals most=&quot;4&quot; kind=&quot;standing&quot;&gt;: the singers&#x27; pixel-art animals, up to &quot;most&quot; (up to 8): each is span.ytkn-animal with --ytkn-i, holding an img. Standing animals are 20 × 33 pixels (a whole body); kind=&quot;avatar&quot; is a head, 20 × 21. Show them at whole-number multiples of their size, with image-rendering: pixelated.
+- &lt;ytkn-repeat count=&quot;24&quot;&gt;: its contents repeated count times (up to 100), each copy with --ytkn-i and --ytkn-n (the count). Use it for lights, confetti, stars and the like.
+- &lt;ytkn-if last&gt; ... &lt;/ytkn-if&gt; and &lt;ytkn-if not-last&gt; ... &lt;/ytkn-if&gt;: only on the last song of the night, or only on the others.
+
+The card itself is div.ytkn-title-card.ytkn-theme-card. It has the CSS variable --ytkn-animals (how many animals) and the attribute ytkn-last on the last song.
+
+Only these tags are allowed: div, span, p, small, strong, em, b, i, br, img, header, footer, section, and the ytkn- tags above. Only these attributes: class, style, aria-hidden, aria-label, alt, role, plus the ytkn- tags&#x27; own (key, width, at, for, most, kind, count, last, not-last). img src must be one of the theme&#x27;s files, as a path from the theme&#x27;s top folder. No scripts, links, iframes, forms, SVG elements inside the HTML, or event handlers: they&#x27;re removed. (SVG files are fine as pictures.)
+
+## theme.css
+
+- Every rule is put inside the card&#x27;s own rule with CSS nesting, so &quot;&amp;&quot; is the card. Style the card with &quot;&amp; { ... }&quot; and the last song with &quot;&amp;[ytkn-last] ...&quot;.
+- The card is a size container: size everything with cqh/cqw, never px or vw. A good pattern: &quot;--u: min(calc(100cqh / 180), calc(100cqw / 320));&quot; on &amp;, then lay everything out in multiples of var(--u), as if on a 320 × 180 screen kept in the middle. Then it fits any size, from the big screen to a small preview.
+- Pictures in url() must be the theme&#x27;s own files (url(&#x27;assets/sky.png&#x27;)) or data:image/png|jpeg|gif|webp;base64 URLs. Anything else becomes none. image-set(), src(), image(), element() and cross-fade() are blocked.
+- @import, @font-face, @namespace, @property, @page, @counter-style and @layer statements are dropped. @media and @keyframes work (keyframes are renamed for the theme automatically).
+- The extension&#x27;s own keyframes ytkn-theme-sing and ytkn-theme-ball-along (which colour in the lines and move the ball) can be used by name.
+- Use only CSS that Chrome 120 supports: no mod(), rem(), round(), or anything newer. calc(), min(), max(), clamp(), sin(), cos(), sqrt(), nesting and :has() are fine.
+- Give .ytkn-line &gt; div &quot;white-space: nowrap; overflow: hidden; text-overflow: ellipsis;&quot; so long titles end in … rather than spilling out. Colour .ytkn-line &gt; .ytkn-sung differently from the plain words. Avoid big glows on .ytkn-sung: it&#x27;s clipped as it&#x27;s sung, so a glow shows a hard edge.
+- Timing: the card is up for about 3 seconds (longer while the host&#x27;s voice speaks). Have the song and singers readable within the first second. The fanfare&#x27;s big note is at about 0.4 seconds, a good moment for something to land.
+- Add &quot;@media (prefers-reduced-motion: reduce) { ... }&quot; turning off movement, and never flash the screen quickly.
+- Keep the words easy to read from across a room: big, high-contrast, and test with a long title (&quot;Don&#x27;t Stop Me Now (Remastered 2011) - Karaoke Version With Lyrics&quot;) and long names (&quot;Alexandra + Bartholomew + Link + Remi + Jamie&quot;). Names should be cut off (ellipsis or two lines at most), not overflow.
+
+## The playlists&#x27; cover (optional)
+
+The host&#x27;s playlists get a 1280 × 720 cover picture in the theme, drawn from cover.layers, bottom to top:
+
+- { &quot;image&quot;: &quot;assets/cover.png&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;width&quot;: 1280, &quot;height&quot;: 720, &quot;smooth&quot;: false, &quot;flip&quot;: false, &quot;opacity&quot;: 1 }: one of the theme&#x27;s pictures (the whole cover unless x/y/width/height are given), pixelated unless smooth, mirrored if flip.
+- { &quot;rect&quot;: [x, y, width, height], &quot;radius&quot;: 0, &quot;fill&quot;: &quot;#000&quot;, &quot;stroke&quot;: &quot;#fff&quot;, &quot;strokeWidth&quot;: 4, &quot;glow&quot;: &quot;#f0f&quot;, &quot;glowBlur&quot;: 20 }
+- { &quot;text&quot;: &quot;brand&quot; | &quot;name&quot; | &quot;line&quot;, &quot;x&quot;: 640, &quot;y&quot;: 360, &quot;maxWidth&quot;: 1000, &quot;size&quot;: 100, &quot;font&quot;: &quot;My Font&quot;, &quot;weight&quot;: &quot;700&quot;, &quot;fill&quot;: &quot;#fff&quot;, &quot;outline&quot;: &quot;#000&quot;, &quot;outlineWidth&quot;: 6, &quot;shadow&quot;: [4, 4, &quot;#000&quot;], &quot;glow&quot;: &quot;#f0f&quot;, &quot;glowBlur&quot;: 16, &quot;uppercase&quot;: true, &quot;align&quot;: &quot;center&quot;, &quot;format&quot;: &quot;★ {} ★&quot; }: brand is &quot;Karaoke Night&quot;, name is the theme&#x27;s name, line is the date of the night (or &quot;REQUEST PLAYLIST&quot;), centred on x, y and shrunk to fit maxWidth.
+
+## Pictures
+
+If you can run code, draw any pixel art with a small script (for example Node or Python writing PNGs), at the scene&#x27;s own size (such as 320 × 180), and show it scaled up with image-rendering: pixelated. Otherwise use SVG files, CSS gradients and shapes. Keep the middle of the scene calm enough for the words to read clearly over it.
+
+## When you&#x27;re done
+
+Give me every file, then tell me:
+1. Put the files in a folder (theme.json at its top), and zip it: on a Mac, select the files, right-click and choose Compress; on Windows, select them, right-click and choose Send to, then Compressed (zipped) folder.
+2. In Karaoke Night&#x27;s Karaoke Controls, open Settings, and under Card theme choose &quot;Add a theme…&quot; and pick the .zip. The preview in Now playing shows the card when a song starts.
+3. If it says the theme has a mistake, the browser&#x27;s console (right-click the page, Inspect, Console) says what. Adding a theme with the same id again replaces it, so fix it and add it again.</pre>
+      </div>
+
+      <h2 id="example">An example</h2>
+      <p>The smallest theme is three files. This one's a pink neon sign: <a href="./themes/neon-sign.zip" download>download it</a> to try it, or use it as a start.</p>
+      <figure class="example-shot"><img src="./images/theme-neon-sign.jpg" alt="The Neon Sign example: the song and singers in a glowing pink frame, with their pixel animals" loading="lazy" /></figure>
+      <h3><code>theme.json</code></h3>
+      <pre>{
+  &quot;format&quot;: 1,
+  &quot;id&quot;: &quot;neon-sign&quot;,
+  &quot;name&quot;: &quot;Neon Sign&quot;
+}</pre>
+      <h3><code>card.html</code></h3>
+      <pre>&lt;div class=&quot;sign&quot;&gt;
+  &lt;p class=&quot;intro&quot;&gt;&lt;ytkn-text key=&quot;intro&quot;&gt;&lt;/ytkn-text&gt;&lt;/p&gt;
+  &lt;div class=&quot;song&quot;&gt;&lt;ytkn-song-lines width=&quot;16&quot; at=&quot;0.6&quot; for=&quot;2.4&quot;&gt;&lt;/ytkn-song-lines&gt;&lt;/div&gt;
+  &lt;p class=&quot;by&quot;&gt;&lt;ytkn-text key=&quot;titleCardPerformedBy&quot;&gt;&lt;/ytkn-text&gt; &lt;strong&gt;&lt;ytkn-singers&gt;&lt;/ytkn-singers&gt;&lt;/strong&gt;&lt;/p&gt;
+  &lt;div class=&quot;animals&quot;&gt;&lt;ytkn-animals most=&quot;4&quot;&gt;&lt;/ytkn-animals&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+      <h3><code>theme.css</code></h3>
+      <pre>/* &amp; is the card. --u is a pixel of a 320 × 180 screen, so it fits any size */
+&amp; {
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  background: radial-gradient(circle at 50% 40%, #2a0f4a, #0b0414);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+/* A pink neon sign, flickering on */
+.sign {
+  position: absolute;
+  inset: calc(14 * var(--u)) calc(30 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  padding: calc(8 * var(--u));
+  border: calc(2 * var(--u)) solid #ff4fd8;
+  border-radius: calc(12 * var(--u));
+  box-shadow: 0 0 calc(8 * var(--u)) #ff4fd8, inset 0 0 calc(8 * var(--u)) #ff4fd8;
+  animation: flicker 0.8s steps(4) both;
+}
+
+.intro {
+  margin: 0;
+  font-size: calc(8 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7af3ff;
+}
+
+/* The song: white, going yellow as it&#x27;s sung, a pink ball bouncing along */
+.song {
+  max-width: 100%;
+  font-size: calc(18 * var(--u));
+  font-weight: 800;
+}
+
+.ytkn-line &gt; div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ytkn-line &gt; .ytkn-sung {
+  color: #ffe066;
+}
+
+.ytkn-ball {
+  bottom: 100%;
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  margin-left: calc(-2.5 * var(--u));
+  border-radius: 50%;
+  background: #ff4fd8;
+}
+
+.by {
+  margin: 0;
+  font-size: calc(10 * var(--u));
+  color: #ffc6f2;
+}
+
+/* The singers&#x27; pixel animals, 20 × 33 each */
+.animals {
+  display: flex;
+  gap: calc(4 * var(--u));
+}
+
+.animals img {
+  width: calc(20 * var(--u));
+  height: calc(33 * var(--u));
+}
+
+@keyframes flicker {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign { animation: none; }
+}</pre>
+      <p>The themes that come with Karaoke Night are made the same way, with pixel art drawn by a script: see <a href="https://github.com/joshthompson/karaoke-night/tree/main/extension/themes">extension/themes</a> on GitHub.</p>
+
+      <h2 id="files">What's in a theme</h2>
+      <pre>my-theme/
+  theme.json     what it is (required)
+  card.html      the card (required)
+  theme.css      how it looks
+  assets/        pictures and fonts, in any folders you like</pre>
+      <p>To zip it on a Mac, select the files, right-click and choose <strong>Compress</strong>. On Windows, select them, right-click and choose <strong>Send to → Compressed (zipped) folder</strong>. Zipping the folder itself works too.</p>
+      <ul>
+        <li>5 MB of files at most, and 200 files.</li>
+        <li>Files can be <code>.html</code>, <code>.css</code>, <code>.json</code>, <code>.txt</code>, <code>.md</code>, pictures (<code>.png</code>, <code>.jpg</code>, <code>.gif</code>, <code>.webp</code>, <code>.svg</code>) and fonts (<code>.woff2</code>, <code>.woff</code>, <code>.ttf</code>, <code>.otf</code>). Anything else is left out.</li>
+        <li>If something's wrong with it, adding it says so, and the browser's console says what (right-click the page, choose <strong>Inspect</strong>, then <strong>Console</strong>). Adding a theme with the same <code>id</code> again replaces it.</li>
+      </ul>
+
+      <h2 id="theme-json">theme.json</h2>
+      <pre>{
+  "format": 1,
+  "id": "my-theme",
+  "name": "My Theme",
+  "names": { "de": "Mein Thema", "pt_BR": "Meu tema" },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Pixelify Sans", "file": "assets/pixelify-sans.woff2", "weight": "400 700" }
+  ],
+  "strings": {
+    "brand": { "en": "Merry Karaoke", "de": "Frohes Karaoke" }
+  },
+  "cover": { "layers": [] }
+}</pre>
+      <ul>
+        <li><code>format</code>: always <code>1</code>.</li>
+        <li><code>id</code>: lowercase letters, numbers and dashes, up to 40 characters.</li>
+        <li><code>name</code>: up to 40 characters, as it's listed in the settings. <code>names</code> gives it in other languages (<code>de</code>, <code>es</code>, <code>pt_BR</code>, <code>zh_TW</code>…).</li>
+        <li><code>card</code> and <code>style</code>: the card's HTML and CSS, <code>card.html</code> and <code>theme.css</code> if you leave them out.</li>
+        <li><code>fonts</code>: the fonts to load, each with the <code>family</code> the CSS calls it, its <code>file</code>, and optionally its <code>weight</code> and <code>style</code>. Fonts have to be listed here: <code>@font-face</code> in the CSS is ignored. Only use fonts whose licence lets you share them, such as the SIL Open Font License.</li>
+        <li><code>strings</code>: your own words, in as many languages as you like (<code>en</code> is required). Show them with <code>&lt;ytkn-text key="brand"&gt;</code>.</li>
+        <li><code>cover</code>: the picture on the host's playlists (see <a href="#cover">The playlists' cover</a>).</li>
+      </ul>
+
+      <h2 id="card-html">card.html</h2>
+      <p>The card is your HTML in a box the size of the video. Use your own elements, and these tags where Karaoke Night should fill something in:</p>
+      <dl class="tags">
+        <dt><code>&lt;ytkn-song&gt;</code></dt>
+        <dd>The song's title.</dd>
+        <dt><code>&lt;ytkn-song-lines width="15" at="0.6" for="2.6"&gt;</code></dt>
+        <dd>The song's title as karaoke lines: one, or two if it's longer than <code>width</code> (about how many capital Ms fit on a line). Each line is a <code>div.ytkn-line</code> with the words in it twice: plain, then again in <code>.ytkn-sung</code>, which is coloured in from the left as the line's "sung", from <code>at</code> seconds, taking <code>for</code> seconds for all of the lines. A <code>span.ytkn-ball</code> moves along each line as it's sung, if you give it a look.</dd>
+        <dt><code>&lt;ytkn-singers&gt;</code></dt>
+        <dd>Who's singing, such as "Jamie + Remi".</dd>
+        <dt><code>&lt;ytkn-text key="…"&gt;</code></dt>
+        <dd>Words in the language in use: one of your <code>strings</code>, or <code>intro</code> ("Presenting", or "Last song of the night" for the last song), <code>titleCardPresenting</code>, <code>titleCardPerformedBy</code> ("Performed by"), <code>lastSongOfNight</code>, <code>titleCardSingerLabel</code> ("singer :"), <code>titleCardSongLabel</code> ("song title :") or <code>titleCardVolume</code> ("Volume").</dd>
+        <dt><code>&lt;ytkn-letters&gt;Karaoke Night&lt;/ytkn-letters&gt;</code></dt>
+        <dd>Its words (or <code>key</code>'s), a letter at a time, to animate: each word's a <code>span.ytkn-word</code>, each letter a <code>span</code> with <code>--ytkn-i</code> (0, 1, 2…).</dd>
+        <dt><code>&lt;ytkn-animals most="4" kind="standing"&gt;</code></dt>
+        <dd>The singers' pixel animals, up to <code>most</code>: each is a <code>span.ytkn-animal</code> with <code>--ytkn-i</code>, holding an <code>img</code>. Standing animals are 20 × 33 pixels; <code>kind="avatar"</code> gives just the head, 20 × 21.</dd>
+        <dt><code>&lt;ytkn-repeat count="24"&gt;</code></dt>
+        <dd>What's inside it, <code>count</code> times (up to 100), each copy with <code>--ytkn-i</code> and <code>--ytkn-n</code>. Good for lights, confetti and the like.</dd>
+        <dt><code>&lt;ytkn-if last&gt;</code>, <code>&lt;ytkn-if not-last&gt;</code></dt>
+        <dd>What's inside it, only for the last song of the night, or only for the others.</dd>
+      </dl>
+      <p>The card itself is <code>div.ytkn-title-card.ytkn-theme-card</code>, with <code>--ytkn-animals</code> (how many animals there are) and, on the last song of the night, the <code>ytkn-last</code> attribute.</p>
+      <p>Only some tags can be used: <code>div</code>, <code>span</code>, <code>p</code>, <code>small</code>, <code>strong</code>, <code>em</code>, <code>b</code>, <code>i</code>, <code>br</code>, <code>img</code>, <code>header</code>, <code>footer</code>, <code>section</code> and the tags above, with the attributes <code>class</code>, <code>style</code>, <code>aria-hidden</code>, <code>aria-label</code>, <code>alt</code>, <code>role</code> and the tags' own. An <code>img</code>'s <code>src</code> has to be one of the theme's files. Everything else, such as scripts and links, is taken out.</p>
+
+      <h2 id="theme-css">theme.css</h2>
+      <p>Your CSS only applies to the card: it's put inside the card's own rule, so <code>&amp;</code> is the card.</p>
+      <ul>
+        <li><strong>Size things to the card</strong>, which is a size container: use <code>cqh</code> and <code>cqw</code>, not pixels. The example's <code>--u</code> is a pixel of a 320 × 180 screen that always fits the card, so a layout made in it looks the same on the big screen and in Karaoke Controls' little preview. Pixel art drawn at 320 × 180 stays sharp with <code>image-rendering: pixelated</code>.</li>
+        <li><strong>Pictures</strong> in <code>url(…)</code> have to be the theme's own files (<code>url('assets/sky.png')</code>), or written out as <code>data:image/png;base64,…</code> (or jpeg, gif or webp). Anything else shows nothing.</li>
+        <li><strong>Your <code>@keyframes</code></strong> are your own: they can't clash with anyone else's. The card's own <code>ytkn-theme-sing</code> and <code>ytkn-theme-ball-along</code>, which colour in the lines and move the ball, can be used by name.</li>
+        <li><strong>Left out:</strong> <code>@import</code>, <code>@font-face</code> (list fonts in theme.json), <code>@property</code> and the like, and <code>image-set()</code>, <code>src()</code>, <code>image()</code>, <code>element()</code> and <code>cross-fade()</code>.</li>
+        <li><strong>Timing:</strong> the card's up for about 3 seconds with the voice off, longer while the host speaks. Get the song and singers on screen in the first second. The fanfare's big note is at about 0.4 seconds.</li>
+        <li><strong>Long titles and names:</strong> make lines end in … (<code>.ytkn-line &gt; div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }</code>), and try your theme with a long title and four singers.</li>
+        <li><strong>Motion:</strong> add a <code>@media (prefers-reduced-motion: reduce)</code> block that stops what moves, and don't flash the screen.</li>
+        <li><strong>Chrome 120</strong> is the oldest Karaoke Night runs on, so avoid newer CSS such as <code>mod()</code>, <code>rem()</code> and <code>round()</code>.</li>
+      </ul>
+
+      <h2 id="cover">The playlists' cover</h2>
+      <p>When the host makes the night's playlist or the requests playlist, Karaoke Night gives it a 1280 × 720 cover in the card theme. Without <code>cover</code>, a theme gets the classic one. With it, the cover is drawn from its layers, bottom to top:</p>
+      <pre>"cover": {
+  "layers": [
+    { "image": "assets/scene.png" },
+    { "rect": [200, 170, 880, 290], "radius": 10, "fill": "#140c22", "stroke": "#f5c542", "strokeWidth": 10 },
+    { "text": "brand", "x": 640, "y": 255, "maxWidth": 720, "size": 72, "font": "Pixelify Sans", "fill": "#ffd84a" },
+    { "text": "line", "x": 640, "y": 370, "maxWidth": 800, "size": 108, "fill": "#ffffff", "outline": "#140c22", "outlineWidth": 8, "uppercase": true }
+  ]
+}</pre>
+      <ul>
+        <li><code>image</code>: one of the theme's pictures, over the whole cover unless you give <code>x</code>, <code>y</code>, <code>width</code> and <code>height</code>. It's pixelated unless <code>smooth</code> is <code>true</code>, and mirrored if <code>flip</code> is <code>true</code>.</li>
+        <li><code>rect</code>: <code>[x, y, width, height]</code>, with <code>radius</code>, <code>fill</code>, <code>stroke</code>, <code>strokeWidth</code>, and a <code>glow</code> colour with <code>glowBlur</code>.</li>
+        <li><code>text</code>: <code>"brand"</code> (Karaoke Night), <code>"name"</code> (the theme's name) or <code>"line"</code> (the night's date, or REQUEST PLAYLIST), centred on <code>x</code>, <code>y</code>, up to <code>size</code> pixels and smaller if it'd be wider than <code>maxWidth</code>. It also takes <code>font</code>, <code>weight</code>, <code>fill</code>, <code>outline</code> with <code>outlineWidth</code>, <code>shadow</code> (<code>[x, y, colour]</code>), <code>glow</code> with <code>glowBlur</code>, <code>uppercase</code>, <code>align</code> and <code>format</code> (such as <code>"PLAY ▶ {}"</code>).</li>
+        <li><code>opacity</code> works on any layer.</li>
+      </ul>
+
+      <h2>Questions?</h2>
+      <p>Made something you'd like to share, or stuck? <a href="https://github.com/joshthompson/karaoke-night/issues">Open an issue on GitHub</a>.</p>
+    </main>
+    <script>
+      // Copies the agent prompt
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        button.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent)
+          button.textContent = 'Copied'
+          setTimeout(() => { button.textContent = 'Copy the prompt' }, 2000)
+        })
+      }
+    </script>
+  </body>
+</html>

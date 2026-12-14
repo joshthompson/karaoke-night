@@ -1,0 +1,879 @@
+/*
+ * Scoop Busaroke (card.html), after the Scoop Bus Run Club's website and run
+ * game, in their own art (assets/). It's a card theme: this CSS is only for
+ * its card (& is the card). It's a 640×360
+ * scene, laid out in pixels of that art: --u is one, so at 1080p each is
+ * three of the screen's, and the art stays crisp. The website's header is
+ * its bottom 240, and the sky above it has the logo.
+ *
+ * What happens, from when it comes up (the fanfare's "DAAA!" is at 0.4s):
+ * the logo drops in and the sign pops up, its bulbs chasing and the speakers
+ * thumping, and the song's words start to light up as if they're being sung
+ * (from 0.6s, a line at a time: see <ytkn-song-lines>); the singers jog on the path;
+ * the bus comes in from the right at 400 a second, music notes blaring from
+ * it, scoops them
+ * (--scoop-at, from how far it has to go to reach them) and flicks them up
+ * out of sight; then they come back down in front of the sign into the
+ * spotlight (--land-at), and stay, microphones in hand, swaying, the notes
+ * floating up from them.
+ */
+& {
+  --u: calc(100cqh / 360);
+  --ink: #0f1f29;
+  --bus-red: #e0382f;
+  --wood: #bd9359;
+  --wood-light: #d1a671;
+  --wood-dark: #ad855a;
+  --wood-ink: #4a3215;
+
+  /* The front runner's right edge is this far from the scene's: */
+  --runners-from-right: calc(360 * var(--u));
+  /* and the bus (its scoop's tip) starts 8 past it, at 400 a second: */
+  --scoop-at: 0.92s;
+  /* Then each runner after, 34 further back, a little later */
+  --scoop-each: 0.085s;
+  --land-at: 1.8s;
+  --beat: 0.5s;
+
+  overflow: hidden;
+  background: #5ae2ff;
+  font-family: "Remi Pop", "Arial Black", system-ui, sans-serif;
+  font-size: calc(24 * var(--u));
+  line-height: 1.15;
+  color: var(--ink);
+  text-align: center;
+
+  > div {
+    position: absolute;
+  }
+}
+
+/* The scenery, layered as the website's header is */
+& {
+  .ytkn-scoop-sky {
+    inset: 0;
+    background: linear-gradient(to bottom, #cdfbff, #5ae2ff 45%);
+  }
+
+  .ytkn-scoop-sun {
+    top: calc(18 * var(--u));
+    left: 89%;
+    width: calc(60 * var(--u));
+    height: calc(60 * var(--u));
+    background: url('assets/sun.png') center / 100%;
+    animation: ytkn-scoop-sun 3s ease-in-out infinite;
+  }
+
+  /* Clouds drifting by, at their own speeds, already on their way */
+  .ytkn-scoop-cloud {
+    left: 100%;
+    width: calc(74 * var(--u));
+    height: calc(26 * var(--u));
+    background: url('assets/cloud1.png') center / 100%;
+    animation: ytkn-scoop-cloud 50s linear infinite;
+  }
+
+  .ytkn-scoop-cloud-1 {
+    top: calc(26 * var(--u));
+    animation-delay: -36s;
+  }
+
+  .ytkn-scoop-cloud-2 {
+    top: calc(118 * var(--u));
+    background-image: url('assets/cloud2.png');
+    animation-duration: 70s;
+    animation-delay: -12s;
+  }
+
+  .ytkn-scoop-cloud-3 {
+    top: calc(64 * var(--u));
+    animation-duration: 60s;
+    animation-delay: -50s;
+  }
+
+  .ytkn-scoop-hills-far,
+  .ytkn-scoop-hills-middle,
+  .ytkn-scoop-hills-near,
+  .ytkn-scoop-path {
+    left: 0;
+    right: 0;
+    background-repeat: repeat-x;
+  }
+
+  .ytkn-scoop-hills-far {
+    top: calc(190 * var(--u));
+    height: calc(43 * var(--u));
+    background-image: url('assets/bg3.png');
+    background-size: calc(357 * var(--u)) 100%;
+  }
+
+  .ytkn-scoop-house {
+    top: calc(185 * var(--u));
+    background: center / 100%;
+  }
+
+  .ytkn-scoop-house-1 {
+    left: 14%;
+    width: calc(51 * var(--u));
+    height: calc(60 * var(--u));
+    background-image: url('assets/house1.png');
+  }
+
+  .ytkn-scoop-house-2 {
+    right: 14%;
+    width: calc(66 * var(--u));
+    height: calc(80 * var(--u));
+    background-image: url('assets/house2.png');
+  }
+
+  .ytkn-scoop-hills-middle {
+    top: calc(210 * var(--u));
+    height: calc(46 * var(--u));
+    background-image: url('assets/bg2.png');
+    background-size: calc(482 * var(--u)) 100%;
+    background-position: calc(-120 * var(--u)) 0;
+  }
+
+  .ytkn-scoop-hills-near {
+    bottom: 0;
+    height: calc(150 * var(--u));
+    background-image: url('assets/bg1.png');
+    background-size: calc(1200 * var(--u)) 100%;
+    background-position: 50% 0;
+  }
+
+  .ytkn-scoop-tree {
+    background: center / 100%;
+  }
+
+  .ytkn-scoop-tree-1 {
+    top: calc(170 * var(--u));
+    left: 2%;
+    width: calc(87 * var(--u));
+    height: calc(120 * var(--u));
+    background-image: url('assets/tree1.png');
+  }
+
+  .ytkn-scoop-tree-2 {
+    top: calc(178 * var(--u));
+    right: 3%;
+    width: calc(56 * var(--u));
+    height: calc(110 * var(--u));
+    background-image: url('assets/tree2.png');
+  }
+
+  .ytkn-scoop-path {
+    top: calc(278 * var(--u));
+    height: calc(67 * var(--u));
+    background-image: url('assets/path.png');
+    background-size: calc(637 * var(--u)) 100%;
+  }
+
+  /* A few flowers in the grass, by the path */
+  .ytkn-scoop-flowers {
+    inset: 0;
+    --flower1: url('assets/flower1.png');
+    --flower2: url('assets/flower2.png');
+    --flower3: url('assets/flower3.png');
+    --f1: calc(12 * var(--u)) calc(14 * var(--u));
+    --f2: calc(11 * var(--u)) calc(11 * var(--u));
+    --f3: calc(12 * var(--u)) calc(12 * var(--u));
+    background:
+      var(--flower1) 6% calc(266 * var(--u)) / var(--f1) no-repeat,
+      var(--flower2) 19% calc(270 * var(--u)) / var(--f2) no-repeat,
+      var(--flower3) 33% calc(267 * var(--u)) / var(--f3) no-repeat,
+      var(--flower1) 71% calc(268 * var(--u)) / var(--f1) no-repeat,
+      var(--flower3) 88% calc(265 * var(--u)) / var(--f3) no-repeat,
+      var(--flower2) 12% calc(347 * var(--u)) / var(--f2) no-repeat,
+      var(--flower1) 47% calc(346 * var(--u)) / var(--f1) no-repeat,
+      var(--flower3) 79% calc(348 * var(--u)) / var(--f3) no-repeat;
+  }
+}
+
+/* SCOOP BUSAROKE: as the run game's title, bus red with a white outline and
+   a drop shadow, its letters bouncing one after another */
+.ytkn-scoop-logo {
+  --outline: calc(4 * var(--u));
+  top: calc(6 * var(--u));
+  left: 0;
+  right: 0;
+  font-size: calc(44 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--bus-red);
+  text-transform: uppercase;
+  text-shadow:
+    var(--outline) 0 #fff,
+    calc(var(--outline) * -1) 0 #fff,
+    0 var(--outline) #fff,
+    0 calc(var(--outline) * -1) #fff,
+    var(--outline) var(--outline) #fff,
+    calc(var(--outline) * -1) var(--outline) #fff,
+    var(--outline) calc(var(--outline) * -1) #fff,
+    calc(var(--outline) * -1) calc(var(--outline) * -1) #fff,
+    calc(7 * var(--u)) calc(9 * var(--u)) 0 rgb(15 31 41 / 0.45);
+
+  .ytkn-word {
+    display: inline-block;
+    margin: 0 0.12em;
+  }
+
+  /* Our mics either side, rocking to the beat */
+  .ytkn-scoop-mic {
+    display: inline-block;
+    width: calc(42 * var(--u));
+    height: calc(42 * var(--u));
+    margin: 0 calc(6 * var(--u));
+    vertical-align: calc(-2 * var(--u));
+    filter: drop-shadow(calc(5 * var(--u)) calc(6 * var(--u)) 0 rgb(15 31 41 / 0.45));
+    animation: ytkn-scoop-rock calc(var(--beat) * 2) steps(2, jump-none) infinite alternate;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .ytkn-scoop-mic-end img {
+    transform: scaleX(-1);
+  }
+
+  .ytkn-scoop-mic-end {
+    animation-direction: alternate-reverse;
+  }
+
+  .ytkn-word span {
+    display: inline-block;
+    animation:
+      ytkn-scoop-letter-in 0.5s calc(var(--ytkn-i) * 0.04s) cubic-bezier(0.2, 1.4, 0.4, 1) both,
+      ytkn-scoop-logo-bounce 2.6s calc(0.9s + var(--ytkn-i) * 0.08s) ease-in-out infinite;
+  }
+}
+
+/* The sign: the song and who's singing it on a wooden board, on two posts
+   down into the grass, with the singers on top once they've landed */
+.ytkn-scoop-sign {
+  top: calc(62 * var(--u));
+  left: 50%;
+  width: calc(440 * var(--u));
+  margin-left: calc(-220 * var(--u));
+  animation: ytkn-scoop-sign-in 0.5s 0.1s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  transform-origin: 50% 100%;
+
+  /* The posts */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(40 * var(--u));
+    width: calc(12 * var(--u));
+    height: calc(184 * var(--u));
+    border: var(--u) solid var(--wood-ink);
+    border-bottom: none;
+    background: linear-gradient(to right, var(--wood-light) 0 calc(4 * var(--u)), var(--wood-dark) 0);
+  }
+
+  &::before {
+    left: calc(72 * var(--u));
+  }
+
+  &::after {
+    right: calc(72 * var(--u));
+  }
+}
+
+/* The sign's wooden frame, lit up like a marquee along its top and bottom,
+   round a karaoke screen */
+.ytkn-scoop-board {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  border: calc(3 * var(--u)) solid var(--wood-ink);
+  /* Planks, and the frame inside its outline */
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 calc(10 * var(--u)),
+      var(--wood-dark) 0 calc(11 * var(--u))),
+    var(--wood-light);
+  box-shadow:
+    inset 0 0 0 calc(2 * var(--u)) var(--wood),
+    inset 0 calc(-3 * var(--u)) 0 calc(2 * var(--u)) var(--wood-dark);
+  /* Square-cut corners, a pixel at a time */
+  clip-path: polygon(
+    calc(3 * var(--u)) 0, calc(100% - 3 * var(--u)) 0,
+    100% calc(3 * var(--u)), 100% calc(100% - 3 * var(--u)),
+    calc(100% - 3 * var(--u)) 100%, calc(3 * var(--u)) 100%,
+    0 calc(100% - 3 * var(--u)), 0 calc(3 * var(--u)));
+}
+
+/* The last song of the night: a tag hung on the sign's corner, swinging */
+.ytkn-scoop-last {
+  position: absolute;
+  z-index: 2;
+  top: calc(-12 * var(--u));
+  right: calc(-26 * var(--u));
+  max-width: calc(150 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u)) calc(5 * var(--u));
+  border: calc(2 * var(--u)) solid var(--ink);
+  background: var(--bus-red);
+  box-shadow: 0 calc(3 * var(--u)) 0 rgb(0 0 0 / 0.35);
+  color: #fff;
+  font-size: calc(12 * var(--u));
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 var(--u) 0 var(--ink);
+  rotate: 8deg;
+  transform-origin: 50% 0;
+  animation:
+    ytkn-scoop-tag-in 0.4s 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both,
+    ytkn-scoop-tag-swing 2s 1s ease-in-out infinite alternate;
+}
+
+@keyframes ytkn-scoop-tag-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes ytkn-scoop-tag-swing {
+  to { rotate: 3deg; }
+}
+
+/* Every other bulb on, then the others: they chase round */
+.ytkn-scoop-bulbs {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(2 * var(--u)) calc(4 * var(--u));
+
+  span {
+    width: calc(5 * var(--u));
+    height: calc(5 * var(--u));
+    background: #7a5a20;
+    box-shadow: 0 0 0 var(--u) var(--wood-ink);
+    animation: ytkn-scoop-bulb var(--beat) steps(1) infinite;
+  }
+
+  span:nth-child(even) {
+    animation-delay: calc(var(--beat) / -2);
+  }
+}
+
+/* The screen: a karaoke video's blue, with the words on it */
+.ytkn-scoop-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  min-height: calc(80 * var(--u));
+  padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u));
+  border: calc(2 * var(--u)) solid var(--wood-ink);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 calc(2 * var(--u)), rgb(0 0 0 / 0.12) 0 calc(3 * var(--u))),
+    linear-gradient(to bottom, #1d3f8f, #0b1838);
+}
+
+/* The song, as karaoke words, a line at a time (see <ytkn-song-lines>): white,
+   outlined, and coloured in yellow, with a red outline, from the start of
+   each line as it's sung, a ball bouncing along over it */
+.ytkn-scoop-song {
+  --outline: calc(2 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  max-width: 100%;
+  font-size: calc(26 * var(--u));
+}
+
+.ytkn-line {
+  position: relative;
+  max-width: 100%;
+
+  > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* (Room for the outline, inside what's cut off) */
+    padding: var(--outline);
+    margin: calc(var(--outline) * -1);
+    color: #fff;
+    text-shadow:
+      var(--outline) 0 var(--ink),
+      calc(var(--outline) * -1) 0 var(--ink),
+      0 var(--outline) var(--ink),
+      0 calc(var(--outline) * -1) var(--ink),
+      var(--outline) var(--outline) var(--ink),
+      calc(var(--outline) * -1) var(--outline) var(--ink),
+      var(--outline) calc(var(--outline) * -1) var(--ink),
+      calc(var(--outline) * -1) calc(var(--outline) * -1) var(--ink);
+  }
+
+  > .ytkn-sung {
+    position: absolute;
+    inset: 0;
+    color: #ffd23f;
+    text-shadow:
+      var(--outline) 0 var(--bus-red),
+      calc(var(--outline) * -1) 0 var(--bus-red),
+      0 var(--outline) var(--bus-red),
+      0 calc(var(--outline) * -1) var(--bus-red),
+      var(--outline) var(--outline) var(--bus-red),
+      calc(var(--outline) * -1) var(--outline) var(--bus-red),
+      var(--outline) calc(var(--outline) * -1) var(--bus-red),
+      calc(var(--outline) * -1) calc(var(--outline) * -1) var(--bus-red);
+    animation: ytkn-scoop-sing var(--ytkn-sing-for) var(--ytkn-sing-at) linear both;
+  }
+}
+
+/* Only there while its line's sung */
+.ytkn-ball {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% - 1 * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  margin-left: calc(-3.5 * var(--u));
+  background: var(--bus-red);
+  box-shadow:
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) 0 #a8221b,
+    inset calc(2 * var(--u)) calc(2 * var(--u)) 0 #ff7a6e,
+    0 0 0 var(--u) var(--ink);
+  opacity: 0;
+  animation:
+    ytkn-scoop-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) linear,
+    ytkn-scoop-ball-bounce calc(var(--beat) / 2) var(--ytkn-sing-at) cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+
+.ytkn-scoop-name {
+  --outline: calc(2 * var(--u));
+  font-size: calc(24 * var(--u));
+  overflow-wrap: anywhere;
+  /* A long name, or a lot of them: two lines at most */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+
+  small {
+    font-size: 0.62em;
+    color: #8fd6ff;
+  }
+
+  span {
+    color: var(--bus-red);
+    text-shadow:
+      var(--outline) 0 #fff,
+      calc(var(--outline) * -1) 0 #fff,
+      0 var(--outline) #fff,
+      0 calc(var(--outline) * -1) #fff,
+      var(--outline) var(--outline) #fff,
+      calc(var(--outline) * -1) var(--outline) #fff,
+      var(--outline) calc(var(--outline) * -1) #fff,
+      calc(var(--outline) * -1) calc(var(--outline) * -1) #fff;
+  }
+}
+
+/* Speakers on the grass either side of the sign, thumping */
+.ytkn-scoop-speaker {
+  top: calc(234 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(52 * var(--u));
+  transform-origin: 50% 100%;
+  animation: ytkn-scoop-thump var(--beat) steps(1) infinite;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.ytkn-scoop-speaker-start {
+  left: calc(50% - 206 * var(--u));
+}
+
+.ytkn-scoop-speaker-end {
+  left: calc(50% + 172 * var(--u));
+}
+
+/* The spotlight on the path, where the singers land */
+.ytkn-scoop-spotlight {
+  top: calc(290 * var(--u));
+  left: 50%;
+  width: calc(280 * var(--u));
+  height: calc(62 * var(--u));
+  margin-left: calc(-140 * var(--u));
+  background: radial-gradient(closest-side, rgb(255 248 205 / 0.85), rgb(255 240 170 / 0.45) 60%, transparent);
+  animation: ytkn-scoop-spotlight 0.5s calc(var(--land-at) - 0.15s) steps(4, jump-none) both;
+}
+
+/* Music notes floating up, each from its own place, a little after the last */
+.ytkn-scoop-notes {
+  span {
+    position: absolute;
+    width: calc(18 * var(--u));
+    height: calc(22 * var(--u));
+    background: center / contain no-repeat;
+    opacity: 0;
+    animation: ytkn-scoop-note 2.2s calc(var(--ytkn-i) * 0.37s) ease-out infinite;
+  }
+}
+
+/* From the singers, once they've landed */
+.ytkn-scoop-singing {
+  top: calc(262 * var(--u));
+  left: 50%;
+
+  span {
+    animation-delay: calc(var(--land-at) + 0.4s + var(--ytkn-i) * 0.37s);
+  }
+
+  span:nth-child(1) { left: calc(-120 * var(--u)); }
+  span:nth-child(2) { left: calc(80 * var(--u)); }
+  span:nth-child(3) { left: calc(-70 * var(--u)); }
+  span:nth-child(4) { left: calc(110 * var(--u)); }
+  span:nth-child(5) { left: calc(-140 * var(--u)); }
+  span:nth-child(6) { left: calc(50 * var(--u)); }
+
+  span:nth-child(1) { background-image: url('assets/note-0.svg'); }
+  span:nth-child(2) { background-image: url('assets/note-1.svg'); }
+  span:nth-child(3) { background-image: url('assets/note-2.svg'); }
+  span:nth-child(4) { background-image: url('assets/note-3.svg'); }
+  span:nth-child(5) { background-image: url('assets/note-4.svg'); }
+  span:nth-child(6) { background-image: url('assets/note-5.svg'); }
+}
+
+/* Blaring from the bus, as it drives by */
+.ytkn-scoop-blaring {
+  top: calc(-6 * var(--u));
+  left: calc(70 * var(--u));
+
+  span {
+    animation-duration: 1.2s;
+    animation-delay: calc(var(--ytkn-i) * 0.3s);
+  }
+
+  span:nth-child(2) { left: calc(60 * var(--u)); }
+  span:nth-child(3) { left: calc(120 * var(--u)); }
+  span:nth-child(4) { left: calc(30 * var(--u)); }
+
+  span:nth-child(1) { background-image: url('assets/note-1.svg'); }
+  span:nth-child(2) { background-image: url('assets/note-2.svg'); }
+  span:nth-child(3) { background-image: url('assets/note-3.svg'); }
+  span:nth-child(4) { background-image: url('assets/note-4.svg'); }
+}
+
+/* The singers' animals, two pixels of the art to each of theirs (20 by 33).
+   (Each is an image in a .ytkn-animal, which makes no box of its own.) */
+.ytkn-animal {
+  display: contents;
+}
+
+.ytkn-scoop-runners img,
+.ytkn-scoop-landed img {
+  width: calc(40 * var(--u));
+  height: calc(66 * var(--u));
+  image-rendering: pixelated;
+}
+
+/* Back down in the middle of the path once they've landed, in a row, in
+   front of the sign (and the bus long gone) */
+.ytkn-scoop-landed {
+  top: calc(268 * var(--u));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+
+  img {
+    transform-origin: 50% 100%;
+    animation:
+      ytkn-scoop-land 0.6s calc(var(--land-at) + var(--ytkn-i) * 0.09s) cubic-bezier(0.3, 0, 0.6, 1) both,
+      ytkn-scoop-sway 1s calc(var(--land-at) + 0.6s + var(--ytkn-i) * 0.09s) steps(2, jump-none) infinite alternate;
+  }
+}
+
+/* On the path, jogging, one behind the other, until the bus gets them */
+.ytkn-scoop-runners {
+  top: calc(272 * var(--u));
+  right: var(--runners-from-right);
+
+  img {
+    position: absolute;
+    top: 0;
+    right: calc(var(--ytkn-i) * 34 * var(--u));
+    animation:
+      ytkn-scoop-jog 0.3s steps(2, jump-none) infinite alternate,
+      ytkn-scoop-fly 0.8s calc(var(--scoop-at) + var(--ytkn-i) * var(--scoop-each)) cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  }
+
+  /* A bit of a pack, not a queue */
+  .ytkn-animal:nth-child(even) img {
+    top: calc(4 * var(--u));
+  }
+}
+
+/* The Scoop Bus, put together as the website's header does it: the back of
+   the bus through its windows, the wheels, the body and the scoop out front.
+   It drives by from the right, bobbing along. */
+.ytkn-scoop-bus {
+  top: calc(212 * var(--u));
+  left: calc(100% + 30 * var(--u));
+  width: calc(247 * var(--u));
+  height: calc(127 * var(--u));
+  animation: ytkn-scoop-drive 3.25s linear both;
+
+  > div {
+    position: absolute;
+    background: center / 100% no-repeat;
+  }
+
+  .ytkn-scoop-bus-shadow {
+    left: calc(-20 * var(--u));
+    top: calc(107 * var(--u));
+    width: calc(270 * var(--u));
+    height: calc(50 * var(--u));
+    background-image: url('assets/shadow.png');
+    opacity: 0.1;
+  }
+
+  .ytkn-scoop-bus-back,
+  .ytkn-scoop-bus-body {
+    inset: 0;
+    animation: ytkn-scoop-bob 0.3s steps(2, jump-none) infinite alternate;
+  }
+
+  .ytkn-scoop-bus-back {
+    background-image: url('assets/bus-back.png');
+  }
+
+  .ytkn-scoop-bus-body {
+    background-image: url('assets/bus.png');
+  }
+
+  .ytkn-scoop-bus-windows {
+    left: calc(26 * var(--u));
+    top: calc(26 * var(--u));
+    width: calc(212 * var(--u));
+    height: calc(40 * var(--u));
+    background-image: url('assets/windows.png');
+    opacity: 0.75;
+    animation: ytkn-scoop-bob 0.3s steps(2, jump-none) infinite alternate;
+  }
+
+  .ytkn-scoop-bus-wheel {
+    animation: ytkn-scoop-bob 0.3s steps(2, jump-none) infinite alternate-reverse;
+  }
+
+  .ytkn-scoop-bus-wheel-1 {
+    left: calc(73 * var(--u));
+    top: calc(105 * var(--u));
+    width: calc(34 * var(--u));
+    height: calc(38 * var(--u));
+    background-image: url('assets/wheel1.png');
+  }
+
+  .ytkn-scoop-bus-wheel-2 {
+    left: calc(5 * var(--u));
+    top: calc(103 * var(--u));
+    width: calc(34 * var(--u));
+    height: calc(38 * var(--u));
+    background-image: url('assets/wheel2.png');
+  }
+
+  .ytkn-scoop-bus-wheel-3 {
+    left: calc(160 * var(--u));
+    top: calc(105 * var(--u));
+    width: calc(19 * var(--u));
+    height: calc(23 * var(--u));
+    background-image: url('assets/wheel3.png');
+  }
+
+  .ytkn-scoop-bus-wheel-4 {
+    left: calc(197 * var(--u));
+    top: calc(102 * var(--u));
+    width: calc(26 * var(--u));
+    height: calc(30 * var(--u));
+    background-image: url('assets/wheel4.png');
+  }
+
+  /* Up it goes as it reaches each runner, as on the website */
+  .ytkn-scoop-bus-scoop {
+    left: calc(-22 * var(--u));
+    top: calc(94 * var(--u));
+    width: calc(88 * var(--u));
+    height: calc(57 * var(--u));
+    background-image: url('assets/scoop.png');
+    animation: ytkn-scoop-flick calc(0.25s + (var(--ytkn-animals) - 1) * var(--scoop-each)) calc(var(--scoop-at) - 0.06s) ease-in-out both;
+  }
+}
+
+@keyframes ytkn-scoop-rock {
+  from { rotate: -8deg; }
+  to { rotate: 8deg; }
+}
+
+@keyframes ytkn-scoop-bulb {
+  0% {
+    background: #fff3b0;
+    box-shadow: 0 0 0 var(--u) var(--wood-ink), 0 0 calc(4 * var(--u)) var(--u) #ffd23f;
+  }
+  50% {
+    background: #7a5a20;
+    box-shadow: 0 0 0 var(--u) var(--wood-ink);
+  }
+}
+
+@keyframes ytkn-scoop-sing {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes ytkn-scoop-ball-along {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes ytkn-scoop-ball-bounce {
+  from { translate: 0 0; }
+  to { translate: 0 calc(-7 * var(--u)); }
+}
+
+@keyframes ytkn-scoop-thump {
+  0% { transform: scale(1.06, 1.04); }
+  20% { transform: none; }
+}
+
+@keyframes ytkn-scoop-spotlight {
+  from { opacity: 0; }
+}
+
+@keyframes ytkn-scoop-note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-10deg);
+  }
+  15% { opacity: 1; }
+  50% { transform: translate(calc(10 * var(--u)), calc(-45 * var(--u))) rotate(10deg); }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-6 * var(--u)), calc(-90 * var(--u))) rotate(-10deg);
+  }
+}
+
+@keyframes ytkn-scoop-sun {
+  50% { scale: 1.06; }
+}
+
+@keyframes ytkn-scoop-cloud {
+  from { translate: 0; }
+  to { translate: calc(-100cqw - 80 * var(--u)); }
+}
+
+@keyframes ytkn-scoop-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-60 * var(--u))) scale(0.3);
+  }
+}
+
+@keyframes ytkn-scoop-logo-bounce {
+  0%, 15.4%, 100% { transform: none; }
+  7.7% { transform: translateY(calc(-8 * var(--u))) rotate(-3deg); }
+}
+
+@keyframes ytkn-scoop-sign-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(30 * var(--u))) scale(0.7);
+  }
+}
+
+@keyframes ytkn-scoop-jog {
+  to { transform: translateY(calc(-3 * var(--u))); }
+}
+
+/* Flicked up and away over the bus, spinning */
+@keyframes ytkn-scoop-fly {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    translate: calc(-90 * var(--u)) calc(-460 * var(--u));
+    rotate: -540deg;
+  }
+}
+
+/* Down onto the sign from the sky, and a little bounce */
+@keyframes ytkn-scoop-land {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(-300 * var(--u))) rotate(200deg);
+  }
+  1% { opacity: 1; }
+  70% { transform: translateY(0) scale(1.1, 0.85); }
+  85% { transform: translateY(calc(-8 * var(--u))) scale(0.95, 1.05); }
+  100% { transform: none; }
+}
+
+@keyframes ytkn-scoop-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+@keyframes ytkn-scoop-drive {
+  to { translate: calc(-1300 * var(--u)); }
+}
+
+@keyframes ytkn-scoop-bob {
+  to { transform: translateY(calc(-1 * var(--u))); }
+}
+
+@keyframes ytkn-scoop-flick {
+  0%, 100% { transform: none; }
+  20%, 70% { transform: translateY(calc(-40 * var(--u))) rotate(10deg); }
+}
+
+/* Without the motion: no bus, the singers already in front of the sign, and
+   the clouds still */
+@media (prefers-reduced-motion: reduce) {
+  & {
+    .ytkn-scoop-runners,
+    .ytkn-scoop-bus,
+    .ytkn-scoop-notes,
+    .ytkn-ball {
+      display: none;
+    }
+
+    &,
+    * {
+      animation: none !important;
+    }
+
+    .ytkn-scoop-cloud-1 {
+      left: 6%;
+    }
+
+    .ytkn-scoop-cloud-2 {
+      left: 84%;
+    }
+
+    .ytkn-scoop-cloud-3 {
+      left: 18%;
+    }
+  }
+}

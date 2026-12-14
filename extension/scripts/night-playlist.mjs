@@ -4,6 +4,7 @@ import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
 import { RemoteConfig } from './remote-config.mjs'
+import { PlaylistCover } from './playlist-cover.mjs'
 
 /**
  * Each song queued goes into a private playlist of the night on the YouTube
@@ -80,10 +81,13 @@ async function addNow(videoId) {
     }
     // Deleted since, perhaps: start another
   }
-  const title = `Karaoke Night - ${formatDate(new Date())}`
+  const date = new Date()
+  const title = `Karaoke Night - ${formatDate(date)}`
   const playlistId = await createPlaylist(title, videoId)
   await save({ playlistId, title, createdAt: Date.now(), videoIds: [videoId] })
   console.log(`YTKN Night playlist: made "${title}"`)
+  // Its cover, in the card theme, with the date (without holding up the songs)
+  PlaylistCover.upload(playlistId, { theme: (await State.load()).cardTheme, kind: 'night', date })
 }
 
 /**

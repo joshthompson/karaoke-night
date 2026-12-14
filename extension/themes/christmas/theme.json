@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "christmas",
+  "name": "Christmas",
+  "names": {
+    "ar": "عيد الميلاد", "cy": "Nadolig", "de": "Weihnachten", "es": "Navidad", "fr": "Noël",
+    "hi": "क्रिसमस", "id": "Natal", "it": "Natale", "ja": "クリスマス", "ko": "크리스마스",
+    "nl": "Kerstmis", "pl": "Boże Narodzenie", "pt_BR": "Natal", "pt_PT": "Natal", "ru": "Рождество",
+    "sv": "Jul", "th": "คริสต์มาส", "tr": "Noel", "vi": "Giáng sinh", "zh_TW": "聖誕節"
+  },
+  "season": { "from": "12-01", "to": "12-26" },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Pixelify Sans", "file": "assets/fonts/pixelify-sans.woff2", "weight": "400 700" }
+  ],
+  "cover": {
+    "layers": [
+      { "image": "assets/scene.png" },
+      { "rect": [140, 168, 860, 300], "fill": "#b51f2e", "stroke": "#ffd84a", "strokeWidth": 12 },
+      { "rect": [128, 156, 884, 324], "stroke": "#2a0a10", "strokeWidth": 6 },
+      { "rect": [120, 142, 900, 30], "radius": 14, "fill": "#ffffff", "stroke": "#cfdcf3", "strokeWidth": 4 },
+      { "text": "brand", "x": 570, "y": 250, "maxWidth": 700, "size": 68, "font": "Pixelify Sans", "weight": "700", "fill": "#ffd84a", "outline": "#5a0a14", "outlineWidth": 6 },
+      { "text": "line", "x": 570, "y": 370, "maxWidth": 780, "size": 112, "font": "Pixelify Sans", "weight": "700", "fill": "#ffffff", "outline": "#5a0a14", "outlineWidth": 8, "uppercase": true }
+    ]
+  }
+}

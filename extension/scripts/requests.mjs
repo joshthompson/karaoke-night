@@ -4,6 +4,7 @@ import { Playlists } from './playlists.mjs'
 import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
+import { PlaylistCover } from './playlist-cover.mjs'
 
 /**
  * Song requests (an experiment): guests add songs to a collaborative
@@ -52,10 +53,10 @@ const PANEL_RETRY_AFTER = 2000
 
 /**
  * Making tonight's playlist, step by step, as the Kiosk shows it: YouTube's
- * "New playlist" form, the playlist, then its invite link. Each names its
- * message.
+ * "New playlist" form, the playlist, its invite link, then its cover (see
+ * PlaylistCover). Each names its message.
  */
-export const MAKING_STEPS = ['requestsStepForm', 'requestsStepCreate', 'requestsStepInvite']
+export const MAKING_STEPS = ['requestsStepForm', 'requestsStepCreate', 'requestsStepInvite', 'requestsStepCover']
 
 /** @type {'making' | 'signedOut' | 'failed' | 'gone' | null} How making tonight's playlist is going, in this tab: being made, couldn't be (signed out, or it failed), or the last one's gone from YouTube. null otherwise */
 let status = null
@@ -289,6 +290,10 @@ async function makePlaylist() {
       throw new Error('No invite link for it')
     }
     console.log(`YTKN Requests: made "${title}"`)
+    // Its cover, in the card theme. (It's fine without: upload never throws,
+    // and it keeps YouTube's own if it can't be put on)
+    setStep(3)
+    await PlaylistCover.upload(id, { theme: (await State.load()).cardTheme, kind: 'requests' })
     return { id, link }
   } catch (error) {
     // (Not left on the account, half made)

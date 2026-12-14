@@ -391,6 +391,10 @@
     "message": "Next award",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Close the awards",
+    "description": "Button on the Player while it's showing a past night's awards again (from the Kiosk's history): closes them, back to the stage"
+  },
   "awardOpeningAct": {
     "message": "Opening act",
     "description": "Award: whoever sang the first song of the night"
@@ -402,6 +406,34 @@
   "awardBestDuo": {
     "message": "Best duo",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Deep cut",
+    "description": "Award: the song with the fewest views on YouTube, the night's most obscure pick"
+  },
+  "awardCrowdPleaser": {
+    "message": "Crowd pleaser",
+    "description": "Award: the song with the most views on YouTube, the night's biggest hit"
+  },
+  "awardClosingAct": {
+    "message": "Closing act",
+    "description": "Award: whoever sang the night's last song (the opposite of awardOpeningAct)"
+  },
+  "awardShortAndSweet": {
+    "message": "Short and sweet",
+    "description": "Award: the shortest song of the night (the opposite of awardMarathon)"
+  },
+  "awardSocialButterfly": {
+    "message": "Social butterfly",
+    "description": "Award: whoever sang duets with the most different people"
+  },
+  "awardRequestHero": {
+    "message": "Request hero",
+    "description": "Award: whoever sang the most songs that guests asked for with song requests"
+  },
+  "awardEncore": {
+    "message": "Encore!",
+    "description": "Award: a song sung more than once in the night, to whoever sang it again"
   },
   "voiceAwardsStart": {
     "message": "What a night! Time for tonight's awards.",
@@ -460,6 +492,86 @@
   "voiceAwardBestDuo": {
     "message": "Best duo of the night: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "For the deepest cut of the night, a song hardly anyone's heard of: $NAME$!",
+    "description": "Said out loud: the award for the song least watched on YouTube (awardDeepCut). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "The crowd pleaser award, for the biggest hit of the night, goes to $NAME$!",
+    "description": "Said out loud: the award for the song most watched on YouTube (awardCrowdPleaser). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "And closing the night, it was $NAME$!",
+    "description": "Said out loud: the award for singing the last song (awardClosingAct). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "Short and sweet, for the shortest song: $NAME$!",
+    "description": "Said out loud: the award for the shortest song (awardShortAndSweet). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "Our social butterfly, who sang with the most people: $NAME$!",
+    "description": "Said out loud: the award for singing with the most people (awardSocialButterfly). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "For singing the most of your requests, our request hero: $NAME$!",
+    "description": "Said out loud: the award for singing the most guests' requests (awardRequestHero). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Encore! For singing a song we'd already heard tonight: $NAME$!",
+    "description": "Said out loud: the award for singing a song again (awardEncore). $NAME$ is who",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "The speed demon award, for singing the fastest, goes to $NAME$!",
+    "description": "Said out loud: the award for the song sung fastest (awardSpeedDemon). $NAME$ is who",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -545,11 +657,11 @@
   },
   "settingRequestsAutoAccept": {
     "message": "Auto accept",
-    "description": "Sub option (a switch) under settingRequests in Settings, only while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
+    "description": "A small switch in the requests heading (see requests), on the Kiosk's search panel while song requests are on: each song guests request goes straight into the queue, with nobody picked to sing it yet. Keep it short."
   },
   "settingRequestsAutoAcceptInfo": {
     "message": "Songs guests request go straight into the queue, with nobody singing them yet. Pick a singer in the queue whenever you like, or let whoever grabs the mic sing it.",
-    "description": "Explains settingRequestsAutoAccept (an (i) tip). The queue is the list of songs to come; the host can pick a singer for a song there later."
+    "description": "Tooltip of settingRequestsAutoAccept. The queue is the list of songs to come; the host can pick a singer for a song there later."
   },
   "settingRequestsCode": {
     "message": "Request code during songs",
@@ -583,9 +695,13 @@
     "message": "No requests yet. Guests scan the code on the Player to add songs.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "No requests waiting. Songs guests add go straight into the queue.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Auto accept is on",
+    "description": "Under requests, when no request is waiting and Auto accept (settingRequestsAutoAccept) is on: the heading of a short note saying so. The switch for it is in the requests heading"
+  },
+  "requestsAutoOnText": {
+    "message": "Songs guests add go straight into the queue. Pick who sings them there.",
+    "description": "Under requestsAutoOn: what Auto accept does. The queue is the list of songs to come; the host can pick who sings each there later"
   },
   "requestsMakeText": {
     "message": "Make tonight's requests playlist on your YouTube account. Guests then scan the code on the Player to add songs to it.",
@@ -609,7 +725,7 @@
   },
   "requestsStep": {
     "message": "Step $STEP$ of $TOTAL$: $NAME$",
-    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate or requestsStepInvite",
+    "description": "Under requestsMaking, under a thin progress bar: which step of making tonight's requests playlist it's on. $NAME$ is one of requestsStepForm, requestsStepCreate, requestsStepInvite or requestsStepCover",
     "placeholders": {
       "step": {
         "content": "$1",
@@ -636,6 +752,10 @@
   "requestsStepInvite": {
     "message": "Getting the invite link for guests",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Adding the playlist's cover",
+    "description": "A step of making the requests playlist (see requestsStep): putting a picture on it as its cover, in the card theme (with Karaoke Night and the theme's name)"
   },
   "requestsSignedOut": {
     "message": "Sign in to YouTube to take song requests.",
@@ -869,6 +989,26 @@
     "message": "Edit",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Switch between the song's length and the time left",
+    "description": "Tooltip on the song's times under the Kiosk's mini player: tapping them switches the total between the song's length and how long's left of it (e.g. −2:31)"
+  },
+  "queueRequest": {
+    "message": "Requested by a guest",
+    "description": "In the queue and the history, by the singer's name: a phone icon on a song a guest asked for with song requests"
+  },
+  "queueLastSong": {
+    "message": "Last song",
+    "description": "A small label in the queue on the song the host has made the last song of the night"
+  },
+  "queueMarkLast": {
+    "message": "Make this the last song of the night",
+    "description": "Button (a flag) on the last song in the queue: makes it the last song of the night. Its intro says so, and the night ends with the awards once it's been sung"
+  },
+  "queueUnmarkLast": {
+    "message": "Don't end the night after this song",
+    "description": "The same button, once pressed: it's no longer the last song of the night"
+  },
   "moveUp": {
     "message": "Move up",
     "description": "Tooltip"
@@ -924,6 +1064,56 @@
   "historyRemove": {
     "message": "Remove from history",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "All sessions",
+    "description": "In the Kiosk's history, with one session open: back to the list of all of them. A session is a night of karaoke, as in statsThisSession"
+  },
+  "historyOpenSession": {
+    "message": "See this session's songs and awards",
+    "description": "Tooltip on a session's heading in the Kiosk's history: opens it"
+  },
+  "historyAwards": {
+    "message": "Awards",
+    "description": "On each session's heading in the Kiosk's history, with a trophy: it opens the session, with the awards from that night"
+  },
+  "historyAwardPrevious": {
+    "message": "Previous award",
+    "description": "Button in the Kiosk's history, looking through a night's award cards"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ of $COUNT$",
+    "description": "Which of a night's award cards is showing, in the Kiosk's history",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Play on the Player",
+    "description": "Button in the Kiosk's history: plays the open session's awards show on the Player (the big screen) again"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Show these awards on the Player again. The song playing pauses.",
+    "description": "Tooltip on historyPlayAwards"
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Open the Player and show these awards on it",
+    "description": "Tooltip on historyPlayAwards when no Player is open: pressing it opens the Player, then plays the awards on it"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Not during a song's intro: wait for it to finish",
+    "description": "Tooltip on historyPlayAwards while a song's intro is on the Player, when it can't be used"
+  },
+  "playlistCoverRequests": {
+    "message": "Request playlist",
+    "description": "On the cover picture of the playlist guests add their song requests to (see requests.mjs), under the card theme's name, in capitals"
   },
   "singerAddPlaceholder": {
     "message": "Add a singer…",
@@ -1060,6 +1250,94 @@
   "settingIntroInfo": {
     "message": "Like having a host: before each song, the Player shows a title card with a fanfare saying who's up next. With Card + voice, it's announced out loud too.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Card theme",
+    "description": "In the settings, under the heading Karaoke Host Mode (settingIntro): how the title card looks (its theme): Automatic (cardThemeAutomatic), Karaoke Night (a name, the same in every language), the seasonal and other themes that come with the extension, and the host's own."
+  },
+  "settingCardThemeInfo": {
+    "message": "How the card before each song looks. Automatic is the season's theme around Halloween and Christmas, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Halloween's theme is in October, Christmas's from 1 to 26 December."
+  },
+  "cardThemeAutomatic": {
+    "message": "Automatic ($THEME$)",
+    "description": "The first choice under settingCardTheme: the season's theme, or the classic one. $THEME$ is the theme it's using now, e.g. Christmas or Karaoke Night",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Your themes",
+    "description": "Heading in the settingCardTheme dropdown, over the themes the host added themselves"
+  },
+  "cardThemeAdd": {
+    "message": "Add a theme…",
+    "description": "Button under settingCardTheme: picks a .zip file with a card theme in it, from the computer"
+  },
+  "cardThemeGuide": {
+    "message": "How to make your own card theme (opens a guide on the website)",
+    "description": "Tooltip (and name for screen readers) of the (i) by cardThemeAdd, which opens a web page (in English) on making a card theme of your own"
+  },
+  "cardThemeRemove": {
+    "message": "Remove",
+    "description": "Button under settingCardTheme, while one of the host's own themes (cardThemeYours) is picked: removes it"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "Remove $THEME$",
+    "description": "Tooltip of cardThemeRemove. $THEME$ is the theme's name",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "Added $THEME$.",
+    "description": "Under settingCardTheme once a theme's been added (and picked). $THEME$ is its name",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "Removed $THEME$.",
+    "description": "Under settingCardTheme once a theme's been removed. $THEME$ is its name",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "That isn't a card theme. It should be a .zip file with a theme.json in it.",
+    "description": "Under settingCardTheme when the file picked with cardThemeAdd isn't a theme. Keep .zip and theme.json as they are"
+  },
+  "themeErrorTooBig": {
+    "message": "That theme's too big. Its files can come to 5 MB at most.",
+    "description": "Under settingCardTheme when the theme picked with cardThemeAdd is too big"
+  },
+  "themeErrorBroken": {
+    "message": "That theme has a mistake in it, so it can't be used. Whoever made it can see what in the browser's console.",
+    "description": "Under settingCardTheme when the theme picked with cardThemeAdd can't be read (a mistake in its theme.json, say)"
+  },
+  "titleCardSingerLabel": {
+    "message": "singer :",
+    "description": "On the Blue Screen card theme's title card, over who's singing, as on an old karaoke video's screen: lower case, with a space before the colon"
+  },
+  "titleCardSongLabel": {
+    "message": "song title :",
+    "description": "On the Blue Screen card theme's title card, over the song's title, as on an old karaoke video's screen: lower case, with a space before the colon"
+  },
+  "titleCardVolume": {
+    "message": "Volume",
+    "description": "On the Blue Screen card theme's title card, by a TV's volume bar, as on an old TV's screen"
   },
   "introOff": {
     "message": "Off",
@@ -1829,6 +2107,82 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ view",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ views",
+    "description": "Under awardDeepCut or awardCrowdPleaser: how many times the song's video had been watched on YouTube",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "Sang with $COUNT$ person",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "Sang with $COUNT$ people",
+    "description": "Under awardSocialButterfly: how many different people they sang with (always 2 or more)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ request",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ requests",
+    "description": "Under awardRequestHero: how many guests' requests they sang",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "Sung $COUNT$ time",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "Sung $COUNT$ times",
+    "description": "Under awardEncore: how many times the song was sung tonight (always 2 or more)",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ for everyone",
     "description": "A number of songs sung by everyone together (one)",
@@ -1926,6 +2280,10 @@
   "titleCardPresenting": {
     "message": "Presenting",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Last song of the night",
+    "description": "On the intro title card, in place of titleCardPresenting, and in the bar showing who's up next, when the host has made this the last song of the night"
   },
   "titleCardPerformedBy": {
     "message": "Performed by",
@@ -2744,6 +3102,18 @@
   "voiceQueueEmpty8": {
     "message": "Nothing is queued. Is it finally time to pick that weird song nobody else likes?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "And that's the last song of the night!",
+    "description": "Said out loud after the line announcing the singer, when the host has made it the last song of the night. Any number of lines, numbered without gaps."
+  },
+  "voiceLastSong2": {
+    "message": "This is the last song of the night, so make it count!",
+    "description": "See voiceLastSong1"
+  },
+  "voiceLastSong3": {
+    "message": "Last song of the night, everybody!",
+    "description": "See voiceLastSong1"
   },
   "voiceCheer1": {
     "message": "Give it up for $NAME$! Now, who's next?",

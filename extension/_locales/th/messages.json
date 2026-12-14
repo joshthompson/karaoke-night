@@ -371,6 +371,9 @@
     "message": "รางวัลถัดไป",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "ปิดรางวัล"
+  },
   "awardOpeningAct": {
     "message": "ประเดิมเวที",
     "description": "Award: whoever sang the first song of the night"
@@ -382,6 +385,27 @@
   "awardBestDuo": {
     "message": "คู่ดูโอยอดเยี่ยม",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "เพลงลับหาฟังยาก"
+  },
+  "awardCrowdPleaser": {
+    "message": "ขวัญใจผู้ชม"
+  },
+  "awardClosingAct": {
+    "message": "ปิดท้ายเวที"
+  },
+  "awardShortAndSweet": {
+    "message": "สั้นแต่โดน"
+  },
+  "awardSocialButterfly": {
+    "message": "ผีเสื้อสังคม"
+  },
+  "awardRequestHero": {
+    "message": "ฮีโร่เพลงขอ"
+  },
+  "awardEncore": {
+    "message": "อังกอร์!"
   },
   "voiceAwardsStart": {
     "message": "คืนนี้สุดยอดมาก! ถึงเวลาประกาศรางวัลแล้ว",
@@ -440,6 +464,78 @@
   "voiceAwardBestDuo": {
     "message": "คู่ดูโอยอดเยี่ยมประจำคืนนี้: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "รางวัลเพลงลับหาฟังยากของคืนนี้ เพลงที่แทบไม่มีใครเคยได้ยิน: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "รางวัลขวัญใจผู้ชม สำหรับเพลงฮิตที่สุดของคืนนี้ ได้แก่ $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "และคนที่ปิดท้ายเวทีคืนนี้คือ $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "สั้นแต่โดน สำหรับเพลงที่สั้นที่สุด: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "ผีเสื้อสังคมของเรา ที่ร้องกับคนมากที่สุด: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "ร้องเพลงที่ขอมามากที่สุด ฮีโร่เพลงขอของเรา: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "อังกอร์! ร้องเพลงที่เราได้ฟังไปแล้วคืนนี้อีกครั้ง: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "รางวัลสายสปีด สำหรับการร้องเร็วที่สุด ได้แก่ $NAME$!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -563,9 +659,11 @@
     "message": "ยังไม่มีใครขอเพลง แขกสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "ไม่มีเพลงที่ขอรออยู่ เพลงที่แขกเพิ่มจะเข้าคิวทันที",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "รับเพลงอัตโนมัติเปิดอยู่"
+  },
+  "requestsAutoOnText": {
+    "message": "เพลงที่แขกเพิ่มจะเข้าคิวทันที เลือกคนร้องได้ที่คิว"
   },
   "requestsMakeText": {
     "message": "สร้างเพลย์ลิสต์เพลงที่ขอของคืนนี้ในบัญชี YouTube ของคุณ แล้วแขกจะสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
@@ -616,6 +714,9 @@
   "requestsStepInvite": {
     "message": "กำลังรับลิงก์เชิญสำหรับแขก",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "กำลังใส่ปกเพลย์ลิสต์"
   },
   "requestsSignedOut": {
     "message": "ลงชื่อเข้าใช้ YouTube เพื่อรับคำขอเพลง",
@@ -839,6 +940,21 @@
     "message": "แก้ไข",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "สลับระหว่างความยาวเพลงกับเวลาที่เหลือ"
+  },
+  "queueRequest": {
+    "message": "แขกขอเพลงนี้"
+  },
+  "queueLastSong": {
+    "message": "เพลงสุดท้าย"
+  },
+  "queueMarkLast": {
+    "message": "ตั้งเป็นเพลงสุดท้ายของคืนนี้"
+  },
+  "queueUnmarkLast": {
+    "message": "ยังไม่จบคืนนี้หลังเพลงนี้"
+  },
   "moveUp": {
     "message": "เลื่อนขึ้น",
     "description": "Tooltip"
@@ -894,6 +1010,46 @@
   "historyRemove": {
     "message": "นำออกจากประวัติ",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "ทั้งหมด"
+  },
+  "historyOpenSession": {
+    "message": "ดูเพลงและรางวัลของรอบนี้"
+  },
+  "historyAwards": {
+    "message": "รางวัล"
+  },
+  "historyAwardPrevious": {
+    "message": "รางวัลก่อนหน้า"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ จาก $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "แสดงบนเพลเยอร์"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "แสดงรางวัลเหล่านี้บนเพลเยอร์อีกครั้ง เพลงที่กำลังเล่นจะหยุดชั่วคราว"
+  },
+  "historyPlayAwardsOpen": {
+    "message": "เปิดเพลเยอร์และแสดงรางวัลเหล่านี้"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "ไม่ได้ระหว่างอินโทรของเพลง รอให้จบก่อน"
+  },
+  "playlistCoverRequests": {
+    "message": "เพลย์ลิสต์เพลงที่ขอ"
   },
   "singerAddPlaceholder": {
     "message": "เพิ่มคนร้อง…",
@@ -1007,6 +1163,78 @@
   "settingIntroInfo": {
     "message": "เหมือนมีพิธีกร: ก่อนแต่ละเพลง เพลเยอร์จะแสดงการ์ดชื่อเพลงพร้อมเสียงแตรบอกว่าใครร้องต่อ ถ้าเลือก “การ์ด + เสียง” จะประกาศออกเสียงด้วย",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "ธีมการ์ด"
+  },
+  "settingCardThemeInfo": {
+    "message": "หน้าตาของการ์ดก่อนแต่ละเพลง อัตโนมัติจะใช้ธีมตามเทศกาลช่วงฮาโลวีนและคริสต์มาส และใช้การ์ด Karaoke Night แบบคลาสสิกในช่วงอื่นของปี คุณเพิ่มธีมของคุณเองเป็นไฟล์ .zip ได้"
+  },
+  "cardThemeAutomatic": {
+    "message": "อัตโนมัติ ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "ธีมของคุณ"
+  },
+  "cardThemeAdd": {
+    "message": "เพิ่มธีม…"
+  },
+  "cardThemeGuide": {
+    "message": "วิธีสร้างธีมการ์ดของคุณเอง (เปิดคู่มือบนเว็บไซต์ เป็นภาษาอังกฤษ)"
+  },
+  "cardThemeRemove": {
+    "message": "นำออก"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "นำ $THEME$ ออก",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "เพิ่ม $THEME$ แล้ว",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "นำ $THEME$ ออกแล้ว",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "ไฟล์นี้ไม่ใช่ธีมการ์ด ต้องเป็นไฟล์ .zip ที่มี theme.json อยู่ข้างใน"
+  },
+  "themeErrorTooBig": {
+    "message": "ธีมนี้ใหญ่เกินไป ไฟล์ทั้งหมดต้องไม่เกิน 5 MB"
+  },
+  "themeErrorBroken": {
+    "message": "ธีมนี้มีข้อผิดพลาดจึงใช้ไม่ได้ ผู้สร้างดูได้ว่าผิดตรงไหนในคอนโซลของเบราว์เซอร์"
+  },
+  "titleCardSingerLabel": {
+    "message": "คนร้อง :"
+  },
+  "titleCardSongLabel": {
+    "message": "ชื่อเพลง :"
+  },
+  "titleCardVolume": {
+    "message": "ระดับเสียง"
   },
   "introOff": {
     "message": "ปิด",
@@ -1726,6 +1954,42 @@
       }
     }
   },
+  "awardViews_other": {
+    "message": "ดู $COUNT$ ครั้ง",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "ร้องกับ $COUNT$ คน",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "เพลงที่ขอ $COUNT$ เพลง",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "ร้อง $COUNT$ ครั้ง",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_other": {
     "message": "ร้องพร้อมกัน $COUNT$ เพลง",
     "description": "A number of songs sung by everyone together (any other number)",
@@ -1813,6 +2077,9 @@
   "titleCardPresenting": {
     "message": "ขอนำเสนอ",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "เพลงสุดท้ายของคืนนี้"
   },
   "titleCardPerformedBy": {
     "message": "ขับร้องโดย",
@@ -2631,6 +2898,15 @@
   "voiceQueueEmpty8": {
     "message": "ไม่มีเพลงในคิวเลย ถึงเวลาเลือกเพลงแปลกๆ ที่ไม่มีใครชอบนอกจากคุณแล้วหรือยัง?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "และนี่คือเพลงสุดท้ายของคืนนี้!"
+  },
+  "voiceLastSong2": {
+    "message": "นี่คือเพลงสุดท้ายของคืนนี้ จัดเต็มกันเลย!"
+  },
+  "voiceLastSong3": {
+    "message": "เพลงสุดท้ายของคืนนี้แล้วทุกคน!"
   },
   "voiceCheer1": {
     "message": "ขอเสียงปรบมือให้ $NAME$! แล้วใครต่อดี?",

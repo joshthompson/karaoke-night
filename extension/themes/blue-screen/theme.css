@@ -1,0 +1,247 @@
+/*
+ * Blue Screen (card.html): an old TV's blue screen, like a karaoke tape's
+ * between songs: who's singing and the song in big white letters, the
+ * player's green on-screen display, and its volume going up. All CSS, in
+ * VT323. --u is a 180th of the card's height.
+ *
+ * What happens: the TV comes on (a line, opening up), PLAY comes up, the
+ * singers' names are there, and the song's title types itself out (from 1s,
+ * a line at a time, the cursor blinking after it); the volume goes up a bar
+ * at a time. Scanlines, a slow rolling bar and a little flicker throughout.
+ */
+& {
+  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  --osd: #4dff6a;
+  --text: #f4f6ff;
+
+  background: #08090c;
+  font-family: VT323, ui-monospace, monospace;
+  color: var(--text);
+  line-height: 1;
+}
+
+.bs-tv {
+  position: absolute;
+  inset: calc(4 * var(--u));
+  border-radius: calc(14 * var(--u)) / calc(16 * var(--u));
+  background: #111318;
+  box-shadow: inset 0 0 0 calc(2 * var(--u)) #1c1f27;
+}
+
+.bs-screen {
+  position: absolute;
+  inset: calc(5 * var(--u));
+  overflow: hidden;
+  border-radius: calc(16 * var(--u)) / calc(20 * var(--u));
+  background: radial-gradient(ellipse at 50% 48%, #3048ff, #1a2be0 55%, #0a1494);
+  box-shadow: inset 0 0 calc(18 * var(--u)) calc(4 * var(--u)) rgb(0 0 30 / 0.7);
+  animation:
+    bs-on 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both,
+    bs-flicker 0.12s 0.5s steps(2) infinite;
+
+  > div {
+    position: absolute;
+  }
+}
+
+/* White, a little bloom round it, and the colours a bit apart, as on a tube */
+.bs-words,
+.bs-osd {
+  text-shadow:
+    calc(-0.5 * var(--u)) 0 rgb(255 40 120 / 0.45),
+    calc(0.5 * var(--u)) 0 rgb(40 230 255 / 0.4),
+    0 0 calc(2.5 * var(--u)) rgb(255 255 255 / 0.45);
+}
+
+/* The player's display: green, glowing */
+.bs-osd {
+  color: var(--osd);
+  font-size: calc(13 * var(--u));
+  text-shadow:
+    0 0 calc(2 * var(--u)) rgb(77 255 106 / 0.8),
+    calc(0.6 * var(--u)) calc(0.6 * var(--u)) 0 rgb(0 30 0 / 0.6);
+  white-space: nowrap;
+}
+
+.bs-play {
+  top: calc(12 * var(--u));
+  left: calc(16 * var(--u));
+  animation: bs-appear 0.01s 0.5s both, bs-blink 1s 0.5s steps(1) 3;
+}
+
+.bs-brand {
+  top: calc(12 * var(--u));
+  right: calc(16 * var(--u));
+  color: var(--text);
+  text-shadow: 0 0 calc(2 * var(--u)) rgb(255 255 255 / 0.6);
+  animation: bs-appear 0.01s 0.5s both;
+}
+
+.bs-words {
+  top: calc(30 * var(--u));
+  left: calc(20 * var(--u));
+  right: calc(20 * var(--u));
+  animation: bs-appear 0.01s 0.6s both;
+}
+
+.bs-label {
+  font-size: calc(11 * var(--u));
+  margin-bottom: calc(2 * var(--u));
+  opacity: 0.92;
+}
+
+.bs-singers {
+  margin-bottom: calc(7 * var(--u));
+  font-size: calc(22 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The song, typed out, a line at a time, the cursor after it */
+.bs-song {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(1 * var(--u));
+  font-size: calc(22 * var(--u));
+  text-transform: uppercase;
+}
+
+.ytkn-line {
+  max-width: 100%;
+
+  > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: transparent;
+    text-shadow: none;
+  }
+
+  > .ytkn-sung {
+    color: var(--text);
+    text-shadow:
+      calc(-0.5 * var(--u)) 0 rgb(255 40 120 / 0.45),
+      calc(0.5 * var(--u)) 0 rgb(40 230 255 / 0.4),
+      0 0 calc(2.5 * var(--u)) rgb(255 255 255 / 0.45);
+    animation-timing-function: steps(14, end);
+  }
+}
+
+/* The cursor: a block, moving along as it's typed */
+.ytkn-ball {
+  top: 0;
+  bottom: 0;
+  width: 0.5em;
+  background: var(--text);
+  box-shadow: 0 0 calc(2 * var(--u)) rgb(255 255 255 / 0.6);
+  animation: ytkn-theme-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) steps(14, end);
+}
+
+/* The last song of the night, flashing, as a warning would */
+.bs-last {
+  right: calc(16 * var(--u));
+  bottom: calc(11 * var(--u));
+  max-width: calc(130 * var(--u));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 calc(3 * var(--u));
+  background: var(--osd);
+  color: #06210c;
+  text-shadow: none;
+  box-shadow: 0 0 calc(3 * var(--u)) rgb(77 255 106 / 0.8);
+  text-transform: uppercase;
+  animation: bs-appear 0.01s 1.2s both, bs-blink 1s 1.2s steps(1) infinite;
+}
+
+/* The volume, going up */
+.bs-volume {
+  left: calc(20 * var(--u));
+  bottom: calc(11 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  gap: calc(6 * var(--u));
+  animation: bs-appear 0.01s 0.8s both;
+}
+
+.bs-bars {
+  display: flex;
+  gap: calc(1.5 * var(--u));
+  align-items: flex-end;
+
+  span {
+    width: calc(3.5 * var(--u));
+    height: calc(9 * var(--u));
+    background: var(--osd);
+    box-shadow: 0 0 calc(1.5 * var(--u)) rgb(77 255 106 / 0.7);
+    opacity: 0.18;
+    animation: bs-bar 0.01s calc(0.9s + var(--ytkn-i) * 0.07s) both;
+  }
+
+  /* Up to 15 of them */
+  span:nth-child(n + 16) {
+    animation: none;
+  }
+}
+
+.bs-scanlines {
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 calc(0.5 * var(--u)), transparent calc(0.5 * var(--u)) calc(1.5 * var(--u)));
+}
+
+.bs-roll {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(30 * var(--u));
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.05), transparent);
+  animation: bs-roll 5s linear infinite;
+}
+
+@keyframes bs-on {
+  0% { transform: scale(1, 0.004); filter: brightness(4); }
+  45% { transform: scale(1, 0.004); filter: brightness(4); }
+  100% { transform: none; filter: none; }
+}
+
+@keyframes bs-flicker {
+  from { opacity: 1; }
+  to { opacity: 0.97; }
+}
+
+@keyframes bs-appear {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+@keyframes bs-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes bs-bar {
+  to { opacity: 1; }
+}
+
+@keyframes bs-roll {
+  from { transform: translateY(calc(-30 * var(--u))); }
+  to { transform: translateY(calc(190 * var(--u))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-screen,
+  .bs-roll,
+  .bs-play,
+  .bs-last {
+    animation: none;
+  }
+
+  .bs-roll {
+    display: none;
+  }
+}

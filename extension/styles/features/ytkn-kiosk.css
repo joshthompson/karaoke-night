@@ -242,8 +242,7 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       font-size: 13px;
     }
 
-    .ytkn-kiosk-select select,
-    .ytkn-kiosk-voice button {
+    .ytkn-kiosk-select select {
       height: 28px;
     }
 
@@ -891,6 +890,82 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 }
 
+/* Auto accept's switch, in the requests heading: its name and a small
+   switch, in one pill */
+.ytkn-kiosk-auto-accept {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding-inline: 10px 6px;
+  border: none;
+  border-radius: 14px;
+  background: var(--c-raised);
+  color: var(--c-muted) !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--c-hover);
+  }
+
+  &[aria-checked=true] {
+    color: var(--c-text) !important;
+
+    .ytkn-kiosk-auto-accept-switch {
+      background: var(--c-accent);
+
+      &::after {
+        translate: 12px 0;
+        background: #fff;
+      }
+
+      &:dir(rtl)::after {
+        translate: -12px 0;
+      }
+    }
+  }
+}
+
+.ytkn-kiosk-auto-accept-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--c-hover);
+  transition: background 0.15s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    inset-inline-start: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--c-muted);
+    transition: translate 0.15s, background 0.15s;
+  }
+}
+
+/* No requests waiting, with Auto accept on: says so */
+.ytkn-kiosk-auto-on {
+  align-items: center;
+
+  strong {
+    font-size: 14px;
+  }
+
+  span:last-child {
+    max-width: 32ch;
+    font-size: 13px;
+  }
+}
+
 /* Song requests' playlist being made (makingHtml in kiosk.mjs): a thin bar,
    a segment for each step, filled up to the one it's on, which pulses */
 .ytkn-kiosk-making {
@@ -1124,6 +1199,33 @@ a.ytkn-kiosk-icon-btn {
     color: var(--c-text);
     text-transform: capitalize;
   }
+
+  /* A song guests requested */
+  .ytkn-kiosk-request {
+    display: inline-flex;
+    color: var(--c-accent);
+  }
+
+  /* The host's marked it as the last song of the night */
+  .ytkn-kiosk-last-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--c-accent-soft);
+    color: var(--c-accent);
+    font-weight: 500;
+
+    .ytkn-icon {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+.ytkn-kiosk-last-btn[aria-pressed="true"] {
+  color: var(--c-accent);
 }
 
 .ytkn-kiosk-row-add {
@@ -1321,6 +1423,132 @@ a.ytkn-kiosk-icon-btn {
   &[ytkn-confirm] {
     background: var(--c-accent);
     color: #fff !important;
+  }
+}
+
+/* History: each night, heading its songs, opens it */
+.ytkn-kiosk-session {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 8px 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--c-text);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--c-raised);
+  }
+
+  > .ytkn-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--c-muted);
+  }
+}
+
+.ytkn-kiosk-session-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ytkn-kiosk-session-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ytkn-kiosk-session-sub {
+  color: var(--c-muted);
+  font-size: 12px;
+}
+
+.ytkn-kiosk-session-awards {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  .ytkn-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* A night open: back to them all, its awards and its songs */
+.ytkn-kiosk-session-back .ytkn-icon,
+.ytkn-kiosk-awards-previous .ytkn-icon {
+  scale: -1 1;
+}
+
+.ytkn-kiosk-session-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+
+  .ytkn-kiosk-heading {
+    margin-block-end: 4px;
+  }
+
+  .ytkn-kiosk-hint {
+    margin-inline-start: 8px;
+  }
+}
+
+.ytkn-kiosk-awards {
+  margin: 8px;
+}
+
+/* The award card as the Player shows it, scaled down (sized in cqh) */
+.ytkn-kiosk-awards-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--ytkn-black, #000);
+  container-type: size;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.ytkn-kiosk-awards-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ytkn-kiosk-awards-count {
+  min-width: 48px;
+  color: var(--c-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ytkn-kiosk-awards-play {
+  margin-inline-start: auto;
+
+  /* (still showing why, on hover) */
+  &:disabled {
+    opacity: 0.5;
+    background: none;
+    color: var(--c-muted) !important;
+    cursor: default;
   }
 }
 
@@ -1617,14 +1845,28 @@ a.ytkn-kiosk-icon-btn {
   }
 }
 
+/* The song's times, either side of the progress bar: buttons, which switch
+   the second between the song's length and how long's left */
 .ytkn-kiosk-time {
   min-width: 40px;
+  margin: 0;
+  padding: 2px 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+  text-align: start;
   color: var(--c-muted);
+  cursor: pointer;
 
   &:last-child {
     text-align: end;
+  }
+
+  &:hover {
+    color: var(--c-text);
   }
 }
 
@@ -1961,33 +2203,6 @@ a.ytkn-kiosk-icon-btn {
   min-height: 48px;
   margin-inline-start: 24px;
   font-size: 14px;
-}
-
-.ytkn-kiosk-voice {
-  > span {
-    flex-shrink: 0;
-  }
-
-  button {
-    flex-shrink: 0;
-    height: 32px;
-    padding: 0 14px;
-    border: none;
-    border-radius: 16px;
-    background: var(--c-hover);
-    color: var(--c-text);
-    font: inherit;
-    cursor: pointer;
-
-    &:hover:not(:disabled) {
-      background: var(--c-accent-soft);
-    }
-
-    &:disabled {
-      color: var(--c-dim);
-      cursor: default;
-    }
-  }
 }
 
 .ytkn-kiosk-switch {

@@ -55,7 +55,9 @@ Both screens need to be on the same computer: they talk to each other inside Chr
 - **History**: everything that's been sung. Queue a song again, or remove it.
 - **Singers**: add, rename and remove singers, and click someone's animal to give them a new one. It also shows how many songs each person has queued and sung.
 - **Stats**: this session and all time, with charts.
-- **Now playing** (right): a muted preview of the big screen, play and pause (or tap the preview), restart, skip, the song's speed and key, the volume, and settings for the intro card and the up next bar.
+- **Now playing** (right): a muted preview of the big screen, play and pause (or tap the preview), restart, skip, the song's speed and key, the volume, and settings for the intro card (and how it looks: its **Card theme**) and the up next bar.
+
+The **Card theme** is Automatic to start with: Halloween's card through October, Christmas's from 1 to 26 December, and the classic Karaoke Night card the rest of the year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
 
 On a smaller window Karaoke Controls pack into two columns, and in a narrow one the panels become tabs along the bottom.
 
@@ -124,6 +126,8 @@ pnpm preview:site  # builds the website and serves it at http://localhost:8000
 
 Raise `version` in `extension/manifest.json` before building a zip for a store update: the store won't take the same version twice.
 
+Card themes: the ones that come with the extension are in `extension/themes/`, each drawn by its `tools/themes/<id>/make-art.mjs`, and the guide to making one is the website's `site/themes.html` (its example is `site/themes/neon-sign/`). `node tools/theme-zip.mjs <folder>` zips a theme's folder into `dist/themes/`. To see a theme's card without YouTube, serve the repo's root and open `tools/store-screenshots/title-card.html?themeZip=/dist/themes/<id>.zip` (or `?cardTheme=<id>` for a built-in one, and `&last` for the last song); `playlist-cover.html` does the same for its cover.
+
 The store's screenshots and promo tiles (small and marquee) are made from the extension itself, in every language in `extension/_locales/`, into `store/<language>/`. Make them again after changing how Karaoke Controls or the title card look, or the words around them (in `tools/store-screenshots/captions.json`). It needs Google Chrome, and never touches YouTube: the songs and singers are made up.
 
 ```sh
@@ -135,7 +139,7 @@ pnpm store:pictures de fr   # just these
 
 ## Credits
 
-Made by Josh Thompson. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0).
+Made by Josh Thompson. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0). The card themes' lettering is [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), [VT323](https://github.com/phoikoi/VT323), [Silkscreen](https://github.com/googlefonts/silkscreen) and [Creepster](https://fonts.google.com/specimen/Creepster), under the SIL Open Font License (each theme's `assets/fonts/` has its licence). The Scoop Busaroke card theme (`tools/themes/scoop-busaroke/`, to add as a .zip) has the [Scoop Bus Run Club](https://scoopbus.run)'s own art and lettering, from its website and its run game.
 
 Having fun? [Buy me a coffee](https://buymeacoffee.com/joshandalisa) to say thanks!
 

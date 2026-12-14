@@ -391,6 +391,9 @@
     "message": "Sonraki ödül",
     "description": "Tooltip of the button that goes on to the next award"
   },
+  "nightAwardsClose": {
+    "message": "Ödülleri kapat"
+  },
   "awardOpeningAct": {
     "message": "Açılış",
     "description": "Award: whoever sang the first song of the night"
@@ -402,6 +405,27 @@
   "awardBestDuo": {
     "message": "En iyi ikili",
     "description": "Award: the two (or more) people who sang together most often tonight"
+  },
+  "awardDeepCut": {
+    "message": "Gizli hazine"
+  },
+  "awardCrowdPleaser": {
+    "message": "Seyircinin gözdesi"
+  },
+  "awardClosingAct": {
+    "message": "Kapanış"
+  },
+  "awardShortAndSweet": {
+    "message": "Kısa ve tatlı"
+  },
+  "awardSocialButterfly": {
+    "message": "Sosyal kelebek"
+  },
+  "awardRequestHero": {
+    "message": "İstek kahramanı"
+  },
+  "awardEncore": {
+    "message": "Bir daha!"
   },
   "voiceAwardsStart": {
     "message": "Ne geceydi ama! Ödül zamanı.",
@@ -460,6 +484,78 @@
   "voiceAwardBestDuo": {
     "message": "Gecenin en iyi ikilisi: $NAME$!",
     "description": "Said out loud: the best duo award (awardBestDuo). $NAME$ is who, e.g. \"Sam and Priya\"",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardDeepCut": {
+    "message": "Gecenin gizli hazinesi, neredeyse kimsenin duymadığı bir şarkıyla: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardCrowdPleaser": {
+    "message": "Gecenin en büyük hitiyle, seyircinin gözdesi: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardClosingAct": {
+    "message": "Ve geceyi kapatan isim: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardShortAndSweet": {
+    "message": "En kısa şarkıyla, kısa ve tatlı: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSocialButterfly": {
+    "message": "En çok kişiyle söyleyen sosyal kelebeğimiz: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardRequestHero": {
+    "message": "İsteklerinizin en çoğunu söyleyen istek kahramanımız: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardEncore": {
+    "message": "Bir daha! Bu gece zaten duyduğumuz bir şarkıyı yeniden söyleyen: $NAME$!",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Sam and Priya"
+      }
+    }
+  },
+  "voiceAwardSpeedDemon": {
+    "message": "En hızlı söyleyen hız canavarı ödülü $NAME$ için!",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -583,9 +679,11 @@
     "message": "Henüz istek yok. Konuklar şarkı eklemek için Oynatıcıdaki kodu okutur.",
     "description": "Under requests when no guest has asked for a song (or all have been answered)"
   },
-  "requestsNoneAuto": {
-    "message": "Bekleyen istek yok. Konukların eklediği şarkılar doğrudan sıraya girer.",
-    "description": "Under requests when no request is waiting and Auto accept (settingRequestsAutoAccept) is on, so requests go into the queue by themselves"
+  "requestsAutoOn": {
+    "message": "Otomatik kabul açık"
+  },
+  "requestsAutoOnText": {
+    "message": "Konukların eklediği şarkılar doğrudan sıraya girer. Kimin söyleyeceğini orada seç."
   },
   "requestsMakeText": {
     "message": "Bu gecenin istek listesini YouTube hesabınızda oluşturun. Ardından konuklar Oynatıcıdaki kodu tarayıp listeye şarkı ekler.",
@@ -636,6 +734,9 @@
   "requestsStepInvite": {
     "message": "Konuklar için davet bağlantısı alınıyor",
     "description": "A step of making the requests playlist (see requestsStep): getting the link guests scan to add songs"
+  },
+  "requestsStepCover": {
+    "message": "Oynatma listesinin kapağı ekleniyor"
   },
   "requestsSignedOut": {
     "message": "Şarkı isteği almak için YouTube'da oturum açın.",
@@ -869,6 +970,21 @@
     "message": "Düzenle",
     "description": "Tooltip of the button on a song in the queue that changes who's singing it and its speed, key and delay"
   },
+  "timeLeftToggle": {
+    "message": "Şarkının süresi ile kalan süre arasında geçiş yap"
+  },
+  "queueRequest": {
+    "message": "Bir misafirin isteği"
+  },
+  "queueLastSong": {
+    "message": "Son şarkı"
+  },
+  "queueMarkLast": {
+    "message": "Bunu gecenin son şarkısı yap"
+  },
+  "queueUnmarkLast": {
+    "message": "Bu şarkıdan sonra geceyi bitirme"
+  },
   "moveUp": {
     "message": "Yukarı taşı",
     "description": "Tooltip"
@@ -924,6 +1040,46 @@
   "historyRemove": {
     "message": "Geçmişten kaldır",
     "description": "Tooltip"
+  },
+  "historyAllSessions": {
+    "message": "Tüm oturumlar"
+  },
+  "historyOpenSession": {
+    "message": "Bu oturumun şarkılarını ve ödüllerini gör"
+  },
+  "historyAwards": {
+    "message": "Ödüller"
+  },
+  "historyAwardPrevious": {
+    "message": "Önceki ödül"
+  },
+  "historyAwardCount": {
+    "message": "$INDEX$ / $COUNT$",
+    "placeholders": {
+      "index": {
+        "content": "$1",
+        "example": "2"
+      },
+      "count": {
+        "content": "$2",
+        "example": "7"
+      }
+    }
+  },
+  "historyPlayAwards": {
+    "message": "Oynatıcıda göster"
+  },
+  "historyPlayAwardsInfo": {
+    "message": "Bu ödülleri Oynatıcıda yeniden göster. Çalan şarkı duraklatılır."
+  },
+  "historyPlayAwardsOpen": {
+    "message": "Oynatıcıyı aç ve bu ödülleri orada göster"
+  },
+  "historyPlayAwardsIntro": {
+    "message": "Bir şarkının girişi sırasında olmaz: bitmesini bekleyin"
+  },
+  "playlistCoverRequests": {
+    "message": "İstek listesi"
   },
   "singerAddPlaceholder": {
     "message": "Şarkıcı ekle…",
@@ -1057,6 +1213,78 @@
   "settingIntroInfo": {
     "message": "Bir sunucun varmış gibi: her şarkıdan önce Oynatıcı, sırada kimin olduğunu söyleyen bir başlık kartını fanfarla gösterir. Kart + ses seçeneğiyle bu, yüksek sesle de duyurulur.",
     "description": "Tooltip of the (i) by settingIntro (Karaoke Host Mode)"
+  },
+  "settingCardTheme": {
+    "message": "Kart teması"
+  },
+  "settingCardThemeInfo": {
+    "message": "Her şarkıdan önceki kartın görünümü. Otomatik, Cadılar Bayramı ve Noel zamanı mevsimin temasını, yılın geri kalanında klasik Karaoke Night kartını gösterir. Kendi temanı .zip dosyası olarak ekleyebilirsin."
+  },
+  "cardThemeAutomatic": {
+    "message": "Otomatik ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeYours": {
+    "message": "Senin temaların"
+  },
+  "cardThemeAdd": {
+    "message": "Tema ekle…"
+  },
+  "cardThemeGuide": {
+    "message": "Kendi kart temanı nasıl yaparsın (web sitesinde İngilizce bir rehber açılır)"
+  },
+  "cardThemeRemove": {
+    "message": "Kaldır"
+  },
+  "cardThemeRemoveTitle": {
+    "message": "$THEME$ temasını kaldır",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeAdded": {
+    "message": "$THEME$ eklendi.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "cardThemeRemoved": {
+    "message": "$THEME$ kaldırıldı.",
+    "placeholders": {
+      "theme": {
+        "content": "$1",
+        "example": "Christmas"
+      }
+    }
+  },
+  "themeErrorNotTheme": {
+    "message": "Bu bir kart teması değil. İçinde theme.json olan bir .zip dosyası olmalı."
+  },
+  "themeErrorTooBig": {
+    "message": "Bu tema çok büyük. Dosyaları toplam en fazla 5 MB olabilir."
+  },
+  "themeErrorBroken": {
+    "message": "Bu temada bir hata var, o yüzden kullanılamıyor. Temayı yapan kişi hatayı tarayıcının konsolunda görebilir."
+  },
+  "titleCardSingerLabel": {
+    "message": "şarkıcı :"
+  },
+  "titleCardSongLabel": {
+    "message": "şarkı adı :"
+  },
+  "titleCardVolume": {
+    "message": "Ses"
   },
   "introOff": {
     "message": "Kapalı",
@@ -1826,6 +2054,78 @@
       }
     }
   },
+  "awardViews_one": {
+    "message": "$COUNT$ görüntüleme",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardViews_other": {
+    "message": "$COUNT$ görüntüleme",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_one": {
+    "message": "$COUNT$ kişiyle söyledi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardPartnerCount_other": {
+    "message": "$COUNT$ kişiyle söyledi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_one": {
+    "message": "$COUNT$ istek",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardRequestCount_other": {
+    "message": "$COUNT$ istek",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_one": {
+    "message": "$COUNT$ kez söylendi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "awardSungTimes_other": {
+    "message": "$COUNT$ kez söylendi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "forEveryoneCount_one": {
     "message": "$COUNT$ hep birlikte",
     "description": "A number of songs sung by everyone together (one)",
@@ -1923,6 +2223,9 @@
   "titleCardPresenting": {
     "message": "Karşınızda",
     "description": "On the intro title card before each song"
+  },
+  "lastSongOfNight": {
+    "message": "Gecenin son şarkısı"
   },
   "titleCardPerformedBy": {
     "message": "Seslendiren",
@@ -2741,6 +3044,15 @@
   "voiceQueueEmpty8": {
     "message": "Sırada şarkı yok. Acaba kimsenin sevmediği o tuhaf şarkıyı seçmenin zamanı nihayet geldi mi?",
     "description": "See voiceQueueEmpty1"
+  },
+  "voiceLastSong1": {
+    "message": "Ve bu gecenin son şarkısı!"
+  },
+  "voiceLastSong2": {
+    "message": "Bu gecenin son şarkısı, hakkını verin!"
+  },
+  "voiceLastSong3": {
+    "message": "Gecenin son şarkısı, millet!"
   },
   "voiceCheer1": {
     "message": "Büyük bir alkış $NAME$ için! Peki, sırada kim var?",
