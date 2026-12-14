@@ -52,6 +52,8 @@ export const State = {
     sessionStart: 0,
     sessionKeptAt: 0,
     endWithAwards: true,
+    asleep: false,
+    awakeSince: 0,
   },
 
   /**
@@ -93,6 +95,8 @@ export const State = {
    * @param {Partial<YTKNState>} partialState
    */
   async update(partialState) {
+    // Turning a session on or off wakes it (see sleep.mjs)
+    if ('on' in partialState) partialState = { asleep: false, awakeSince: Date.now(), ...partialState }
     await State.save({ ...parse(await State.read()), ...partialState })
   },
 

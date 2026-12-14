@@ -7,6 +7,7 @@
     "menuItems": false,
     "preview": false,
     "nightPlaylist": false,
-    "playlistCovers": false
+    "playlistCovers": false,
+    "requesterNames": false
   }
 }

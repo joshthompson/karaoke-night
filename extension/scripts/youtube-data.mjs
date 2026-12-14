@@ -24,6 +24,7 @@
  * @property {string} image
  * @property {number} duration Seconds
  * @property {number=} views How many times it's been watched, if YouTube said: exactly, or roughly (YouTube's own "57M") (see viewCount)
+ * @property {string=} addedBy On a playlist others can add to (song requests' is one): the picture of whoever added it, if YouTube shows it (see addedBy)
  */
 
 /**
@@ -235,7 +236,13 @@ export function parsePlaylistPage(id, data) {
       // a new one (see Playlists.refresh)
       image: thumbnails.at(-1)?.url,
     },
-    page: { videos: parseResults(data), more: firstContinuation(data.contents) },
+    // Only the playlist's own list: below it, on a playlist of the user's
+    // own, YouTube can suggest videos to add to it
+    page: {
+      videos: parseResults(findKey(data.contents, 'playlistVideoListRenderer') ?? data),
+      more: firstContinuation(data.contents),
+      collaborate: collaboratePanel(data),
+    },
   }
 }
 
@@ -301,7 +308,117 @@ function fromVideoRenderer(renderer) {
     image: videoImage(id),
     duration: durationSeconds(durationText),
     ...withViews(viewCount(text(renderer.viewCountText))),
+    ...addedBy(renderer),
   }
+}
+
+/** YouTube's pictures of people: anything else isn't shown */
+const PERSON_PICTURE = /^https:\/\/yt\d\.(?:ggpht|googleusercontent)\.com\/[\w\-./=~]+$/
+
+/**
+ * A picture of a person from YouTube's avatarViewModel: the one closest to
+ * 88px square, sharp enough for the Kiosk's small round pictures
+ * @param {any} avatar
+ * @returns {string | null}
+ */
+function personPicture(avatar) {
+  const sources = (avatar?.image?.sources ?? []).filter(source => PERSON_PICTURE.test(source?.url ?? ''))
+  if (!sources.length) return null
+  const size = source => source.width ?? Number(source.url.match(/=s(\d+)/)?.[1] ?? 88)
+  return sources.reduce((best, source) => Math.abs(size(source) - 88) < Math.abs(size(best) - 88) ? source : best).url
+}
+
+/**
+ * Who added a song to a playlist others can add to: YouTube puts their
+ * picture in the corner of its thumbnail (but not their name: see
+ * parseCollaborators)
+ * @param {any} renderer playlistVideoRenderer
+ * @returns {{ addedBy?: string }}
+ */
+function addedBy(renderer) {
+  for (const overlay of renderer.thumbnailOverlays ?? []) {
+    const stack = overlay?.thumbnailOverlayAvatarStackViewModel?.avatarStack?.avatarStackViewModel
+    const picture = personPicture(stack?.avatars?.[0]?.avatarViewModel)
+    if (picture) return { addedBy: picture }
+  }
+  return {}
+}
+
+/**
+ * The same person's picture at any size: YouTube's address for it, without
+ * the size and style after the "="
+ * @param {string} url
+ */
+export function pictureKey(url) {
+  return url.split('=')[0]
+}
+
+/**
+ * The people who can add to a playlist, from YouTube's Collaborate panel
+ * (get_panel, see Requests in requests.mjs): their names and pictures
+ * @param {any} data
+ * @returns {{ name: string, picture: string }[]}
+ */
+export function parseCollaborators(data) {
+  const people = []
+  const visit = node => {
+    if (!node || typeof node !== 'object') return
+    if (Array.isArray(node)) return node.forEach(visit)
+    const item = node.contentListItemViewModel
+    if (item) {
+      const name = text(item.title)
+      const picture = personPicture(item.avatar?.avatarViewModel)
+      if (name && picture) people.push({ name, picture })
+      return
+    }
+    Object.values(node).forEach(visit)
+  }
+  visit(findKey(data, 'playlistCollaborators') ?? data?.content)
+  return people
+}
+
+/**
+ * The first value under the key, anywhere in the data
+ * @param {any} data
+ * @param {string} key
+ */
+function findKey(data, key) {
+  let found
+  const visit = node => {
+    if (found !== undefined || !node || typeof node !== 'object') return
+    if (Array.isArray(node)) return node.forEach(visit)
+    if (key in node) {
+      found = node[key]
+      return
+    }
+    Object.values(node).forEach(visit)
+  }
+  visit(data)
+  return found
+}
+
+/**
+ * How to ask for a playlist's Collaborate panel (the people adding to it):
+ * the command YouTube's own page runs when its people are tapped
+ * @param {any} data A playlist's page
+ * @returns {{ panelId: string, params: string } | null}
+ */
+function collaboratePanel(data) {
+  let found = null
+  const visit = node => {
+    if (found || !node || typeof node !== 'object') return
+    if (Array.isArray(node)) return node.forEach(visit)
+    const panel = node.showEngagementPanelEndpoint
+    const panelId = panel?.identifier?.tag ?? panel?.globalConfiguration?.initialState?.engagementPanelSectionListRenderer?.targetId
+    const params = panel?.globalConfiguration?.params ?? panel?.params
+    if (panelId === 'PAplaylist_collaborate' && typeof params === 'string') {
+      found = { panelId, params }
+      return
+    }
+    Object.values(node).forEach(visit)
+  }
+  visit(data?.header)
+  return found
 }
 
 /**

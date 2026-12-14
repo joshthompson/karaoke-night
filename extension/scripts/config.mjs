@@ -23,6 +23,8 @@ export const Config = {
   PLAYLIST_INFO_STORAGE_KEY: 'ytkn-playlist-info',
   /** The song requests the host has queued or turned down (see requests.mjs) */
   REQUESTS_STORAGE_KEY: 'ytkn-requests',
+  /** The names of the guests asking for songs, by their pictures (see withRequesters in requests.mjs) */
+  REQUESTERS_STORAGE_KEY: 'ytkn-requesters',
   PLAYER_HASH: 'ytkn-play',
   KIOSK_HASH: 'ytkn-kiosk',
   KIOSK_STORAGE_KEY: 'ytkn-kiosk',

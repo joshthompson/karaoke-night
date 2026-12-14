@@ -1096,6 +1096,16 @@
   "queueRequest": {
     "message": "طلبها أحد الضيوف"
   },
+  "queueRequestBy": {
+    "message": "طلبها $NAME$",
+    "description": "In the queue, the history and Requests, on the picture of the guest who asked for a song with song requests (see queueRequest). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      }
+    }
+  },
   "queueLastSong": {
     "message": "آخر أغنية"
   },

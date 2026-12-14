@@ -5,6 +5,8 @@ import { State } from './state.mjs'
 import { Storage } from './storage.mjs'
 import { YouTubeApi } from './youtube-api.mjs'
 import { PlaylistCover } from './playlist-cover.mjs'
+import { RemoteConfig } from './remote-config.mjs'
+import { parseCollaborators, pictureKey } from './youtube-data.mjs'
 
 /**
  * Song requests: guests add songs to a collaborative
@@ -34,8 +36,16 @@ import { PlaylistCover } from './playlist-cover.mjs'
  * several at once (Auto accept, see acceptRequests in kiosk.mjs) takes them
  * all off in one. The answers are kept too, by playlist, so a request
  * doesn't come back if taking it off fails, or YouTube's page of the
- * playlist hasn't caught up yet. They're kept by video, as that's all the
- * playlist's page gives (not who added it, nor which time it was added).
+ * playlist hasn't caught up yet. They're kept by video, as the playlist's
+ * page doesn't say which time a song was added.
+ *
+ * Who asked for each song: the playlist's page shows the picture of
+ * whoever added it, but not their name. The names are in the playlist's
+ * Collaborate panel, which is one more call to YouTube (get_panel, as
+ * YouTube's own page makes when its people are tapped). It's only made
+ * when a song comes from a picture not seen yet tonight, never twice for
+ * the same picture, and the names are kept (see withRequesters). The
+ * requesterNames switch in the website's file turns it off.
  */
 
 /** The most answers kept for each playlist: the oldest go first */
@@ -163,8 +173,9 @@ export const Requests = {
     if (!found) return null
     const done = new Set(answered[playlistId] ?? [])
     const seen = new Set()
-    return [...found.page.videos].reverse()
+    const waiting = [...found.page.videos].reverse()
       .filter(video => !done.has(video.id) && !seen.has(video.id) && seen.add(video.id))
+    return withRequesters(playlistId, found.page.collaborate, waiting)
   },
 
   /**
@@ -203,6 +214,63 @@ async function removeVideos(playlistId, videoIds) {
     console.log('YTKN Requests: couldn\'t take requests off the playlist', error)
   }
   return false
+}
+
+/** How long to wait before asking for names again, after asking failed */
+const NAMES_RETRY_AFTER = 10 * 60 * 1000
+
+/**
+ * The guests' names, by picture (see pictureKey), for tonight's playlist:
+ * '' for a picture that wasn't in its Collaborate panel
+ * @typedef {{ playlistId: string, names: Record<string, string>, failedAt: number }} YTKNRequesters
+ */
+
+/**
+ * Each request with who asked for it, as far as YouTube says: their
+ * picture, and their name once it's known. Asks YouTube for the names only
+ * when a picture's new (see the top of this file).
+ * @param {string} playlistId
+ * @param {{ panelId: string, params: string } | null | undefined} panel How to ask for the names (see parsePlaylistPage)
+ * @param {(YTKNVideo & { addedBy?: string })[]} videos
+ * @returns {Promise<YTKNVideo[]>}
+ */
+async function withRequesters(playlistId, panel, videos) {
+  const stored = (await Storage.get(Config.REQUESTERS_STORAGE_KEY))?.[Config.REQUESTERS_STORAGE_KEY]
+  /** @type {YTKNRequesters} */
+  let known = stored?.playlistId === playlistId ? stored : { playlistId, names: {}, failedAt: 0 }
+  const unknown = videos.some(video => video.addedBy && !(pictureKey(video.addedBy) in known.names))
+  if (unknown && panel && !RemoteConfig.isOff('requesterNames') && Date.now() - known.failedAt > NAMES_RETRY_AFTER) {
+    known = await askNames(panel, known, videos)
+    await Storage.set({ [Config.REQUESTERS_STORAGE_KEY]: known })
+  }
+  return videos.map(({ addedBy, ...video }) => addedBy
+    ? { ...video, requester: { picture: addedBy, name: known.names[pictureKey(addedBy)] ?? '' } }
+    : video)
+}
+
+/**
+ * Asks YouTube for the playlist's Collaborate panel, once, for the names of
+ * the people adding to it
+ * @param {{ panelId: string, params: string }} panel
+ * @param {YTKNRequesters} known
+ * @param {(YTKNVideo & { addedBy?: string })[]} videos
+ * @returns {Promise<YTKNRequesters>}
+ */
+async function askNames(panel, known, videos) {
+  try {
+    const people = parseCollaborators(await YouTubeApi.call('get_panel', panel))
+    const names = { ...known.names }
+    for (const person of people) names[pictureKey(person.picture)] = person.name
+    // Not in the panel (gone from it since, say): not asked about again
+    for (const video of videos) {
+      if (video.addedBy) names[pictureKey(video.addedBy)] ??= ''
+    }
+    console.log(`YTKN Requests: ${people.length} people add to the playlist`)
+    return { ...known, names }
+  } catch (error) {
+    console.log('YTKN Requests: couldn\'t get the names of who\'s adding songs', error)
+    return { ...known, failedAt: Date.now() }
+  }
 }
 
 /** @returns {Promise<Record<string, string[]>>} The requests answered, by playlist */

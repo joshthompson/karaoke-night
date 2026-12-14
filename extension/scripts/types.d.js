@@ -29,6 +29,8 @@
  * @property {Record<string, number>} playlistsOpened - When each playlist was last opened in the search panel (the most recent first in Playlists)
  * @property {number} sessionStart - When this session started, if the host started one or carried one on (see session.mjs), or 0: songs sung before don't count tonight
  * @property {number} sessionKeptAt - When the host last chose to carry on with the session after a break (see session.mjs), or 0
+ * @property {boolean} asleep - The session's had no song for a long while, so the Kiosk and Player have stopped running till someone uses them (see sleep.mjs)
+ * @property {number} awakeSince - When the session was last turned on, woken or opened in the Kiosk or Player, or 0
  * @property {boolean} endWithAwards - How the session was last ended: with tonight's awards on the Player, or just ended (see endNight in player.mjs)
  */
 
@@ -86,6 +88,14 @@
  * @property {number | null} duration - The duration in seconds, if known
  * @property {string=} channel - The channel that uploaded the video
  * @property {number=} views - How many times it had been watched on YouTube when it was found, if YouTube said (see viewCount in youtube-data.mjs)
+ * @property {YTKNRequester=} requester - A song request's: who asked for it, as far as YouTube says (see withRequesters in requests.mjs)
+ */
+
+/**
+ * The guest who asked for a song with song requests
+ * @typedef {Object} YTKNRequester
+ * @property {string} picture - Their YouTube picture
+ * @property {string} name - Their YouTube name, or '' if it isn't known
  */
 
 /**

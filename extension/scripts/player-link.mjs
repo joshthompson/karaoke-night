@@ -56,6 +56,9 @@ export const PlayerLink = {
   /** @type {YTKNPlayerStatus | null} Latest status, kept up to date by the storage listener */
   status: null,
 
+  /** When the session last woke up (see sleep.mjs), or 0 */
+  wokeAt: 0,
+
   /**
    * @param {YTKNPlayerAction} action
    * @param {*=} value
@@ -113,12 +116,14 @@ export const PlayerLink = {
   },
 
   /**
-   * The status, if a Player is open
+   * The status, if a Player is open. Just after the session wakes up, the
+   * Player's last status is from before it slept: it counts for a moment,
+   * till the Player sends a new one.
    * @returns {YTKNPlayerStatus | null}
    */
   live() {
     const status = PlayerLink.status
-    return status && Date.now() - status.at < STALE_AFTER ? status : null
+    return status && Date.now() - Math.max(status.at, PlayerLink.wokeAt) < STALE_AFTER ? status : null
   },
 
   /**

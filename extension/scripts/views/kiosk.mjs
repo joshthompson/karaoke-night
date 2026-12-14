@@ -34,6 +34,7 @@ import { celebrate } from './kiosk-logo.mjs'
 import { upNextHtml } from '../up-next.mjs'
 import { StorageMethod } from '../storage.mjs'
 import { formatAgo, formatNumber, lang, localize, onLanguageChange, t, tn } from '../i18n.mjs'
+import { pictureKey } from '../youtube-data.mjs'
 
 /**
  * The karaoke Kiosk: a full-page host view on top of YouTube.
@@ -296,7 +297,7 @@ function build() {
               <button ytkn-action="lyrics-later" title="${t('lyricsLater')}">${Icon('add')}</button>
             </div>
           </div>
-          <!-- Volume and the switches: one card, a row each -->
+          <!-- Volume, in a card of its own, then the switches in another, a row each -->
           <div class="ytkn-kiosk-setting-group">
           <!-- Not a label: pressing the row would press the mute button -->
           <div class="ytkn-kiosk-setting ytkn-kiosk-setting-range">
@@ -304,6 +305,8 @@ function build() {
             <button type="button" class="ytkn-kiosk-mute" ytkn-action="mute"></button>
             <input type="range" min="0" max="1" step="0.01" ytkn-action="volume" aria-label="${t('volume')}" />
           </div>
+          </div>
+          <div class="ytkn-kiosk-setting-group">
           <label class="ytkn-kiosk-setting ytkn-kiosk-setting-switch">
             <span class="ytkn-kiosk-setting-name">
               <span>${t('settingUpNext')}</span>
@@ -378,6 +381,8 @@ function build() {
   // The card theme ready for the preview of each song's intro
   State.load().then(state => CardThemes.prepare(state))
   listeners.state = State.addChangeListener((state, old) => {
+    // Just woken up: what's come in while it slept
+    if (old.asleep && !state.asleep && state.on) loadRequests()
     if (state.cardTheme !== old.cardTheme) CardThemes.prepare(state)
     renderSettings()
     if (ui.tab === 'singers') renderList()
@@ -400,7 +405,8 @@ function build() {
   if (ui.results === null) runSearch(popularQuery(lang), { initial: true })
   else renderResults()
   listeners.requests = Requests.onStatus(renderRequests)
-  listeners.requestsCheck = setInterval(() => loadRequests(), REQUESTS_EVERY)
+  // (Not while the session's asleep: see sleep.mjs)
+  listeners.requestsCheck = setInterval(async () => (await State.load()).asleep || loadRequests(), REQUESTS_EVERY)
   Requests.sync()
   loadRequests()
   listeners.youtubeChanges = YouTubeChanges.onChange(renderYouTubeChanges)
@@ -1363,7 +1369,7 @@ function addToQueue(video, row, { request = false, onAdded } = {}) {
       row.classList.add('ytkn-kiosk-added')
       setTimeout(() => row.classList.remove('ytkn-kiosk-added'), 1500)
     }
-  })
+  }, { requester: request ? video.requester : undefined })
 }
 
 /* Song requests (see requests.mjs) */
@@ -1596,7 +1602,12 @@ function requestRowHtml(video, index) {
         </span>
         <span class="ytkn-kiosk-row-text">
           <span class="ytkn-kiosk-row-title">${Utils.safeText(video.title)}</span>
-          ${video.channel ? `<span class="ytkn-kiosk-row-sub">${Utils.safeText(video.channel)}</span>` : ''}
+          <!-- Who asked for it, if YouTube says, then its channel -->
+          ${video.requester || video.channel ? `<span class="ytkn-kiosk-row-sub">
+            ${video.requester ? requesterHtml(video.requester) : ''}
+            ${video.requester && video.channel ? '·' : ''}
+            ${video.channel ? `<span class="ytkn-kiosk-row-channel">${Utils.safeText(video.channel)}</span>` : ''}
+          </span>` : ''}
         </span>
         <span class="ytkn-kiosk-row-add">${Icon('add')}</span>
       </button>
@@ -1816,7 +1827,10 @@ async function renderList(force = false) {
   }
 
   const counts = new Map()
-  queue.items.forEach(item => counts.set(item.name, (counts.get(item.name) ?? 0) + 1))
+  queue.items.forEach(item => {
+    const key = countKey(item)
+    if (key) counts.set(key, (counts.get(key) ?? 0) + 1)
+  })
   const [first, ...upNext] = queue.items
 
   list.innerHTML = `
@@ -2261,7 +2275,21 @@ async function editQueued(index) {
   if (!item) return
   AddItemModal(item.video, ({ name, speed, pitch, lyrics }) => {
     Queue.updateItem(item.id, { name, speed, pitch, lyrics })
-  }, { item, submitLabel: t('save') })
+  }, { item, submitLabel: t('save'), requester: item.request ? item.video.requester : undefined })
+}
+
+/**
+ * Whose songs a queued song counts among, for "3 in queue": its singer's.
+ * With nobody picked (Somebody), the songs aren't one person's, unless
+ * they're requests from the same guest's YouTube profile (by its picture,
+ * see withRequesters in requests.mjs).
+ * @param {YTKNQueueItem} item
+ * @returns {string | null}
+ */
+function countKey(item) {
+  if (item.name.trim()) return `singer:${item.name}`
+  const picture = item.request ? item.video.requester?.picture : null
+  return picture ? `requester:${pictureKey(picture)}` : null
 }
 
 /**
@@ -2272,7 +2300,8 @@ async function editQueued(index) {
  * @param {number=} upNextCount
  */
 function queueRow(item, index, counts, isFirst, upNextCount = 0) {
-  const count = counts.get(item.name) ?? 1
+  const key = countKey(item)
+  const count = key ? counts.get(key) ?? 1 : 1
   // Only the end of the queue can be the last song of the night
   const isEnd = index === upNextCount
   const last = isEnd && !!item.last
@@ -2316,8 +2345,21 @@ function queueRow(item, index, counts, isFirst, upNextCount = 0) {
  */
 function requestIcon(item) {
   if (!item.request) return ''
+  if (item.video.requester) return requesterHtml(item.video.requester)
   const label = Utils.safeText(t('queueRequest'))
   return `<span class="ytkn-kiosk-request" role="img" aria-label="${label}" title="${label}">${Icon('phone')}</span>`
+}
+
+/**
+ * The guest who asked for a song (see withRequesters in requests.mjs): their
+ * YouTube picture, with their name, once it's known, on hover
+ * @param {YTKNRequester} requester
+ */
+function requesterHtml(requester) {
+  const label = Utils.safeText(requester.name ? t('queueRequestBy', requester.name) : t('queueRequest'))
+  return `<span class="ytkn-kiosk-requester" role="img" aria-label="${label}" title="${label}">
+    <img src="${Utils.safeText(requester.picture)}" alt="" loading="lazy" referrerpolicy="no-referrer" />
+  </span>`
 }
 
 async function updateWaitTimes() {

@@ -782,13 +782,16 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   color: var(--c-muted);
 }
 
-/* Checking for song requests: the refresh button turns until it's done */
+/* Checking for song requests: the refresh button turns until it's done,
+   the way its arrow points (anticlockwise), about the middle of its circle,
+   which is a little below the icon's (12, 13 of 24: see restart in svg.mjs) */
 .ytkn-kiosk-refreshing .ytkn-icon {
+  transform-origin: 50% calc(13 / 24 * 100%);
   animation: ytkn-kiosk-refresh 1s linear infinite;
 }
 
 @keyframes ytkn-kiosk-refresh {
-  to { rotate: 1turn; }
+  to { rotate: -1turn; }
 }
 
 /* Says a found playlist opens (its Save button's after it) */
@@ -1206,6 +1209,35 @@ a.ytkn-kiosk-icon-btn {
     color: var(--c-accent);
   }
 
+  /* The guest who requested it: their YouTube picture, ringed in the
+     request's colour, with their name on hover (see requesterHtml) */
+  .ytkn-kiosk-requester {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--c-accent);
+
+    /* (The ring's inside the picture: the row cuts off anything outside it) */
+    img {
+      display: block;
+      flex: none;
+      box-sizing: border-box;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--c-accent);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  .ytkn-kiosk-row-channel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   /* The host's marked it as the last song of the night */
   .ytkn-kiosk-last-badge {
     display: inline-flex;
@@ -1239,8 +1271,8 @@ a.ytkn-kiosk-icon-btn {
   transition: background 0.15s;
 }
 
+/* (Not positioned: its buttons cover the whole row's height, see below) */
 .ytkn-kiosk-row-meta {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1296,9 +1328,12 @@ a.ytkn-kiosk-icon-btn {
 
 .ytkn-kiosk-row-actions {
   position: absolute;
-  /* (Inside the row's padding, as its other buttons are) */
+  /* Over the wait to its very end (inside the row's padding), and from the
+     row's top to its bottom, so none of the text under them shows */
+  inset-block: 0;
   inset-inline-end: 8px;
   display: flex;
+  align-items: center;
   gap: 2px;
   padding-inline-start: 8px;
   opacity: 0;

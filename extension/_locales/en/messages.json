@@ -997,6 +997,16 @@
     "message": "Requested by a guest",
     "description": "In the queue and the history, by the singer's name: a phone icon on a song a guest asked for with song requests"
   },
+  "queueRequestBy": {
+    "message": "Requested by $NAME$",
+    "description": "In the queue, the history and Requests, on the picture of the guest who asked for a song with song requests (see queueRequest). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      }
+    }
+  },
   "queueLastSong": {
     "message": "Last song",
     "description": "A small label in the queue on the song the host has made the last song of the night"

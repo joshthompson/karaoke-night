@@ -24,11 +24,14 @@ const SPEED_STEP = 0.05
  *
  * @param {YTKNVideo} video
  * @param {YTKNQueueItemCallback=} success
- * @param {{ submitLabel?: string, item?: YTKNQueueItem }=} options submitLabel: in place of "Add to queue".
- *   item: a song in the queue, to start from its singers and settings
+ * @param {{ submitLabel?: string, item?: YTKNQueueItem, requester?: YTKNRequester }=} options submitLabel: in place of "Add to queue".
+ *   item: a song in the queue, to start from its singers and settings.
+ *   requester: the guest who asked for it, with song requests (see
+ *   withRequesters in requests.mjs): their picture and name are shown, to
+ *   tell which of the singers they are
  * @returns {Promise<HTMLDialogElement>}
  */
-export async function AddItemModal(video, success, { submitLabel = t('addToQueue'), item } = {}) {
+export async function AddItemModal(video, success, { submitLabel = t('addToQueue'), item, requester } = {}) {
   const [state, roster, avatars, rememberedLyrics] = await Promise.all([
     State.load(), Singers.list(), Singers.avatars(), LyricsMemory.get(video.id),
   ])
@@ -63,6 +66,10 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
         <div class="ytkn-add-heading">
           <h2 class="ytkn-add-title">${Utils.safeText(video.title)}</h2>
           ${meta ? `<span class="ytkn-add-meta">${meta}</span>` : ''}
+          ${requester ? `<span class="ytkn-add-requester">
+            <img src="${Utils.safeText(requester.picture)}" alt="" referrerpolicy="no-referrer" />
+            <span>${Utils.safeText(requester.name ? t('queueRequestBy', requester.name) : t('queueRequest'))}</span>
+          </span>` : ''}
         </div>
       </header>
 

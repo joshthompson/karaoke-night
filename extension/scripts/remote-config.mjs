@@ -73,7 +73,7 @@ export const NUMBERS = {
 }
 
 /** Features the file can turn off, if one starts doing harm, until a fix is out */
-export const SWITCHES = ['menuItems', 'preview', 'nightPlaylist', 'playlistCovers']
+export const SWITCHES = ['menuItems', 'preview', 'nightPlaylist', 'playlistCovers', 'requesterNames']
 
 /** @type {any} What the file says, once loaded and checked */
 let config = { selectors: {}, numbers: {}, off: {} }

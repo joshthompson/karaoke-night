@@ -20,6 +20,8 @@ import { bindTips } from './info-tip.mjs'
 import { RemoteConfig } from './remote-config.mjs'
 import { YouTubeDom } from './youtube-dom.mjs'
 import { watchVideo } from './watch-video.mjs'
+import { Sleep } from './sleep.mjs'
+import { PlayerLink } from './player-link.mjs'
 
 /** How long to wait after YouTube changes its header before looking at it, in ms */
 const HEADER_DELAY = 50
@@ -38,15 +40,23 @@ function newHeaderEnds() {
 let runInterval = null
 /** The extension's gone from under this page (see runDisconnect) */
 let stopped = false
+/** The session's asleep: no song for a long while (see sleep.mjs) */
+let asleep = false
+/** This tab is the Kiosk or the Player (see updateLoop) */
+let inKaraokeTab = false
+
+const karaokeTab = () => ViewMode.isKiosk() || ViewMode.isPlayer()
 
 /**
  * Only the Kiosk and the Player run all the time, following the queue, the
- * song and each other. An ordinary YouTube tab runs no timers: it puts the
- * button in the header when the header appears (see watchHeaders), and
- * changes it when a session starts or ends.
+ * song and each other, and not even they while the session's asleep. An
+ * ordinary YouTube tab runs no timers: it puts the button in the header
+ * when the header appears (see watchHeaders), and changes it when a session
+ * starts or ends.
  */
 function updateLoop() {
-  const loop = !stopped && (ViewMode.isKiosk() || ViewMode.isPlayer())
+  inKaraokeTab = karaokeTab()
+  const loop = !stopped && inKaraokeTab && !asleep
   if (loop && runInterval === null) runInterval = setInterval(run, Config.ON_INTERVAL)
   if (!loop && runInterval !== null) {
     clearInterval(runInterval)
@@ -56,6 +66,15 @@ function updateLoop() {
 
 function init() {
   State.addChangeListener((newState, oldState) => {
+    const nowAsleep = !!(newState.on && newState.asleep)
+    if (nowAsleep !== asleep) {
+      asleep = nowAsleep
+      updateLoop()
+      // (The Player's last status is from before it slept: it's given a
+      // moment to send a new one before the Kiosk takes it to be closed)
+      if (!asleep) PlayerLink.wokeAt = Date.now()
+      run()
+    }
     if (newState.on === oldState.on) return
     Dom.cleanup()
     run()
@@ -64,9 +83,20 @@ function init() {
   // Opened as the Kiosk from the extension's menu, the Kiosk closed, the
   // Player shut… (see ViewMode.onChange)
   ViewMode.onChange(() => {
+    if (karaokeTab()) Sleep.opened()
     updateLoop()
     run()
   })
+
+  // Someone's using the Kiosk or the Player, or a song's been added to the
+  // queue (from any tab): wake the session, if it's asleep
+  const wakeUp = () => {
+    if (asleep && inKaraokeTab && !stopped) Sleep.wake()
+  }
+  for (const type of ['pointerdown', 'pointermove', 'keydown']) document.addEventListener(type, wakeUp, { capture: true, passive: true })
+  window.addEventListener('focus', wakeUp)
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && wakeUp())
+  Queue.addChangeListener(wakeUp)
 
   // Has the extension been turned off, reloaded or updated under this page?
   // The Kiosk and Player check every time they run. Ordinary YouTube checks
@@ -86,6 +116,7 @@ function init() {
   // The fixes for YouTube's changes, if they're an hour old (see remote-config.mjs)
   if (ViewMode.isKiosk()) chrome.runtime.sendMessage({ type: 'ytkn-check-fixes' }).catch(() => {})
 
+  if (karaokeTab()) Sleep.opened()
   watchHeaders()
   // Changing page can mean a new header
   document.addEventListener('yt-navigate-finish', placeHeadersSoon)
@@ -216,6 +247,7 @@ async function run() {
   Player.run()
   Kiosk.run(state)
   placeHeaders(state)
+  if (karaokeTab()) Sleep.check(state)
 }
 
 /**
@@ -268,4 +300,6 @@ function addHeader(headerEndElement, html) {
 // Initialise the extension, with the fixes from the website, if there are
 // any, before anything looks at YouTube's page (see remote-config.mjs)
 await RemoteConfig.load()
+const first = await State.load()
+asleep = !!(first.on && first.asleep)
 init()

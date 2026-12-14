@@ -1036,6 +1036,16 @@
   "queueRequest": {
     "message": "Заказ гостя"
   },
+  "queueRequestBy": {
+    "message": "Заказ от $NAME$",
+    "description": "In the queue, the history and Requests, on the picture of the guest who asked for a song with song requests (see queueRequest). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      }
+    }
+  },
   "queueLastSong": {
     "message": "Последняя песня"
   },

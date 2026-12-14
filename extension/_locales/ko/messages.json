@@ -946,6 +946,16 @@
   "queueRequest": {
     "message": "게스트 신청곡"
   },
+  "queueRequestBy": {
+    "message": "$NAME$ 님의 신청곡",
+    "description": "In the queue, the history and Requests, on the picture of the guest who asked for a song with song requests (see queueRequest). $NAME$ is their YouTube name",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Remi"
+      }
+    }
+  },
   "queueLastSong": {
     "message": "마지막 곡"
   },

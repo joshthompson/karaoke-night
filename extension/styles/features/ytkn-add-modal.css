@@ -80,6 +80,27 @@
   font-size: 13px;
 }
 
+/* A song request's guest, to tell which singer they are: their YouTube
+   picture, ringed in the request's colour, and "Requested by …" */
+.ytkn-add-requester {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--c-accent);
+  font-size: 13px;
+
+  img {
+    flex: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--c-accent);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
 .ytkn-add-section {
   display: flex;
   flex-direction: column;

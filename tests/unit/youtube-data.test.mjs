@@ -11,7 +11,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   durationSeconds, extractInitialData, extractJson, firstContinuation, hasUnreadVideos,
-  parsePlayerResponse, parseResults, text, viewCount,
+  parseCollaborators, parsePlayerResponse, parsePlaylistPage, parseResults, pictureKey, text, viewCount,
 } from '../../extension/scripts/youtube-data.mjs'
 import { expectations, loadFixtures, read } from '../support/youtube-fixtures.mjs'
 
@@ -137,4 +137,53 @@ test('reads the views of the videos in search results, in every layout', () => {
     const { videos } = read(fixture.kind, fixture.data, fixture.url)
     assert.ok(videos.every(video => Number.isFinite(video.views)), fixture.file)
   }
+})
+
+// The shapes of a requests playlist's page and its Collaborate panel, as
+// YouTube sent them in December 2026 (the people made up)
+const picture = (id, size) => `https://yt3.ggpht.com/ytc/${id}=s${size}-c-k-c0x00ffffff-no-rj`
+const avatar = id => ({ avatarViewModel: { image: { sources: [48, 88, 176].map(size => ({ url: picture(id, size), width: size, height: size })) } } })
+const song = (videoId, by) => ({
+  playlistVideoRenderer: {
+    videoId, title: { runs: [{ text: `Song ${videoId}` }] }, lengthText: { simpleText: '3:07' },
+    shortBylineText: { runs: [{ text: 'Sing King' }] },
+    thumbnailOverlays: by ? [{ thumbnailOverlayAvatarStackViewModel: { avatarStack: { avatarStackViewModel: { avatars: [avatar(by)] } } } }] : [],
+  },
+})
+const requestsPage = {
+  metadata: { playlistMetadataRenderer: { title: 'Karaoke Night Requests - 14 Dec 2026' } },
+  header: { pageHeaderRenderer: { content: { pageHeaderViewModel: { metadata: { contentMetadataViewModel: { metadataRows: [{ metadataParts: [{ avatarStack: { avatarStackViewModel: {
+    text: { content: 'by Jamie and 1 other' },
+    rendererContext: { commandContext: { onTap: { innertubeCommand: { showEngagementPanelEndpoint: {
+      identifier: { tag: 'PAplaylist_collaborate' },
+      globalConfiguration: { params: 'panel-params' },
+    } } } } },
+  } } }] }] } } } } } },
+  contents: { twoColumnBrowseResultsRenderer: { tabs: [{ tabRenderer: { content: { sectionListRenderer: { contents: [
+    { itemSectionRenderer: { contents: [{ playlistVideoListRenderer: { contents: [song('aaaaaaaaaaa', 'jamie'), song('bbbbbbbbbbb', 'remi')] } }] } },
+    // YouTube's suggestions to add, on the owner's own playlist: not in it
+    { itemSectionRenderer: { contents: [song('ccccccccccc')] } },
+  ] } } } }] } },
+}
+
+test('reads who added each song to a playlist guests add to, and only the playlist\'s own songs', () => {
+  const { page } = parsePlaylistPage('PLx', requestsPage)
+  assert.deepEqual(page.videos.map(video => video.id), ['aaaaaaaaaaa', 'bbbbbbbbbbb'])
+  assert.equal(page.videos[0].addedBy, picture('jamie', 88))
+  assert.deepEqual(page.collaborate, { panelId: 'PAplaylist_collaborate', params: 'panel-params' })
+})
+
+test('reads the names and pictures of the people adding to a playlist, to match its songs', () => {
+  const person = (name, id) => ({ contentListItemViewModel: { title: { content: name }, avatar: avatar(id) } })
+  const panel = { content: { engagementPanelSectionListRenderer: { content: { playlistCollaborationViewModel: {
+    playlistCollaborators: [person('Jamie', 'jamie'), person('Remi', 'remi')],
+  } } } } }
+  const people = parseCollaborators(panel)
+  assert.deepEqual(people.map(person => person.name), ['Jamie', 'Remi'])
+  // The same picture at the panel's size and the song's
+  assert.equal(pictureKey(people[1].picture), pictureKey(picture('remi', 48)))
+  // Anything that isn't one of YouTube's pictures of people isn't kept
+  assert.deepEqual(parseCollaborators({ content: { playlistCollaborators: [{ contentListItemViewModel: {
+    title: { content: 'Link' }, avatar: { avatarViewModel: { image: { sources: [{ url: 'javascript:alert(1)' }] } } },
+  } }] } }), [])
 })
