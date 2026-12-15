@@ -1,56 +1,50 @@
 <!DOCTYPE html>
 <!--
-  The store's 1400×560 marquee promo tile: the logo, name and tagline (the
-  first screenshot's, from captions.json) beside the setup guide's picture
-  of the room. lang: the language.
+  The store's 1400×560 marquee promo tile, the same in every language (so
+  no words but the name): the logo and name, and the two screens, a big TV
+  showing the Player with a laptop in front of it showing Karaoke Controls,
+  and pixel notes rising from the laptop (see promo.css).
 -->
 <html>
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="promo.css">
 <style>
-  * { box-sizing: border-box }
-  body {
-    margin: 0; width: 1400px; height: 560px; overflow: hidden; position: relative; color: #f4efff;
-    font-family: "SF Pro Display", system-ui, "Noto Sans", "Hiragino Sans", "PingFang TC", "Apple SD Gothic Neo", "Thonburi", "Kohinoor Devanagari", "Geeza Pro", sans-serif;
-    background: radial-gradient(110% 120% at 30% 0%, #2c1450 0%, #140a26 60%, #0d0619 100%);
-  }
-  .pixel { image-rendering: pixelated }
-  .marquee { display: flex; align-items: center; gap: 64px; height: 100%; padding: 0 64px }
-  .text { flex: 0 0 460px }
-  .logo { width: 104px; height: 104px; display: block }
-  h1 { margin: 22px 0 0; font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -.01em }
-  .for { font-size: 26px; color: #c3b6dd; margin-top: 10px; font-weight: 600 }
-  p { margin: 26px 0 0; font-size: 24px; line-height: 1.4; color: #c3b6dd }
-  .art { flex: 1; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .08) }
-  .art img { display: block; width: 100% }
-  .sparkle {
-    position: absolute; width: 12px; height: 12px;
-    background: linear-gradient(#ffe066 0 0) center / 4px 12px no-repeat, linear-gradient(#ffe066 0 0) center / 12px 4px no-repeat;
-  }
+  body { width: 1400px; height: 560px }
+  .brand { left: 64px; top: 50%; translate: 0 -50%; flex-direction: column; align-items: flex-start; gap: 22px }
+  .brand img { width: 104px; height: 104px }
+  .brand h1 { font-size: 70px }
+  .tv { --w: 790px; --screen: url('/raw/general/player-marquee.png'); right: 48px; top: 46px }
+  .laptop { --w: 440px; left: 372px; bottom: 24px }
+  .notes { position: absolute; left: 0; top: 0; width: 1400px; height: 560px; filter: drop-shadow(0 0 6px rgb(255 120 230 / .8)) }
 </style>
 </head>
 <body>
-<div class="marquee">
-  <div class="text">
-    <img class="logo pixel" src="/extension/assets/logo.png" alt="">
-    <h1>Karaoke Night</h1>
-    <div class="for"></div>
-    <p></p>
-  </div>
-  <div class="art"><img class="pixel" src="/extension/assets/setup/room.png" alt=""></div>
-</div>
-<i class="sparkle" style="left: 52px; top: 48px"></i>
-<i class="sparkle" style="left: 1340px; top: 510px"></i>
-<i class="sparkle" style="left: 560px; top: 500px"></i>
+<div class="brand"><img src="/extension/assets/logo.png" alt=""><h1>Karaoke<br>Night</h1></div>
+<div class="tv"><div class="screen"></div></div>
+<svg class="notes" viewBox="0 0 1400 560"></svg>
+<div class="laptop"><div class="lid"><i></i></div><div class="base"></div></div>
+<i class="sparkle" style="left: 56px; top: 56px"></i>
+<i class="sparkle" style="left: 1350px; top: 520px"></i>
 <script type="module">
-  const lang = new URLSearchParams(location.search).get('lang') || 'en'
-  document.documentElement.lang = lang.replace('_', '-')
-  if (['ar', 'fa', 'he', 'ur'].includes(lang.split('_')[0])) document.documentElement.dir = 'rtl'
-  const words = await (await fetch('/words.json')).json()
-  document.querySelector('.for').textContent = words.name.rest
-  // (*Marked* words are for the screenshots' headings: plain here)
-  document.querySelector('p').textContent = words.hero.replaceAll('*', '')
-  await Promise.all([...document.images].map(image => image.decode().catch(() => {})))
+  // Pixel quavers, 6 by 8, along an arc up from the laptop, bigger in the middle
+  const QUAVER = ['..XXXX', '..X..X', '..X..X', '..X..X', 'XXX.XX', 'XXX.XX', 'XXX...']
+  const COLOURS = ['#ff7ad9', '#7ad7ff', '#ffe066']
+  const [x0, y0, x1, y1, lift, count, size] = [420, 205, 520, 110, 22, 3, 3.2]
+  let notes = ''
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count
+    const x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - lift * 4 * t * (1 - t)
+    const pixel = size * (0.75 + 0.5 * Math.sin(Math.PI * t))
+    QUAVER.forEach((row, r) => [...row].forEach((cell, c) => {
+      if (cell === 'X') notes += `<rect x="${(x + (c - 3) * pixel).toFixed(1)}" y="${(y + (r - 4) * pixel).toFixed(1)}" width="${pixel.toFixed(2)}" height="${pixel.toFixed(2)}" fill="${COLOURS[i % COLOURS.length]}"/>`
+    }))
+  }
+  document.querySelector('.notes').innerHTML = notes
+
+  // Ready once the screens (backgrounds) have loaded too
+  await Promise.all(['/raw/general/player-marquee.png', '/raw/general/controls.png', '/extension/assets/logo.png']
+    .map(src => Object.assign(new Image(), { src }).decode().catch(() => {})))
   await document.fonts.ready
   document.body.setAttribute('ready', '')
 </script>

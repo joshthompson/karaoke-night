@@ -1,18 +1,22 @@
 /**
- * Makes the Chrome Web Store's pictures in every language the extension
- * has, from the extension as it is now:
+ * Makes the Chrome Web Store's pictures, from the extension as it is now:
  *
- * - store/<language>/screenshot-1.png … screenshot-5.png, 1280×800
- * - store/<language>/promo-tile.png, 440×280 (the small promo tile)
- * - store/<language>/marquee.png, 1400×560 (the marquee promo tile)
+ * - store/<language>/screenshot-1.png … screenshot-5.png, 1280×800, in
+ *   every language the extension has
+ * - store/general/promo-tile.png, 440×280 (the small promo tile), and
+ *   store/general/marquee.png, 1400×560 (the marquee promo tile), once for
+ *   every language: the store can't have a promo tile for each language,
+ *   so they have no words but the name, and the screens on them are in
+ *   English
  *
  * <language> is a folder of extension/_locales/, as the store's listing
  * languages are. The words around each screenshot are in
  * tools/store-screenshots/captions.json; the rest is the extension's own
  * text in that language.
  *
- *   node tools/make-store-screenshots.mjs          every language
- *   node tools/make-store-screenshots.mjs de pt_BR  just these
+ *   node tools/make-store-screenshots.mjs                  everything
+ *   node tools/make-store-screenshots.mjs de pt_BR         just these languages' screenshots
+ *   node tools/make-store-screenshots.mjs general          just the promo tiles
  *
  * It needs Google Chrome (or set CHROME to another Chrome or Chromium). It
  * serves the pages in tools/store-screenshots/ to a headless Chrome, which
@@ -34,7 +38,10 @@ const pages = join(root, 'tools/store-screenshots')
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 const allLanguages = readdirSync(join(root, 'extension/_locales')).filter(name => !name.startsWith('.')).sort()
-const languages = process.argv.slice(2).length ? process.argv.slice(2) : allLanguages
+const asked = process.argv.slice(2)
+const languages = asked.length ? asked.filter(name => name !== 'general') : allLanguages
+/** The promo tiles too (see makeGeneral) */
+const general = !asked.length || asked.includes('general')
 const unknown = languages.filter(language => !allLanguages.includes(language))
 if (unknown.length) fail(`No such language in extension/_locales: ${unknown.join(', ')}`)
 
@@ -94,6 +101,10 @@ try {
     console.log(`${language}:`)
     await makeLanguage(page, language)
   }
+  if (general) {
+    console.log('general:')
+    await makeGeneral(page)
+  }
   if (blocked.size) console.log(`\nBlocked, as everything but ${origin} is:\n${[...blocked].map(url => `  ${url}`).join('\n')}`)
 } catch (error) {
   console.error(error)
@@ -128,11 +139,29 @@ async function makeLanguage(page, language) {
     const png = await page.shoot(`${origin}/pages/frame.html?${query}&n=${n}`, { width: 1280, height: 800, scale: 1 })
     writeFileSync(join(out, `screenshot-${n}.png`), png)
   }
-  writeFileSync(join(out, 'promo-tile.png'), await page.shoot(`${origin}/pages/promo-tile.html?${query}`, { width: 440, height: 280, scale: 1 }))
-  writeFileSync(join(out, 'marquee.png'), await page.shoot(`${origin}/pages/marquee.html?${query}`, { width: 1400, height: 560, scale: 1 }))
-  console.log(`  store/${language}/: screenshot-1.png … screenshot-5.png, promo-tile.png, marquee.png`)
+  console.log(`  store/${language}/: screenshot-1.png … screenshot-5.png`)
   for (const problem of problems) console.warn(`  Doesn't fit in Karaoke Controls: ${problem}`)
   problems.clear()
+}
+
+/**
+ * The promo tiles (promo-tile.html, marquee.html), in store/general/: the
+ * same in every language, with Karaoke Controls and the Player in English
+ * on their screens (the TV's lyrics higher on the small tile, clear of the
+ * laptop in front of it)
+ * @param {Awaited<ReturnType<typeof connect>>} page
+ */
+async function makeGeneral(page) {
+  await page.send('Emulation.setLocaleOverride', { locale: 'en-GB' })
+  const raw = '/raw/general'
+  made.set(`${raw}/controls.png`, await page.shoot(`${origin}/pages/kiosk.html?lang=en`, { width: 1440, height: 900, scale: 2 }))
+  made.set(`${raw}/player-tile.png`, await page.shoot(`${origin}/pages/player.html?lang=en&lyrics=37.5`, { width: 1280, height: 720, scale: 2 }))
+  made.set(`${raw}/player-marquee.png`, await page.shoot(`${origin}/pages/player.html?lang=en&lyrics=33`, { width: 1280, height: 720, scale: 2 }))
+  const out = join(root, 'store/general')
+  mkdirSync(out, { recursive: true })
+  writeFileSync(join(out, 'promo-tile.png'), await page.shoot(`${origin}/pages/promo-tile.html`, { width: 440, height: 280, scale: 1 }))
+  writeFileSync(join(out, 'marquee.png'), await page.shoot(`${origin}/pages/marquee.html`, { width: 1400, height: 560, scale: 1 }))
+  console.log('  store/general/: promo-tile.png, marquee.png')
 }
 
 /** @param {string} language e.g. pt_BR */

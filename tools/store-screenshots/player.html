@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  The Player during a song, at 1280×720, for the promo tiles' TV: a made-up
+  karaoke video, with who's up next along the top and the singers' animals
+  on stage (the extension's own, a little bigger, to be seen small). See
+  fake-extension.js for the query parameters, and:
+  - lyrics: how high the lyrics end, as a % of the width (so they're clear
+    of the laptop in front of the TV)
+-->
+<html class="ytkn-player-stage" style="--ytkn-player-top: 0px; --ytkn-player-left: 0px; --ytkn-player-width: 1280px; --ytkn-player-height: 720px; --ytkn-player-z: 10">
+<head>
+<meta charset="utf-8">
+<script src="fake-extension.js"></script>
+<link rel="stylesheet" href="/extension/styles/variables.css">
+<link rel="stylesheet" href="/extension/styles/youtube.css">
+<link rel="stylesheet" href="/extension/styles/features/ytkn-player.css">
+<style>
+  body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #000 }
+  .fake-video {
+    position: absolute; inset: 0; overflow: hidden;
+    background: #000 url('/extension/assets/title-card.png') center / cover; image-rendering: pixelated;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: var(--lyrics, 33%);
+    font-family: Roboto, system-ui, sans-serif; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .02em;
+  }
+  .fake-video::before { content: ''; position: absolute; inset: 0; background: rgb(10 3 24 / .35) }
+  .fake-video p {
+    position: relative; margin: .15em 0; font-size: 64px; image-rendering: auto;
+    text-shadow: 0 0 .12em #000, 0 .06em 0 #000, 0 -.06em 0 #000, .06em 0 0 #000, -.06em 0 0 #000;
+  }
+  .fake-video b { color: #7ad7ff }
+  .ytkn-stage-animals img { height: 16cqh !important }
+</style>
+</head>
+<body>
+<div class="fake-video"><p><b>Under the disco</b> moonlight</p><p>we sing until the morning</p></div>
+<div class="ytkn-player-overlay"><div class="ytkn-up-next"></div></div>
+<script type="module">
+  const params = new URLSearchParams(location.search)
+  if (params.get('lyrics')) document.querySelector('.fake-video').style.setProperty('--lyrics', `${Number(params.get('lyrics'))}%`)
+  const { State } = await import('/extension/scripts/state.mjs')
+  const { Queue } = await import('/extension/scripts/queue.mjs')
+  const { upNextHtml } = await import('/extension/scripts/up-next.mjs')
+  const { StageAnimals } = await import('/extension/scripts/stage-animals.mjs')
+  const { localize } = await import('/extension/scripts/i18n.mjs')
+  const state = { ...await State.load(), stageAnimals: true }
+  const queue = await Queue.load()
+  const overlay = document.querySelector('.ytkn-player-overlay')
+  const banner = overlay.querySelector('.ytkn-up-next')
+  // (2:28 left of the song)
+  banner.innerHTML = upNextHtml(queue, state, 148)
+  localize(banner)
+  StageAnimals.update(overlay, state, { item: queue.items[0], playing: true, covered: false, finishing: false })
+  // Once they've walked on
+  await new Promise(resolve => setTimeout(resolve, 2200))
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

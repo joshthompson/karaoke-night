@@ -1,0 +1,67 @@
+/*
+ * The promo tiles (promo-tile.html, marquee.html): the night sky, the logo
+ * and name, a TV showing the Player and a laptop in front of it showing
+ * Karaoke Controls. The screens are the extension's own, in English, made
+ * by make-store-screenshots.mjs (/raw/general/). Each device's size is its
+ * --w; the TV's picture is its --screen.
+ */
+* { box-sizing: border-box }
+body {
+  margin: 0; overflow: hidden; position: relative; color: #fff;
+  font-family: "SF Pro Display", system-ui, "Noto Sans", sans-serif;
+  background:
+    radial-gradient(60% 80% at 70% 105%, rgb(214 70 255 / .28), transparent 70%),
+    radial-gradient(110% 120% at 20% 0%, #2c1450 0%, #140a26 60%, #0d0619 100%);
+}
+
+/* The logo and name */
+.brand { position: absolute; display: flex; align-items: center }
+.brand img { display: block; image-rendering: pixelated }
+.brand h1 { margin: 0; font-weight: 800; letter-spacing: -.015em; line-height: .95; color: #f6f0ff }
+
+/* A TV, showing the Player */
+.tv { position: absolute; width: var(--w) }
+.tv .screen {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #000 var(--screen) center / 100% 100%;
+  border: calc(var(--w) * .014) solid #07060b; border-radius: calc(var(--w) * .012);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / .14),
+    0 0 calc(var(--w) * .2) calc(var(--w) * -.02) rgb(170 90 255 / .55),
+    0 calc(var(--w) * .05) calc(var(--w) * .1) calc(var(--w) * -.03) rgb(0 0 0 / .9);
+}
+/* (A sheen across the glass) */
+.tv .screen::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(115deg, rgb(255 255 255 / .07) 0 30%, transparent 30.2%);
+}
+
+/* A laptop, open, showing Karaoke Controls */
+.laptop { position: absolute; width: var(--w) }
+.laptop .lid {
+  position: relative; width: 100%; aspect-ratio: 16 / 10.4;
+  padding: calc(var(--w) * .022) calc(var(--w) * .022) calc(var(--w) * .03);
+  border-radius: calc(var(--w) * .035) calc(var(--w) * .035) 0 0;
+  background: #0b0a10; box-shadow: 0 0 0 1px rgb(255 255 255 / .16) inset;
+}
+.laptop .lid i {
+  display: block; width: 100%; height: 100%; border-radius: 2px;
+  background: url('/raw/general/controls.png') 0 0 / 100% 100% no-repeat;
+}
+.laptop .base {
+  position: relative; width: 116%; margin-left: -8%; height: calc(var(--w) * .045);
+  border-radius: 0 0 calc(var(--w) * .05) calc(var(--w) * .05) / 0 0 calc(var(--w) * .035) calc(var(--w) * .035);
+  background: linear-gradient(#5b5768 0 12%, #3a3646 14%, #24212d 100%);
+  box-shadow: 0 calc(var(--w) * .06) calc(var(--w) * .08) calc(var(--w) * -.02) rgb(0 0 0 / .85);
+}
+/* (The notch to open it by) */
+.laptop .base::before {
+  content: ''; position: absolute; left: 50%; top: 0; translate: -50% 0; width: 16%; height: 40%;
+  border-radius: 0 0 8px 8px; background: #2b2835;
+}
+
+/* Sparkles in the sky (size --s) */
+.sparkle {
+  position: absolute; width: var(--s, 12px); height: var(--s, 12px);
+  background: linear-gradient(#ffe066 0 0) center / 33% 100% no-repeat, linear-gradient(#ffe066 0 0) center / 100% 33% no-repeat;
+}

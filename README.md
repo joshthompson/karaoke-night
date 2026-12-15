@@ -142,7 +142,7 @@ Raise `version` in `extension/manifest.json` before building a zip for a store u
 
 Card themes: the ones that come with the extension are in `extension/themes/`, each drawn by its `tools/themes/<id>/make-art.mjs`, and the guide to making one is the website's `site/themes.html` (its example is `site/themes/neon-sign/`). `node tools/theme-zip.mjs <folder>` zips a theme's folder into `dist/themes/`. To see a theme's card without YouTube, serve the repo's root and open `tools/store-screenshots/title-card.html?themeZip=/dist/themes/<id>.zip` (or `?cardTheme=<id>` for a built-in one, and `&last` for the last song); `playlist-cover.html` does the same for its cover.
 
-The store's screenshots and promo tiles (small and marquee) are made from the extension itself, in every language in `extension/_locales/`, into `store/<language>/`. Make them again after changing how Karaoke Controls or the title card look, or the words around them (in `tools/store-screenshots/captions.json`). It needs Google Chrome, and never touches YouTube: the songs and singers are made up.
+The store's screenshots are made from the extension itself, in every language in `extension/_locales/`, into `store/<language>/`. Its promo tiles (small and marquee) are made once, into `store/general/`, for every language: the store can't have them in each language, so they have no words but the name (`node tools/make-store-screenshots.mjs general` makes just those). Make them again after changing how Karaoke Controls or the title card look, or the words around them (in `tools/store-screenshots/captions.json`). It needs Google Chrome, and never touches YouTube: the songs and singers are made up.
 
 ```sh
 pnpm store:pictures         # every language
