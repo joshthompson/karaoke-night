@@ -139,6 +139,9 @@
   text-shadow:
     var(--u) 0 var(--ink), calc(-1 * var(--u)) 0 var(--ink), 0 var(--u) var(--ink), 0 calc(-1 * var(--u)) var(--ink),
     0 calc(2 * var(--u)) var(--ink);
+  /* (Its letters in order, in right-to-left languages too) */
+  direction: ltr;
+  unicode-bidi: isolate;
 
   .ytkn-word {
     margin: 0 0.12em;

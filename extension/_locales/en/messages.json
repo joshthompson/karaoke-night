@@ -1282,8 +1282,8 @@
     "description": "In the settings, under the heading Karaoke Host Mode (settingIntro): how the title card looks (its theme): Automatic (cardThemeAutomatic), Karaoke Night (a name, the same in every language), the seasonal and other themes that come with the extension, and the host's own."
   },
   "settingCardThemeInfo": {
-    "message": "How the card before each song looks. Automatic is the season's theme on Valentine's Day, around Halloween and around Christmas, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December."
+    "message": "How the card before each song looks. Automatic is the season's theme on Valentine's Day, around Halloween, around Christmas and at New Year, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Automatic ($THEME$)",

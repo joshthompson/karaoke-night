@@ -1,0 +1,489 @@
+/*
+ * New Year's Eve (card.html): karaoke on a rooftop over the city at
+ * midnight, fireworks bursting overhead. The art's illustrated (SVG, from
+ * tools/themes/new-years-eve/make-art.mjs), on a 320×180 card: --u is one
+ * of its units. It's all in .nye-world, kept in the middle.
+ *
+ * What happens: rockets go up and burst all over the sky, the first and
+ * biggest on the fanfare's big note (0.4s); the clock tower's minute hand
+ * clicks onto midnight; Happy New Year drops in; the
+ * glass panel fades up with the song on it, its words lighting up gold as
+ * they're sung (from 0.7s, a spark bouncing along); the singers hop up onto
+ * the rooftop in party hats and bounce, and gold glitter drifts down. On
+ * the last song of the night, three more fireworks: the finale.
+ */
+& {
+  /* (One 320×180th of the card, which is always 16:9) */
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  --ink: #0a0819;
+  --gold: #ffd34d;
+  --gold-light: #fff1b8;
+  --pink: #ff4fa3;
+  --pink-light: #ff9fd2;
+  --cyan: #4fe3ff;
+  --green: #7dff8a;
+  --violet: #b98bff;
+  --orange: #ff8a3d;
+  --red: #ff5a6e;
+  --lilac: #d4ccff;
+
+  background: linear-gradient(#05051a, #0e0b36 45%, #2c1654 75%, #4c1f60);
+  font-family: Fredoka, system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.nye-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(320 * var(--u));
+  height: calc(180 * var(--u));
+  transform: translate(-50%, -50%);
+
+  > div {
+    position: absolute;
+  }
+}
+
+.nye-stars {
+  inset: 0 0 auto;
+  height: calc(120 * var(--u));
+  background: url('assets/stars.svg') 0 0 / 100% 100%;
+  animation: nye-twinkle 3s ease-in-out infinite alternate;
+}
+
+.nye-skyline {
+  inset: 0;
+  background: url('assets/skyline.svg') 0 0 / 100% 100%;
+}
+
+/* Fireworks: each goes up from the city as a rocket, then bursts, its
+   sparks (spans, two colours, long and short) flying out and falling a
+   little as they fade, again and again. The first bursts at --at. */
+.nye-fireworks {
+  inset: 0;
+  overflow: hidden;
+}
+
+.nye-burst {
+  --x: 160;
+  --y: 40;
+  --r: 20;
+  --c: var(--gold);
+  --c2: var(--pink);
+  --p: 3s;
+  --at: 0.4s;
+  --delay: calc(var(--at) - var(--p) * 0.25);
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: 0;
+  height: 0;
+  animation: nye-droop var(--p) var(--delay) linear infinite both;
+
+  /* The rocket, and its trail */
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(-0.4 * var(--u));
+    top: 0;
+    width: calc(0.8 * var(--u));
+    height: calc(6 * var(--u));
+    border-radius: calc(0.4 * var(--u));
+    background: linear-gradient(var(--gold-light), transparent);
+    animation: nye-rocket var(--p) var(--delay) linear infinite both;
+  }
+
+  /* The bang: a small bright puff where it bursts */
+  &::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--r) * -0.25 * var(--u));
+    top: calc(var(--r) * -0.25 * var(--u));
+    width: calc(var(--r) * 0.5 * var(--u));
+    height: calc(var(--r) * 0.5 * var(--u));
+    border-radius: 50%;
+    background: radial-gradient(#fff, var(--c) 30%, transparent 70%);
+    animation: nye-bang var(--p) var(--delay) ease-out infinite both;
+  }
+
+  span {
+    --a: calc(var(--ytkn-i) * 360deg / var(--ytkn-n));
+    --len: 1;
+    position: absolute;
+    left: 0;
+    top: calc(-0.55 * var(--u));
+    width: calc(var(--r) * var(--len) * var(--u));
+    height: calc(1.1 * var(--u));
+    border-radius: calc(0.55 * var(--u));
+    background: linear-gradient(to right, transparent 15%, var(--c) 70%, #fff);
+    transform-origin: 0 50%;
+    animation: nye-spark var(--p) var(--delay) cubic-bezier(0.2, 0.7, 0.3, 1) infinite both;
+  }
+
+  span:nth-child(even) {
+    --a: calc((var(--ytkn-i) + 0.5) * 360deg / var(--ytkn-n));
+    --len: 0.62;
+    --c: var(--c2);
+  }
+}
+
+/* Where each bursts, how big, its colours, how often, and when first:
+   round the edges, over the city, and two low behind it, under the panel */
+.nye-b1 { --x: 38; --y: 44; --r: 34; --c: var(--gold); --c2: var(--pink); --p: 2.9s; --at: 0.4s; }
+.nye-b2 { --x: 284; --y: 40; --r: 30; --c: var(--cyan); --c2: var(--violet); --p: 3.1s; --at: 0.7s; }
+.nye-b3 { --x: 16; --y: 18; --r: 22; --c: var(--pink); --c2: var(--gold); --p: 2.7s; --at: 1.05s; }
+.nye-b4 { --x: 302; --y: 12; --r: 22; --c: var(--green); --c2: var(--cyan); --p: 3.3s; --at: 1.35s; }
+.nye-b5 { --x: 108; --y: 124; --r: 26; --c: var(--gold); --c2: var(--violet); --p: 3.4s; --at: 1.2s; }
+.nye-b6 { --x: 28; --y: 98; --r: 20; --c: var(--orange); --c2: var(--gold); --p: 2.6s; --at: 1.7s; }
+.nye-b7 { --x: 296; --y: 100; --r: 20; --c: var(--red); --c2: var(--gold-light); --p: 3s; --at: 2s; }
+.nye-b8 { --x: 214; --y: 126; --r: 24; --c: var(--pink); --c2: var(--cyan); --p: 3s; --at: 2.15s; }
+.nye-b9 { --x: 262; --y: 14; --r: 16; --c: var(--violet); --c2: var(--pink-light); --p: 2.8s; --at: 2.4s; }
+.nye-b10 { --x: 58; --y: 12; --r: 16; --c: var(--cyan); --c2: var(--green); --p: 3.2s; --at: 2.6s; }
+.nye-f1 { --x: 78; --y: 24; --r: 24; --c: var(--cyan); --c2: var(--gold); --p: 2.4s; --at: 0.55s; }
+.nye-f2 { --x: 246; --y: 30; --r: 26; --c: var(--pink); --c2: var(--green); --p: 2.5s; --at: 0.65s; }
+.nye-f3 { --x: 160; --y: 128; --r: 32; --c: var(--gold); --c2: var(--red); --p: 2.8s; --at: 1s; }
+
+/* The clock tower's face, the minute hand clicking onto midnight */
+.nye-clock {
+  left: calc(279 * var(--u));
+  top: calc(76 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(#fffaf0, #ffe9a8);
+  box-shadow: 0 0 calc(4 * var(--u)) rgb(255 211 77 / 0.6);
+
+  span {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    background: #1a1030;
+    border-radius: calc(0.5 * var(--u));
+    transform-origin: 50% 100%;
+  }
+
+  .nye-hour {
+    width: calc(1.3 * var(--u));
+    height: calc(3.6 * var(--u));
+    margin-left: calc(-0.65 * var(--u));
+  }
+
+  .nye-minute {
+    width: calc(0.8 * var(--u));
+    height: calc(5.6 * var(--u));
+    margin-left: calc(-0.4 * var(--u));
+    animation: nye-midnight 0.3s 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+  }
+}
+
+/* Happy New Year (in the host's language, so as a whole: a letter at a
+   time would break up joined scripts), dropping in */
+.nye-cheer {
+  left: calc(4 * var(--u));
+  right: calc(4 * var(--u));
+  top: calc(6 * var(--u));
+  font-family: Limelight, Fredoka, system-ui, sans-serif;
+  font-size: calc(16 * var(--u));
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--gold);
+  text-shadow:
+    0 calc(0.8 * var(--u)) 0 #6b3a00,
+    0 0 calc(3 * var(--u)) rgb(10 8 25 / 0.9);
+
+  span {
+    display: inline-block;
+    animation:
+      nye-drop 0.5s 0.2s cubic-bezier(0.3, 1.5, 0.5, 1) both,
+      nye-glint 2.4s 1.2s ease-in-out infinite;
+  }
+}
+
+/* The glass panel the song's on */
+.nye-panel {
+  left: calc(50 * var(--u));
+  top: calc(30 * var(--u));
+  width: calc(220 * var(--u));
+  height: calc(88 * var(--u));
+  box-sizing: border-box;
+  padding: calc(5 * var(--u)) calc(9 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: rgb(12 9 38 / 0.72);
+  backdrop-filter: blur(calc(1.5 * var(--u)));
+  box-shadow:
+    inset 0 0 0 calc(0.7 * var(--u)) var(--gold),
+    inset 0 0 0 calc(1.6 * var(--u)) rgb(12 9 38 / 0.8),
+    inset 0 0 0 calc(2.1 * var(--u)) rgb(255 211 77 / 0.45),
+    0 calc(2 * var(--u)) calc(8 * var(--u)) rgb(0 0 0 / 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.5 * var(--u));
+  animation: nye-panel-in 0.4s 0.05s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.nye-brand {
+  font-family: Limelight, Fredoka, system-ui, sans-serif;
+  font-size: calc(9 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  /* (Its letters in order, in right-to-left languages too) */
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  .ytkn-word {
+    margin: 0 0.15em;
+  }
+
+  .ytkn-word span {
+    animation: nye-glint 2.4s calc(0.8s + var(--ytkn-i) * 0.06s) ease-in-out infinite;
+  }
+}
+
+.nye-intro {
+  max-width: 100%;
+  font-size: calc(6 * var(--u));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lilac);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The song, as karaoke words: white, gold as they're sung */
+.nye-song {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.ytkn-line {
+  max-width: 100%;
+
+  > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 calc(0.5 * var(--u));
+    color: #fff;
+  }
+
+  > .ytkn-sung {
+    color: var(--gold);
+  }
+}
+
+/* A spark, bouncing along the line as it's sung */
+.ytkn-ball {
+  z-index: 1;
+  bottom: calc(100% - var(--u));
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  margin-left: calc(-1.5 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(#fff 25%, var(--gold) 55%, transparent 72%);
+  animation:
+    ytkn-theme-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) linear,
+    nye-bounce 0.25s var(--ytkn-sing-at) cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+
+.nye-by {
+  max-width: 100%;
+  font-size: calc(9.5 * var(--u));
+  font-weight: 600;
+  color: var(--pink-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  small {
+    font-size: calc(6 * var(--u));
+    font-weight: 500;
+    color: var(--lilac);
+  }
+}
+
+/* The last song: the intro (Last song of the night) in gold */
+&[ytkn-last] .nye-intro {
+  color: var(--gold);
+}
+
+/* The singers, hopping up onto the rooftop in party hats, and bouncing */
+.nye-animals {
+  left: 0;
+  right: 0;
+  top: calc(139 * var(--u));
+  display: flex;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+
+  .ytkn-animal {
+    position: relative;
+    animation:
+      nye-hop-in 0.5s calc(0.8s + var(--ytkn-i) * 0.1s) cubic-bezier(0.3, 1.5, 0.5, 1) both,
+      nye-jump 0.7s calc(1.3s + var(--ytkn-i) * 0.12s) infinite;
+
+    /* Each a different colour of hat */
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      left: calc(5.5 * var(--u));
+      top: calc(-9 * var(--u));
+      width: calc(9 * var(--u));
+      height: calc(11.7 * var(--u));
+      background: url('assets/party-hat.svg') 0 0 / 100% 100%;
+      transform: rotate(calc(-10deg + var(--ytkn-i) * 7deg));
+      filter: hue-rotate(calc(var(--ytkn-i) * 70deg));
+    }
+  }
+
+  img {
+    width: calc(20 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+/* Gold and silver glitter, drifting down over it all */
+.nye-glitter {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    top: calc(-4 * var(--u));
+    left: calc((50 + sin(var(--ytkn-i) * 2.3) * 49) * 1%);
+    width: calc(1.4 * var(--u));
+    height: calc(1.4 * var(--u));
+    background: var(--gold);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation:
+      nye-fall calc(4s + (sin(var(--ytkn-i) * 1.7) + 1) * 1.5s) calc(var(--ytkn-i) * -0.37s) linear infinite,
+      nye-spin 1.4s calc(var(--ytkn-i) * -0.2s) linear infinite;
+  }
+
+  span:nth-child(3n) {
+    background: #fff;
+  }
+}
+
+@keyframes nye-twinkle {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+/* The rocket goes up for the first quarter, then it's gone */
+@keyframes nye-rocket {
+  0% { transform: translateY(calc((150 - var(--y)) * var(--u))); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  3% { opacity: 1; }
+  24% { transform: translateY(0); opacity: 1; }
+  25%, 100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes nye-bang {
+  0%, 24% { transform: scale(0); opacity: 0; }
+  26% { transform: scale(0.6); opacity: 1; }
+  40% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Out fast, then the sparks thin out and fade */
+@keyframes nye-spark {
+  0%, 24.9% { transform: rotate(var(--a)) scaleX(0); opacity: 0; }
+  25% { transform: rotate(var(--a)) scaleX(0.05); opacity: 1; }
+  45% { transform: rotate(var(--a)) scaleX(0.9); opacity: 1; }
+  70% { transform: rotate(var(--a)) translateX(calc(var(--r) * var(--len) * 0.3 * var(--u))) scaleX(0.55); opacity: 0.8; }
+  90%, 100% { transform: rotate(var(--a)) translateX(calc(var(--r) * var(--len) * 0.55 * var(--u))) scaleX(0.12); opacity: 0; }
+}
+
+/* The whole burst falling a little as it fades */
+@keyframes nye-droop {
+  0%, 40% { translate: 0 0; }
+  100% { translate: 0 calc(var(--r) * 0.2 * var(--u)); }
+}
+
+@keyframes nye-midnight {
+  from { transform: rotate(-30deg); }
+  to { transform: none; }
+}
+
+@keyframes nye-drop {
+  from { transform: translateY(calc(-14 * var(--u))) scale(0.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* A glint of light passing along the gold letters */
+@keyframes nye-glint {
+  0%, 80%, 100% { filter: none; }
+  88% { filter: brightness(1.6); }
+}
+
+@keyframes nye-panel-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes nye-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-4 * var(--u))); }
+}
+
+@keyframes nye-hop-in {
+  from { transform: translateY(calc(12 * var(--u))); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* A bounce, then a moment on the roof */
+@keyframes nye-jump {
+  0%, 50%, 100% { translate: 0 0; animation-timing-function: ease-out; }
+  72% { translate: 0 calc(-5 * var(--u)); animation-timing-function: ease-in; }
+}
+
+@keyframes nye-fall {
+  to { top: calc(184 * var(--u)); }
+}
+
+@keyframes nye-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+/* No movement: the fireworks stay burst, as in a picture */
+@media (prefers-reduced-motion: reduce) {
+  .nye-stars,
+  .nye-burst,
+  .nye-clock .nye-minute,
+  .nye-cheer span,
+  .nye-panel,
+  .nye-brand .ytkn-word span,
+  .nye-animals .ytkn-animal {
+    animation: none;
+  }
+
+  .nye-burst::before,
+  .nye-burst::after,
+  .nye-glitter {
+    display: none;
+  }
+
+  .nye-burst span {
+    animation: none;
+    transform: rotate(var(--a)) scaleX(0.85);
+    opacity: 0.85;
+  }
+}

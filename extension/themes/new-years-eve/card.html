@@ -1,0 +1,37 @@
+<!-- New Year's Eve: karaoke on a rooftop over the city at midnight, fireworks bursting overhead (see theme.css) -->
+<div class="nye-world">
+  <div class="nye-stars"></div>
+
+  <div class="nye-fireworks">
+    <div class="nye-burst nye-b1"><ytkn-repeat count="26"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b2"><ytkn-repeat count="20"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b3"><ytkn-repeat count="18"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b4"><ytkn-repeat count="18"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b5"><ytkn-repeat count="24"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b6"><ytkn-repeat count="16"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b7"><ytkn-repeat count="18"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b8"><ytkn-repeat count="20"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b9"><ytkn-repeat count="16"><span></span></ytkn-repeat></div>
+    <div class="nye-burst nye-b10"><ytkn-repeat count="16"><span></span></ytkn-repeat></div>
+    <ytkn-if last>
+      <div class="nye-burst nye-f1"><ytkn-repeat count="20"><span></span></ytkn-repeat></div>
+      <div class="nye-burst nye-f2"><ytkn-repeat count="20"><span></span></ytkn-repeat></div>
+      <div class="nye-burst nye-f3"><ytkn-repeat count="24"><span></span></ytkn-repeat></div>
+    </ytkn-if>
+  </div>
+
+  <div class="nye-skyline"></div>
+  <div class="nye-clock" aria-hidden="true"><span class="nye-hour"></span><span class="nye-minute"></span></div>
+
+  <div class="nye-cheer"><span><ytkn-text key="newYear"></ytkn-text></span></div>
+
+  <div class="nye-panel">
+    <div class="nye-brand" aria-label="Karaoke Night"><ytkn-letters>Karaoke Night</ytkn-letters></div>
+    <div class="nye-intro"><ytkn-text key="intro"></ytkn-text></div>
+    <div class="nye-song"><ytkn-song-lines width="16" at="0.7" for="2.3"></ytkn-song-lines></div>
+    <div class="nye-by"><small><ytkn-text key="titleCardPerformedBy"></ytkn-text></small> <span><ytkn-singers></ytkn-singers></span></div>
+  </div>
+
+  <div class="nye-animals"><ytkn-animals most="6"></ytkn-animals></div>
+  <div class="nye-glitter"><ytkn-repeat count="26"><span></span></ytkn-repeat></div>
+</div>

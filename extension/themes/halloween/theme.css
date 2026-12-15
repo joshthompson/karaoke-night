@@ -165,6 +165,9 @@
   text-shadow:
     0 0 calc(4 * var(--u)) #ff5a00,
     var(--u) var(--u) 0 var(--ink);
+  /* (Its letters in order, in right-to-left languages too) */
+  direction: ltr;
+  unicode-bidi: isolate;
 
   .ytkn-word {
     margin: 0 0.1em;

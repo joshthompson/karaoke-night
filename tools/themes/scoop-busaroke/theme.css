@@ -212,6 +212,9 @@
     var(--outline) calc(var(--outline) * -1) #fff,
     calc(var(--outline) * -1) calc(var(--outline) * -1) #fff,
     calc(7 * var(--u)) calc(9 * var(--u)) 0 rgb(15 31 41 / 0.45);
+  /* (Its letters in order, in right-to-left languages too) */
+  direction: ltr;
+  unicode-bidi: isolate;
 
   .ytkn-word {
     display: inline-block;

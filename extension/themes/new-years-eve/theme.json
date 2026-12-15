@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "new-years-eve",
+  "name": "New Year's Eve",
+  "names": {
+    "ar": "ليلة رأس السنة",
+    "cy": "Nos Galan",
+    "de": "Silvester",
+    "es": "Nochevieja",
+    "fr": "Saint-Sylvestre",
+    "hi": "नए साल की पूर्व संध्या",
+    "id": "Malam Tahun Baru",
+    "it": "Capodanno",
+    "ja": "大晦日",
+    "ko": "새해 전야",
+    "nl": "Oudejaarsavond",
+    "pl": "Sylwester",
+    "pt_BR": "Réveillon",
+    "pt_PT": "Passagem de Ano",
+    "ru": "Новогодняя ночь",
+    "sv": "Nyårsafton",
+    "th": "คืนส่งท้ายปีเก่า",
+    "tr": "Yılbaşı Gecesi",
+    "vi": "Đêm Giao thừa",
+    "zh_TW": "跨年夜"
+  },
+  "season": { "from": "12-31", "to": "01-01" },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Limelight", "file": "assets/fonts/limelight.woff2", "weight": "400" },
+    { "family": "Fredoka", "file": "assets/fonts/fredoka.woff2", "weight": "300 700" }
+  ],
+  "strings": {
+    "newYear": {
+      "en": "Happy New Year!",
+      "ar": "سنة جديدة سعيدة!",
+      "cy": "Blwyddyn Newydd Dda!",
+      "de": "Frohes neues Jahr!",
+      "es": "¡Feliz Año Nuevo!",
+      "fr": "Bonne année !",
+      "hi": "नया साल मुबारक!",
+      "id": "Selamat Tahun Baru!",
+      "it": "Buon anno!",
+      "ja": "ハッピーニューイヤー！",
+      "ko": "새해 복 많이 받으세요!",
+      "nl": "Gelukkig nieuwjaar!",
+      "pl": "Szczęśliwego Nowego Roku!",
+      "pt_BR": "Feliz Ano Novo!",
+      "pt_PT": "Feliz Ano Novo!",
+      "ru": "С Новым годом!",
+      "sv": "Gott nytt år!",
+      "th": "สวัสดีปีใหม่!",
+      "tr": "Mutlu Yıllar!",
+      "vi": "Chúc mừng năm mới!",
+      "zh_TW": "新年快樂！"
+    }
+  },
+  "cover": {
+    "layers": [
+      { "image": "assets/cover.png", "smooth": true },
+      { "rect": [300, 176, 680, 300], "radius": 28, "fill": "#0c0926", "stroke": "#ffd34d", "strokeWidth": 6, "glow": "#b98bff", "glowBlur": 40 },
+      { "text": "brand", "x": 640, "y": 262, "maxWidth": 560, "size": 64, "font": "Limelight", "fill": "#ffd34d", "shadow": [0, 4, "#6b3a00"] },
+      { "text": "line", "x": 640, "y": 374, "maxWidth": 600, "size": 92, "font": "Fredoka", "weight": "700", "fill": "#ffffff", "glow": "#ff4fa3", "glowBlur": 18, "uppercase": true }
+    ]
+  }
+}

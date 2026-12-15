@@ -71,7 +71,7 @@ A TV on its own, or a laptop everyone gathers round: click the extension's icon 
 - **Stats**: this session and all time, with charts.
 - **Now playing** (right): a muted preview of the big screen, play and pause (or tap the preview), restart, skip, the song's speed and key, the volume, and settings for the intro card (and how it looks: its **Card theme**) and the up next bar.
 
-The **Card theme** is Automatic to start with: Valentine's Day's card on 14 February, Halloween's through October, Christmas's from 1 to 26 December, and the classic Karaoke Night card the rest of the year. Any of them can be picked all year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
+The **Card theme** is Automatic to start with: Valentine's Day's card on 14 February, Halloween's through October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January, and the classic Karaoke Night card the rest of the year. Any of them can be picked all year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
 
 On a smaller window Karaoke Controls pack into two columns, and in a narrow one the panels become tabs along the bottom.
 
@@ -153,7 +153,7 @@ pnpm store:pictures de fr   # just these
 
 ## Credits
 
-Made by Josh Thompson. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0). The card themes' lettering is [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), [VT323](https://github.com/phoikoi/VT323), [Silkscreen](https://github.com/googlefonts/silkscreen) and [Creepster](https://fonts.google.com/specimen/Creepster), under the SIL Open Font License (each theme's `assets/fonts/` has its licence). The Scoop Busaroke card theme (`tools/themes/scoop-busaroke/`, to add as a .zip) has the [Scoop Bus Run Club](https://scoopbus.run)'s own art and lettering, from its website and its run game.
+Made by Josh Thompson. Key changes use [SoundTouchJS](https://github.com/cutterbl/SoundTouchJS) (MPL-2.0). The card themes' lettering is [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), [VT323](https://github.com/phoikoi/VT323), [Silkscreen](https://github.com/googlefonts/silkscreen), [Creepster](https://fonts.google.com/specimen/Creepster), [Limelight](https://fonts.google.com/specimen/Limelight) and [Fredoka](https://github.com/hafontia/Fredoka-One), under the SIL Open Font License (each theme's `assets/fonts/` has its licence). The Scoop Busaroke card theme (`tools/themes/scoop-busaroke/`, to add as a .zip) has the [Scoop Bus Run Club](https://scoopbus.run)'s own art and lettering, from its website and its run game.
 
 Having fun? [Buy me a coffee](https://buymeacoffee.com/joshandalisa) to say thanks!
 
