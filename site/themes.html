@@ -17,6 +17,7 @@
       <div class="theme-gallery">
         <figure><img src="./images/theme-christmas.jpg" alt="The Christmas card: a snowy village at night, a red sign with the song, and the singers in Santa hats" loading="lazy" /><figcaption>Christmas</figcaption></figure>
         <figure><img src="./images/theme-halloween.jpg" alt="The Halloween card: a haunted house under an orange moon, a slime-dripping sign, and the singers in witches' hats" loading="lazy" /><figcaption>Halloween</figcaption></figure>
+        <figure><img src="./images/theme-valentines.jpg" alt="The Valentine's Day card: a park at dusk with a heart-shaped hedge, a rose-red sign in white lace, and the singers in heart headbands" loading="lazy" /><figcaption>Valentine's Day</figcaption></figure>
         <figure><img src="./images/theme-blue-screen.jpg" alt="The Blue Screen card: an old TV's blue screen, with the singer and song in white and a green volume bar" loading="lazy" /><figcaption>Blue Screen</figcaption></figure>
         <figure><img src="./images/theme-stage.jpg" alt="The Stage card: red curtains open on a stage, the song on a sign, the singers at the mic" loading="lazy" /><figcaption>Stage</figcaption></figure>
         <figure><img src="./images/theme-festival.jpg" alt="The Festival card: a main stage at sunset with the song on a big screen, a ferris wheel and a crowd" loading="lazy" /><figcaption>Festival</figcaption></figure>
@@ -71,7 +72,7 @@ Limits: 5 MB in all, at most 200 files. Only these kinds of file are kept: .html
 
 ## card.html
 
-The card is a box the size of the video (usually 16:9, but not always). Put normal HTML in it, plus these tags, which the extension fills in:
+The card is always 16:9, as big as fits on the screen, with black around it when the screen isn&#x27;t 16:9. Anything drawn past its edges is cut off. Put normal HTML in it, plus these tags, which the extension fills in:
 
 - &lt;ytkn-song&gt;: the song&#x27;s title as plain text.
 - &lt;ytkn-song-lines width=&quot;15&quot; at=&quot;0.6&quot; for=&quot;2.6&quot;&gt;: the title as karaoke lines (one, or two if it&#x27;s longer than width, roughly the number of capital Ms on a line). Each line is div.ytkn-line containing three things: span.ytkn-ball, a plain div of the words, and div.ytkn-sung with the same words. .ytkn-sung is coloured in from left to right as the line is &quot;sung&quot;, starting at &quot;at&quot; seconds and taking &quot;for&quot; seconds over all the lines. .ytkn-ball moves along the line as it&#x27;s sung, and shows only if the theme gives it a size and look.

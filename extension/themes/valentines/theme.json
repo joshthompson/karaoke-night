@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "valentines",
+  "name": "Valentine's Day",
+  "names": {
+    "ar": "عيد الحب", "cy": "Dydd San Ffolant", "de": "Valentinstag", "es": "San Valentín", "fr": "Saint-Valentin",
+    "hi": "वैलेंटाइन डे", "id": "Hari Valentine", "it": "San Valentino", "ja": "バレンタインデー", "ko": "밸런타인데이",
+    "nl": "Valentijnsdag", "pl": "Walentynki", "pt_BR": "Dia dos Namorados", "pt_PT": "Dia dos Namorados", "ru": "День святого Валентина",
+    "sv": "Alla hjärtans dag", "th": "วันวาเลนไทน์", "tr": "Sevgililer Günü", "vi": "Lễ Tình nhân", "zh_TW": "情人節"
+  },
+  "season": { "from": "02-14", "to": "02-14" },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Pixelify Sans", "file": "assets/fonts/pixelify-sans.woff2", "weight": "400 700" }
+  ],
+  "cover": {
+    "layers": [
+      { "image": "assets/scene.png" },
+      { "rect": [252, 140, 776, 316], "radius": 16, "fill": "#fff4f7" },
+      { "rect": [272, 160, 736, 276], "radius": 8, "fill": "#b0103f", "stroke": "#ff7aa8", "strokeWidth": 6 },
+      { "text": "brand", "x": 640, "y": 240, "maxWidth": 640, "size": 80, "font": "Pixelify Sans", "weight": "700", "fill": "#ffc2d6", "outline": "#2a0a1c", "outlineWidth": 7 },
+      { "text": "line", "x": 640, "y": 360, "maxWidth": 680, "size": 104, "font": "Pixelify Sans", "weight": "700", "fill": "#ffffff", "outline": "#2a0a1c", "outlineWidth": 8, "uppercase": true }
+    ]
+  }
+}

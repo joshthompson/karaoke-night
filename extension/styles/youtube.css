@@ -31,6 +31,40 @@ html.ytkn-player-stage {
   margin-top: var(--ytkn-spacing-small);
 }
 
+/*
+ * A card's box: 16:9 whatever the screen, as big as fits in the middle of
+ * what it's shown in (a size container), with nothing drawn past its edges
+ * showing. The card fills it, and is sized by it (cqh, cqw). Around it, it's
+ * black: the frame's, or what it's in.
+ */
+.ytkn-card-box {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh * 16 / 9);
+  height: min(100cqh, 100cqw * 9 / 16);
+  overflow: hidden;
+  container-type: size;
+}
+
+/* A paused intro (see toggleIntro in player.mjs): everything on its card
+   stands still where it is */
+.ytkn-intro-paused,
+.ytkn-intro-paused *,
+.ytkn-intro-paused *::before,
+.ytkn-intro-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* The black around a card's box, over all of what it's shown in */
+.ytkn-card-frame {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  container-type: size;
+  pointer-events: auto;
+}
+
 .ytkn-title-card {
   position: absolute;
   inset: 0;

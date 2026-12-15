@@ -10,7 +10,7 @@
  * at a time. Scanlines, a slow rolling bar and a little flicker throughout.
  */
 & {
-  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  /* (One 320×180th of the card, which is always 16:9) */
   --u: min(calc(100cqh / 180), calc(100cqw / 320));
   --osd: #4dff6a;
   --text: #f4f6ff;

@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "プレーヤーを開く",
+    "message": "プレーヤーウィンドウを開く",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2315,7 +2315,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "カラオケコントロールで<strong>プレーヤーを開く</strong>を押します。専用のウィンドウで開くので、それをプロジェクターやテレビにドラッグし、マウスを乗せて右下の<strong>全画面</strong>ボタンを押してください。",
+    "message": "カラオケコントロールで<strong>プレーヤーウィンドウを開く</strong>を押します。専用のウィンドウで開くので、それをプロジェクターやテレビにドラッグし、マウスを乗せて右下の<strong>全画面</strong>ボタンを押してください。",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2371,7 +2371,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "プレーヤーのウィンドウは夜のあいだ開いたままにしてください。閉じてしまったら、もう一度<strong>プレーヤーを開く</strong>を押すと、キューの続きから再開します。",
+    "message": "プレーヤーのウィンドウは夜のあいだ開いたままにしてください。閉じてしまったら、もう一度<strong>プレーヤーウィンドウを開く</strong>を押すと、キューの続きから再開します。",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2387,7 +2387,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "それでも大丈夫です。<strong>1画面</strong>から始めましょう：曲が画面いっぱいに映り、必要なときだけ横にカラオケコントロールが開きます。",
+    "message": "それでも大丈夫です。<strong>1画面モード</strong>から始めましょう：曲が画面いっぱいに映り、必要なときだけ横にカラオケコントロールが開きます。",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3068,7 +3068,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "1画面",
+    "message": "1画面モード",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3076,24 +3076,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "1画面で使う",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "1画面モード",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "ここで曲を再生し、横にカラオケコントロールを表示します",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "2つ目の画面用に、カラオケコントロールを別ウィンドウで開きます",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "曲に戻る",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "曲を追加",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "この曲をスキップしますか？",
@@ -3182,5 +3174,43 @@
   "addMore": {
     "message": "速さ、キー、ディレイ",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "ドラッグで幅を変更。ダブルクリックで元の幅に戻ります",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "終了",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "1画面モードを終了してカラオケコントロールへ",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "1画面モードを終了しますか？",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ が止まり、この画面はカラオケコントロールになります。",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "終了",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "ライト／ダーク",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "自動",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

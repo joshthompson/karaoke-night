@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "เปิดเพลเยอร์",
+    "message": "เปิดหน้าต่างเพลเยอร์",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2315,7 +2315,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "ในแผงควบคุมคาราโอเกะ กด <strong>เปิดเพลเยอร์</strong> เพลเยอร์จะเปิดในหน้าต่างของตัวเอง: ลากหน้าต่างนั้นไปที่โปรเจกเตอร์หรือทีวี แล้วเลื่อนเมาส์ไปบนหน้าต่าง และกดปุ่ม <strong>เต็มจอ</strong> ที่มุมล่าง",
+    "message": "ในแผงควบคุมคาราโอเกะ กด <strong>เปิดหน้าต่างเพลเยอร์</strong> เพลเยอร์จะเปิดในหน้าต่างของตัวเอง: ลากหน้าต่างนั้นไปที่โปรเจกเตอร์หรือทีวี แล้วเลื่อนเมาส์ไปบนหน้าต่าง และกดปุ่ม <strong>เต็มจอ</strong> ที่มุมล่าง",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2371,7 +2371,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "เปิดหน้าต่างเพลเยอร์ทิ้งไว้ทั้งคืน ถ้าเผลอปิดไป กด <strong>เปิดเพลเยอร์</strong> อีกครั้ง แล้วคิวจะเล่นต่อจากเดิม",
+    "message": "เปิดหน้าต่างเพลเยอร์ทิ้งไว้ทั้งคืน ถ้าเผลอปิดไป กด <strong>เปิดหน้าต่างเพลเยอร์</strong> อีกครั้ง แล้วคิวจะเล่นต่อจากเดิม",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2387,7 +2387,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "แบบนั้นก็ได้ เริ่มด้วย<strong>จอเดียว</strong> เพลงจะเต็มจอ และแผงควบคุมคาราโอเกะจะเปิดอยู่ข้างๆ เมื่อคุณต้องการ",
+    "message": "แบบนั้นก็ได้ เริ่มด้วย<strong>โหมดจอเดียว</strong> เพลงจะเต็มจอ และแผงควบคุมคาราโอเกะจะเปิดอยู่ข้างๆ เมื่อคุณต้องการ",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3078,7 +3078,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "จอเดียว",
+    "message": "โหมดจอเดียว",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3086,24 +3086,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "ใช้จอเดียว",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "โหมดจอเดียว",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "เล่นเพลงที่นี่ โดยมีแผงควบคุมคาราโอเกะอยู่ข้างๆ",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "เปิดแผงควบคุมคาราโอเกะในหน้าต่างแยก สำหรับจอที่สอง",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "กลับไปที่เพลง",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "เพิ่มเพลง",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "ข้ามเพลงนี้ไหม?",
@@ -3192,5 +3184,43 @@
   "addMore": {
     "message": "ความเร็ว คีย์ และดีเลย์",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "ลากเพื่อขยายหรือลดความกว้าง ดับเบิลคลิกเพื่อกลับไปความกว้างปกติ",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "ออก",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "ออกจากโหมดจอเดียวไปที่แผงควบคุมคาราโอเกะ",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "ออกจากโหมดจอเดียวไหม?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ จะหยุด และจอนี้จะกลายเป็นแผงควบคุมคาราโอเกะ",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "ออก",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "สว่างหรือมืด",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "อัตโนมัติ",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Öppna Spelaren",
+    "message": "Öppna Spelarfönstret",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2471,7 +2471,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "Tryck på <strong>Öppna Spelaren</strong> i Karaokestyrning. Den öppnas i ett eget fönster: dra fönstret till projektorn eller tv:n, för sedan musen över det och tryck på knappen <strong>helskärm</strong> i nedre hörnet.",
+    "message": "Tryck på <strong>Öppna Spelarfönstret</strong> i Karaokestyrning. Den öppnas i ett eget fönster: dra fönstret till projektorn eller tv:n, för sedan musen över det och tryck på knappen <strong>helskärm</strong> i nedre hörnet.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2527,7 +2527,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Låt Spelarens fönster vara öppet hela kvällen. Om det stängs trycker du på <strong>Öppna Spelaren</strong> igen, så fortsätter den med kön.",
+    "message": "Låt Spelarens fönster vara öppet hela kvällen. Om det stängs trycker du på <strong>Öppna Spelarfönstret</strong> igen, så fortsätter den med kön.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2543,7 +2543,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Det går också bra. Börja med <strong>En skärm</strong>: låtarna fyller skärmen, och Karaokestyrning öppnas bredvid när du behöver den.",
+    "message": "Det går också bra. Börja med <strong>Enskärmsläge</strong>: låtarna fyller skärmen, och Karaokestyrning öppnas bredvid när du behöver den.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3224,7 +3224,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "En skärm",
+    "message": "Enskärmsläge",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3232,24 +3232,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Använd en skärm",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Enskärmsläge",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Spela låtarna här, med Karaokestyrning bredvid",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Öppna Karaokestyrning i ett eget fönster, för en andra skärm",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Tillbaka till låten",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Lägg till en låt",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Hoppa över den här låten?",
@@ -3338,5 +3330,43 @@
   "addMore": {
     "message": "Hastighet, tonart och fördröjning",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Dra för att göra bredare eller smalare. Dubbelklicka för vanlig bredd",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Avsluta",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Lämna enskärmsläget för Karaokestyrning",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Lämna enskärmsläget?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ stoppas, och den här skärmen blir Karaokestyrning.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Lämna",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Ljust eller mörkt",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Automatiskt",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

@@ -283,6 +283,12 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     display: flex;
   }
 
+  /* (The panel's a column, with everything in the middle: the progress bar
+     as wide as the panel) */
+  .ytkn-kiosk-progress {
+    align-self: stretch;
+  }
+
   .ytkn-kiosk-rail {
     display: contents;
   }
@@ -658,6 +664,56 @@ html.ytkn-kiosk-open::view-transition-new(*) {
 
   .ytkn-icon {
     inset-inline-end: 14px;
+  }
+}
+
+/* With less room (one screen's drawer, made narrow), a smaller pill, so
+   more of the search box shows beside the dropdown */
+.ytkn-kiosk-search {
+  container: ytkn-search / inline-size;
+}
+
+@container ytkn-search (max-width: 420px) {
+  .ytkn-kiosk-search-form {
+    margin: 10px 10px 6px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  .ytkn-kiosk-search-bar {
+    gap: 6px;
+    padding-inline: 10px 6px;
+
+    .ytkn-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    input {
+      font-size: 14px;
+    }
+  }
+
+  .ytkn-kiosk-select.ytkn-kiosk-search-kind {
+    &::before {
+      top: 8px;
+      bottom: 8px;
+    }
+
+    select {
+      /* (A select is as wide as its longest choice: this one's as wide as
+         the one chosen) */
+      field-sizing: content;
+      max-width: 120px;
+      padding-inline: 10px 28px;
+      border-start-end-radius: 19px;
+      border-end-end-radius: 19px;
+      font-size: 13px;
+    }
+
+    .ytkn-icon {
+      inset-inline-end: 8px;
+    }
   }
 }
 
@@ -1357,8 +1413,10 @@ a.ytkn-kiosk-icon-btn {
   pointer-events: auto;
 }
 
+/* The song that's on: its own see-through tint, over the panel, so its
+   title doesn't show through either */
 .ytkn-kiosk-row-now .ytkn-kiosk-row-actions {
-  background: none;
+  background: linear-gradient(var(--c-accent-soft) 0 0), var(--c-panel);
 }
 
 .ytkn-kiosk-row-now:hover .ytkn-kiosk-wait {
@@ -1717,6 +1775,9 @@ a.ytkn-kiosk-icon-btn {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  /* No wider than the panel, however long the title (it's cut short with …) */
+  min-width: 0;
+  max-width: 100%;
   padding: 0 4px;
 }
 
@@ -1972,6 +2033,10 @@ a.ytkn-kiosk-icon-btn {
 
   &.ytkn-kiosk-setting-range {
     grid-column: 1 / -1;
+    /* Too narrow for the slider beside its name (one screen's drawer, made
+       narrow): it goes under it */
+    flex-wrap: wrap;
+    row-gap: 4px;
 
     span {
       flex-shrink: 0;
@@ -1982,7 +2047,8 @@ a.ytkn-kiosk-icon-btn {
     }
 
     input {
-      flex: 1;
+      flex: 1 1 120px;
+      min-width: 0;
       accent-color: var(--c-text);
     }
   }
@@ -2533,6 +2599,8 @@ html.ytkn-kiosk-previewing {
   position: absolute;
   inset: 0;
   container-type: size;
+  /* (Around the card's 16:9 box) */
+  background: #000;
   font-family: Roboto, Arial, sans-serif;
 
   .ytkn-title-card {
@@ -3031,20 +3099,28 @@ html.ytkn-kiosk-previewing {
   }
 }
 
-/* With no Player open: Open Player, and under it, smaller, Use one screen */
+/* With no Player open: Open Player, and under it, smaller and greyer, Use
+   one screen. As far apart as the message is from Open Player. */
 .ytkn-kiosk-start-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: inherit;
 }
 
 .ytkn-kiosk-start.ytkn-kiosk-start-quiet {
   height: 32px;
   padding-inline: 14px;
-  border: 1px solid rgb(255 255 255 / 0.35);
+  border: 1px solid rgb(255 255 255 / 0.2);
   background: rgb(0 0 0 / 0.35);
+  color: rgb(255 255 255 / 0.6) !important;
   font-size: 13px !important;
+
+  &:hover {
+    filter: none;
+    border-color: rgb(255 255 255 / 0.45);
+    color: #fff !important;
+  }
 }
 
 /* (A small preview: smaller still, under its smaller Open Player) */
@@ -3073,23 +3149,25 @@ html.ytkn-kiosk-previewing {
   box-shadow: 0 0 48px rgb(0 0 0 / 0.5);
   transform: translateX(100%);
   visibility: hidden;
-  /* (Hidden once it's slid away) */
-  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  /* (Hidden once it's slid away. The song slides with it, see ytkn-player.css) */
+  transition: transform var(--ytkn-drawer-time) var(--ytkn-drawer-ease), visibility 0s linear var(--ytkn-drawer-time);
 
   &:dir(rtl) {
     transform: translateX(-100%);
   }
 
-  /* The logo, the tabs and the × along the top */
-  &[ytkn-layout="one"] {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+  /* The bottom row, its buttons level with the toggle, and room for it at
+     the end (see .ytkn-one-toggle) */
+  .ytkn-kiosk-actions {
+    box-sizing: border-box;
+    height: calc(var(--ytkn-one-toggle-y) * 2);
+    align-items: center;
+    padding: 0;
   }
 
-  .ytkn-kiosk-drawer-close {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: center;
-    margin-block-start: calc(2px + env(safe-area-inset-top));
+  /* (To the screen's edge: out over the drawer's padding) */
+  .ytkn-kiosk-drawer-toggle-slot {
+    flex: 0 0 calc(var(--ytkn-one-toggle-x) * 2 - var(--c-gap));
   }
 
   /* The song's beside it: no preview, and no Open Player */
@@ -3097,12 +3175,163 @@ html.ytkn-kiosk-previewing {
   [ytkn-action="stage"] {
     display: none !important;
   }
+
+  /* (Its three buttons, without Open Player, together in the middle) */
+  .ytkn-kiosk-controls {
+    grid-template-columns: minmax(0, 64px) minmax(0, 88px) minmax(0, 64px);
+    justify-content: center;
+  }
 }
 
 html.ytkn-drawer-open .ytkn-kiosk.ytkn-kiosk-drawer {
   transform: none;
   visibility: visible;
-  transition: transform 0.25s ease;
+  transition: transform var(--ytkn-drawer-time) var(--ytkn-drawer-ease);
+}
+
+/*
+ * The drawer's toggle (buildDrawerToggle in kiosk.mjs): one button that
+ * never moves. Closed, it's at the end of the floating bar over the song,
+ * and comes and goes with it (ytkn-one-awake, ytkn-one-bar-shown, from
+ * player.mjs). The drawer slides out under it, leaving room for it at the
+ * end of its bottom row, and it becomes one of the drawer's buttons, in
+ * its theme, there to close it. Its chevron turns as it goes. Above the
+ * drawer and the Player's own layer over the song, under tonight's awards.
+ */
+.ytkn-one-toggle {
+  position: fixed;
+  inset-block-end: calc(var(--ytkn-one-toggle-y) - 24px);
+  inset-inline-end: calc(var(--ytkn-one-toggle-x) - 24px);
+  z-index: calc(2147483000 + 2);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  /* Faded, it still takes clicks (pressed straight away), under a hidden cursor */
+  opacity: 0;
+  cursor: none;
+  transition:
+    opacity 0.3s ease,
+    background-color var(--ytkn-drawer-time) var(--ytkn-drawer-ease),
+    color var(--ytkn-drawer-time) var(--ytkn-drawer-ease),
+    border-radius var(--ytkn-drawer-time) var(--ytkn-drawer-ease),
+    backdrop-filter var(--ytkn-drawer-time) var(--ytkn-drawer-ease);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  .ytkn-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* (The panel's on the right: on the left in a right-to-left language) */
+  &:dir(rtl) .ytkn-icon {
+    scale: -1 1;
+  }
+
+  .ytkn-one-toggle-chevron {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--ytkn-drawer-time) var(--ytkn-drawer-ease);
+  }
+}
+
+html:is(.ytkn-one-awake, .ytkn-one-bar-shown, .ytkn-drawer-open) .ytkn-one-toggle {
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* Open: one of the drawer's buttons, pointing the way it closes */
+html.ytkn-drawer-open .ytkn-one-toggle {
+  border-radius: 12px;
+  background: transparent;
+  backdrop-filter: none;
+  color: var(--c-muted);
+
+  &:hover {
+    background: var(--c-raised);
+    color: var(--c-text);
+  }
+
+  .ytkn-one-toggle-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+/* While its handle's dragged: no sliding, and the cursor says so everywhere
+   (the pointer's often off the handle, over the song) */
+html.ytkn-drawer-resizing {
+  cursor: ew-resize !important;
+  user-select: none;
+
+  .ytkn-kiosk.ytkn-kiosk-drawer {
+    transition: none;
+  }
+}
+
+/*
+ * The drawer's handle (see OneScreen.bindHandle): a strip along its edge
+ * by the song, with a grip in the middle, to drag it wider or narrower. Not
+ * in a window too narrow to share, where the drawer covers the song.
+ */
+.ytkn-kiosk-drawer-handle {
+  position: absolute;
+  inset-block: 0;
+  /* (From a little over the song, which is easier to catch, to the panels) */
+  inset-inline-start: -4px;
+  z-index: 2;
+  width: calc(4px + var(--c-gap));
+  cursor: ew-resize;
+  touch-action: none;
+
+  /* The grip: in the gap inside the drawer's edge, clear of the song */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    inset-inline-start: calc(4px + (var(--c-gap) - 4px) / 2);
+    width: 4px;
+    height: 48px;
+    border-radius: 2px;
+    background: var(--c-muted);
+    opacity: 0.6;
+    translate: 0 -50%;
+    transition: opacity 0.15s ease, height 0.15s ease, background-color 0.15s ease;
+  }
+
+  &:hover::before,
+  &:focus-visible::before,
+  html.ytkn-drawer-resizing &::before {
+    height: 72px;
+    background: var(--c-accent);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+html:not(.ytkn-drawer-beside) .ytkn-kiosk-drawer-handle {
+  display: none;
 }
 
 /* (The preview's layers are made, but one screen has no preview) */
@@ -3112,7 +3341,9 @@ html.ytkn-kiosk-drawer-built .ytkn-kiosk-preview-layer {
 
 @media (prefers-reduced-motion: reduce) {
   .ytkn-kiosk.ytkn-kiosk-drawer,
-  html.ytkn-drawer-open .ytkn-kiosk.ytkn-kiosk-drawer {
+  html.ytkn-drawer-open .ytkn-kiosk.ytkn-kiosk-drawer,
+  .ytkn-one-toggle,
+  .ytkn-one-toggle .ytkn-one-toggle-chevron {
     transition: none;
   }
 }

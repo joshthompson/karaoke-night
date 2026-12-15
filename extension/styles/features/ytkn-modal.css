@@ -26,3 +26,25 @@
   padding: var(--ytkn-spacing);
   align-items: center;
 }
+
+/*
+ * One screen, with the drawer open beside the song (see one-screen.mjs):
+ * dialogs open over the drawer, in its middle and no wider, and only the
+ * drawer's dimmed behind them, so the song carries on undisturbed. (A
+ * narrow window's drawer covers the song anyway; adding a song fills the
+ * drawer already, see ytkn-add-drawer.) The drawer's at the end of the
+ * line: on the right, or the left in a right-to-left language.
+ */
+html.ytkn-drawer-open.ytkn-drawer-beside .ytkn-modal:not(.ytkn-add-drawer) {
+  inset-inline-start: calc(100vw - var(--ytkn-drawer-width, 400px));
+  max-width: calc(var(--ytkn-drawer-width, 400px) - 2 * 16px);
+  max-height: calc(100vh - 2 * 16px);
+
+  &::backdrop {
+    mask-image: linear-gradient(to left, #000 var(--ytkn-drawer-width, 400px), transparent 0);
+  }
+
+  &:dir(rtl)::backdrop {
+    mask-image: linear-gradient(to right, #000 var(--ytkn-drawer-width, 400px), transparent 0);
+  }
+}

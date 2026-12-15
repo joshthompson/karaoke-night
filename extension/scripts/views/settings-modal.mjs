@@ -13,20 +13,9 @@ import { ThemeStore } from '../theme-store.mjs'
 import { Utils } from '../utils.mjs'
 import { Voice } from '../voice.mjs'
 
-/**
- * The Kiosk's settings, behind the rail's Settings button. Each switch
- * saves as it's flipped. The language, first, is the popup's language menu
- * too: picking one opens the settings again in it. The rest are in groups,
- * each under a heading: songs (guests' requests, and how songs play),
- * playlists, and fun (the animals on stage, and Karaoke Host Mode's title
- * card and voice).
- * Last come experiments, new things still being tried out: a setting in
- * group 'experiments' goes there, and the heading only shows while there's
- * one (there's none just now). (Song requests' Auto accept is a switch in
- * the Kiosk's Requests heading.)
- *
- * @param {() => void=} onPlaylistsChange Called when the default playlists are restored
- */
+/** The Kiosk's light or dark (see Theme), each with its name's message */
+const THEME_CHOICES = [['system', 'themeAutomatic'], ['light', 'themeLight'], ['dark', 'themeDark']]
+
 const SETTINGS = [
   // Its playlist's made on the user's YouTube account (see requests.mjs)
   { key: 'requests', label: 'settingRequests', info: 'settingRequestsInfo', needsSignIn: true, group: 'songs' },
@@ -37,6 +26,34 @@ const SETTINGS = [
   { key: 'stageAnimals', label: 'settingStageAnimals', info: 'settingStageAnimalsInfo', group: 'fun' },
 ]
 
+/**
+ * A setting's name, with its ⓘ after it, kept with its last word should
+ * the name wrap: its last character and the ⓘ don't break apart (so a
+ * name without spaces, as in Japanese, still wraps)
+ * @param {string} name
+ * @param {string} info
+ */
+function settingName(name, info) {
+  const characters = [...new Intl.Segmenter().segment(name)].map(({ segment }) => segment)
+  const last = characters.pop() ?? ''
+  return `<span class="ytkn-settings-name"><span>${characters.join('')}<span class="ytkn-settings-name-end">${last}${InfoButton(info, { inline: true })}</span></span></span>`
+}
+
+/**
+ * The Kiosk's settings, behind the rail's Settings button. Each switch
+ * saves as it's flipped. The language, first, is the popup's language menu
+ * too: picking one opens the settings again in it. Then light or dark (the
+ * rail's button too, but one screen's drawer has no room for that). The
+ * rest are in groups, each under a heading: songs (guests' requests, and
+ * how songs play), playlists, and fun (the animals on stage, and Karaoke
+ * Host Mode's title card and voice).
+ * Last come experiments, new things still being tried out: a setting in
+ * group 'experiments' goes there, and the heading only shows while there's
+ * one (there's none just now). (Song requests' Auto accept is a switch in
+ * the Kiosk's Requests heading.)
+ *
+ * @param {() => void=} onPlaylistsChange Called when the default playlists are restored
+ */
 export async function SettingsModal(onPlaylistsChange) {
   const [state, signedIn] = await Promise.all([State.load(), NightPlaylist.signedIn(), CardThemes.start()])
   /** @param {{ needsSignIn?: boolean }} setting */
@@ -45,10 +62,7 @@ export async function SettingsModal(onPlaylistsChange) {
   const switchRow = setting => `
     <label class="ytkn-settings-row ${unavailable(setting) ? 'ytkn-settings-unavailable' : ''}">
       <span class="ytkn-settings-text">
-        <span class="ytkn-settings-name">
-          <span>${t(setting.label)}</span>
-          ${InfoButton(t(setting.info), { inline: true })}
-        </span>
+        ${settingName(t(setting.label), t(setting.info))}
         ${unavailable(setting) ? `<span class="ytkn-settings-note">${t('settingNeedsSignIn')}</span>` : ''}
       </span>
       <input type="checkbox" class="ytkn-kiosk-switch" ytkn-setting="${setting.key}"
@@ -64,15 +78,22 @@ export async function SettingsModal(onPlaylistsChange) {
       <h2 class="ytkn-confirm-title">${t('kioskSettings')}</h2>
       <!-- Each language in its own name -->
       <div class="ytkn-settings-row">
-        <span class="ytkn-settings-name">
-          <span id="ytkn-settings-language">${t('language')}</span>
-          ${InfoButton(t('languageTitle'), { inline: true })}
-        </span>
+        ${settingName(t('language'), t('languageTitle'))}
         <div class="ytkn-kiosk-select ytkn-settings-select">
-          <select ytkn-action="language" aria-labelledby="ytkn-settings-language">
+          <select ytkn-action="language" aria-label="${t('language')}">
             <option value="">${t('languageAutomatic')}</option>
             ${Object.entries(LANGUAGE_NAMES).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) =>
               `<option value="${code}" lang="${code.replace('_', '-')}" ${code === chosenLanguage() ? 'selected' : ''}>${name}</option>`).join('')}
+          </select>
+          ${Icon('down')}
+        </div>
+      </div>
+      <div class="ytkn-settings-row">
+        <span class="ytkn-settings-name"><span id="ytkn-settings-theme">${t('settingTheme')}</span></span>
+        <div class="ytkn-kiosk-select ytkn-settings-select">
+          <select ytkn-action="theme-choice" aria-labelledby="ytkn-settings-theme">
+            ${THEME_CHOICES.map(([value, name]) =>
+              `<option value="${value}" ${(state.theme === value || (value === 'system' && !THEME_CHOICES.some(([choice]) => choice === state.theme))) ? 'selected' : ''}>${t(name)}</option>`).join('')}
           </select>
           ${Icon('down')}
         </div>
@@ -85,10 +106,7 @@ export async function SettingsModal(onPlaylistsChange) {
       ${Playlists.removedDefaults(state) ? `
         <div class="ytkn-settings-row">
           <span class="ytkn-settings-text">
-            <span class="ytkn-settings-name">
-              <span>${t('settingDefaultPlaylists')}</span>
-              ${InfoButton(t('settingDefaultPlaylistsInfo'), { inline: true })}
-            </span>
+            ${settingName(t('settingDefaultPlaylists'), t('settingDefaultPlaylistsInfo'))}
           </span>
           <button type="button" class="ytkn-add-btn" ytkn-restore-playlists>${t('settingRestore')}</button>
         </div>` : ''}
@@ -97,12 +115,9 @@ export async function SettingsModal(onPlaylistsChange) {
       <!-- Automatic, the themes that come with it (those with a season only
            in it), and the host's own, which they can add (a .zip) and remove -->
       <div class="ytkn-settings-row">
-        <span class="ytkn-settings-name">
-          <span id="ytkn-settings-card-theme">${t('settingCardTheme')}</span>
-          ${InfoButton(t('settingCardThemeInfo'), { inline: true })}
-        </span>
+        ${settingName(t('settingCardTheme'), t('settingCardThemeInfo'))}
         <div class="ytkn-kiosk-select ytkn-settings-select">
-          <select ytkn-action="card-theme" aria-labelledby="ytkn-settings-card-theme"></select>
+          <select ytkn-action="card-theme" aria-label="${t('settingCardTheme')}"></select>
           ${Icon('down')}
         </div>
       </div>
@@ -150,6 +165,12 @@ export async function SettingsModal(onPlaylistsChange) {
     onLanguageChange(reopen)
     setLanguage(language.value)
   })
+  // Light or dark: the settings change with it, as Karaoke Controls do
+  const themeChoice = /** @type {HTMLSelectElement} */ (modal.querySelector('[ytkn-action=theme-choice]'))
+  themeChoice.addEventListener('change', async () => {
+    await State.update({ theme: /** @type {YTKNState['theme']} */ (themeChoice.value) })
+    modal.setAttribute('ytkn-theme', Theme.resolve(await State.load()))
+  })
   bindCardTheme(modal, state.cardTheme)
   bindVoice(modal)
   const restore = /** @type {HTMLButtonElement | null} */ (modal.querySelector('[ytkn-restore-playlists]'))
@@ -164,7 +185,9 @@ export async function SettingsModal(onPlaylistsChange) {
     event.preventDefault()
     modal.remove()
   })
-  modal.querySelector('[type=submit]').focus()
+  const done = /** @type {HTMLButtonElement} */ (modal.querySelector('[type=submit]'))
+  // (Staying at the top, when the settings are taller than the screen)
+  done.focus({ preventScroll: true })
   return modal
 }
 

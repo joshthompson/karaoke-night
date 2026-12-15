@@ -187,6 +187,11 @@ const SEARCH_KINDS = [
 /** @type {HTMLElement | null} See build() */
 let placeholderElement = null
 
+/** @type {HTMLElement | null} One screen's button that opens and closes the drawer (see buildDrawerToggle) */
+let drawerToggle = null
+/** Has the drawer been opened as single screen mode started */
+let drawerOpenedAtStart = false
+
 /** @type {HTMLElement | null} See build() */
 let tapElement = null
 /** @type {HTMLElement | null} Who's up next, over the preview, as on the Player */
@@ -206,7 +211,9 @@ function build() {
   if (drawer) ui.view = 'search'
 
   const element = Utils.stringToDOM(`
-    <div class="ytkn-kiosk ${drawer ? 'ytkn-kiosk-drawer' : ''}" ytkn-view="${ui.view}" ytkn-layout="${layoutName(drawer)}">
+    <div class="ytkn-kiosk ${drawer ? 'ytkn-kiosk-drawer' : ''}" ${drawer ? 'id="ytkn-kiosk-drawer"' : ''} ytkn-view="${ui.view}" ytkn-layout="${layoutName(drawer)}">
+      <!-- One screen's drawer: its edge, to make it wider or narrower -->
+      ${drawer ? `<div class="ytkn-kiosk-drawer-handle" role="separator" aria-orientation="vertical" tabindex="0" title="${t('oneScreenResize')}" aria-label="${t('oneScreenResize')}"></div>` : ''}
       <nav class="ytkn-kiosk-rail">
         <button type="button" class="ytkn-kiosk-logo" ytkn-action="logo" title="${t('extName')}">${LogoColourSvg()}</button>
         <!-- Only on narrow screens, which show one panel at a time -->
@@ -215,18 +222,20 @@ function build() {
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="queue">${Icon('queue')}<span>${t('kioskViewQueue')}</span></button>
           <button class="ytkn-kiosk-rail-btn" role="tab" ytkn-view="player">${Icon('play')}<span>${t('kioskViewPlaying')}</span></button>
         </div>
-        ${drawer ? `<button type="button" class="ytkn-kiosk-icon-btn ytkn-kiosk-drawer-close" ytkn-action="close-drawer" title="${t('oneScreenHide')}" aria-label="${t('oneScreenHide')}">${Icon('close')}</button>` : ''}
         <div class="ytkn-kiosk-rail-spacer"></div>
         <div class="ytkn-kiosk-actions">
           <button class="ytkn-kiosk-rail-btn" ytkn-action="settings" title="${t('kioskSettings')}">${Icon('settings')}<span>${t('kioskSettings')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="help" title="${t('popupSetupTitle')}">${Icon('help')}<span>${t('kioskHelp')}</span></button>
-          <button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
-          <!-- One screen's drawer: back to two screens, in place of leaving for YouTube -->
           ${drawer
-            ? `<button class="ytkn-kiosk-rail-btn" ytkn-action="two-screens" title="${t('oneScreenTwoTitle')}">${Icon('open')}<span>${t('screensTwo')}</span></button>`
-            : `<button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>`}
-          <!-- Last, on its own, and asks first (see endNight) -->
-          <button class="ytkn-kiosk-rail-btn ytkn-kiosk-end" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('stop')}<span>${t('kioskEnd')}</span></button>
+            // One screen's drawer: just Exit, to Karaoke Controls (light or
+            // dark's in the settings, and ending the night is there), then
+            // room for its toggle, which stays where it is (see buildDrawerToggle)
+            ? `<button class="ytkn-kiosk-rail-btn" ytkn-action="exit-one-screen" title="${t('oneScreenExitTitle')}">${Icon('exit')}<span>${t('oneScreenExit')}</span></button>
+              <span class="ytkn-kiosk-drawer-toggle-slot" aria-hidden="true"></span>`
+            : `<button class="ytkn-kiosk-rail-btn" ytkn-action="theme"></button>
+              <button class="ytkn-kiosk-rail-btn" ytkn-action="exit" title="${t('kioskExitTitle')}">${Icon('exit')}<span>${t('kioskExit')}</span></button>
+              <!-- Last, on its own, and asks first (see endNight) -->
+              <button class="ytkn-kiosk-rail-btn ytkn-kiosk-end" ytkn-action="end-session" title="${t('kioskEndTitle')}">${Icon('stop')}<span>${t('kioskEnd')}</span></button>`}
         </div>
       </nav>
 
@@ -378,6 +387,13 @@ function build() {
   if (drawer) {
     element.inert = !OneScreen.isOpen()
     listeners.drawer = OneScreen.onChange(drawerChanged)
+    OneScreen.bindHandle(element.querySelector('.ytkn-kiosk-drawer-handle'))
+    buildDrawerToggle()
+    // Open to begin with, when single screen mode starts (not each time it's built)
+    if (!drawerOpenedAtStart) {
+      drawerOpenedAtStart = true
+      OneScreen.open()
+    }
   }
 
   // Messages over the preview. It lives outside the Kiosk so it can sit
@@ -528,6 +544,8 @@ function destroy() {
   KioskPreview.release()
   placeholderElement?.remove()
   placeholderElement = null
+  drawerToggle?.remove()
+  drawerToggle = null
   tapElement?.remove()
   tapElement = null
   upNextElement?.remove()
@@ -619,6 +637,7 @@ function drawerChanged({ open, view, focus, reset }) {
   const element = Kiosk.element
   if (!element || !isDrawer()) return
   element.inert = !open
+  updateDrawerToggle()
   if (reset) {
     goHome()
     showView(element, 'search')
@@ -637,6 +656,44 @@ function drawerChanged({ open, view, focus, reset }) {
     // (Once it's no longer inert, and showing)
     requestAnimationFrame(() => element.querySelector('.ytkn-kiosk-search-form input')?.focus())
   }
+}
+
+/**
+ * One screen's button that opens and closes the drawer. It never moves: at
+ * the end of the floating bar while the drawer's closed, and when it slides
+ * out, in the room left for it at the end of the drawer's bottom row (see
+ * ytkn-kiosk-drawer-toggle-slot), where it closes it again. Outside the
+ * drawer, which slides, so it's given the drawer's theme (see
+ * renderSettings), and it shows with the bar (see ytkn-one-awake in
+ * player.mjs). Its chevron turns as the drawer opens and closes.
+ */
+function buildDrawerToggle() {
+  drawerToggle?.remove()
+  drawerToggle = Utils.stringToDOM(`
+    <button type="button" class="ytkn-one-toggle ytkn-themed" aria-controls="ytkn-kiosk-drawer">
+      <svg class="ytkn-icon" viewBox="0 0 24 24" fill="currentcolor" aria-hidden="true">
+        <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v12h9V6H5Zm11 0v12h3V6h-3Z" />
+        <path class="ytkn-one-toggle-chevron" d="M11 8.5 7.5 12l3.5 3.5 1.4-1.4-2.1-2.1 2.1-2.1L11 8.5Z" />
+      </svg>
+    </button>
+  `)
+  drawerToggle.setAttribute('ytkn-theme', Kiosk.element?.getAttribute('ytkn-theme') ?? 'dark')
+  drawerToggle.addEventListener('click', () => {
+    if (OneScreen.isOpen()) OneScreen.close()
+    else OneScreen.open()
+  })
+  document.body.append(drawerToggle)
+  updateDrawerToggle()
+}
+
+/** What the drawer's toggle says it does: open it, or close it */
+function updateDrawerToggle() {
+  if (!drawerToggle) return
+  const open = OneScreen.isOpen()
+  const label = open ? t('oneScreenHide') : t('openKaraokeControls')
+  drawerToggle.setAttribute('aria-expanded', String(open))
+  drawerToggle.setAttribute('aria-label', label)
+  drawerToggle.title = label
 }
 
 /**
@@ -661,9 +718,8 @@ function bindRail(element) {
   showView(element, ui.view)
 
   element.querySelector('[ytkn-action=exit]')?.addEventListener('click', () => Kiosk.close())
-  // One screen's drawer: closed, back to the song; or back to two screens
-  element.querySelector('[ytkn-action=close-drawer]')?.addEventListener('click', () => OneScreen.close())
-  element.querySelector('[ytkn-action=two-screens]')?.addEventListener('click', () => OneScreen.useTwoScreens())
+  // One screen's drawer: to Karaoke Controls, after asking if a song's on (see OneScreen.exit)
+  element.querySelector('[ytkn-action=exit-one-screen]')?.addEventListener('click', () => OneScreen.exit())
   // The logo's a little party, and the way back to the search's Home
   const logo = element.querySelector('[ytkn-action=logo]')
   logo.addEventListener('click', () => {
@@ -679,11 +735,11 @@ function bindRail(element) {
   // The host's seen that YouTube's changed something: until the next sign
   element.querySelector('[ytkn-action=youtube-changed-dismiss]').addEventListener('click', () => YouTubeChanges.dismiss())
   element.querySelector('[ytkn-action=settings]')?.addEventListener('click', () => SettingsModal(() => renderResults()))
-  element.querySelector('[ytkn-action=theme]').addEventListener('click', async () => {
+  element.querySelector('[ytkn-action=theme]')?.addEventListener('click', async () => {
     const state = await State.load()
     State.update({ theme: resolvedTheme(state) === 'dark' ? 'light' : 'dark' })
   })
-  element.querySelector('[ytkn-action=end-session]').addEventListener('click', endNight)
+  element.querySelector('[ytkn-action=end-session]')?.addEventListener('click', endNight)
 }
 
 /**
@@ -694,13 +750,6 @@ function bindRail(element) {
 async function endNight() {
   const end = await confirmEnd()
   if (!end) return
-  // On one screen, the Player shows the awards in this tab, then goes to
-  // YouTube's home page itself
-  if (isDrawer()) {
-    await State.update({ on: false, endWithAwards: end.awards, ...Requests.ended(await State.load()) })
-    Requests.sync()
-    return
-  }
   Kiosk.close()
   await State.update({ on: false, endWithAwards: end.awards, ...Requests.ended(await State.load()) })
   await leaveForYouTubeHome()
@@ -1456,12 +1505,9 @@ function addToQueue(video, row, { request = false, onAdded } = {}) {
   AddItemModal(video, async item => {
     const queue = await Queue.add(request ? { ...item, request } : item)
     onAdded?.()
-    // One screen: when they're on, and the drawer's done with, ready for the next guest
-    if (drawer && isDrawer()) {
-      OneScreen.notice(addedNotice(queue))
-      OneScreen.close({ reset: true })
-      return
-    }
+    // One screen: when they're on, along the top of the song (the drawer
+    // stays open, for another song, and closes once nobody's using it)
+    if (drawer && isDrawer()) OneScreen.notice(addedNotice(queue))
     // With one panel at a time, show where it went
     if (oneColumn() && Kiosk.element) {
       if (ui.tab !== 'queue') {
@@ -1618,7 +1664,6 @@ function noticeRequests(videos, added) {
 
 /** Shows the requests again, wherever they are: on Home, or open in full */
 function renderRequests() {
-  OneScreen.requestsWaiting = requests.videos?.length ?? 0
   if (Kiosk.element && !ui.query && !ui.playlist && (ui.list === null || ui.list === 'requests')) renderResults()
 }
 
@@ -2435,7 +2480,7 @@ async function editQueued(index) {
   if (!item) return
   AddItemModal(item.video, ({ name, speed, pitch, lyrics }) => {
     Queue.updateItem(item.id, { name, speed, pitch, lyrics })
-  }, { item, submitLabel: t('save'), requester: item.request ? item.video.requester : undefined })
+  }, { item, submitLabel: t('save'), requester: item.request ? item.video.requester : undefined, compact: isDrawer() })
 }
 
 /**
@@ -2644,8 +2689,9 @@ function bindPlayer(element) {
   })
   element.querySelector('[ytkn-action=restart]').addEventListener('click', async () => {
     PlayerLink.send('restart')
-    // With the intro on, the song waits for its title card again
-    expect({ time: 0, paused: !!(await State.load()).titleCards })
+    // With the intro on, the song waits for its title card again, which
+    // counts as playing (it can be paused)
+    expect({ time: 0, paused: false })
   })
   // During a song's intro it skips just that, to the song (as on the Player).
   // On one screen, where anyone walking past could press it, it asks first.
@@ -2881,9 +2927,14 @@ async function renderSettings() {
 
   const theme = resolvedTheme(state)
   element.setAttribute('ytkn-theme', theme)
+  drawerToggle?.setAttribute('ytkn-theme', theme)
+  // (Not in one screen's drawer: it's in the settings there)
   const themeButton = element.querySelector('[ytkn-action=theme]')
-  themeButton.innerHTML = theme === 'dark' ? `${Icon('sun')}<span>${t('themeLight')}</span>` : `${Icon('moon')}<span>${t('themeDark')}</span>`
-  setTip(themeButton, theme === 'dark' ? t('themeLightTitle') : t('themeDarkTitle'))
+  if (themeButton) {
+    const dark = theme === 'dark'
+    themeButton.innerHTML = dark ? `${Icon('sun')}<span>${t('themeLight')}</span>` : `${Icon('moon')}<span>${t('themeDark')}</span>`
+    setTip(themeButton, dark ? t('themeLightTitle') : t('themeDarkTitle'))
+  }
 
   element.querySelectorAll('[ytkn-setting]').forEach(input => {
     input.checked = !!state[input.getAttribute('ytkn-setting')]
@@ -3035,7 +3086,7 @@ async function updateLive(now = false) {
     message = `<span class="ytkn-kiosk-spinner"></span><span>${t('previewLoading', Utils.safeText(current.video.title))}</span>`
   } else if (status.titleCard) {
     // The title card, as the Player's showing it
-    intro = `<div class="ytkn-kiosk-preview-intro">${titleCardHtml({ ...current, last: Queue.isLastSong(queue, current) }, state)}</div>`
+    intro = `<div class="ytkn-kiosk-preview-intro"><div class="ytkn-card-box">${titleCardHtml({ ...current, last: Queue.isLastSong(queue, current) }, state)}</div></div>`
   } else if (status.paused) {
     message = `<span>${Icon('pause')} ${t('previewPaused')}</span>`
     pill = true
@@ -3057,6 +3108,8 @@ async function updateLive(now = false) {
   placeholder.classList.toggle('ytkn-kiosk-preview-over-video', showingVideo && !pill && !loading)
   placeholder.classList.toggle('ytkn-kiosk-preview-loading', loading)
   placeholder.classList.toggle('ytkn-kiosk-preview-with-pill', !!placeholderHtml && pill)
+  // The intro, paused on the Player: its card stands still here too
+  placeholder.querySelector('.ytkn-kiosk-preview-intro')?.classList.toggle('ytkn-intro-paused', !!intro && status.paused)
 
   // Who's up next, as the Player shows it, while the song's on show
   const upNextShown = !!state.upNextBanner && showingVideo && (!message || pill || loading) && !!upNextElement
@@ -3122,9 +3175,15 @@ async function updateLive(now = false) {
 
   // Controls
   const playButton = element.querySelector('[ytkn-action=play]')
-  const playIcon = loaded && !status.paused ? Icon('pause') : Icon('play')
-  if (playButton.innerHTML !== playIcon) playButton.innerHTML = playIcon
-  playButton.disabled = !!status && (!loaded || ad || status.titleCard)
+  // Only when it changes (innerHTML never reads back as Icon() wrote it): a
+  // new icon under a press would lose its click
+  const playIcon = loaded && !status.paused ? 'pause' : 'play'
+  if (playButton.getAttribute('ytkn-icon') !== playIcon) {
+    playButton.setAttribute('ytkn-icon', playIcon)
+    playButton.innerHTML = Icon(playIcon)
+  }
+  // (During the intro too: it pauses the intro, see toggleIntro in player.mjs)
+  playButton.disabled = !!status && (!loaded || ad)
   setTip(playButton, status ? t('playPause') : t('openPlayerShort'))
   // Tapping the preview plays or pauses, like the play button
   tapElement.classList.toggle('ytkn-hidden', !status || playButton.disabled)

@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "فتح المشغّل",
+    "message": "فتح نافذة المشغّل",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -3095,7 +3095,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "في لوحة تحكم الكاريوكي، اضغط <strong>فتح المشغّل</strong>. سيُفتح في نافذة خاصة به: اسحب تلك النافذة إلى جهاز العرض أو التلفزيون، ثم حرّك الماوس فوقها واضغط زر <strong>ملء الشاشة</strong> في الزاوية السفلية.",
+    "message": "في لوحة تحكم الكاريوكي، اضغط <strong>فتح نافذة المشغّل</strong>. سيُفتح في نافذة خاصة به: اسحب تلك النافذة إلى جهاز العرض أو التلفزيون، ثم حرّك الماوس فوقها واضغط زر <strong>ملء الشاشة</strong> في الزاوية السفلية.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -3151,7 +3151,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "أبقِ نافذة المشغّل مفتوحة طوال الليل. وإذا أُغلقت، فاضغط <strong>فتح المشغّل</strong> مرة أخرى وسيكمل قائمة الانتظار من حيث توقّفت.",
+    "message": "أبقِ نافذة المشغّل مفتوحة طوال الليل. وإذا أُغلقت، فاضغط <strong>فتح نافذة المشغّل</strong> مرة أخرى وسيكمل قائمة الانتظار من حيث توقّفت.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -3167,7 +3167,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "لا بأس بذلك أيضًا. ابدأ بـ<strong>شاشة واحدة</strong>: تملأ الأغاني الشاشة، وتنفتح لوحة تحكم الكاريوكي بجانبها عند الحاجة.",
+    "message": "لا بأس بذلك أيضًا. ابدأ بـ<strong>وضع الشاشة الواحدة</strong>: تملأ الأغاني الشاشة، وتنفتح لوحة تحكم الكاريوكي بجانبها عند الحاجة.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3848,7 +3848,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "شاشة واحدة",
+    "message": "وضع الشاشة الواحدة",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3856,24 +3856,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "استخدام شاشة واحدة",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "وضع الشاشة الواحدة",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "شغّل الأغاني هنا، ولوحة تحكم الكاريوكي بجانبها",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "افتح لوحة تحكم الكاريوكي في نافذة مستقلة لاستخدام شاشة ثانية",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "العودة إلى الأغنية",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "إضافة أغنية",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "تخطّي هذه الأغنية؟",
@@ -3962,5 +3954,43 @@
   "addMore": {
     "message": "السرعة والطبقة وتوقيت الكلمات",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "اسحب للتوسيع أو التضييق. انقر مرتين للعرض المعتاد",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "خروج",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "الخروج من وضع الشاشة الواحدة إلى لوحة تحكم الكاريوكي",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "الخروج من وضع الشاشة الواحدة؟",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "سيتوقف $TITLE$، وتصبح هذه الشاشة لوحة تحكم الكاريوكي.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "خروج",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "فاتح أو داكن",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "تلقائي",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

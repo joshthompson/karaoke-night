@@ -8,7 +8,8 @@ import { CardThemes } from './card-themes.mjs'
  * singing what, like an old karaoke video. The Player shows it full screen,
  * and the Kiosk's preview shows it too while it's up. It's in the host's
  * card theme (see CardThemes), once that's ready (CardThemes.prepare), or
- * else the classic card. Sized by the nearest size container (cqh).
+ * else the classic card. It fills, and is sized by, the nearest size
+ * container (cqh): put it in a 16:9 .ytkn-card-box.
  * @param {YTKNQueueItem} item
  * @param {YTKNState=} state For its theme, and what the theme needs
  * @returns {string} HTML

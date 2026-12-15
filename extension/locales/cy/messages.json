@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Agor y Chwaraeydd",
+    "message": "Agor Ffenestr y Chwaraeydd",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -3095,7 +3095,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "Yn Rheolyddion Carioci, gwasgwch <strong>Agor y Chwaraeydd</strong>. Mae'n agor yn ei ffenestr ei hun: llusgwch y ffenestr honno i'r taflunydd neu'r teledu, yna symudwch y llygoden drosti a gwasgwch y botwm <strong>sgrin lawn</strong> yn y gornel isaf.",
+    "message": "Yn Rheolyddion Carioci, gwasgwch <strong>Agor Ffenestr y Chwaraeydd</strong>. Mae'n agor yn ei ffenestr ei hun: llusgwch y ffenestr honno i'r taflunydd neu'r teledu, yna symudwch y llygoden drosti a gwasgwch y botwm <strong>sgrin lawn</strong> yn y gornel isaf.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -3151,7 +3151,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Cadwch ffenestr y Chwaraeydd ar agor drwy'r nos. Os caiff ei chau, gwasgwch <strong>Agor y Chwaraeydd</strong> eto a bydd yn parhau â'r ciw.",
+    "message": "Cadwch ffenestr y Chwaraeydd ar agor drwy'r nos. Os caiff ei chau, gwasgwch <strong>Agor Ffenestr y Chwaraeydd</strong> eto a bydd yn parhau â'r ciw.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -3167,7 +3167,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Mae hynny'n gweithio hefyd. Dechreuwch gydag <strong>Un sgrin</strong>: mae'r caneuon yn llenwi'r sgrin, ac mae'r Rheolyddion Carioci yn agor wrth eu hochr pan fydd eu hangen.",
+    "message": "Mae hynny'n gweithio hefyd. Dechreuwch gyda <strong>Modd un sgrin</strong>: mae'r caneuon yn llenwi'r sgrin, ac mae'r Rheolyddion Carioci yn agor wrth eu hochr pan fydd eu hangen.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3848,7 +3848,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "Un sgrin",
+    "message": "Modd un sgrin",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3856,24 +3856,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Defnyddio un sgrin",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Modd un sgrin",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Chwaraewch y caneuon yma, gyda'r Rheolyddion Carioci wrth eu hochr",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Agorwch y Rheolyddion Carioci mewn ffenestr eu hunain, ar gyfer ail sgrin",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Yn ôl at y gân",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Ychwanegu cân",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Hepgor y gân hon?",
@@ -3962,5 +3954,43 @@
   "addMore": {
     "message": "Cyflymder, cywair ac oedi",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Llusgwch i'w wneud yn lletach neu'n gulach. Cliciwch ddwywaith am y lled arferol",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Gadael",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Gadael modd un sgrin am Reolyddion Carioci",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Gadael modd un sgrin?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "Bydd $TITLE$ yn stopio, a bydd y sgrin hon yn troi'n Rheolyddion Carioci.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Gadael",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Golau neu dywyll",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Awtomatig",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

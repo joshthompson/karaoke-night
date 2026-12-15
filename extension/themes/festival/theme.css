@@ -11,7 +11,7 @@
  * crowd at the front bounces, glow sticks up.
  */
 & {
-  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  /* (One 320×180th of the card, which is always 16:9) */
   --u: min(calc(100cqh / 180), calc(100cqw / 320));
   --pink: #ff5fd2;
   --cyan: #4dd0ff;

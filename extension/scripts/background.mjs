@@ -24,10 +24,13 @@
  * - { type: 'ytkn-speak', text, voiceName?, lang?, volume? } answers with how it
  *   ended ('end', 'interrupted', 'cancelled' or 'error') once it's said
  * - { type: 'ytkn-stop-speaking' } stops anything being said
+ * - { type: 'ytkn-pause-speaking' } pauses what's being said, answering
+ *   'paused', 'idle' (nothing was), or 'stopped': its voice can't pause
+ *   (no word that it has, soon enough), so it's been stopped instead
+ * - { type: 'ytkn-resume-speaking' } carries on with what was paused
  * - { type: 'ytkn-voices' } answers with the voices: { name, lang, remote }[]
- * - { type: 'ytkn-open-kiosk', tabId?, screens?, newWindow? } opens the
- *   Kiosk, or one screen (see openKiosk), answering 'switched', 'here' or
- *   'opened'
+ * - { type: 'ytkn-open-kiosk', tabId?, screens? } opens the Kiosk, or one
+ *   screen (see openKiosk), answering 'switched', 'here' or 'opened'
  * - { type: 'ytkn-kiosk-here' } from an open Kiosk, when asked where it is
  * - { type: 'ytkn-open-setup' } opens the setup guide in a new tab, next to
  *   the one asking (the Kiosk's Help button)
@@ -62,13 +65,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       chrome.tts.stop()
       sendResponse(true)
       return
+    case 'ytkn-pause-speaking':
+      pauseSpeaking().then(sendResponse)
+      return true
+    case 'ytkn-resume-speaking':
+      chrome.tts.resume()
+      sendResponse(true)
+      return
     case 'ytkn-voices':
       chrome.tts.getVoices(voices => sendResponse(voices
         .filter(voice => voice.voiceName)
         .map(voice => ({ name: voice.voiceName, lang: voice.lang ?? '', remote: !!voice.remote }))))
       return true
     case 'ytkn-open-kiosk':
-      openKiosk(message.tabId ?? sender.tab?.id, { screens: message.screens, newWindow: !!message.newWindow }).then(sendResponse)
+      openKiosk(message.tabId ?? sender.tab?.id, message.screens).then(sendResponse)
       return true
     case 'ytkn-kiosk-here':
       if (sender.tab) kioskFound?.(sender.tab)
@@ -91,6 +101,30 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 /* Speaking */
 
+/** How long a voice has to say it's paused, before it's taken as one that can't (ms) */
+const PAUSE_WAIT = 500
+/** @type {(() => void) | null} Hears the voice say it's paused */
+let onPaused = null
+
+/**
+ * Pauses what's being said. Not every voice can (some online ones carry on
+ * regardless): one that doesn't say it's paused soon enough is stopped.
+ * @returns {Promise<'paused' | 'idle' | 'stopped'>}
+ */
+async function pauseSpeaking() {
+  if (!await chrome.tts.isSpeaking()) return 'idle'
+  const paused = new Promise(resolve => {
+    onPaused = () => resolve(true)
+    setTimeout(() => resolve(false), PAUSE_WAIT)
+  })
+  chrome.tts.pause()
+  const ok = await paused
+  onPaused = null
+  if (ok) return 'paused'
+  chrome.tts.stop()
+  return 'stopped'
+}
+
 /**
  * @param {{ text: string, voiceName?: string, lang?: string, volume?: number }} message
  * @returns {Promise<string>} How it ended
@@ -105,6 +139,7 @@ function speak({ text, voiceName, lang, volume }) {
       // After anything already being said
       enqueue: true,
       onEvent: event => {
+        if (event.type === 'pause') onPaused?.()
         if (['end', 'interrupted', 'cancelled', 'error'].includes(event.type)) resolve(event.type)
       },
     }, () => {
@@ -121,12 +156,10 @@ function speak({ text, voiceName, lang, volume }) {
  * YTKNState.screens), unless it's said which.
  * @param {number=} fromTabId The tab it was asked for from: the YouTube tab
  * whose header button was pressed, or the tab in front for the popup
- * @param {{ screens?: 'one' | 'two', newWindow?: boolean }=} options
- *   newWindow: Karaoke Controls in a window of their own, to drag to a
- *   second screen (one screen going back to two)
+ * @param {'one' | 'two'=} screens
  * @returns {Promise<'switched' | 'here' | 'opened'>}
  */
-async function openKiosk(fromTabId, { screens, newWindow = false } = {}) {
+async function openKiosk(fromTabId, screens) {
   const kiosk = await findKiosk()
   if (kiosk?.id !== undefined) {
     await chrome.tabs.update(kiosk.id, { active: true })
@@ -134,10 +167,6 @@ async function openKiosk(fromTabId, { screens, newWindow = false } = {}) {
     return 'switched'
   }
 
-  if (newWindow) {
-    await chrome.windows.create({ url: KIOSK_URL, focused: true })
-    return 'opened'
-  }
   screens ??= await lastScreens()
 
   // A tab that's just showing YouTube's home page turns into the Kiosk itself,

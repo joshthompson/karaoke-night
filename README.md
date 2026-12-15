@@ -11,8 +11,8 @@ Karaoke Night (for YouTube) is a Chrome extension for hosting karaoke at home ([
 - **A queue for the whole night.** Add songs, pick who's singing each one, drag them into order, and use **Mix up singers** so everyone gets a turn.
 - **Singers with their own pixel animals.** Everyone you add gets a little singing animal. **Everyone** is always there for songs the whole room sings together, and duets work too.
 - **Change the key and speed.** Song too high? Drop it a couple of semitones. Too fast? Slow it down. Do it when you add the song, or while it's playing.
-- **A Player for the big screen.** Each song plays full screen with nothing in the way of the words. An intro card shows who's up, and a bar along the top shows who's next. Between songs, there's a little pixel-art stage.
-- **Or just one screen.** Start with **One screen** and the songs fill the screen, with Karaoke Controls in a panel that slides out beside them. Guests walk up, press **Add a song**, pick themselves, and the panel tucks itself away again.
+- **A Player for the big screen.** Each song plays full screen with nothing in the way of the words. An intro card shows who's up (pausing pauses it too, mid-announcement), and a bar along the top shows who's next. Between songs, there's a little pixel-art stage.
+- **Or just one screen.** Start with **Single screen mode** and the songs fill the screen, with Karaoke Controls in a panel that slides out beside them. Guests walk up, open the panel, find a song and pick themselves, and the panel tucks itself away again once nobody's using it.
 - **Karaoke Controls to run it all.** Search, the queue, controls, volume, a small preview of the big screen, and light and dark themes. They work on a big screen, a laptop or a phone-sized window.
 - **Stats.** Who's sung most, the busiest moments of the night, the most sung songs and a few awards, for this session and all time.
 - **Add songs from anywhere on YouTube.** Choose **Add to karaoke** from any video's **⋮** menu.
@@ -43,23 +43,24 @@ The extension has a friendly, illustrated guide: click the extension's icon and 
 
 1. **Plug in the big screen** and set it to *extend* your desktop, not mirror it. On a Mac, use System Settings › Displays. On Windows, press `Windows` + `P` and choose **Extend**.
 2. **Open Karaoke Controls.** Click the extension's icon and choose **Start karaoke**, or click the **Karaoke** button at the top of YouTube.
-3. **Open the Player.** Press **Open Player** in Karaoke Controls. Drag the new window onto the big screen, then press its **full screen** button (move the mouse to see it). Click it once, so the browser lets it play sound and change keys.
+3. **Open the Player.** Press **Open Player Window** in Karaoke Controls. Drag the new window onto the big screen, then press its **full screen** button (move the mouse to see it). Click it once, so the browser lets it play sound and change keys.
 4. **Add your singers** in the **Singers** tab of Karaoke Controls.
 5. **Queue songs and sing!** Search on the left; the **Karaoke** button finds karaoke versions.
 
 Both screens need to be on the same computer: they talk to each other inside Chrome. Karaoke Controls are silent; all the sound comes from the Player, so plug the speakers into whatever plays it.
 
-### Just one screen
+### Single screen mode
 
-A TV on its own, or a laptop everyone gathers round: click the extension's icon and choose **One screen** (or press **Use one screen** in Karaoke Controls, before opening the Player). The song fills the screen, and Karaoke Controls slide out beside it, with the song shrinking to make room rather than being covered.
+A TV on its own, or a laptop everyone gathers round: click the extension's icon and choose **Single screen mode** (or press **Single screen mode** in Karaoke Controls, before opening the Player). The song fills the screen, and Karaoke Controls slide out beside it, with the song shrinking to make room rather than being covered.
 
-- Move the mouse (or touch the screen) for the bar: **Add a song**, the queue, play and pause, skip and full screen. With no song on, it stays up.
-- Adding a song starts with who's singing; speed, key and lyrics are tucked under **Speed, key and lyrics**. Once it's added, the screen says when they're on, and the panel closes for the next person.
+- Move the mouse (or touch the screen) for the bar: play and pause, skip, full screen, and the panel button at the end, which slides Karaoke Controls out (and back in, from the same spot). It stays up with no song on, and while the panel's open.
+- Drag the panel's edge to make it wider or narrower (double-click it for the usual width). It remembers.
+- Adding a song starts with who's singing; speed, key and lyrics are tucked under **Speed, key and lyrics**. Once it's added, the screen says when they're on, and the panel shows the queue with their song in it.
 - After a minute with nobody using it, the panel closes and starts afresh.
 - Skipping asks first, as anyone walking past could press it.
 - Song requests show along the top of the screen as they come in.
 - Keys: `Space` play and pause, `N` skip, `/` search, `Q` the queue, `Esc` close the panel.
-- **Two screens** at the bottom of the panel goes back: this screen carries on as the Player, and Karaoke Controls open in a window of their own.
+- **Exit** at the bottom of the panel leaves single screen mode: this screen becomes Karaoke Controls (it asks first if a song's on). **Open Player Window** there carries on with the song from where it got to, and **End night** is there too. Light or dark is in the settings.
 
 ## Using Karaoke Controls
 
@@ -70,7 +71,7 @@ A TV on its own, or a laptop everyone gathers round: click the extension's icon 
 - **Stats**: this session and all time, with charts.
 - **Now playing** (right): a muted preview of the big screen, play and pause (or tap the preview), restart, skip, the song's speed and key, the volume, and settings for the intro card (and how it looks: its **Card theme**) and the up next bar.
 
-The **Card theme** is Automatic to start with: Halloween's card through October, Christmas's from 1 to 26 December, and the classic Karaoke Night card the rest of the year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
+The **Card theme** is Automatic to start with: Valentine's Day's card on 14 February, Halloween's through October, Christmas's from 1 to 26 December, and the classic Karaoke Night card the rest of the year. Any of them can be picked all year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
 
 On a smaller window Karaoke Controls pack into two columns, and in a narrow one the panels become tabs along the bottom.
 
@@ -83,7 +84,7 @@ Without YouTube Premium, YouTube may play adverts on the Player, usually as each
 - **The key won't change, or there's no sound.** Click once anywhere on the Player. Browsers can hold back sound and audio effects until a page has been clicked.
 - **A Refresh button appears at the top of YouTube.** The extension was reloaded or updated. Refresh the tab.
 - **A song was skipped, saying YouTube can't play it.** The video's been deleted or made private, or it's blocked where you are, or YouTube's player gave up on it. If two songs in a row won't play, the Player stops skipping and waits for you: it's probably YouTube itself (check the Player window, and that you're online), so press **Next** to try the next song.
-- **The Player got closed.** Press **Open Player** in Karaoke Controls again. It carries on with the queue.
+- **The Player got closed.** Press **Open Player Window** in Karaoke Controls again. It carries on with the queue.
 - **The preview in Karaoke Controls shows something different from the big screen.** Give it a moment: it catches up by itself (adverts can put it out for a few seconds).
 
 ## For developers

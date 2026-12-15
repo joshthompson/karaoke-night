@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Abrir Player",
+    "message": "Abrir janela do Player",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2627,7 +2627,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "Nos Controles do karaokê, pressione <strong>Abrir Player</strong>. Ele abre em uma janela própria: arraste a janela para o projetor ou a TV, passe o mouse sobre ela e pressione o botão de <strong>tela cheia</strong> no canto inferior.",
+    "message": "Nos Controles do karaokê, pressione <strong>Abrir janela do Player</strong>. Ele abre em uma janela própria: arraste a janela para o projetor ou a TV, passe o mouse sobre ela e pressione o botão de <strong>tela cheia</strong> no canto inferior.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2683,7 +2683,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Mantenha a janela do Player aberta a noite toda. Se ela for fechada, pressione <strong>Abrir Player</strong> de novo e ele continua com a fila.",
+    "message": "Mantenha a janela do Player aberta a noite toda. Se ela for fechada, pressione <strong>Abrir janela do Player</strong> de novo e ele continua com a fila.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2699,7 +2699,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Também funciona. Comece com <strong>Uma tela</strong>: as músicas ocupam a tela, e os Controles do karaokê abrem ao lado quando você precisar.",
+    "message": "Também funciona. Comece com <strong>Modo de uma tela</strong>: as músicas ocupam a tela, e os Controles do karaokê abrem ao lado quando você precisar.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3380,7 +3380,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "Uma tela",
+    "message": "Modo de uma tela",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3388,24 +3388,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Usar uma tela",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Modo de uma tela",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Tocar as músicas aqui, com os Controles do karaokê ao lado",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Abrir os Controles do karaokê em uma janela própria, para uma segunda tela",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Voltar para a música",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Adicionar música",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Pular esta música?",
@@ -3494,5 +3486,43 @@
   "addMore": {
     "message": "Velocidade, tom e atraso",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Arraste para alargar ou estreitar. Clique duas vezes para a largura de sempre",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Sair",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Sair do modo de uma tela para os Controles do karaokê",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Sair do modo de uma tela?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ para, e esta tela vira os Controles do karaokê.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Sair",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Claro ou escuro",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Automático",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "開啟播放器",
+    "message": "開啟播放器視窗",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2315,7 +2315,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "在點歌台中按下<strong>開啟播放器</strong>。播放器會在獨立的視窗中開啟：把這個視窗拖到投影機或電視上，再把滑鼠移到上面，按下底部角落的<strong>全螢幕</strong>按鈕。",
+    "message": "在點歌台中按下<strong>開啟播放器視窗</strong>。播放器會在獨立的視窗中開啟：把這個視窗拖到投影機或電視上，再把滑鼠移到上面，按下底部角落的<strong>全螢幕</strong>按鈕。",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2371,7 +2371,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "整晚都讓播放器的視窗開著。如果不小心關掉了，再按一次<strong>開啟播放器</strong>，就會接著播放點歌清單。",
+    "message": "整晚都讓播放器的視窗開著。如果不小心關掉了，再按一次<strong>開啟播放器視窗</strong>，就會接著播放點歌清單。",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2387,7 +2387,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "也沒問題。從<strong>一個螢幕</strong>開始：歌曲佔滿整個螢幕，需要時點歌台會在旁邊展開。",
+    "message": "也沒問題。從<strong>單螢幕模式</strong>開始：歌曲佔滿整個螢幕，需要時點歌台會在旁邊展開。",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3068,7 +3068,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "一個螢幕",
+    "message": "單螢幕模式",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3076,24 +3076,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "使用單螢幕",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "單螢幕模式",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "在這裡播放歌曲，點歌台在旁邊",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "用獨立視窗開啟點歌台，供第二個螢幕使用",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "回到歌曲",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "點歌",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "要略過這首歌嗎？",
@@ -3182,5 +3174,43 @@
   "addMore": {
     "message": "速度、音調和延遲",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "拖曳可加寬或縮窄，按兩下可恢復一般寬度",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "離開",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "離開單螢幕模式，改用點歌台",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "要離開單螢幕模式嗎？",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ 會停止播放，這個螢幕會變成點歌台。",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "離開",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "淺色或深色",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "自動",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

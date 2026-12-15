@@ -9,7 +9,7 @@ import { checkManifest, ems, inSeason, songLines, themeCss, themeName, themePath
  * Karaoke Host Mode (state.cardTheme):
  *
  * - Automatic (the default): the season's theme while it's that time of year
- *   (Christmas, Halloween), or else the classic card
+ *   (Christmas, Halloween, Valentine's Day), or else the classic card
  * - the classic card, Karaoke Night (its HTML is in title-card.mjs, its look
  *   in youtube.css)
  * - the themes that come with the extension, in extension/themes/
@@ -18,7 +18,8 @@ import { checkManifest, ems, inSeason, songLines, themeCss, themeName, themePath
  * Every theme but the classic card is a package of files, never code (see
  * theme-package.mjs, and the guide, site/themes.html): its card.html is
  * filled in here (see render), and its CSS put on the page, kept to its card.
- * A theme with a season can only be picked in its season.
+ * Any of them can be picked all year: a season only says when Automatic
+ * picks it.
  */
 
 /** state.cardTheme for Automatic */
@@ -26,7 +27,7 @@ export const AUTOMATIC = 'auto'
 /** The classic card's ID */
 export const CLASSIC = 'karaoke-night'
 /** The themes in extension/themes/, in the order they're listed */
-const BUILT_IN = ['christmas', 'halloween', 'blue-screen', 'stage', 'festival']
+const BUILT_IN = ['christmas', 'halloween', 'valentines', 'blue-screen', 'stage', 'festival']
 
 /** Messages a card can show with <ytkn-text key="...">, besides its own words */
 const MESSAGES = ['titleCardPresenting', 'titleCardPerformedBy', 'lastSongOfNight', 'titleCardSingerLabel', 'titleCardSongLabel', 'titleCardVolume']
@@ -94,26 +95,23 @@ export const CardThemes = {
   },
 
   /**
-   * The themes that can be picked now: the built-in ones with a season only
-   * in it (the host's own always, so a Halloween one can be tried out in
-   * December)
-   * @param {Date=} date
+   * The themes that can be picked: all of them, all year (a Halloween one
+   * in December too)
    * @returns {YTKNThemeInfo[]}
    */
-  list(date = new Date()) {
-    return all.filter(theme => theme.custom || inSeason(theme.manifest?.season, date))
+  list() {
+    return all
   },
 
   /**
    * The theme to show for a choice: Automatic's is the season's (the built-in
-   * ones first), or the classic card. One that's gone (or a built-in one out
-   * of season) is Automatic's.
+   * ones first), or the classic card. One that's gone is Automatic's.
    * @param {string=} id state.cardTheme
    * @param {Date=} date
    * @returns {YTKNThemeInfo}
    */
   resolve(id, date = new Date()) {
-    return CardThemes.list(date).find(theme => theme.id === id && id !== AUTOMATIC)
+    return CardThemes.list().find(theme => theme.id === id && id !== AUTOMATIC)
       ?? CardThemes.seasonal(date)
       ?? all[0]
   },

@@ -33,6 +33,7 @@
  * @property {number} awakeSince - When the session was last turned on, woken or opened in the Kiosk or Player, or 0
  * @property {boolean} endWithAwards - How the session was last ended: with tonight's awards on the Player, or just ended (see endNight in player.mjs)
  * @property {'two' | 'one'} screens - How karaoke was last started: Karaoke Controls and the Player on two screens, or one screen with Karaoke Controls in a drawer beside the song (see one-screen.mjs). Starting from the popup, or opening Karaoke Controls with none open, does the same again
+ * @property {number} drawerWidth - How wide one screen's drawer was made with the handle on its edge (px), or 0 for the usual width (see drawerWidth in one-screen.mjs)
  */
 
 /**

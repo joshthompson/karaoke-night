@@ -324,9 +324,11 @@
   justify-content: flex-end;
 }
 
-/* The Kiosk's settings (settings-modal.mjs): a switch on each row */
+/* The Kiosk's settings (settings-modal.mjs): a switch on each row, close
+   together in a group (the headings keep the groups apart) */
 .ytkn-settings {
-  gap: 4px;
+  gap: 0;
+  container: ytkn-settings / inline-size;
 
   .ytkn-confirm-title {
     display: flex;
@@ -335,18 +337,27 @@
     margin-bottom: 8px;
   }
 
+  /* Done, always in reach: at the bottom while the settings scroll (a
+     short window), over its own bit of the panel and the form's padding */
   .ytkn-add-actions {
-    margin-top: 12px;
+    position: sticky;
+    bottom: -20px;
+    z-index: 1;
+    margin: 12px -20px -20px;
+    padding: 12px 20px 20px;
+    background: var(--c-panel);
   }
 }
 
+/* (Room above and below, for a name that's wrapped onto two lines) */
 .ytkn-settings-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 48px;
-  padding: 0 4px;
+  min-height: 40px;
+  padding: 4px;
+  box-sizing: border-box;
   cursor: pointer;
 }
 
@@ -357,12 +368,19 @@
   min-width: 0;
 }
 
+/* Its ⓘ in the line, after the last word, should the name wrap */
 .ytkn-settings-name {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  display: block;
   min-width: 0;
   font-size: 14px;
+
+  .ytkn-info-inline {
+    margin-inline-start: 4px;
+  }
+}
+
+.ytkn-settings-name-end {
+  white-space: nowrap;
 }
 
 /* A row with a button (Restore), not a switch */
@@ -420,6 +438,30 @@ div.ytkn-settings-row {
 
   .ytkn-settings-name {
     flex: 1;
+  }
+}
+
+/* Narrow (over one screen's drawer, or a small window): a row with a
+   dropdown has its name above it, and the dropdown (and Test) the width */
+@container ytkn-settings (max-width: 400px) {
+  .ytkn-settings-row:has(.ytkn-settings-select) {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-block: 6px;
+
+    .ytkn-settings-name {
+      flex: 1 0 100%;
+    }
+
+    .ytkn-settings-select {
+      flex: 1 1 0;
+    }
+  }
+
+  /* (Its buttons under the dropdown, at their end) */
+  .ytkn-settings-theme-actions {
+    justify-content: flex-end;
+    margin-top: 0;
   }
 }
 

@@ -7,7 +7,9 @@ name: Checks
 #   so a change can't break an older layout some people still get
 # - the fixes file the website publishes (site/youtube.json) passes the
 #   extension's checks
-# - every language's messages are complete
+# - every language's messages are well formed (any still to translate are
+#   listed, not failed: they're translated all at once before a release,
+#   which tools/package.sh checks)
 #
 # In milliseconds: see tests/unit/.
 
@@ -28,4 +30,4 @@ jobs:
         with:
           node-version: 24
       - run: node --test 'tests/unit/*.test.mjs'
-      - run: node tools/check-locales.mjs
+      - run: node tools/check-locales.mjs --allow-missing

@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Открыть Плеер",
+    "message": "Открыть окно Плеера",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2783,7 +2783,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "В Пульте караоке нажмите <strong>Открыть Плеер</strong>. Он откроется в отдельном окне: перетащите его на проектор или телевизор, наведите на него мышь и нажмите кнопку <strong>во весь экран</strong> в нижнем углу.",
+    "message": "В Пульте караоке нажмите <strong>Открыть окно Плеера</strong>. Он откроется в отдельном окне: перетащите его на проектор или телевизор, наведите на него мышь и нажмите кнопку <strong>во весь экран</strong> в нижнем углу.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2839,7 +2839,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Не закрывайте окно Плеера весь вечер. Если его закрыли, снова нажмите <strong>Открыть Плеер</strong>, и он продолжит с очереди.",
+    "message": "Не закрывайте окно Плеера весь вечер. Если его закрыли, снова нажмите <strong>Открыть окно Плеера</strong>, и он продолжит с очереди.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2855,7 +2855,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Тоже подойдёт. Начните с режима <strong>Один экран</strong>: песни занимают весь экран, а Пульт караоке открывается рядом, когда нужен.",
+    "message": "Тоже подойдёт. Начните с <strong>Режима одного экрана</strong>: песни занимают весь экран, а Пульт караоке открывается рядом, когда нужен.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3536,7 +3536,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "Один экран",
+    "message": "Режим одного экрана",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3544,24 +3544,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Использовать один экран",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Режим одного экрана",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Играть песни здесь, а Пульт караоке рядом",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Открыть Пульт караоке в отдельном окне, для второго экрана",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Назад к песне",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Добавить песню",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Пропустить эту песню?",
@@ -3650,5 +3642,43 @@
   "addMore": {
     "message": "Скорость, тональность и задержка",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Перетащите, чтобы сделать шире или уже. Двойной щелчок — обычная ширина",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Выйти",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Выйти из режима одного экрана в Пульт караоке",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Выйти из режима одного экрана?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "Песня $TITLE$ остановится, а этот экран станет Пультом караоке.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Выйти",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Светлая или тёмная",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Автоматически",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

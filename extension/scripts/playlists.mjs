@@ -61,11 +61,18 @@ export const LANGUAGE_PLAYLISTS = {
 
 /**
  * Only shown at their time of year: from and to are [month, day], both
- * days included. season is the message for the label on them.
+ * days included. season is the message for the label on them. languages:
+ * another playlist in place of it for those using the extension in a
+ * language (keyed as LANGUAGE_PLAYLISTS is).
+ * @type {{ id: string, season: string, from: [number, number], to: [number, number], languages?: Record<string, string> }[]}
  */
 const SEASONAL = [
   { id: 'PL7ZDdNFR89BVfRTGoexx2E7cGKjzet-5o', season: 'seasonChristmas', from: [12, 1], to: [12, 31] },
   { id: 'PL8D4Iby0Bmm9GuYnOyMmpidjIS9g8xDtC', season: 'seasonHalloween', from: [10, 24], to: [11, 7] },
+  {
+    id: 'PLPnYnrYl7-6y5eGJpb_8INJC2IBFZbpUp', season: 'seasonValentines', from: [2, 10], to: [2, 18],
+    languages: { hi: 'PLiNOWmcC25BnhHEJ8Ejl1UBIvIqExs7DE' },
+  },
 ]
 
 /** How long a playlist's title and picture are kept before they're fetched again */
@@ -111,8 +118,9 @@ export const Playlists = {
     const languageId = LANGUAGE_PLAYLISTS[language] ?? LANGUAGE_PLAYLISTS[baseLanguage(language)]
     const first = languageId && joins(languageId) ? [{ id: languageId }] : []
     const seasonal = SEASONAL
-      .filter(playlist => inSeason(playlist, today) && joins(playlist.id))
-      .map(({ id, season }) => ({ id, season }))
+      .filter(playlist => inSeason(playlist, today))
+      .map(({ id, season, languages }) => ({ id: languages?.[language] ?? languages?.[baseLanguage(language)] ?? id, season }))
+      .filter(playlist => joins(playlist.id))
     const opened = state.playlistsOpened ?? {}
     // (Sorting's stable, so those never opened keep their order)
     return [...first, ...seasonal, ...own.map(id => ({ id }))].sort((a, b) => (opened[b.id] ?? 0) - (opened[a.id] ?? 0))
@@ -186,7 +194,8 @@ export const Playlists = {
     const own = state.playlists ?? DEFAULT_PLAYLISTS
     const changes = { playlists: own.filter(other => other !== id) }
     // (One that joins the list, rather than being in it, would come back)
-    if (SEASONAL.some(playlist => playlist.id === id) || Object.values(LANGUAGE_PLAYLISTS).includes(id)) {
+    const seasonal = SEASONAL.some(playlist => playlist.id === id || Object.values(playlist.languages ?? {}).includes(id))
+    if (seasonal || Object.values(LANGUAGE_PLAYLISTS).includes(id)) {
       changes.hiddenPlaylists = [...new Set([...(state.hiddenPlaylists ?? []), id])]
     }
     await State.update(changes)

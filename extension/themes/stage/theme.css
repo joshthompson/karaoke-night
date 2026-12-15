@@ -11,7 +11,7 @@
  * On the last song of the night the bulbs are red.
  */
 & {
-  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  /* (One 320×180th of the card, which is always 16:9) */
   --u: min(calc(100cqh / 180), calc(100cqw / 320));
   --ink: #140c22;
   --gold: #ffd84a;

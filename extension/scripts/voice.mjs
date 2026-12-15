@@ -118,6 +118,20 @@ export const Voice = {
   stop() {
     chrome.runtime.sendMessage({ type: 'ytkn-stop-speaking' }).catch(() => {})
   },
+
+  /**
+   * Pauses what's being said, e.g. when the intro's paused. A voice that
+   * can't pause is stopped instead: what it was saying ends 'interrupted'.
+   * @returns {Promise<'paused' | 'idle' | 'stopped'>}
+   */
+  pause() {
+    return chrome.runtime.sendMessage({ type: 'ytkn-pause-speaking' }).catch(() => 'idle')
+  },
+
+  /** Carries on with what was paused */
+  resume() {
+    chrome.runtime.sendMessage({ type: 'ytkn-resume-speaking' }).catch(() => {})
+  },
 }
 
 /** How often a singer's announcement names the song too, when it can */

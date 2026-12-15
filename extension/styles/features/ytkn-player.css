@@ -24,6 +24,9 @@ html.ytkn-player-active .ytkn-player-container {
   z-index: var(--ytkn-player-z) !important;
   background: var(--ytkn-black);
   overflow: hidden;
+  /* Square, to the edges: YouTube rounds its player's corners once it's
+     narrower than the window (one screen, beside the drawer) */
+  border-radius: 0 !important;
 }
 
 /* Anything like this on an element around the player would trap it in a
@@ -403,9 +406,11 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 
   img {
     display: block;
-    /* 20 by 33 art pixels, at 0.34cqh a pixel */
+    /* 20 by 33 art pixels, at 0.34cqh a pixel (that size before they've
+       loaded too, so the others know where to walk to) */
     width: auto;
     height: 11.22cqh;
+    aspect-ratio: 20 / 33;
     image-rendering: pixelated;
     transform-origin: 50% 100%;
     filter: drop-shadow(0 0 0.5cqh rgb(0 0 0 / 0.6));
@@ -484,6 +489,21 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   to { translate: 0 -5%; rotate: 4deg; }
 }
 
+/* Who's singing changed mid-song: one walking on, off, or over to their
+   new place (see walk in stage-animals.mjs, which moves them along with
+   translate), bobbing as on the way in. (The bob's a transform, which
+   comes after translate, so it tips them and not their whole walk.) */
+.ytkn-stage-animals img.ytkn-stage-walking {
+  animation: ytkn-stage-walk-along 0.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--ytkn-i) * -0.1s);
+  animation-play-state: running;
+}
+
+@keyframes ytkn-stage-walk-along {
+  from { transform: rotate(-4deg); }
+  to { transform: translateY(-5%) rotate(4deg); }
+}
+
 /* The song's paused */
 .ytkn-stage-animals-still img {
   animation-play-state: paused;
@@ -512,7 +532,8 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
    how much else is on screen, times the host's choice of size
    (--ytkn-code-scale, set on the overlay: 0.5 to 2). Its padding is most of
    the QR code's quiet margin (see qrSvg), so no thinner than about two of
-   its squares. */
+   its squares: a share of its size, as are its corners and the gap to the
+   text, so a small code isn't lost in white (as they were, at the big size). */
 .ytkn-stage-requests {
   --ytkn-code-size: calc(24cqh * var(--ytkn-code-scale, 1));
   position: absolute;
@@ -522,10 +543,10 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6cqh;
+  gap: calc(var(--ytkn-code-size) * 0.025);
   width: var(--ytkn-code-size);
-  padding: 0.9cqh 0.9cqh 0.8cqh;
-  border-radius: 1.4cqh;
+  padding: calc(var(--ytkn-code-size) * 0.0375) calc(var(--ytkn-code-size) * 0.0375) calc(var(--ytkn-code-size) * 0.033);
+  border-radius: calc(var(--ytkn-code-size) * 0.058);
   background: var(--ytkn-white);
   box-shadow: 0 1cqh 4cqh rgb(0 0 0 / 0.45);
   color: #1a1024;
@@ -564,6 +585,11 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 }
 
 /* Stage controls: appear while the mouse moves */
+/*
+ * Faded, they still take clicks: a click where a button rests presses it
+ * straight away, instead of only bringing the bar back first. (The layer
+ * they're on lets clicks through to the video: they take them themselves.)
+ */
 .ytkn-stage-toolbar {
   position: absolute;
   inset-inline-end: 16px;
@@ -572,18 +598,18 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   gap: 8px;
   opacity: 0;
   transition: opacity 0.3s ease;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .ytkn-player-overlay.ytkn-awake .ytkn-stage-toolbar {
   opacity: 1;
-  pointer-events: auto;
 }
 
-/* During a song's intro there's nothing to play or pause (skip skips the intro) */
-.ytkn-stage-intro .ytkn-stage-toolbar [ytkn-action="play"] {
-  display: none;
+/* (While the cursor's hidden, it stays hidden over them) */
+html:not(.ytkn-drawer-open) .ytkn-player-overlay:not(.ytkn-awake, .ytkn-one-bar-shown) .ytkn-stage-toolbar button {
+  cursor: inherit;
 }
+
 
 .ytkn-stage-btn {
   display: grid;
@@ -614,7 +640,8 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 .ytkn-awards {
   position: fixed;
   inset: 0;
-  z-index: calc(var(--ytkn-player-z, 2147483000) + 2);
+  /* (Over one screen's drawer toggle too, see ytkn-kiosk.css) */
+  z-index: calc(var(--ytkn-player-z, 2147483000) + 3);
   container-type: size;
   background: var(--ytkn-black);
   font-family: Roboto, Arial, sans-serif;
@@ -625,9 +652,15 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   }
 }
 
+/* (A card's 16:9 box, see .ytkn-card-box, with the black around it) */
 .ytkn-awards-stage {
   position: absolute;
   inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh * 16 / 9);
+  height: min(100cqh, 100cqw * 9 / 16);
+  overflow: hidden;
+  container-type: size;
 }
 
 /* Each card comes in as the last one goes */
@@ -705,12 +738,15 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   gap: 8px;
   opacity: 0;
   transition: opacity 0.3s ease;
-  pointer-events: none;
 }
 
 .ytkn-awards.ytkn-awake .ytkn-awards-toolbar {
   opacity: 1;
-  pointer-events: auto;
+}
+
+/* (Faded, like the stage's, they still take clicks, under a hidden cursor) */
+.ytkn-awards:not(.ytkn-awake) .ytkn-awards-toolbar button {
+  cursor: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -721,84 +757,84 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
 }
 
 /*
- * One screen (see one-screen.mjs): the floating bar in place of the
- * toolbar, with Add a song first, for guests who walk up. It comes up while
- * the mouse moves (or the screen's touched), and stays up while there's no
- * song to look at (ytkn-one-bar-shown). Not while the drawer's open: that
- * has it all.
+ * One screen's measurements, shared with the drawer (ytkn-kiosk.css): the
+ * middle of the drawer's toggle, from the bottom and the end of the screen
+ * (it never moves, and the drawer's bottom row leaves room for it there),
+ * how wide the bar is (its three buttons), and how the drawer slides, with
+ * the song making room beside it.
  */
-.ytkn-one-screen-overlay.ytkn-one-bar-shown .ytkn-one-bar {
-  opacity: 1;
-  pointer-events: auto;
+:root {
+  --ytkn-one-toggle-x: 40px;
+  --ytkn-one-toggle-y: 40px;
+  --ytkn-one-bar-width: calc(3 * 48px + 2 * 8px);
+  --ytkn-drawer-time: 0.42s;
+  --ytkn-drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/*
+ * One screen (see one-screen.mjs): the floating bar in place of the
+ * toolbar: play or pause, skip and full screen, with the drawer's toggle
+ * after it (see ytkn-kiosk.css). It comes up while the mouse moves (or the
+ * screen's touched), and stays up while there's no song to look at
+ * (ytkn-one-bar-shown) and while the drawer's open. Level with the toggle,
+ * just before it; with the drawer open, in the song's own corner, beside
+ * it, getting there as the drawer slides.
+ */
+.ytkn-one-screen-overlay.ytkn-one-bar-shown .ytkn-one-bar,
 html.ytkn-drawer-open .ytkn-one-screen-overlay .ytkn-one-bar {
-  opacity: 0;
-  pointer-events: none;
+  opacity: 1;
 }
 
 .ytkn-one-bar {
   align-items: center;
-  bottom: 20px;
-  inset-inline-end: 20px;
+  bottom: calc(var(--ytkn-one-toggle-y) - 24px);
+  inset-inline-end: calc(var(--ytkn-one-toggle-x) + 24px + 8px);
+  transition: opacity 0.3s ease, inset-inline-end var(--ytkn-drawer-time) var(--ytkn-drawer-ease);
 }
 
-.ytkn-one-add {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 56px;
-  padding-block: 0;
-  padding-inline: 20px 26px;
-  border: none;
-  border-radius: 28px;
-  background: #9455ff;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
-  color: var(--ytkn-white);
-  font: 500 18px Roboto, Arial, sans-serif;
-  cursor: pointer;
-
-  &:hover {
-    filter: brightness(1.1);
-  }
-
-  .ytkn-icon {
-    width: 26px;
-    height: 26px;
-  }
+html.ytkn-drawer-open .ytkn-one-bar {
+  inset-inline-end: calc(var(--ytkn-one-toggle-x) - 24px);
 }
 
-/* How many songs are queued, on the queue button, and a dot for song requests waiting */
-.ytkn-one-queue {
-  position: relative;
+/* The stage animals in the song's end corner (see stage-animals.mjs) step
+   aside while the drawer's open, as the bar stays up in their corner then,
+   going with it as the drawer slides. (Otherwise the bar's only up while
+   the mouse moves, as on the Player.) */
+.ytkn-one-screen-overlay .ytkn-stage-end {
+  transition: inset-inline-end var(--ytkn-drawer-time) var(--ytkn-drawer-ease);
 }
 
-.ytkn-one-count {
-  position: absolute;
-  inset-block-start: -4px;
-  inset-inline-end: -4px;
-  min-width: 20px;
-  height: 20px;
-  padding-inline: 5px;
-  border-radius: 10px;
-  background: var(--ytkn-white);
-  color: #1a1024;
-  font: 700 12px/20px Roboto, Arial, sans-serif;
-  text-align: center;
+html.ytkn-drawer-open .ytkn-one-screen-overlay .ytkn-stage-end {
+  inset-inline-end: calc(var(--ytkn-one-toggle-x) - 24px + var(--ytkn-one-bar-width) + 8px);
+}
 
-  &:empty:not(.ytkn-one-count-requests) {
-    display: none;
-  }
+/* The song makes room for the drawer (see --ytkn-drawer-shared in
+   one-screen.mjs), sliding with it as it opens and closes, and keeping up
+   while its handle's dragged (ytkn-drawer-resizing). At the start of the
+   line: on the left, or the right in a right-to-left language. */
+html.ytkn-one-screen.ytkn-player-active .ytkn-player-container,
+html.ytkn-one-screen .ytkn-player-overlay {
+  left: 0 !important;
+  width: calc(100vw - var(--ytkn-drawer-shared, 0px)) !important;
+  /* (Over YouTube's own, on the song's container) */
+  transition: width var(--ytkn-drawer-time) var(--ytkn-drawer-ease), left var(--ytkn-drawer-time) var(--ytkn-drawer-ease) !important;
+}
 
-  &.ytkn-one-count-requests::after {
-    content: "";
-    position: absolute;
-    inset-block-start: -3px;
-    inset-inline-start: -3px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #ff5c86;
+html.ytkn-one-screen:dir(rtl).ytkn-player-active .ytkn-player-container,
+html.ytkn-one-screen:dir(rtl) .ytkn-player-overlay {
+  left: var(--ytkn-drawer-shared, 0px) !important;
+}
+
+html.ytkn-drawer-resizing.ytkn-one-screen .ytkn-player-container,
+html.ytkn-drawer-resizing.ytkn-one-screen .ytkn-player-overlay {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ytkn-one-screen.ytkn-player-active .ytkn-player-container,
+  html.ytkn-one-screen .ytkn-player-overlay,
+  .ytkn-one-screen-overlay .ytkn-stage-end {
+    transition: none !important;
   }
 }
 

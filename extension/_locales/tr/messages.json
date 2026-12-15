@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Oynatıcıyı aç",
+    "message": "Oynatıcı penceresini aç",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2471,7 +2471,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "Karaoke Kontrollerinde <strong>Oynatıcıyı aç</strong> düğmesine bas. Oynatıcı kendi penceresinde açılır: Bu pencereyi projektöre ya da TV’ye sürükle, sonra fareyi üzerine getir ve alt köşedeki <strong>tam ekran</strong> düğmesine bas.",
+    "message": "Karaoke Kontrollerinde <strong>Oynatıcı penceresini aç</strong> düğmesine bas. Oynatıcı kendi penceresinde açılır: Bu pencereyi projektöre ya da TV’ye sürükle, sonra fareyi üzerine getir ve alt köşedeki <strong>tam ekran</strong> düğmesine bas.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2527,7 +2527,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Oynatıcının penceresini bütün gece açık tut. Kapanırsa yeniden <strong>Oynatıcıyı aç</strong> düğmesine bas; sıradan devam eder.",
+    "message": "Oynatıcının penceresini bütün gece açık tut. Kapanırsa yeniden <strong>Oynatıcı penceresini aç</strong> düğmesine bas; sıradan devam eder.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2543,7 +2543,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "O da olur. <strong>Tek ekran</strong> ile başla: şarkılar ekranı kaplar, gerektiğinde Karaoke Kontrolleri yanında açılır.",
+    "message": "O da olur. <strong>Tek ekran modu</strong> ile başla: şarkılar ekranı kaplar, gerektiğinde Karaoke Kontrolleri yanında açılır.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3224,7 +3224,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "Tek ekran",
+    "message": "Tek ekran modu",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3232,24 +3232,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Tek ekran kullan",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Tek ekran modu",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Şarkıları burada çal, Karaoke Kontrolleri yanında dursun",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Karaoke Kontrolleri'ni ikinci bir ekran için ayrı bir pencerede aç",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Şarkıya dön",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Şarkı ekle",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Bu şarkı atlansın mı?",
@@ -3338,5 +3330,43 @@
   "addMore": {
     "message": "Hız, ton ve gecikme",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Genişletmek veya daraltmak için sürükle. Normal genişlik için çift tıkla",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Çık",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Tek ekran modundan çıkıp Karaoke Kontrollerine geç",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Tek ekran modundan çıkılsın mı?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ durur ve bu ekran Karaoke Kontrolleri olur.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Çık",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Açık veya koyu",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Otomatik",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

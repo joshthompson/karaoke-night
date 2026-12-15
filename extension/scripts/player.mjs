@@ -15,7 +15,7 @@ import { Voice } from './voice.mjs'
 import { History } from './history.mjs'
 import { HostMemory } from './host-memory.mjs'
 import { Stats } from './stats.mjs'
-import { formatNumber, localize, onLanguageChange, t } from './i18n.mjs'
+import { localize, onLanguageChange, t } from './i18n.mjs'
 import { TabTitle } from './tab-title.mjs'
 import { VideoDelay } from './video-delay.mjs'
 import { clampLyrics, LyricsMemory } from './lyrics.mjs'
@@ -133,7 +133,8 @@ export const Player = {
 
   togglePlay() {
     const video = Player.videoElement
-    if (!video || Player.titleCardActive) return
+    if (Player.titleCardActive) return toggleIntro()
+    if (!video) return
     if (video.paused) {
       pausedOnPurpose = false
       video.play()
@@ -308,6 +309,7 @@ async function tick() {
     // Back to normal YouTube: original key
     syncAdjustments(null)
     Levels.follow(null, null)
+    claimMediaKeys(false)
     removeLayout()
     TabTitle.release('player')
     return
@@ -319,6 +321,7 @@ async function tick() {
     NightAwards.stop()
   }
   sawSession = true
+  claimMediaKeys(true)
 
   TabTitle.keep('player', t('playerTitle'))
   let queue = await Queue.load()
@@ -418,7 +421,8 @@ async function tick() {
 
   updateOverlay(queue, state, onQueuedSong)
   StageAnimals.update(Player.overlayElement, state, {
-    item: onSong ? Player.item : null,
+    // (The queue's, so who's singing is as it is now, changed or not)
+    item: onSong ? current : null,
     playing: onSong && !Player.videoElement.paused,
     finishing: onSong && songFinishing(),
     // (Or the end of the queue: the empty stage has its own audience)
@@ -457,7 +461,7 @@ function publishStatus(now = false) {
     itemId: Player.item?.id ?? null,
     time: loaded ? video.currentTime : 0,
     duration: loaded && Number.isFinite(video.duration) ? video.duration : 0,
-    paused: loaded ? video.paused : true,
+    paused: loaded ? isPaused() : true,
     buffering: loaded && !video.paused && (video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA),
     rate: loaded ? video.playbackRate : 1,
     titleCard: Player.titleCardActive,
@@ -718,7 +722,10 @@ async function startSong(item, video, state) {
 
 function stopSong() {
   // Skipped during its intro: stop the announcement too
-  if (Player.titleCardActive) Voice.stop()
+  if (Player.titleCardActive) {
+    endIntro()
+    Voice.stop()
+  }
   Player.item = null
   Player.startedId = null
   Player.ended = false
@@ -982,6 +989,55 @@ function playHeldAdvert(video) {
 let pausedOnPurpose = false
 /** When someone last pressed a key or clicked on the Player's own page (YouTube's keys pause it) */
 let lastInputAt = 0
+/**
+ * Next, on the Player's own bar (and its media key): during the intro it
+ * skips just that, to the song. On one screen, where anyone walking past
+ * could press it, it asks first (see OneScreen.skip).
+ */
+function next() {
+  if (Player.titleCardActive) Player.skipIntro()
+  else if (ViewMode.isOneScreen()) OneScreen.skip()
+  else Player.skip()
+}
+
+/**
+ * The keyboard's media keys (and headphones' buttons, and Chrome's own media
+ * controls) work the Player as its own buttons do. Left to YouTube, a pause
+ * from one isn't anyone here pausing (it's no key press the page sees), so
+ * the Player would press play again a few seconds later (see
+ * resumeUnexpectedPause); and next would go to YouTube's own next video,
+ * not the queue's. YouTube sets its own as each video loads, so they're set
+ * again on every tick.
+ * @type {Record<string, () => void>}
+ */
+const MEDIA_ACTIONS = {
+  play: () => {
+    if (isPaused()) Player.togglePlay()
+  },
+  pause: () => {
+    if ((Player.titleCardActive || Player.videoElement) && !isPaused()) Player.togglePlay()
+  },
+  nexttrack: () => next(),
+  previoustrack: () => Player.restart(),
+}
+let mediaKeysClaimed = false
+
+/**
+ * @param {boolean} on The Player's (or, off, back to YouTube's: it sets its
+ *   own again with the next video)
+ */
+function claimMediaKeys(on) {
+  if (!on && !mediaKeysClaimed) return
+  mediaKeysClaimed = on
+  for (const [action, handler] of Object.entries(MEDIA_ACTIONS)) {
+    try {
+      navigator.mediaSession?.setActionHandler(/** @type {MediaSessionAction} */ (action), on ? handler : null)
+    } catch {
+      // (An action this browser doesn't have)
+    }
+  }
+}
+
 /** Someone pressed a key or clicked just before the song paused: they paused it */
 let pausedByInput = false
 /** How soon before a pause a key or click counts as what paused it (ms) */
@@ -1079,12 +1135,13 @@ function applyLayout(container, state) {
 function removeLayout() {
   if (!Player.containerElement && !Player.overlayElement) return
   const root = document.documentElement
-  root.classList.remove('ytkn-player-active', 'ytkn-player-stage', 'ytkn-one-screen')
+  root.classList.remove('ytkn-player-active', 'ytkn-player-stage', 'ytkn-one-screen', 'ytkn-one-awake', 'ytkn-one-bar-shown')
   Player.containerElement?.classList.remove('ytkn-player-container')
   Player.containerElement = null
   Utils.markAncestors(null, 'ytkn-around-player')
   Player.overlayElement?.remove()
   Player.overlayElement = null
+  if (Player.titleCardActive) endIntro()
   Player.titleCardActive = false
   lastRect = ''
   window.dispatchEvent(new Event('resize'))
@@ -1140,22 +1197,23 @@ function createOverlay() {
   overlay.querySelector('[ytkn-action=play]').addEventListener('click', () => Player.togglePlay())
   // During the intro it skips just that, to the song. On one screen, where
   // anyone walking past could press it, it asks first (see OneScreen.skip).
-  overlay.querySelector('[ytkn-action=next]').addEventListener('click', () => {
-    if (Player.titleCardActive) Player.skipIntro()
-    else if (ViewMode.isOneScreen()) OneScreen.skip()
-    else Player.skip()
-  })
+  overlay.querySelector('[ytkn-action=next]').addEventListener('click', next)
   overlay.querySelector('[ytkn-action=fullscreen]').addEventListener('click', () => Player.toggleFullscreen())
   overlay.querySelector('[ytkn-action=exit]')?.addEventListener('click', () => Player.close())
-  overlay.querySelector('[ytkn-action=add]')?.addEventListener('click', () => OneScreen.open('search', { focus: true }))
-  overlay.querySelector('[ytkn-action=queue]')?.addEventListener('click', () => OneScreen.open('queue'))
 
-  // Show the toolbar and cursor only while the mouse moves (or the screen's touched)
+  // Show the toolbar and cursor only while the mouse moves (or the screen's
+  // touched). On one screen, on the page too, for the drawer's toggle beside
+  // the bar (it's Karaoke Controls', see buildDrawerToggle in kiosk.mjs).
   let idleTimer
+  const root = document.documentElement
   const wake = () => {
     overlay.classList.add('ytkn-awake')
+    root.classList.toggle('ytkn-one-awake', ViewMode.isOneScreen())
     clearTimeout(idleTimer)
-    idleTimer = setTimeout(() => overlay.classList.remove('ytkn-awake'), 2500)
+    idleTimer = setTimeout(() => {
+      overlay.classList.remove('ytkn-awake')
+      root.classList.remove('ytkn-one-awake')
+    }, 2500)
   }
   for (const type of ['mousemove', 'pointerdown']) {
     document.addEventListener(type, () => {
@@ -1165,18 +1223,15 @@ function createOverlay() {
 }
 
 /**
- * One screen's floating bar, in place of the Player's toolbar: Add a song
- * first, for guests who walk up to add themselves, then the queue, play or
- * pause, skip (which asks first) and full screen. It's always there while
- * no song's on screen, so the empty stage has a way in.
+ * One screen's floating bar, in place of the Player's toolbar: play or
+ * pause, skip (which asks first) and full screen. The drawer's toggle comes
+ * after them, from Karaoke Controls (see buildDrawerToggle in kiosk.mjs),
+ * which is the way in to add a song. It's always there while no song's on
+ * screen, so the empty stage has a way in, and while the drawer's open.
  */
 function oneScreenToolbarHtml() {
   return `
     <div class="ytkn-stage-toolbar ytkn-one-bar">
-      <button class="ytkn-one-add" ytkn-action="add">${Icon('add')}<span>${t('oneScreenAdd')}</span></button>
-      <button class="ytkn-stage-btn ytkn-one-queue" ytkn-action="queue" title="${t('kioskViewQueue')}">
-        ${Icon('queue')}<span class="ytkn-one-count"></span>
-      </button>
       <button class="ytkn-stage-btn" ytkn-action="play" title="${t('playPause')}">${Icon('pause')}</button>
       <button class="ytkn-stage-btn" ytkn-action="next" title="${t('nextSong')}">${Icon('next')}</button>
       <button class="ytkn-stage-btn" ytkn-action="fullscreen" title="${t('fullScreen')}">${Icon('fullscreen')}</button>
@@ -1199,15 +1254,11 @@ function updateOverlay(queue, state, onSong) {
   lastOverlayUpdate = Date.now()
 
   const playButton = Player.overlayElement.querySelector('[ytkn-action=play]')
-  const icon = Player.videoElement?.paused ? Icon('play') : Icon('pause')
-  if (playButton.innerHTML !== icon) playButton.innerHTML = icon
-
-  // One screen's bar: how many songs are queued, and a dot for requests waiting
-  const count = Player.overlayElement.querySelector('.ytkn-one-count')
-  if (count) {
-    const text = queue.items.length ? formatNumber(queue.items.length) : ''
-    if (count.textContent !== text) count.textContent = text
-    count.classList.toggle('ytkn-one-count-requests', OneScreen.requestsWaiting > 0)
+  // Only when it changes: a new icon under a press would lose its click
+  const icon = isPaused() ? 'play' : 'pause'
+  if (playButton.getAttribute('ytkn-icon') !== icon) {
+    playButton.setAttribute('ytkn-icon', icon)
+    playButton.innerHTML = Icon(icon)
   }
 
   if (!state.upNextBanner) return
@@ -1228,8 +1279,10 @@ function updateOverlay(queue, state, onSong) {
  */
 function updateStage(queue, state, onSong) {
   const current = queue.items[0]
-  // One screen's bar stays up while there's no song to look at
+  // One screen's bar stays up while there's no song to look at (and the
+  // drawer's toggle with it)
   Player.overlayElement.classList.toggle('ytkn-one-bar-shown', !onSong)
+  document.documentElement.classList.toggle('ytkn-one-bar-shown', !onSong && ViewMode.isOneScreen())
   updateErrorCard(current)
   updateRequestsCode(state, onSong, !!current)
   Player.overlayElement.querySelector('.ytkn-stage-waiting').classList.toggle('ytkn-hidden', onSong || !!current)
@@ -1329,10 +1382,105 @@ const TITLE_CARD_VOICE_LIMIT = 8000
 const TITLE_CARD_SILENT = 3000
 
 /**
+ * The intro's timers, on a clock that stands still while the intro's
+ * paused (see toggleIntro), so the song can't start under a paused card
+ */
+const introClock = {
+  paused: false,
+  /** @type {Set<{ run: () => void, left: number, startedAt: number, timer: number }>} */
+  timers: new Set(),
+
+  /**
+   * @param {number} ms
+   * @param {() => void} run
+   * @returns {() => void} Cancels it
+   */
+  after(ms, run) {
+    const timer = { run, left: ms, startedAt: 0, timer: 0 }
+    introClock.timers.add(timer)
+    if (!introClock.paused) introClock.start(timer)
+    return () => {
+      clearTimeout(timer.timer)
+      introClock.timers.delete(timer)
+    }
+  },
+
+  /** @param {{ run: () => void, left: number, startedAt: number, timer: number }} timer */
+  start(timer) {
+    timer.startedAt = Date.now()
+    timer.timer = setTimeout(() => {
+      introClock.timers.delete(timer)
+      timer.run()
+    }, timer.left)
+  },
+
+  pause() {
+    introClock.paused = true
+    for (const timer of introClock.timers) {
+      clearTimeout(timer.timer)
+      timer.left = Math.max(0, timer.left - (Date.now() - timer.startedAt))
+    }
+  },
+
+  resume() {
+    introClock.paused = false
+    for (const timer of introClock.timers) introClock.start(timer)
+  },
+
+  /** The intro's over: none of its timers will run */
+  clear() {
+    for (const timer of introClock.timers) clearTimeout(timer.timer)
+    introClock.timers.clear()
+    introClock.paused = false
+  },
+}
+
+/**
+ * The announcement, while the intro's on: what it says (so it can be said
+ * again, if its voice couldn't pause and was stopped instead), and whether
+ * that happened
+ * @type {{ say: () => void, cut: boolean } | null}
+ */
+let introVoice = null
+
+/** Is the song paused, or during its intro, the intro */
+function isPaused() {
+  return Player.titleCardActive ? introClock.paused : !!Player.videoElement?.paused
+}
+
+/**
+ * Pauses the intro where it is, mid-announcement too, or carries on: its
+ * card's animations, the fanfare, the voice and the countdown to the song
+ */
+async function toggleIntro() {
+  const frame = Player.overlayElement?.querySelector('.ytkn-card-frame')
+  if (!introClock.paused) {
+    introClock.pause()
+    frame?.classList.add('ytkn-intro-paused')
+    Jingle.pause()
+    publishStatus(true)
+    // (A voice that can't pause is stopped: see the announcement's end, in showTitleCard)
+    await Voice.pause()
+    return
+  }
+  introClock.resume()
+  frame?.classList.remove('ytkn-intro-paused')
+  Jingle.resume()
+  publishStatus(true)
+  if (introVoice?.cut) {
+    introVoice.cut = false
+    introVoice.say()
+  } else {
+    Voice.resume()
+  }
+}
+
+/**
  * @param {YTKNQueueItem} item
  * @param {YTKNState} state
  */
 async function showTitleCard(item, state) {
+  endIntro()
   Player.titleCardActive = true
   Player.videoElement?.pause()
   publishStatus(true)
@@ -1345,7 +1493,8 @@ async function showTitleCard(item, state) {
   await CardThemes.prepare(state)
   if (Player.item?.id !== item.id || !Player.titleCardActive) return
 
-  const titleCardElement = Utils.stringToDOM(titleCardHtml(item, state))
+  // 16:9, black around it (see .ytkn-card-box)
+  const titleCardElement = Utils.stringToDOM(`<div class="ytkn-card-frame"><div class="ytkn-card-box">${titleCardHtml(item, state)}</div></div>`)
   // (under the toolbar, which stays usable)
   Player.overlayElement.querySelector('.ytkn-stage-toolbar').before(titleCardElement)
   showIntroToolbar(true)
@@ -1366,18 +1515,36 @@ async function showTitleCard(item, state) {
 
   // Who's up, out loud too unless that's turned off in the Kiosk, once the
   // fanfare's got going. The song starts just after: straight after the
-  // voice, or once the fanfare's done without it.
-  setTimeout(() => {
+  // voice, or once the fanfare's done without it. All on the intro's clock,
+  // which stands still while it's paused.
+  introClock.after(TITLE_CARD_VOICE_AT, () => {
     if (!stillCurrent()) return
-    if (!state.voice) return setTimeout(startSong, TITLE_CARD_SILENT - TITLE_CARD_VOICE_AT)
-    // In case the voice never finishes
-    setTimeout(startSong, TITLE_CARD_VOICE_LIMIT)
+    if (!state.voice) return introClock.after(TITLE_CARD_SILENT - TITLE_CARD_VOICE_AT, startSong)
     rememberTonight(item, state).then(fact => {
-      if (!stillCurrent()) return
-      Voice.say(Voice.announcement(item.name, item.video.title, fact, { request: !!item.request, last: item.last }), state)
-        .then(() => setTimeout(startSong, TITLE_CARD_PAUSE))
+      // (Not while it's paused: once it carries on)
+      introClock.after(0, () => {
+        if (!stillCurrent()) return
+        const line = Voice.announcement(item.name, item.video.title, fact, { request: !!item.request, last: item.last })
+        /** In case the voice never finishes (again from the start, if it's said again) */
+        let cancelLimit = () => {}
+        const say = () => {
+          cancelLimit()
+          cancelLimit = introClock.after(TITLE_CARD_VOICE_LIMIT, startSong)
+          Voice.say(line, state).then(ended => {
+            if (!stillCurrent()) return
+            // Paused, with a voice that can't: it's said again when the intro carries on
+            if (ended === 'interrupted' && introClock.paused && introVoice) {
+              introVoice.cut = true
+              return
+            }
+            introClock.after(TITLE_CARD_PAUSE, startSong)
+          })
+        }
+        introVoice = { say, cut: false }
+        say()
+      })
     })
-  }, TITLE_CARD_VOICE_AT)
+  })
 }
 
 /** What the host last said about tonight, so it isn't the same again next song (see HostMemory) */
@@ -1403,8 +1570,9 @@ async function rememberTonight(item, state) {
 
 function hideTitleCard() {
   if (!Player.titleCardActive) return
+  endIntro()
   Player.titleCardActive = false
-  Player.overlayElement?.querySelector('.ytkn-title-card')?.remove()
+  Player.overlayElement?.querySelector('.ytkn-card-frame')?.remove()
   showIntroToolbar(false)
   publishStatus(true)
   if (languageChanged) redrawOverlay()
@@ -1420,6 +1588,21 @@ function showIntroToolbar(intro) {
   if (!overlay) return
   overlay.classList.toggle('ytkn-stage-intro', intro)
   overlay.querySelector('[ytkn-action=next]')?.setAttribute('title', intro ? t('skipIntro') : t('nextSong'))
+}
+
+/**
+ * The intro's over, however it ended: none of its timers run, and if it was
+ * paused, nothing's left paused (a paused voice would hold up every
+ * announcement after it)
+ */
+function endIntro() {
+  const wasPaused = introClock.paused
+  introClock.clear()
+  introVoice = null
+  if (wasPaused) {
+    Voice.stop()
+    Jingle.stop()
+  }
 }
 
 /** A new language was picked during a song's intro: change over once it's done */

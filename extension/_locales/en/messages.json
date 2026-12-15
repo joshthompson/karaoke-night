@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Open Player",
+    "message": "Open Player Window",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -925,6 +925,10 @@
     "message": "Halloween",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "Valentine's",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "Results",
     "description": "Heading over search results"
@@ -1278,8 +1282,8 @@
     "description": "In the settings, under the heading Karaoke Host Mode (settingIntro): how the title card looks (its theme): Automatic (cardThemeAutomatic), Karaoke Night (a name, the same in every language), the seasonal and other themes that come with the extension, and the host's own."
   },
   "settingCardThemeInfo": {
-    "message": "How the card before each song looks. Automatic is the season's theme around Halloween and Christmas, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Halloween's theme is in October, Christmas's from 1 to 26 December."
+    "message": "How the card before each song looks. Automatic is the season's theme on Valentine's Day, around Halloween and around Christmas, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December."
   },
   "cardThemeAutomatic": {
     "message": "Automatic ($THEME$)",
@@ -2528,7 +2532,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "In Karaoke Controls, press <strong>Open Player</strong>. It opens in its own window: drag that window onto the projector or TV, then move the mouse over it and press the <strong>full screen</strong> button in the bottom corner.",
+    "message": "In Karaoke Controls, press <strong>Open Player Window</strong>. It opens in its own window: drag that window onto the projector or TV, then move the mouse over it and press the <strong>full screen</strong> button in the bottom corner.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2584,7 +2588,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Keep the Player's window open all night. If it gets closed, press <strong>Open Player</strong> again and it carries on with the queue.",
+    "message": "Keep the Player's window open all night. If it gets closed, press <strong>Open Player Window</strong> again and it carries on with the queue.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2600,7 +2604,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "That works too. Start with <strong>One screen</strong>: the songs fill the screen, and Karaoke Controls open beside them when you need them.",
+    "message": "That works too. Start with <strong>Single screen mode</strong>: the songs fill the screen, and Karaoke Controls open beside them when you need them.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3284,7 +3288,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "One screen",
+    "message": "Single screen mode",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3292,24 +3296,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Use one screen",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Single screen mode",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Play the songs here, with Karaoke Controls beside them",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Open Karaoke Controls in a window of their own, for a second screen",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Back to the song",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Add a song",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Skip this song?",
@@ -3398,5 +3394,43 @@
   "addMore": {
     "message": "Speed, key and lyrics",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Drag to make wider or narrower. Double-click for the usual width",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Exit",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Leave single screen mode for Karaoke Controls",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Leave single screen mode?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ stops, and this screen becomes Karaoke Controls.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Leave",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Light or dark",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Automatic",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

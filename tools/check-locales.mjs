@@ -4,6 +4,14 @@
  * message missing or broken. The build runs it first.
  *
  *   node tools/check-locales.mjs
+ *   node tools/check-locales.mjs --allow-missing
+ *
+ * Translations are done all at once, before a release, not as each message
+ * is added: until then, a message missing from a language shows in English
+ * (see i18n.mjs). --allow-missing, for the checks on every commit, lists the
+ * missing ones still to translate without failing; anything else wrong still
+ * fails. Packaging a release (tools/package.sh) runs it without, so nothing
+ * goes out untranslated.
  *
  * Each language needs:
  * - every English message (or Chrome quietly shows the English)
@@ -56,7 +64,10 @@ function englishFor(key) {
   return english[key]
 }
 
+const allowMissing = process.argv.includes('--allow-missing')
 let problems = 0
+/** Messages still to translate, when they're allowed (--allow-missing) */
+let untranslated = 0
 const languages = [...supported, ...extra].sort()
 
 // The popup's language menu: every language but the default, in the right folder
@@ -78,6 +89,8 @@ if (menuErrors.length) {
 
 for (const language of languages) {
   const errors = []
+  /** @type {string[]} Messages it doesn't have yet */
+  const missing = []
   let messages
   try {
     messages = read(language)
@@ -96,16 +109,16 @@ for (const language of languages) {
     for (const key of Object.keys(messages)) if (!(key in parent)) errors.push(`${key} isn't in ${language.split('_')[0]}`)
   }
 
-  if (!parent) for (const key of plain) if (!has(key)) errors.push(`missing ${key}`)
+  if (!parent) for (const key of plain) if (!has(key)) missing.push(key)
 
   // Chrome's language codes (pt_BR) as Intl's (pt-BR)
   const categories = new Intl.PluralRules(language.replace('_', '-')).resolvedOptions().pluralCategories
   if (!parent) for (const base of plurals) {
-    for (const category of categories) if (!has(`${base}_${category}`)) errors.push(`missing ${base}_${category}`)
+    for (const category of categories) if (!has(`${base}_${category}`)) missing.push(`${base}_${category}`)
   }
 
   if (!parent) for (const base of lists) {
-    if (!has(`${base}1`)) errors.push(`missing ${base}1 (at least one line)`)
+    if (!has(`${base}1`)) missing.push(`${base}1 (at least one line)`)
     const numbers = Object.keys(messages).map(key => key.match(LIST)).filter(match => match?.[1] === base).map(match => Number(match[2])).sort((a, b) => a - b)
     numbers.forEach((number, i) => {
       if (number !== i + 1) errors.push(`${base} lines should be numbered 1, 2, 3… without gaps (found ${base}${number})`)
@@ -149,14 +162,20 @@ for (const language of languages) {
   }
 
   const count = Object.keys(messages).length
+  if (allowMissing) untranslated += missing.length
+  else errors.unshift(...missing.map(key => `missing ${key}`))
   if (errors.length) {
     problems += errors.length
     console.log(`✗ ${language} (${count} messages)`)
     errors.forEach(error => console.log(`    ${error}`))
+  } else if (allowMissing && missing.length) {
+    console.log(`… ${language} (${count} messages, ${missing.length} to translate: ${missing.join(', ')})`)
   } else {
     console.log(`✓ ${language} (${count} messages)`)
   }
 }
+
+if (untranslated) console.log(`\n${untranslated} message${untranslated === 1 ? '' : 's'} to translate before the next release`)
 
 if (problems) {
   console.log(`\n${problems} problem${problems === 1 ? '' : 's'}`)

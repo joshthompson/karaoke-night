@@ -1,0 +1,403 @@
+/*
+ * Valentine's Day (card.html): karaoke in the park on a rosy evening. The
+ * scene's 320×180 pixels of art (assets/scene.png, from
+ * tools/themes/valentines/make-art.mjs), and everything's laid out in them:
+ * --u is one. It's in .val-world, kept in the middle; the petals fall over
+ * the whole card.
+ *
+ * What happens: the sign beats in like a heart, a lace valentine, the
+ * letters of Karaoke Night popping up after it, and the song's words blush
+ * pink as they're sung (from 0.8s, a line at a time, a heart bouncing
+ * along); hearts float up past it, rose petals drift down, the lamp glows;
+ * the singers hop up out of the roses in heart headbands, and bob along.
+ */
+& {
+  /* (One 320×180th of the card, which is always 16:9) */
+  --u: min(calc(100cqh / 180), calc(100cqw / 320));
+  --ink: #2a0a1c;
+  --rose: #b0103f;
+  --rose-dark: #7a0a2c;
+  --pink: #ff7aa8;
+  --blush: #ffc2d6;
+  --lace: #fff4f7;
+  --gold: #ffe08a;
+
+  background: linear-gradient(#2a0f3d, #d9577f 60%, #24432b 72%);
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* An outline, a pixel of the art wide, round some words */
+.val-sign {
+  --outline: var(--u);
+  --line-colour: var(--ink);
+}
+
+.val-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(320 * var(--u));
+  height: calc(180 * var(--u));
+  transform: translate(-50%, -50%);
+
+  > div {
+    position: absolute;
+  }
+}
+
+.val-scene {
+  inset: 0;
+  background: url('assets/scene.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* The lamp's light, warm, glowing a little brighter and back */
+.val-glow {
+  left: calc(2 * var(--u));
+  top: calc(40 * var(--u));
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 226 170 / 0.45), rgb(255 200 140 / 0));
+  animation: val-glow 3s ease-in-out infinite alternate;
+}
+
+/* Hearts, floating up from the roses, swaying, each in its own time */
+.val-hearts {
+  inset: 0;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    left: calc((10 + var(--ytkn-i) * 31 + sin(var(--ytkn-i) * 2.1) * 9) * var(--u));
+    top: calc(180 * var(--u));
+    width: calc(9 * var(--u));
+    height: calc(8 * var(--u));
+    background: url('assets/heart.png') 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    opacity: 0;
+    animation: val-rise calc(5s + var(--ytkn-i) * 0.37s) calc(0.6s + var(--ytkn-i) * 0.71s) linear infinite;
+  }
+
+  /* (Some smaller, further off) */
+  span:nth-of-type(3n + 2) {
+    width: calc(6 * var(--u));
+    height: calc(5.33 * var(--u));
+    animation-duration: calc(7s + var(--ytkn-i) * 0.3s);
+  }
+}
+
+/* The sign: a valentine, rose red with a pink edge, in white lace */
+.val-sign {
+  top: calc(24 * var(--u));
+  left: calc(68 * var(--u));
+  width: calc(184 * var(--u));
+  box-sizing: border-box;
+  padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(9 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  animation: val-beat-in 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+
+  /* Its red, over the lace (both under the words: drawn after it) */
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--rose);
+    border: var(--u) solid var(--pink);
+    box-shadow: inset 0 0 0 var(--u) var(--rose-dark), 0 0 0 var(--u) var(--ink);
+  }
+}
+
+/* The lace round it: scallops along every edge, its shadow on the scene */
+.val-lace {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-5 * var(--u));
+  --scallop: radial-gradient(circle, var(--lace) calc(2.2 * var(--u)), transparent calc(2.4 * var(--u)));
+  background:
+    var(--scallop) 0 0 / calc(5 * var(--u)) calc(5 * var(--u)) repeat-x,
+    var(--scallop) 0 100% / calc(5 * var(--u)) calc(5 * var(--u)) repeat-x,
+    var(--scallop) 0 0 / calc(5 * var(--u)) calc(5 * var(--u)) repeat-y,
+    var(--scallop) 100% 0 / calc(5 * var(--u)) calc(5 * var(--u)) repeat-y,
+    linear-gradient(var(--lace), var(--lace)) center / calc(100% - 5 * var(--u)) calc(100% - 5 * var(--u)) no-repeat;
+  filter: drop-shadow(0 0 0.5px var(--ink)) drop-shadow(calc(4 * var(--u)) calc(4 * var(--u)) 0 rgb(42 15 61 / 0.45));
+}
+
+.val-brand {
+  position: relative;
+  font-size: calc(16 * var(--u));
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--blush);
+  text-shadow:
+    var(--u) 0 var(--ink), calc(-1 * var(--u)) 0 var(--ink), 0 var(--u) var(--ink), 0 calc(-1 * var(--u)) var(--ink),
+    0 calc(2 * var(--u)) var(--ink);
+
+  .ytkn-word {
+    margin: 0 0.12em;
+  }
+
+  .ytkn-word span {
+    display: inline-block;
+    animation:
+      val-pop 0.45s calc(0.35s + var(--ytkn-i) * 0.05s) cubic-bezier(0.3, 1.6, 0.5, 1) both,
+      val-sway 2.4s calc(1.2s + var(--ytkn-i) * 0.1s) ease-in-out infinite;
+  }
+}
+
+.val-intro {
+  position: relative;
+  font-size: calc(7 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd6e3;
+}
+
+/* The song, as karaoke words: white, blushing pink as they're sung */
+.val-song {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  max-width: 100%;
+  margin-top: calc(4 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+}
+
+.ytkn-line {
+  max-width: 100%;
+
+  > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: var(--outline);
+    margin: calc(var(--outline) * -1);
+    color: #fff;
+    text-shadow:
+      var(--outline) 0 var(--ink), calc(var(--outline) * -1) 0 var(--ink),
+      0 var(--outline) var(--ink), 0 calc(var(--outline) * -1) var(--ink),
+      var(--outline) var(--outline) var(--ink), calc(var(--outline) * -1) var(--outline) var(--ink),
+      var(--outline) calc(var(--outline) * -1) var(--ink), calc(var(--outline) * -1) calc(var(--outline) * -1) var(--ink);
+  }
+
+  > .ytkn-sung {
+    color: var(--pink);
+  }
+}
+
+/* A heart, bouncing along the line as it's sung */
+.ytkn-ball {
+  z-index: 1;
+  bottom: calc(100% + var(--u));
+  width: calc(9 * var(--u));
+  height: calc(8 * var(--u));
+  margin-left: calc(-4.5 * var(--u));
+  background: url('assets/heart.png') 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  animation:
+    ytkn-theme-ball-along var(--ytkn-sing-for) var(--ytkn-sing-at) linear,
+    val-bounce 0.25s var(--ytkn-sing-at) cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+
+.val-by {
+  position: relative;
+  max-width: 100%;
+  font-size: calc(10 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-shadow: 0 var(--u) var(--ink);
+
+  small {
+    font-size: calc(7 * var(--u));
+    font-weight: 400;
+    color: #ffd6e3;
+  }
+}
+
+/* The last song of the night: a pink ribbon, hanging off the sign,
+   swinging */
+.val-tag {
+  position: absolute;
+  right: calc(-10 * var(--u));
+  top: calc(100% + 3 * var(--u));
+  filter: drop-shadow(var(--u) var(--u) 0 var(--ink));
+  transform-origin: calc(100% - 12 * var(--u)) calc(-4 * var(--u));
+  animation: val-swing 2s 1s ease-in-out infinite alternate both;
+
+  /* Its string */
+  &::before {
+    content: '';
+    position: absolute;
+    right: calc(12 * var(--u));
+    top: calc(-7 * var(--u));
+    width: var(--u);
+    height: calc(9 * var(--u));
+    background: var(--lace);
+  }
+
+  span {
+    display: block;
+    max-width: calc(110 * var(--u));
+    padding: calc(3 * var(--u)) calc(9 * var(--u));
+    background: var(--pink);
+    color: #fff;
+    font-size: calc(7 * var(--u));
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 var(--u) var(--rose-dark);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4 * var(--u)) 50%, 100% 100%, 0 100%, calc(4 * var(--u)) 50%);
+  }
+}
+
+/* The singers' animals, in the roses at the front, in heart headbands */
+.val-animals {
+  left: calc(42 * var(--u));
+  top: calc(145 * var(--u));
+  display: flex;
+  gap: calc(5 * var(--u));
+
+  .ytkn-animal {
+    position: relative;
+    animation:
+      val-hop-in 0.6s calc(0.9s + var(--ytkn-i) * 0.12s) cubic-bezier(0.3, 1.4, 0.5, 1) both,
+      val-bob 0.5s calc(1.5s + var(--ytkn-i) * 0.12s) steps(2, jump-none) infinite alternate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      left: calc(1.5 * var(--u));
+      top: calc(-6 * var(--u));
+      width: calc(17 * var(--u));
+      height: calc(10 * var(--u));
+      background: url('assets/heart-band.png') 0 0 / 100% 100%;
+      image-rendering: pixelated;
+      transform-origin: 50% 100%;
+      animation: val-boing 0.5s calc(1.5s + var(--ytkn-i) * 0.12s) steps(2, jump-none) infinite alternate;
+    }
+  }
+
+  img {
+    width: calc(20 * var(--u));
+    height: calc(33 * var(--u));
+  }
+}
+
+/* Rose petals, drifting down over everything: far ones slow, near ones faster */
+.val-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('assets/petals-far.png') 0 0 / calc(160 * var(--u)) calc(90 * var(--u));
+  image-rendering: pixelated;
+  opacity: 0.75;
+  animation: val-fall 12s linear infinite;
+}
+
+.val-petals-near {
+  background-image: url('assets/petals-near.png');
+  opacity: 1;
+  animation-duration: 7s;
+  animation-delay: -3s;
+}
+
+@keyframes val-fall {
+  from { background-position: 0 0; }
+  to { background-position: calc(-40 * var(--u)) calc(90 * var(--u)); }
+}
+
+@keyframes val-glow {
+  from { opacity: 0.7; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes val-rise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 0.9; }
+  25% { transform: translate(calc(4 * var(--u)), calc(-40 * var(--u))); }
+  50% { transform: translate(calc(-4 * var(--u)), calc(-80 * var(--u))); }
+  75% { transform: translate(calc(4 * var(--u)), calc(-120 * var(--u))); }
+  85% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(0, calc(-160 * var(--u))); }
+}
+
+/* A heartbeat: in, a big beat, a small one, and still */
+@keyframes val-beat-in {
+  0% { opacity: 0; transform: scale(0.2); }
+  45% { opacity: 1; transform: scale(1.08); }
+  65% { transform: scale(0.97); }
+  80% { transform: scale(1.03); }
+  100% { transform: none; }
+}
+
+@keyframes val-pop {
+  from { opacity: 0; transform: translateY(calc(6 * var(--u))) scale(0.3); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes val-sway {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(calc(-2 * var(--u))); }
+}
+
+@keyframes val-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-5 * var(--u))); }
+}
+
+@keyframes val-swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes val-hop-in {
+  from { transform: translateY(calc(40 * var(--u))); }
+  to { transform: none; }
+}
+
+@keyframes val-bob {
+  from { transform: none; }
+  to { transform: translateY(calc(-1 * var(--u))); }
+}
+
+/* The hearts on their springs, wobbling */
+@keyframes val-boing {
+  from { transform: none; }
+  to { transform: scaleY(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .val-petals,
+  .val-glow,
+  .val-hearts span,
+  .val-sign,
+  .val-brand .ytkn-word span,
+  .val-tag,
+  .val-animals .ytkn-animal,
+  .val-animals .ytkn-animal::before {
+    animation: none;
+  }
+
+  .val-hearts span {
+    display: none;
+  }
+}

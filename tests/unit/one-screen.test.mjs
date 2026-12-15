@@ -20,7 +20,7 @@ globalThis.document = { addEventListener: noop, querySelectorAll: () => [], docu
 globalThis.window = { addEventListener: noop, innerWidth: 1920, location: { hash: '' }, matchMedia: () => ({ matches: false, addEventListener: noop }) }
 globalThis.sessionStorage = { getItem: () => null, setItem: noop, removeItem: noop }
 
-const { drawerWidth, shortcutFor } = await import('../../extension/scripts/one-screen.mjs')
+const { drawerWidth, drawerMax, DRAWER_MIN, shortcutFor } = await import('../../extension/scripts/one-screen.mjs')
 
 test('the drawer takes about 30% of the screen, from 360 to 480 pixels', () => {
   assert.equal(drawerWidth(1280), 384)
@@ -33,6 +33,21 @@ test('in a window too narrow to share, the drawer covers the song', () => {
   assert.equal(drawerWidth(700), 700)
   assert.equal(drawerWidth(759), 759)
   assert.equal(drawerWidth(760), 360)
+})
+
+test('made wider or narrower with its handle: from 320 pixels to 60% of the screen', () => {
+  assert.equal(drawerWidth(1280, 600), 600)
+  assert.equal(drawerWidth(1280, 100), DRAWER_MIN)
+  assert.equal(drawerWidth(1280, 1200), 768)
+  assert.equal(drawerMax(1280), 768)
+  // The same width, in a smaller window, is kept to that window's 60%
+  assert.equal(drawerWidth(900, 700), 540)
+  // 0 is the usual width
+  assert.equal(drawerWidth(1280, 0), 384)
+})
+
+test('however wide it was made, it covers the song in a window too narrow to share', () => {
+  assert.equal(drawerWidth(700, 400), 700)
 })
 
 test('the shortcuts', () => {

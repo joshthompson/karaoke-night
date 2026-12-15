@@ -5,6 +5,8 @@ import { Storage, StorageMethod } from './storage.mjs'
 let stored = undefined
 /** Counts changes, so a read that's overtaken by one is dropped (see State.load) */
 let changes = 0
+/** This tab's updates, one after another (see State.update) */
+let updating = Promise.resolve()
 
 /**
  * @param {string | null | undefined} value
@@ -39,7 +41,7 @@ export const State = {
     rememberOffsets: true,
     skipQuietEnds: true,
     autoPlaylist: false,
-    requests: false,
+    requests: true,
     requestsLink: '',
     requestsPlaylist: '',
     requestsToDelete: [],
@@ -53,6 +55,7 @@ export const State = {
     sessionKeptAt: 0,
     endWithAwards: true,
     screens: 'two',
+    drawerWidth: 0,
     asleep: false,
     awakeSince: 0,
   },
@@ -93,12 +96,17 @@ export const State = {
   },
 
   /**
+   * Changes part of the state. A tab's updates take turns, so two at once
+   * (leaving one screen, and waking as Karaoke Controls) can't each read
+   * the state before the other's saved it, and put back what it changed.
    * @param {Partial<YTKNState>} partialState
    */
-  async update(partialState) {
+  update(partialState) {
     // Turning a session on or off wakes it (see sleep.mjs)
     if ('on' in partialState) partialState = { asleep: false, awakeSince: Date.now(), ...partialState }
-    await State.save({ ...parse(await State.read()), ...partialState })
+    const done = updating.then(async () => State.save({ ...parse(await State.read()), ...partialState }))
+    updating = done.catch(() => {})
+    return done
   },
 
   changeListeners: [],

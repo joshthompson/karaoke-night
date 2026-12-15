@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "Otwórz Odtwarzacz",
+    "message": "Otwórz okno Odtwarzacza",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2783,7 +2783,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "W Sterowaniu karaoke naciśnij <strong>Otwórz Odtwarzacz</strong>. Otworzy się we własnym oknie: przeciągnij je na projektor lub telewizor, potem najedź na nie myszą i naciśnij przycisk <strong>pełny ekran</strong> w dolnym rogu.",
+    "message": "W Sterowaniu karaoke naciśnij <strong>Otwórz okno Odtwarzacza</strong>. Otworzy się we własnym oknie: przeciągnij je na projektor lub telewizor, potem najedź na nie myszą i naciśnij przycisk <strong>pełny ekran</strong> w dolnym rogu.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2839,7 +2839,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "Trzymaj okno Odtwarzacza otwarte przez cały wieczór. Jeśli zostanie zamknięte, naciśnij ponownie <strong>Otwórz Odtwarzacz</strong>, a wróci do kolejki.",
+    "message": "Trzymaj okno Odtwarzacza otwarte przez cały wieczór. Jeśli zostanie zamknięte, naciśnij ponownie <strong>Otwórz okno Odtwarzacza</strong>, a wróci do kolejki.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2855,7 +2855,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "Też się da. Zacznij od opcji <strong>Jeden ekran</strong>: piosenki wypełniają ekran, a Sterowanie karaoke otwiera się obok, gdy go potrzebujesz.",
+    "message": "Też się da. Zacznij od opcji <strong>Tryb jednego ekranu</strong>: piosenki wypełniają ekran, a Sterowanie karaoke otwiera się obok, gdy go potrzebujesz.",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3536,7 +3536,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "Jeden ekran",
+    "message": "Tryb jednego ekranu",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3544,24 +3544,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "Użyj jednego ekranu",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "Tryb jednego ekranu",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "Odtwarzaj piosenki tutaj, a Sterowanie karaoke obok",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "Otwórz Sterowanie karaoke w osobnym oknie, dla drugiego ekranu",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "Wróć do piosenki",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "Dodaj piosenkę",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "Pominąć tę piosenkę?",
@@ -3650,5 +3642,43 @@
   "addMore": {
     "message": "Tempo, tonacja i opóźnienie",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "Przeciągnij, aby poszerzyć lub zwęzić. Kliknij dwukrotnie, aby przywrócić zwykłą szerokość",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "Wyjdź",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "Wyjdź z trybu jednego ekranu do Sterowania karaoke",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "Wyjść z trybu jednego ekranu?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "Piosenka $TITLE$ zostanie zatrzymana, a ten ekran stanie się Sterowaniem karaoke.",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "Wyjdź",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "Jasny lub ciemny",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "Automatyczny",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

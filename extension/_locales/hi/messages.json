@@ -28,7 +28,7 @@
     "description": "Button that opens the host's screen (see karaokeControls)"
   },
   "openPlayer": {
-    "message": "प्लेयर खोलें",
+    "message": "प्लेयर विंडो खोलें",
     "description": "Button that opens the Player: the window on the big screen that plays the songs. \"Player\" is used as a proper name."
   },
   "openPlayerShort": {
@@ -2471,7 +2471,7 @@
     "description": "Setup guide"
   },
   "setupStep3Text": {
-    "message": "कराओके कंट्रोल में <strong>प्लेयर खोलें</strong> दबाएँ। यह अपनी अलग विंडो में खुलता है: उस विंडो को प्रोजेक्टर या टीवी पर खींच ले जाएँ, फिर माउस उस पर ले जाकर नीचे कोने में <strong>फ़ुल स्क्रीन</strong> बटन दबाएँ।",
+    "message": "कराओके कंट्रोल में <strong>प्लेयर विंडो खोलें</strong> दबाएँ। यह अपनी अलग विंडो में खुलता है: उस विंडो को प्रोजेक्टर या टीवी पर खींच ले जाएँ, फिर माउस उस पर ले जाकर नीचे कोने में <strong>फ़ुल स्क्रीन</strong> बटन दबाएँ।",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupStep3Click": {
@@ -2527,7 +2527,7 @@
     "description": "Setup guide"
   },
   "setupTipOpenText": {
-    "message": "प्लेयर की विंडो पूरी रात खुली रखें। अगर बंद हो जाए तो दोबारा <strong>प्लेयर खोलें</strong> दबाएँ, यह क्यू से आगे चलता रहेगा।",
+    "message": "प्लेयर की विंडो पूरी रात खुली रखें। अगर बंद हो जाए तो दोबारा <strong>प्लेयर विंडो खोलें</strong> दबाएँ, यह क्यू से आगे चलता रहेगा।",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words."
   },
   "setupTipStatsTitle": {
@@ -2543,7 +2543,7 @@
     "description": "Setup guide"
   },
   "setupTipOneScreenText": {
-    "message": "वह भी चलेगा। <strong>एक स्क्रीन</strong> से शुरू करें: गाने पूरी स्क्रीन पर चलते हैं, और ज़रूरत पड़ने पर कराओके कंट्रोल उनके बगल में खुल जाते हैं।",
+    "message": "वह भी चलेगा। <strong>एक स्क्रीन मोड</strong> से शुरू करें: गाने पूरी स्क्रीन पर चलते हैं, और ज़रूरत पड़ने पर कराओके कंट्रोल उनके बगल में खुल जाते हैं।",
     "description": "Setup guide. HTML: keep the tags (<strong>, <em>, <kbd>) around the matching words. One screen is screensOne"
   },
   "setupAdvertsAlt": {
@@ -3224,7 +3224,7 @@
     "description": "Under screensTwo in the popup"
   },
   "screensOne": {
-    "message": "एक स्क्रीन",
+    "message": "एक स्क्रीन मोड",
     "description": "Popup button that starts karaoke on one screen: the songs fill it, and Karaoke Controls open in a panel beside them"
   },
   "screensOneText": {
@@ -3232,24 +3232,16 @@
     "description": "Under screensOne in the popup"
   },
   "oneScreenUse": {
-    "message": "एक स्क्रीन इस्तेमाल करें",
-    "description": "Button in Karaoke Controls, beside Open Player: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
+    "message": "एक स्क्रीन मोड",
+    "description": "Button in Karaoke Controls, under openPlayer: this screen plays the songs itself, with Karaoke Controls in a panel beside them"
   },
   "oneScreenUseTitle": {
     "message": "गाने यहीं चलाएँ, कराओके कंट्रोल उनके बगल में",
     "description": "Tooltip of oneScreenUse"
   },
-  "oneScreenTwoTitle": {
-    "message": "दूसरी स्क्रीन के लिए कराओके कंट्रोल को अलग विंडो में खोलें",
-    "description": "Tooltip of the Two screens button (screensTwo) in one screen mode"
-  },
   "oneScreenHide": {
     "message": "गाने पर वापस जाएँ",
-    "description": "Tooltip of the × that closes the Karaoke Controls panel in one screen mode, so the song fills the screen"
-  },
-  "oneScreenAdd": {
-    "message": "गाना जोड़ें",
-    "description": "The main button on the screen in one screen mode (it appears when the mouse moves): opens Karaoke Controls at search. For guests who walk up to add themselves"
+    "description": "Tooltip of the button at the end of the floating bar in one screen mode while the Karaoke Controls panel is open: it closes the panel, so the song fills the screen. While the panel is closed, the same button says openKaraokeControls"
   },
   "oneScreenSkipTitle": {
     "message": "यह गाना छोड़ें?",
@@ -3338,5 +3330,43 @@
   "addMore": {
     "message": "स्पीड, स्केल और देरी",
     "description": "In one screen mode, adding a song: what opens to show the song's speed, key and lyrics timing, which most people leave as they are"
+  },
+  "oneScreenResize": {
+    "message": "चौड़ा या पतला करने के लिए खींचें। सामान्य चौड़ाई के लिए डबल-क्लिक करें",
+    "description": "Tooltip of the handle on the edge of the Karaoke Controls panel in one screen mode, beside the song: drag it to make the panel wider or narrower"
+  },
+  "oneScreenExit": {
+    "message": "बाहर निकलें",
+    "description": "Short button label at the bottom of the Karaoke Controls panel in one screen mode: leaves one screen mode, and this screen becomes the regular Karaoke Controls (see oneScreenExitTitle)"
+  },
+  "oneScreenExitTitle": {
+    "message": "एक स्क्रीन मोड छोड़कर कराओके कंट्रोल पर जाएँ",
+    "description": "Tooltip of oneScreenExit: this screen stops playing the songs and becomes Karaoke Controls"
+  },
+  "oneScreenLeaveTitle": {
+    "message": "एक स्क्रीन मोड छोड़ें?",
+    "description": "Asked before leaving one screen mode with oneScreenExit, when a song is playing, as anyone walking past could press it"
+  },
+  "oneScreenLeaveText": {
+    "message": "$TITLE$ रुक जाएगा, और यह स्क्रीन कराओके कंट्रोल बन जाएगी।",
+    "description": "Under oneScreenLeaveTitle. $TITLE$ is the song's title",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Bohemian Rhapsody"
+      }
+    }
+  },
+  "oneScreenLeave": {
+    "message": "छोड़ें",
+    "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
+  },
+  "settingTheme": {
+    "message": "लाइट या डार्क",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+  },
+  "themeAutomatic": {
+    "message": "अपने-आप",
+    "description": "Choice for settingTheme: light or dark, the same as the computer's"
   }
 }

@@ -105,18 +105,34 @@ export const Jingle = {
   play(volume = 1) {
     context ??= new AudioContext()
     context.resume().catch(() => {})
-    const nodes = Jingle.schedule(context, context.currentTime + 0.05, volume)
+    const audio = context
+    const nodes = Jingle.schedule(audio, audio.currentTime + 0.05, volume)
     playing = nodes
-    // The echo feeds back on itself, so unhook it once it's quiet
-    setTimeout(() => {
+    // The echo feeds back on itself, so unhook it once it's quiet: by the
+    // jingle's own clock, which stands still while it's paused
+    const quietAt = audio.currentTime + Jingle.LENGTH + 1
+    const unhook = () => {
+      if (playing === nodes && audio.currentTime < quietAt) return setTimeout(unhook, 1000)
       nodes.forEach(node => node.disconnect())
       if (playing === nodes) playing = null
-    }, (Jingle.LENGTH + 1) * 1000)
+    }
+    setTimeout(unhook, (Jingle.LENGTH + 1) * 1000)
   },
 
-  /** Cuts it off part way, e.g. when the intro's skipped */
+  /** Holds it where it is, e.g. when the intro's paused (see resume) */
+  pause() {
+    context?.suspend().catch(() => {})
+  },
+
+  /** Carries on from where it was paused */
+  resume() {
+    context?.resume().catch(() => {})
+  },
+
+  /** Cuts it off part way, e.g. when the intro's skipped (paused or not) */
   stop() {
     playing?.forEach(node => node.disconnect())
     playing = null
+    context?.resume().catch(() => {})
   },
 }

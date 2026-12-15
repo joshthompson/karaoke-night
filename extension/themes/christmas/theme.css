@@ -12,7 +12,7 @@
  * snow in their Santa hats, and bob along.
  */
 & {
-  /* (Fitting the card both ways: on a narrower one, the edges show) */
+  /* (One 320×180th of the card, which is always 16:9) */
   --u: min(calc(100cqh / 180), calc(100cqw / 320));
   --ink: #2a0a10;
   --red: #b51f2e;

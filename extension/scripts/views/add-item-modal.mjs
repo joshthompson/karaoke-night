@@ -31,8 +31,9 @@ const SPEED_STEP = 0.05
  *   tell which of the singers they are.
  *   compact: for one screen's drawer (see one-screen.mjs), over it rather
  *   than the song: who's singing, then the speed, key and lyrics tucked
- *   away (most guests leave them be), and no Preview, which would play the
- *   song somewhere else
+ *   away (most guests leave them be, though they're open when changing a
+ *   song in the queue), and no Preview, which would play the song
+ *   somewhere else
  * @returns {Promise<HTMLDialogElement>}
  */
 export async function AddItemModal(video, success, { submitLabel = t('addToQueue'), item, requester, compact = false } = {}) {
@@ -83,7 +84,7 @@ export async function AddItemModal(video, success, { submitLabel = t('addToQueue
         <input class="ytkn-add-input" name="new-singer" placeholder="${t('addSomeoneElse')}" autocomplete="off" />
       </section>
 
-      ${compact ? `<details class="ytkn-add-more"><summary>${Icon('chevron')} ${t('addMore')}</summary>` : ''}
+      ${compact ? `<details class="ytkn-add-more" ${item ? 'open' : ''}><summary>${Icon('chevron')} ${t('addMore')}</summary>` : ''}
       <section class="ytkn-add-settings">
         <div class="ytkn-add-setting">
           ${InfoButton(t('speedInfo'))}

@@ -31,6 +31,20 @@ const PEAK_KEEP = 0.995
 /** The quietest a band's loudest can be (of 255), so near-silence stays low */
 const PEAK_FLOOR = 48
 /**
+ * A song that's loud all the time would keep every bar near the top, so
+ * each bar's bottom is cut off too: most of the quietest its band's been
+ * lately (its trough), which follows it straight down when it's quieter,
+ * and rises with it slowly (over a few seconds) when it's louder. What's
+ * left moves with the music. This much of the trough is cut off.
+ */
+const TROUGH_CUT = 0.85
+/** How much of the way to a quieter level the trough goes each time (at once, nearly) */
+const TROUGH_FALL = 0.5
+/** And to a louder one (slowly: about 2.5 seconds, at 20 times a second) */
+const TROUGH_RISE = 0.02
+/** The narrowest a bar's range can be (of 255), so a steady sound doesn't twitch at every small change */
+const MIN_RANGE = 40
+/**
  * Dead silence for this long (ms), while the video's playing out loud, means
  * the copy of its sound has stopped coming (see send), so capture it afresh
  */
@@ -67,6 +81,8 @@ let failed = false
 let silentSince = null
 /** The loudest each band's been lately */
 const peaks = BANDS.map(() => PEAK_FLOOR)
+/** The quietest each band's been lately (see TROUGH_CUT) */
+const troughs = BANDS.map(() => 0)
 
 /**
  * How the song's sounded, for Levels.heard. Kept when the sound's captured
@@ -204,8 +220,8 @@ function send() {
     for (let i = from; i < to; i++) sum += data[i]
     const level = sum / (to - from)
     peaks[band] = Math.max(level, PEAK_FLOOR, peaks[band] * PEAK_KEEP)
-    // Squared, so the beat stands out from the rest
-    return Math.round((level / peaks[band]) ** 2 * 100) / 100
+    troughs[band] += (level - troughs[band]) * (level < troughs[band] ? TROUGH_FALL : TROUGH_RISE)
+    return barLevel(level, peaks[band], troughs[band])
   })
   channel ??= new BroadcastChannel(CHANNEL)
   channel.postMessage({ itemId: sendingFor, bars })
@@ -242,6 +258,21 @@ function measure(audible) {
   }
   if (heard.level < heard.loudness * FADED) heard.fadingFor += elapsed
   else if (heard.level > heard.loudness * UNFADED) heard.fadingFor = 0
+}
+
+/**
+ * How high a bar is, 0 to 1: where its band's level is between the bottom
+ * (most of its trough, see TROUGH_CUT) and its peak
+ * @param {number} level The band's level now (of 255)
+ * @param {number} peak The loudest it's been lately
+ * @param {number} trough The quietest it's been lately
+ * @returns {number}
+ */
+export function barLevel(level, peak, trough) {
+  const bottom = Math.max(0, Math.min(trough * TROUGH_CUT, peak - MIN_RANGE))
+  const height = Math.min(1, Math.max(0, (level - bottom) / (peak - bottom)))
+  // Squared, so the beat stands out from the rest
+  return Math.round(height ** 2 * 100) / 100
 }
 
 function stopSending() {
