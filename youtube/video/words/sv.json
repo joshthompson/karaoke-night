@@ -1,0 +1,72 @@
+{
+  "tagline": "Gör varje kväll till karaokekväll",
+  "song": {
+    "title": "Discoparty i månsken (karaoke)",
+    "lyrics": [
+      ["Un", "der ", "dis", "co", "må", "nens ", "sken"],
+      ["vi ", "sjung", "er ", "tills ", "det ", "ljus", "nar"],
+      ["Skick", "a ", "mi", "kro", "fo", "nen ", "runt"],
+      ["Det är ", "ka", "ra", "o", "ke", "kväll!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke på *två skärmar*",
+    "controls": {
+      "name": "Karaokestyrning",
+      "text": "På en laptop: alla väljer låtar och vem som sjunger"
+    },
+    "player": {
+      "name": "Spelaren",
+      "text": "På tv:n: texten, stort, så att alla kan sjunga med"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Sök efter *vilken karaokelåt som helst*",
+      "text": "Direkt från YouTube"
+    },
+    "pick": {
+      "title": "Välj *vem som sjunger*",
+      "text": "Alla får ett eget pixeldjur"
+    },
+    "queue": {
+      "title": "Köa upp *hela kvällen*",
+      "text": "Låtarna spelas en efter en, helt av sig själva"
+    }
+  },
+  "titleCard": {
+    "title": "Ett stort intro *för varje sångare*"
+  },
+  "karaoke": {
+    "title": "Sen *sjunger alla!*"
+  },
+  "key": {
+    "title": "Ändra *tonart* eller *hastighet*",
+    "text": "Få varje låt att passa sångaren"
+  },
+  "stats": {
+    "title": "Rolig statistik *från kvällen*",
+    "text": "Vem som sjöng mest och låtarna alla återvänder till"
+  },
+  "themes": {
+    "title": "Kortteman för *alla årstider*"
+  },
+  "outro": {
+    "free": "Gratis för Chrome",
+    "find": "Sök efter ”Karaoke Night” i Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Vi presenterar Karaoke Night (för YouTube)",
+    "description": ["Karaoke Night gör YouTube till en karaokemaskin för vardagsrummet. Det är ett gratis Chrome-tillägg för karaoke hemma med vänner och familj.", "Karaoke Night delar upp karaokekvällen på två skärmar. På din dator kan du i Karaokestyrning söka efter låtar, lägga dem i kö och välja vem som sjunger. På den stora skärmen (en tv, projektor eller extra skärm) visar Spelaren varje låt i helskärm så att alla kan sjunga med, och går sedan vidare till nästa av sig själv.", "Varje sångare får sitt eget pixeldjur och ett stort intro före sin låt. Ändra tonart eller hastighet så att låten passar sångaren, och se i kvällens statistik vem som sjöng mest."],
+    "chapters": {
+      "start": "Karaoke på två skärmar",
+      "search": "Välj låtar och sångare",
+      "sing": "Alla sjunger",
+      "features": "Tonart, hastighet, statistik och teman"
+    },
+    "get": "Gratis för Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=sv",
+    "website": "Webbplats:",
+    "independent": "Karaoke Night (för YouTube) är ett oberoende projekt. Det görs eller stöds inte av YouTube eller Google."
+  }
+}

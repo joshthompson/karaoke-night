@@ -1,0 +1,74 @@
+{
+  "tagline": "Turn any night into karaoke night",
+  "singers": ["Jamie", "Remi", "Link"],
+  "song": {
+    "title": "Moonlight Disco Party (Karaoke)",
+    "lyrics": [
+      ["Un", "der ", "the ", "dis", "co ", "moon", "light"],
+      ["we ", "sing ", "un", "til ", "the ", "mor", "ning"],
+      ["Pass ", "the ", "mi", "cro", "phone ", "a", "round"],
+      ["It's ", "ka", "ra", "o", "ke ", "night!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke on *two screens*",
+    "controls": {
+      "name": "Karaoke Controls",
+      "text": "On a laptop: everyone picks songs and who’s singing"
+    },
+    "player": {
+      "name": "The Player",
+      "text": "On the TV: the words, big, for everyone to sing"
+    }
+  },
+  "search": {
+    "typed": "disco",
+    "find": {
+      "title": "Search for *any karaoke song*",
+      "text": "Straight from YouTube"
+    },
+    "pick": {
+      "title": "Pick *who’s singing*",
+      "text": "Everyone gets their own pixel animal"
+    },
+    "queue": {
+      "title": "Line up *the whole night*",
+      "text": "Songs play one after another, all by themselves"
+    }
+  },
+  "titleCard": {
+    "title": "A big intro for *every singer*"
+  },
+  "karaoke": {
+    "title": "Then *everyone sings!*"
+  },
+  "key": {
+    "title": "Change the *key* or *speed*",
+    "text": "Make any song fit the singer"
+  },
+  "stats": {
+    "title": "Fun stats *from the night*",
+    "text": "Who sang most, and the songs everyone comes back to"
+  },
+  "themes": {
+    "title": "Title cards for *every season*"
+  },
+  "outro": {
+    "free": "Free for Chrome",
+    "find": "Search “Karaoke Night” in the Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Introducing Karaoke Night (for YouTube)",
+    "description": ["Karaoke Night turns YouTube into a karaoke machine for your living room. It’s a free Chrome extension for karaoke at home with friends and family.", "Karaoke Night splits karaoke across two screens. On your laptop, Karaoke Controls let you search for songs, line them up and choose who’s singing. On the big screen (a TV, projector or second monitor), the Player shows each song full screen for everyone to sing along to, then moves on to the next one by itself.", "Each singer gets their own pixel animal and a big intro before their song. Change a song’s key or speed to suit the singer, and see who sang the most in the night’s stats."],
+    "chapters": {
+      "start": "Karaoke on two screens",
+      "search": "Picking songs and singers",
+      "sing": "Everyone sings",
+      "features": "Key, speed, stats and themes"
+    },
+    "get": "Get it free for Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik",
+    "website": "Website:",
+    "independent": "Karaoke Night (for YouTube) is an independent project. It isn’t made or endorsed by YouTube or Google."
+  }
+}

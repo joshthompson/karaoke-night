@@ -62,7 +62,8 @@
 
   const fake = document.createElement('div')
   fake.className = 'fake-video'
-  fake.innerHTML = '<p><b>Under the disco</b> moonlight</p><p>we sing until the morning</p>'
+  const [sung, rest, next] = window.madeUp.lines.map(line => line.replace(/[&<>"]/g, char => `&#${char.charCodeAt(0)};`))
+  fake.innerHTML = `<p><b>${sung}</b> ${rest}</p><p>${next}</p>`
   document.body.append(fake)
   const place = () => {
     const slot = document.querySelector('.ytkn-kiosk-preview-slot')?.getBoundingClientRect()

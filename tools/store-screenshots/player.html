@@ -36,6 +36,8 @@
 <div class="ytkn-player-overlay"><div class="ytkn-up-next"></div></div>
 <script type="module">
   const params = new URLSearchParams(location.search)
+  const [sung, rest, next] = window.madeUp.lines.map(line => line.replace(/[&<>"]/g, char => `&#${char.charCodeAt(0)};`))
+  document.querySelector('.fake-video').innerHTML = `<p><b>${sung}</b> ${rest}</p><p>${next}</p>`
   if (params.get('lyrics')) document.querySelector('.fake-video').style.setProperty('--lyrics', `${Number(params.get('lyrics'))}%`)
   const { State } = await import('/extension/scripts/state.mjs')
   const { Queue } = await import('/extension/scripts/queue.mjs')

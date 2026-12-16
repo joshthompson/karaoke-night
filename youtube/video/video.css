@@ -1,0 +1,142 @@
+/*
+ * The video's look: the store pictures' night sky and type (see
+ * tools/store-screenshots/frame.html), the title card's neon, and the
+ * extension's pixel art. Where things are and how they move is in video.mjs.
+ */
+* { box-sizing: border-box }
+html, body { margin: 0; background: #000 }
+body {
+  width: 1920px; height: 1080px; overflow: hidden; color: #f4efff;
+  font-family: "SF Pro Display", system-ui, "Noto Sans", "Hiragino Sans", "PingFang TC", "Apple SD Gothic Neo", "Thonburi", "Kohinoor Devanagari", "Geeza Pro", sans-serif;
+}
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden }
+img, canvas { display: block }
+.pixel { image-rendering: pixelated }
+.layer { position: absolute; inset: 0 }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none }
+canvas.art { position: absolute; inset: 0; width: 100%; height: 100% }
+.abs { position: absolute }
+
+/* The night sky behind most scenes */
+.night { background: radial-gradient(120% 90% at 50% 0%, #2c1450 0%, #140a26 60%, #0d0619 100%) }
+.stars { position: absolute; inset: 0; width: 1920px; height: 1080px }
+
+/* Headlines, as on the store pictures */
+.header { position: absolute; left: 0; right: 0; top: 54px; text-align: center; padding: 0 120px }
+.header h1 { margin: 0; font-size: 72px; font-weight: 800; letter-spacing: -.015em; line-height: 1.1 }
+.header p { margin: 16px auto 0; max-width: 1400px; font-size: 34px; line-height: 1.35; color: #c3b6dd }
+h1 em, .em { font-style: normal; color: #b98cff }
+
+/* A pill of words over a picture */
+.pill {
+  position: absolute; left: 50%; translate: -50% 0; white-space: nowrap;
+  padding: 18px 40px; border-radius: 999px; font-size: 44px; font-weight: 800; letter-spacing: -.01em;
+  background: rgb(13 5 32 / .82); box-shadow: 0 0 0 2px rgb(185 140 255 / .5), 0 20px 50px -10px rgb(0 0 0 / .7);
+}
+
+/* The neon sign: the logo and the name */
+.sign {
+  position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 44px 76px 50px; border: 9px solid #ff3df2; border-radius: 56px; background: rgb(13 5 32 / .86);
+  box-shadow: 0 0 32px #ff3df2, 0 0 110px rgb(255 61 242 / .55), inset 0 0 32px rgb(255 61 242 / .7);
+}
+.sign .brand { display: flex; align-items: center; gap: 34px }
+.sign .brand img { width: 144px; height: 144px; filter: drop-shadow(0 0 20px rgb(170 90 255 / .8)) }
+.sign h1 {
+  margin: 0; font-size: 136px; font-weight: 800; letter-spacing: -.015em; line-height: 1; color: #f6f0ff; white-space: nowrap;
+  text-shadow: 0 0 24px rgb(214 140 255 / .75), 0 7px 0 #5a1a85;
+}
+
+/* Words that light up as they're sung, karaoke style: each part's filled
+   copy is uncovered from the left (--sung, 0 to 1) */
+.karaoke {
+  font-weight: 800; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; color: #fff;
+  font-family: Roboto, "SF Pro Display", system-ui, sans-serif;
+  text-shadow: 0 0 .12em #000, 0 .06em 0 #000, 0 -.06em 0 #000, .06em 0 0 #000, -.06em 0 0 #000;
+}
+.karaoke .part { position: relative; white-space: pre }
+.karaoke .part .sung {
+  position: absolute; left: 0; top: 0; color: #7ad7ff;
+  clip-path: inset(-20% calc((1 - var(--sung, 0)) * 100%) -20% -20%);
+}
+.wipe { text-transform: none; letter-spacing: -.01em; font-family: inherit }
+.wipe .part .sung { color: #ffe066 }
+
+/* The fake karaoke video: pixel art, lyrics and the Player's bar */
+.video { position: absolute; overflow: hidden; background: #000 }
+.video .dim { position: absolute; inset: 0; background: rgb(10 3 24 / .35) }
+.video .lyrics { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: .1em }
+.video .up-next { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* Devices: a TV and a laptop (as promo.css) */
+.tv .screen {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+  border: 14px solid #07060b; border-radius: 14px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / .14), 0 0 140px -10px rgb(170 90 255 / .55), 0 50px 90px -30px rgb(0 0 0 / .9);
+}
+.tv .stand { margin: 0 auto; width: 18%; height: 40px; background: linear-gradient(#2b2835, #15131c); border-radius: 0 0 10px 10px }
+.laptop .lid {
+  position: relative; width: 100%; aspect-ratio: 16 / 10.4; padding: 18px 18px 24px; border-radius: 28px 28px 0 0;
+  background: #0b0a10; box-shadow: 0 0 0 2px rgb(255 255 255 / .16) inset, 0 0 120px -20px rgb(170 90 255 / .45);
+}
+.laptop .lid img { width: 100%; height: 100%; border-radius: 4px; object-fit: cover; object-position: top }
+.laptop .base {
+  position: relative; width: 116%; margin-left: -8%; height: 36px; border-radius: 0 0 40px 40px / 0 0 28px 28px;
+  background: linear-gradient(#5b5768 0 12%, #3a3646 14%, #24212d 100%);
+  box-shadow: 0 50px 70px -20px rgb(0 0 0 / .85);
+}
+.device-label { position: absolute; text-align: center; width: 760px; translate: -50% 0 }
+.device-label b {
+  display: inline-block; padding: 10px 28px; border-radius: 999px; font-size: 34px; font-weight: 800; color: #fff;
+  background: #7c3aed; box-shadow: 0 0 40px rgb(124 58 237 / .6);
+}
+.device-label p { margin: 16px 0 0; font-size: 30px; line-height: 1.3; color: #d8ccef }
+
+/* Karaoke Controls, filmed: a window onto a picture of it, with a camera that moves */
+.window {
+  position: absolute; overflow: hidden; border-radius: 22px 22px 0 0; background: #111;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / .1), 0 40px 100px -20px rgb(0 0 0 / .9), 0 0 160px -40px rgb(170 90 255 / .5);
+}
+.window .camera { position: absolute; left: 0; top: 0; transform-origin: 0 0 }
+.window .camera img { position: absolute; left: 0; top: 0 }
+.ring {
+  position: absolute; border-radius: 16px; border: 5px solid #ffe066;
+  box-shadow: 0 0 30px rgb(255 224 102 / .8), inset 0 0 20px rgb(255 224 102 / .4);
+}
+
+/* The cursor, and the ripple when it clicks */
+.cursor { position: absolute; left: 0; top: 0; width: 48px; height: 48px; z-index: 50; transform-origin: 6px 4px }
+.ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 5px solid #b98cff; z-index: 49 }
+
+/* A card from the controls, close up */
+.card {
+  position: absolute; overflow: hidden; border-radius: 24px; background: #1c1c1c;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / .1), 0 40px 100px -20px rgb(0 0 0 / .9), 0 0 160px -40px rgb(170 90 255 / .5);
+}
+.card img { position: absolute; left: 0; top: 0; transform-origin: 0 0 }
+
+/* The countdown on the title card */
+.count {
+  position: absolute; left: 50%; top: 50%; font-size: 340px; font-weight: 800; color: #ffe600; line-height: 1;
+  font-family: Arial, sans-serif; text-shadow: 0 0 30px #ffcc00, 0 0 80px #ff9900;
+}
+
+/* Things floating up: notes and pluses */
+.float { position: absolute; font-size: 64px; font-weight: 800; color: #ffe066; text-shadow: 0 0 20px rgb(255 224 102 / .7) }
+
+.find { font-size: 36px; color: #d8ccef; text-align: center }
+.free { background: #7c3aed; box-shadow: 0 0 50px rgb(124 58 237 / .7) }
+.black { position: absolute; inset: 0; background: #000; z-index: 100 }
+
+/* The thumbnail: the name, the words big, and a sticker */
+.thumbnail .glow { background: radial-gradient(60% 70% at 75% 45%, rgb(255 61 242 / .28), transparent 70%) }
+.thumbnail .headline {
+  left: 80px; top: 320px; width: 730px; margin: 0; font-weight: 800; line-height: 1.02; letter-spacing: -.02em;
+  text-shadow: 0 6px 0 #3a1260, 0 0 40px rgb(0 0 0 / .6);
+}
+.thumbnail .headline em { color: #ffe066 }
+.sticker {
+  left: 80px; padding: 16px 40px; border-radius: 999px; rotate: -4deg; white-space: nowrap;
+  font-size: 58px; font-weight: 800; color: #1a0833; background: #ffe066;
+  box-shadow: 0 8px 0 #b8860b, 0 0 60px rgb(255 224 102 / .55);
+}

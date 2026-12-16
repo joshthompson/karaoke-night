@@ -1,0 +1,10 @@
+Karaoke Night turns YouTube into a karaoke machine for your living room. It's a free Chrome extension for hosting karaoke at home with friends and family.
+
+Line up songs, choose who's singing and put each song full screen on the big screen (a TV, projector or second monitor) while you run the night from your laptop. Or use one screen and let guests walk up and add their own songs. Everyone gets their own singing pixel animal, you can change a song's key or speed to suit the singer, and the stats show who sang the most.
+
+On this channel: demos and how-to videos to help you host a great karaoke night.
+
+Get it free for Chrome: https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik
+Website: https://joshthompson.github.io/karaoke-night/
+
+Karaoke Night is an independent project. It isn't made or endorsed by YouTube or Google.

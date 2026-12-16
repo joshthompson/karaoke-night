@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!--
+  The video, 1920x1080, a frame at a time: make-video.mjs calls seek(seconds)
+  and takes a picture, for every frame. Nothing moves by itself (no CSS
+  animations or transitions): everything is placed from the time alone, by
+  video.mjs. See README.md.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="video.css">
+</head>
+<body>
+<div id="stage"></div>
+<script type="module" src="video.mjs"></script>
+</body>
+</html>

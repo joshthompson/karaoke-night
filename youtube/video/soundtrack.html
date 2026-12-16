@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Renders the soundtrack (music.mjs) and sends it back to make-video.mjs as a WAV -->
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<script type="module">
+  const { renderSoundtrack, wav } = await import('./music.mjs')
+  const buffer = await renderSoundtrack()
+  await fetch('/upload/soundtrack.wav', { method: 'POST', body: wav(buffer) })
+  document.body.setAttribute('ready', '')
+</script>
+</body>
+</html>

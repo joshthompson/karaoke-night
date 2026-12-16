@@ -1,0 +1,73 @@
+{
+  "tagline": "Trowch unrhyw noson yn noson carioci",
+  "song": {
+    "title": "Parti Disgo Golau’r Lleuad (Carioci)",
+    "lyrics": [
+      ["O ", "dan ", "leu", "ad ", "y ", "dis", "go"],
+      ["can", "wn ", "ni ", "tan ", "y ", "bo", "re"],
+      ["Pa", "siwch ", "y ", "meic ", "o ", "gwm", "pas"],
+      ["No", "son ", "ca", "ri", "o", "ci!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Carioci ar *ddwy sgrin*",
+    "controls": {
+      "name": "Rheolyddion Carioci",
+      "text": "Ar liniadur: mae pawb yn dewis caneuon a phwy sy’n canu"
+    },
+    "player": {
+      "name": "Y Chwaraeydd",
+      "text": "Ar y teledu: y geiriau, yn fawr, i bawb ganu"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Chwiliwch am *unrhyw gân carioci*",
+      "text": "Yn syth o YouTube"
+    },
+    "pick": {
+      "title": "Dewiswch *pwy sy’n canu*",
+      "text": "Mae pawb yn cael eu hanifail picsel eu hunain"
+    },
+    "queue": {
+      "title": "Trefnwch *y noson gyfan*",
+      "text": "Mae’r caneuon yn chwarae un ar ôl y llall, ar eu pennau eu hunain"
+    },
+    "typed": "disgo"
+  },
+  "titleCard": {
+    "title": "Cyflwyniad mawr i *bob canwr*"
+  },
+  "karaoke": {
+    "title": "Wedyn *mae pawb yn canu!*"
+  },
+  "key": {
+    "title": "Newidiwch y *cywair* neu’r *cyflymder*",
+    "text": "Gwnewch i unrhyw gân siwtio’r canwr"
+  },
+  "stats": {
+    "title": "Ystadegau hwyliog *o’r noson*",
+    "text": "Pwy ganodd fwyaf, a’r caneuon mae pawb yn dod yn ôl atyn nhw"
+  },
+  "themes": {
+    "title": "Themâu cerdyn ar gyfer *pob tymor*"
+  },
+  "outro": {
+    "free": "Am ddim i Chrome",
+    "find": "Chwiliwch am “Karaoke Night” yn y Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Cyflwyno Karaoke Night (ar gyfer YouTube)",
+    "description": ["Mae Karaoke Night yn troi YouTube yn beiriant carioci i’ch ystafell fyw. Mae’n estyniad Chrome am ddim ar gyfer carioci gartref gyda ffrindiau a theulu.", "Mae Karaoke Night yn rhannu carioci ar draws dwy sgrin. Ar eich gliniadur, mae Rheolyddion Carioci yn gadael i chi chwilio am ganeuon, eu rhoi yn y ciw a dewis pwy sy’n canu. Ar y sgrin fawr (teledu, taflunydd neu ail fonitor), mae’r Chwaraeydd yn dangos pob cân ar sgrin lawn i bawb ganu gyda hi, ac yna’n symud ymlaen i’r nesaf ar ei ben ei hun.", "Mae pob canwr yn cael ei anifail picsel ei hun a chyflwyniad mawr cyn ei gân. Newidiwch gywair neu gyflymder cân i siwtio’r canwr, a gweld pwy ganodd fwyaf yn ystadegau’r noson."],
+    "chapters": {
+      "start": "Carioci ar ddwy sgrin",
+      "search": "Dewis caneuon a chantorion",
+      "sing": "Pawb yn canu",
+      "features": "Cywair, cyflymder, ystadegau a themâu"
+    },
+    "get": "Am ddim i Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik",
+    "website": "Gwefan:",
+    "independent": "Prosiect annibynnol yw Karaoke Night (ar gyfer YouTube). Nid YouTube na Google a’i gwnaeth, ac nid ydyn nhw’n ei gymeradwyo."
+  }
+}

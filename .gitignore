@@ -4,3 +4,8 @@ dist/
 # Google Cloud service account keys. The store publishing key lives in the
 # repo's GitHub secrets: never commit one
 karaoke-night-publish*.json
+
+# The promo videos, their thumbnails and descriptions, and pictures to check
+# them by (see youtube/video/README.md)
+youtube/video/stills/
+youtube/karaoke-night-*

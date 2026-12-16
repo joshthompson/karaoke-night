@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  The YouTube channel banner, 2560x1440 (see make-youtube-art.mjs, which
+  draws art.png and takes the picture): the pixel art blown up 8 times, and
+  a neon sign with the logo and name in the middle of the safe area, the
+  middle 1546x423 that every screen shows.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; width: 2560px; height: 1440px; overflow: hidden; position: relative;
+    background: #0d0520 url('art.png') 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+    font-family: "SF Pro Display", system-ui, "Noto Sans", sans-serif; color: #fff;
+  }
+
+  /* The sign, in the middle of the safe area (y 508 to 931) */
+  .sign {
+    position: absolute; left: 50%; top: 720px; translate: -50% -50%;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 38px 60px 42px;
+    border: 8px solid #ff3df2; border-radius: 48px;
+    background: rgb(13 5 32 / .88); backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 28px #ff3df2, 0 0 90px rgb(255 61 242 / .55),
+      inset 0 0 28px rgb(255 61 242 / .7);
+  }
+  .brand { display: flex; align-items: center; gap: 30px }
+  .brand img { display: block; width: 128px; height: 128px; image-rendering: pixelated; filter: drop-shadow(0 0 18px rgb(170 90 255 / .8)) }
+  h1 {
+    margin: 0; font-size: 116px; font-weight: 800; letter-spacing: -.015em; line-height: 1; color: #f6f0ff;
+    text-shadow: 0 0 22px rgb(214 140 255 / .75), 0 6px 0 #5a1a85;
+  }
+  p {
+    margin: 0; font-size: 41px; font-weight: 700; letter-spacing: .01em; color: #6fe3ff;
+    text-shadow: 0 0 16px rgb(111 227 255 / .8);
+  }
+</style>
+</head>
+<body>
+<div class="sign">
+  <div class="brand"><img src="logo.png" alt=""><h1>Karaoke Night</h1></div>
+  <p>A free Chrome extension for karaoke at home</p>
+</div>
+</body>
+</html>

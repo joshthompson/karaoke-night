@@ -30,8 +30,8 @@
   await CardThemes.prepare(state)
   const stage = document.querySelector('.stage')
   stage.innerHTML = titleCardHtml({
-    id: 'i0', name: 'Jamie + Remi', speed: 1, active: true, position: 0, last: params.has('last'),
-    video: { id: 'song0', title: 'Moonlight Disco Party (Karaoke)', url: '/watch?v=song0', image: '/thumbs/song0.png', duration: 222 },
+    id: 'i0', name: window.madeUp.singers.slice(0, 2).join(' + '), speed: 1, active: true, position: 0, last: params.has('last'),
+    video: { id: 'song0', title: window.madeUp.song, url: '/watch?v=song0', image: '/thumbs/song0.png', duration: 222 },
   }, state)
   localize(stage)
   await document.fonts.ready

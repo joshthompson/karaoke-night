@@ -1,0 +1,72 @@
+{
+  "tagline": "Mach jeden Abend zum Karaoke-Abend",
+  "song": {
+    "title": "Mondschein-Disco-Party (Karaoke)",
+    "lyrics": [
+      ["Un", "term ", "Dis", "co-", "Mon", "den", "schein"],
+      ["wir ", "sin", "gen ", "bis ", "zum ", "Mor", "gen"],
+      ["Gib ", "das ", "Mi", "kro", "fon ", "he", "rum"],
+      ["Heut ist ", "Ka", "ra", "o", "ke-", "Nacht!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke auf *zwei Bildschirmen*",
+    "controls": {
+      "name": "Karaoke-Steuerung",
+      "text": "Auf dem Laptop: Alle wählen Songs und wer singt"
+    },
+    "player": {
+      "name": "Der Player",
+      "text": "Auf dem Fernseher: der Text, groß, zum Mitsingen für alle"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Finde *jeden Karaoke-Song*",
+      "text": "Direkt von YouTube"
+    },
+    "pick": {
+      "title": "Wähle, *wer singt*",
+      "text": "Alle bekommen ihr eigenes Pixeltier"
+    },
+    "queue": {
+      "title": "Plane *den ganzen Abend*",
+      "text": "Die Songs laufen nacheinander, ganz von allein"
+    }
+  },
+  "titleCard": {
+    "title": "Ein großer Auftritt *für jeden*"
+  },
+  "karaoke": {
+    "title": "Und dann *singen alle!*"
+  },
+  "key": {
+    "title": "*Tonart* oder *Tempo* ändern",
+    "text": "So passt jeder Song zur Stimme"
+  },
+  "stats": {
+    "title": "Lustige Statistiken *vom Abend*",
+    "text": "Wer am meisten gesungen hat und die Songs, die immer wieder kommen"
+  },
+  "themes": {
+    "title": "Karten-Designs für *jede Jahreszeit*"
+  },
+  "outro": {
+    "free": "Kostenlos für Chrome",
+    "find": "Such „Karaoke Night“ im Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Vorgestellt: Karaoke Night (für YouTube)",
+    "description": ["Karaoke Night macht YouTube zur Karaoke-Maschine fürs Wohnzimmer: eine kostenlose Chrome-Erweiterung für Karaoke zu Hause mit Freunden und Familie.", "Karaoke Night teilt Karaoke auf zwei Bildschirme auf. Auf deinem Laptop kannst du mit der Karaoke-Steuerung Songs suchen, in die Warteschlange legen und festlegen, wer singt. Auf dem großen Bildschirm (Fernseher, Beamer oder zweiter Monitor) zeigt der Player jeden Song im Vollbild zum Mitsingen und springt danach von selbst zum nächsten.", "Jeder Sänger bekommt sein eigenes Pixeltier und einen großen Auftritt vor seinem Song. Passe Tonart oder Tempo an den Sänger an, und sieh in den Statistiken des Abends, wer am meisten gesungen hat."],
+    "chapters": {
+      "start": "Karaoke auf zwei Bildschirmen",
+      "search": "Songs und Sänger auswählen",
+      "sing": "Alle singen",
+      "features": "Tonart, Tempo, Statistiken und Designs"
+    },
+    "get": "Kostenlos für Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=de",
+    "website": "Website:",
+    "independent": "Karaoke Night (für YouTube) ist ein unabhängiges Projekt. Es wird weder von YouTube noch von Google hergestellt oder unterstützt."
+  }
+}

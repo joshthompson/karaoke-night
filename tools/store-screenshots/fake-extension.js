@@ -10,10 +10,23 @@
  * - theme: the Kiosk's colour scheme, dark (the default) or light
  * - cardTheme: the title card's theme (see CardThemes in card-themes.mjs), or Automatic
  * - today: the date it is, e.g. 2026-12-13 (13 June 2026 if not given)
+ * - singers: the three singers' names, e.g. Aoi,Hikaru,Rin (Jamie,Remi,Link if not given)
+ * - song: the title of the song that's on (Moonlight Disco Party (Karaoke) if not given)
+ * - key: the key it's on, e.g. 0 (-1 if not given)
+ * - lines: its words on the Player, the sung part, the rest of the line and
+ *   the next line, between |s (Under the disco|moonlight|we sing until the morning if not given)
+ *
+ * They're in window.madeUp, for the pages: { singers, song, lines }.
  */
 (() => {
   const params = new URLSearchParams(location.search)
   const lang = params.get('lang') || 'en'
+  const madeUp = window.madeUp = {
+    singers: params.get('singers')?.split(',') ?? ['Jamie', 'Remi', 'Link'],
+    song: params.get('song') ?? 'Moonlight Disco Party (Karaoke)',
+    lines: params.get('lines')?.split('|') ?? ['Under the disco', 'moonlight', 'we sing until the morning'],
+  }
+  const [JAMIE, REMI, LINK] = madeUp.singers
 
   // It's always Saturday 13 June 2026, 21:40, whenever the pictures are
   // made: an evening for the stats, out of season for the seasonal playlists
@@ -58,7 +71,7 @@
   /* A made-up night */
 
   const SONGS = [
-    ['song0', 'Moonlight Disco Party (Karaoke)', 222], ['song1', 'Pancakes at Midnight (Karaoke Version)', 198],
+    ['song0', madeUp.song, 222], ['song1', 'Pancakes at Midnight (Karaoke Version)', 198],
     ['song2', 'Big Hair Ballad (Karaoke)', 265], ['song3', 'The Frog Who Could Sing (Karaoke)', 183],
     ['song4', 'Neon Rollerskates (Karaoke)', 211], ['song5', 'Lighthouse Lullaby (Karaoke Version)', 247],
     ['song6', 'Bunny Hop Boogie (Karaoke)', 176], ['song7', 'Thunder in My Teacup (Karaoke)', 232],
@@ -67,7 +80,7 @@
   const CHANNELS = ['Sing Along Studio', 'Pixel Karaoke Co.', 'Mic Drop Karaoke']
   const video = ([id, title, duration], i = 0) => ({ id, title, url: `/watch?v=${id}`, image: `/thumbs/${id}.png`, duration, channel: CHANNELS[i % 3] })
   // Jamie and Remi, and Link when there's a third
-  const PEOPLE = ['Jamie', 'Remi', 'Link', 'Jamie', 'Remi', 'Everyone', 'Jamie + Remi', 'Link', 'Remi + Link', 'Jamie']
+  const PEOPLE = [JAMIE, REMI, LINK, JAMIE, REMI, 'Everyone', `${JAMIE} + ${REMI}`, LINK, `${REMI} + ${LINK}`, JAMIE]
 
   // The same night every time
   let seed = 7
@@ -100,13 +113,14 @@
   const sessionStart = now - 2.2 * HOUR
   night(sessionStart, 19, 6.5 * MINUTE)
 
-  const queue = [[0, 'Jamie + Remi'], [3, 'Link'], [1, 'Remi'], [6, 'Everyone'], [2, 'Jamie']]
-    .map(([song, name], i) => ({ id: `i${i}`, name, speed: 1, pitch: i === 0 ? -1 : 0, video: video(SONGS[song], song), active: false, position: 0 }))
+  const key = Number(params.get('key') ?? -1)
+  const queue = [[0, `${JAMIE} + ${REMI}`], [3, LINK], [1, REMI], [6, 'Everyone'], [2, JAMIE]]
+    .map(([song, name], i) => ({ id: `i${i}`, name, speed: 1, pitch: i === 0 ? key : 0, video: video(SONGS[song], song), active: false, position: 0 }))
 
   const store = {
     'ytkn-state': JSON.stringify({
-      on: true, theme: params.get('theme') || 'dark', singers: ['Jamie', 'Remi', 'Link'],
-      avatars: { jamie: 172, remi: 446, link: 390 }, titleCards: true, upNextBanner: true, volume: 0.8,
+      on: true, theme: params.get('theme') || 'dark', singers: [JAMIE, REMI, LINK],
+      avatars: { [JAMIE.toLowerCase()]: 172, [REMI.toLowerCase()]: 446, [LINK.toLowerCase()]: 390 }, titleCards: true, upNextBanner: true, volume: 0.8,
       sessionStart, ...(params.get('cardTheme') && { cardTheme: params.get('cardTheme') }),
     }),
     'ytkn-queue': JSON.stringify({ items: queue, updatedAt: now }),
