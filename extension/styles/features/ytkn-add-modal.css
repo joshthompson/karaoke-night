@@ -432,9 +432,15 @@ div.ytkn-settings-row {
   }
 }
 
-/* Voice, with Test after its dropdown */
+/* Voice, with Test after its dropdown (none of it with no voices, and no
+   dropdown with just the one: see bindVoice in settings-modal.mjs) */
 .ytkn-settings-voice {
   gap: 8px;
+
+  &[hidden],
+  [hidden] {
+    display: none;
+  }
 
   .ytkn-settings-name {
     flex: 1;
@@ -444,7 +450,7 @@ div.ytkn-settings-row {
 /* Narrow (over one screen's drawer, or a small window): a row with a
    dropdown has its name above it, and the dropdown (and Test) the width */
 @container ytkn-settings (max-width: 400px) {
-  .ytkn-settings-row:has(.ytkn-settings-select) {
+  .ytkn-settings-row:has(.ytkn-settings-select:not([hidden])) {
     flex-wrap: wrap;
     row-gap: 4px;
     padding-block: 6px;

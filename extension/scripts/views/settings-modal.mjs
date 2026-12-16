@@ -78,7 +78,7 @@ export async function SettingsModal(onPlaylistsChange) {
       <h2 class="ytkn-confirm-title">${t('kioskSettings')}</h2>
       <!-- Each language in its own name -->
       <div class="ytkn-settings-row">
-        ${settingName(t('language'), t('languageTitle'))}
+        <span class="ytkn-settings-name"><span>${t('language')}</span></span>
         <div class="ytkn-kiosk-select ytkn-settings-select">
           <select ytkn-action="language" aria-label="${t('language')}">
             <option value="">${t('languageAutomatic')}</option>
@@ -128,10 +128,12 @@ export async function SettingsModal(onPlaylistsChange) {
         <a class="ytkn-info ytkn-info-inline" href="${Utils.safeText(themesGuideUrl())}" target="_blank" rel="noopener" title="${t('cardThemeGuide')}">${Icon('info')}</a>
         <input type="file" accept=".zip,application/zip" ytkn-theme-file hidden />
       </div>
-      <div class="ytkn-settings-row ytkn-settings-voice">
-        <span class="ytkn-settings-name"><span id="ytkn-settings-voice">${t('settingVoice')}</span></span>
+      <!-- (Once Chrome's voices are known: none, and it's not there at all; just
+           the one, and there's nothing to pick, only Test. See bindVoice) -->
+      <div class="ytkn-settings-row ytkn-settings-voice" hidden>
+        ${settingName(t('settingVoice'), t('settingVoiceInfo'))}
         <div class="ytkn-kiosk-select ytkn-settings-select">
-          <select ytkn-action="voice-name" aria-labelledby="ytkn-settings-voice">
+          <select ytkn-action="voice-name" aria-label="${t('settingVoice')}">
             <option value="">${t('voiceAutomatic')}</option>
           </select>
           ${Icon('down')}
@@ -195,7 +197,8 @@ export async function SettingsModal(onPlaylistsChange) {
  * The voice that announces each singer, and Test, which speaks straight
  * away, with or without a Player: the voice comes from Chrome's
  * text-to-speech (see voice.mjs), not from this tab, so it sounds just as
- * it will for real
+ * it will for real. With no voices, there's no Voice setting; with just
+ * the one, nothing to choose, so only Test.
  * @param {HTMLElement} modal
  */
 async function bindVoice(modal) {
@@ -211,6 +214,10 @@ async function bindVoice(modal) {
   for (let tries = 0; tries < 10 && select.isConnected; tries++) {
     const voices = await Voice.list()
     if (voices.length) {
+      const row = /** @type {HTMLElement} */ (modal.querySelector('.ytkn-settings-voice'))
+      const choice = /** @type {HTMLElement} */ (select.parentElement)
+      row.hidden = false
+      choice.hidden = voices.length === 1
       const best = Voice.best(voices)
       select.replaceChildren(
         new Option(t('voiceAutomaticWith', Voice.label(best)), ''),

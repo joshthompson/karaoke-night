@@ -60,7 +60,7 @@ A TV on its own, or a laptop everyone gathers round: click the extension's icon 
 - Skipping asks first, as anyone walking past could press it.
 - Song requests show along the top of the screen as they come in.
 - Keys: `Space` play and pause, `N` skip, `/` search, `Q` the queue, `Esc` close the panel.
-- **Exit** at the bottom of the panel leaves single screen mode: this screen becomes Karaoke Controls (it asks first if a song's on). **Open Player Window** there carries on with the song from where it got to, and **End night** is there too. Light or dark is in the settings.
+- **Exit** at the bottom of the panel leaves single screen mode: this screen becomes Karaoke Controls (it asks first if a song's on). **Open Player Window** there carries on with the song from where it got to, and **End night** is there too. **Theme** (light or dark) is in the settings.
 
 ## Using Karaoke Controls
 

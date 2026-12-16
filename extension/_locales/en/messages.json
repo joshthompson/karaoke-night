@@ -1801,6 +1801,10 @@
     "message": "Voice",
     "description": "Setting: which text-to-speech voice announces the singers"
   },
+  "settingVoiceInfo": {
+    "message": "The voice that announces each singer with Karaoke Host Mode's Card + voice. The voices are the ones on this computer: Automatic picks the best for your language. Test to hear it.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
+  },
   "voiceAutomatic": {
     "message": "Automatic",
     "description": "Voice choice: pick the best voice"
@@ -3426,8 +3430,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "Light or dark",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "Theme",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "Automatic",
