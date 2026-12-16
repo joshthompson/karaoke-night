@@ -29,7 +29,10 @@ function layoutProblems(kiosk) {
       const rect = cell.getBoundingClientRect()
       const name = cell.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)
       if (cell.querySelector('.ytkn-kiosk-stepper')) {
-        if (style.flexDirection !== 'column') problems.push(`"${name}" isn't its name over − value + (flex-direction: ${style.flexDirection})`)
+        // Where they are, not how: the card's a grid now, and was a flex column
+        const label = cell.querySelector(':scope > span')?.getBoundingClientRect()
+        const stepper = cell.querySelector('.ytkn-kiosk-stepper').getBoundingClientRect()
+        if (!label || label.bottom > stepper.top + 1) problems.push(`"${name}" isn't its name over − value + (display: ${style.display})`)
         if (style.position !== 'relative') problems.push(`"${name}" doesn't hold its ⓘ button (position: ${style.position})`)
         const info = cell.querySelector('[ytkn-info]')?.getBoundingClientRect()
         if (info && (info.left < rect.left - 1 || info.right > rect.right + 1 || info.top < rect.top - 1 || info.bottom > rect.bottom + 1)) {
