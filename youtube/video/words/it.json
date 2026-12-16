@@ -1,0 +1,73 @@
+{
+  "tagline": "Trasforma qualsiasi serata in una serata karaoke",
+  "song": {
+    "title": "Festa disco al chiaro di luna (karaoke)",
+    "lyrics": [
+      ["Sot", "to ", "la ", "lu", "na ", "di", "sco"],
+      ["Can", "tia", "mo ", "fi", "no all’", "al", "ba"],
+      ["Pas", "sa ", "il ", "mi", "cro", "fo", "no"],
+      ["Se", "rata ", "ka", "ra", "o", "ke!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke su *due schermi*",
+    "controls": {
+      "name": "Controlli karaoke",
+      "text": "Sul portatile: tutti scelgono canzoni e chi canta"
+    },
+    "player": {
+      "name": "Il Player",
+      "text": "Sulla TV: il testo, grande, per cantare tutti insieme"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Cerca *qualsiasi canzone karaoke*",
+      "text": "Direttamente da YouTube"
+    },
+    "pick": {
+      "title": "Scegli *chi canta*",
+      "text": "Ognuno ha il suo animale in pixel"
+    },
+    "queue": {
+      "title": "Metti in fila *tutta la serata*",
+      "text": "Le canzoni partono una dopo l’altra, da sole"
+    },
+    "typed": "disco"
+  },
+  "titleCard": {
+    "title": "Un grande ingresso *per ogni cantante*"
+  },
+  "karaoke": {
+    "title": "E poi *cantano tutti!*"
+  },
+  "key": {
+    "title": "Cambia *tonalità* o *velocità*",
+    "text": "Adatta ogni canzone a chi canta"
+  },
+  "stats": {
+    "title": "Statistiche divertenti *della serata*",
+    "text": "Chi ha cantato di più e le canzoni a cui tutti tornano"
+  },
+  "themes": {
+    "title": "Schede a tema *per ogni stagione*"
+  },
+  "outro": {
+    "free": "Gratis per Chrome",
+    "find": "Cerca “Karaoke Night” nel Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Presentiamo Karaoke Night (per YouTube)",
+    "description": ["Karaoke Night trasforma YouTube in una macchina del karaoke per il tuo salotto. È un’estensione gratuita di Chrome per fare karaoke a casa con amici e famiglia.", "Karaoke Night divide il karaoke su due schermi. Sul tuo portatile, i Controlli karaoke ti permettono di cercare canzoni, metterle in coda e scegliere chi canta. Sullo schermo grande (una TV, un proiettore o un secondo monitor), il Player mostra ogni canzone a schermo intero per farla cantare a tutti, poi passa da solo alla successiva.", "Ogni cantante ha il suo animale in pixel e un grande ingresso prima della sua canzone. Cambia la tonalità o la velocità di una canzone per adattarla a chi canta e scopri nelle statistiche della serata chi ha cantato di più."],
+    "chapters": {
+      "start": "Karaoke su due schermi",
+      "search": "Scegliere canzoni e cantanti",
+      "sing": "Cantano tutti",
+      "features": "Tonalità, velocità, statistiche e temi"
+    },
+    "get": "Gratis per Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=it",
+    "website": "Sito web:",
+    "independent": "Karaoke Night (per YouTube) è un progetto indipendente. Non è creato né approvato da YouTube o Google."
+  }
+}

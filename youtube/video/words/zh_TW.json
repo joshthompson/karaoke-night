@@ -1,0 +1,74 @@
+{
+  "tagline": "每個夜晚都能變成卡拉OK之夜",
+  "singers": ["小安", "小宇", "小雨"],
+  "song": {
+    "title": "月光迪斯可派對（卡拉OK）",
+    "lyrics": [
+      ["迪", "斯", "可", "的 ", "月", "光", "下"],
+      ["我", "們", "唱", "歌", "到", "天", "亮"],
+      ["麥", "克", "風", "傳", "給", "大", "家"],
+      ["卡", "拉", "O", "K", "之", "夜！"]
+    ]
+  },
+  "twoScreens": {
+    "title": "用*兩個螢幕*唱卡拉OK",
+    "controls": {
+      "name": "點歌台",
+      "text": "在筆電上：大家一起選歌、選誰唱"
+    },
+    "player": {
+      "name": "播放器",
+      "text": "在電視上：歌詞超大，大家一起唱"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "搜尋*任何卡拉OK歌曲*",
+      "text": "直接從 YouTube 找"
+    },
+    "pick": {
+      "title": "選擇*誰來唱*",
+      "text": "每個人都有自己的像素動物"
+    },
+    "queue": {
+      "title": "排好*整晚的歌*",
+      "text": "歌曲會自動一首接一首播放"
+    },
+    "typed": "迪斯可"
+  },
+  "titleCard": {
+    "title": "*每位歌手*都有盛大登場"
+  },
+  "karaoke": {
+    "title": "接著*大家一起唱！*"
+  },
+  "key": {
+    "title": "調整*音調*或*速度*",
+    "text": "讓每首歌都適合歌手"
+  },
+  "stats": {
+    "title": "今晚的*趣味統計*",
+    "text": "誰唱最多，以及大家一再點的歌"
+  },
+  "themes": {
+    "title": "*每個季節*的專屬卡片"
+  },
+  "outro": {
+    "free": "Chrome 免費下載",
+    "find": "在 Chrome 線上應用程式商店搜尋「Karaoke Night」"
+  },
+  "youtube": {
+    "title": "隆重介紹 Karaoke Night（適用於 YouTube）",
+    "description": ["Karaoke Night 把 YouTube 變成客廳裡的卡拉OK機。這是免費的 Chrome 擴充功能，讓你在家和朋友、家人一起唱卡拉OK。", "Karaoke Night 把卡拉OK分成兩個螢幕。在你的筆電上，點歌台讓你搜尋歌曲、排好順序、決定誰來唱。在大螢幕（電視、投影機或第二個螢幕）上，播放器會把每首歌全螢幕播出，讓大家一起開口唱，唱完再自動接著下一首。", "每位歌手都有自己的像素動物，開唱前還有盛大登場。依歌手調整歌曲的音調或速度，也能在今晚的統計中看看誰唱最多。"],
+    "chapters": {
+      "start": "兩個螢幕唱卡拉OK",
+      "search": "選歌與選歌手",
+      "sing": "大家一起唱",
+      "features": "音調、速度、統計與主題"
+    },
+    "get": "Chrome 免費下載：",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=zh-TW",
+    "website": "網站：",
+    "independent": "Karaoke Night（適用於 YouTube）是獨立專案，並非由 YouTube 或 Google 製作或認可。"
+  }
+}

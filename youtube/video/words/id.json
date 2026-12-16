@@ -1,0 +1,73 @@
+{
+  "tagline": "Ubah malam apa pun jadi malam karaoke",
+  "song": {
+    "title": "Pesta Disko Cahaya Bulan (Karaoke)",
+    "lyrics": [
+      ["Di ", "ba", "wah ", "bu", "lan ", "dis", "ko"],
+      ["Ki", "ta ", "nyan", "yi ", "sam", "pai ", "pagi"],
+      ["Ayo ", "o", "per ", "mi", "kro", "fon", "nya"],
+      ["Ma", "lam ", "ka", "ra", "o", "ke!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke di *dua layar*",
+    "controls": {
+      "name": "Kontrol Karaoke",
+      "text": "Di laptop: semua memilih lagu dan siapa yang bernyanyi"
+    },
+    "player": {
+      "name": "Player",
+      "text": "Di TV: lirik besar, supaya semua ikut bernyanyi"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Cari *lagu karaoke apa pun*",
+      "text": "Langsung dari YouTube"
+    },
+    "pick": {
+      "title": "Pilih *siapa yang bernyanyi*",
+      "text": "Semua dapat hewan piksel sendiri"
+    },
+    "queue": {
+      "title": "Atur *semalam penuh*",
+      "text": "Lagu diputar satu per satu dengan sendirinya"
+    },
+    "typed": "disko"
+  },
+  "titleCard": {
+    "title": "Sambutan meriah *untuk setiap penyanyi*"
+  },
+  "karaoke": {
+    "title": "Lalu *semua bernyanyi!*"
+  },
+  "key": {
+    "title": "Ubah *nada* atau *kecepatan*",
+    "text": "Sesuaikan lagu apa pun dengan penyanyinya"
+  },
+  "stats": {
+    "title": "Statistik seru *dari malam ini*",
+    "text": "Siapa paling sering bernyanyi dan lagu favorit semua orang"
+  },
+  "themes": {
+    "title": "Kartu judul untuk *setiap musim*"
+  },
+  "outro": {
+    "free": "Gratis untuk Chrome",
+    "find": "Cari “Karaoke Night” di Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Perkenalkan Karaoke Night (untuk YouTube)",
+    "description": ["Karaoke Night mengubah YouTube menjadi mesin karaoke untuk ruang keluargamu. Ini ekstensi Chrome gratis untuk karaoke di rumah bersama teman dan keluarga.", "Karaoke Night membagi karaoke ke dua layar. Di laptopmu, Kontrol Karaoke memungkinkanmu mencari lagu, mengantre lagu, dan memilih siapa yang bernyanyi. Di layar besar (TV, proyektor, atau monitor kedua), Player menampilkan setiap lagu layar penuh agar semua bisa ikut bernyanyi, lalu berpindah sendiri ke lagu berikutnya.", "Setiap penyanyi punya hewan piksel sendiri dan sambutan meriah sebelum lagunya. Ubah nada atau kecepatan lagu agar cocok dengan penyanyinya, dan lihat siapa yang paling banyak bernyanyi di statistik malam itu."],
+    "chapters": {
+      "start": "Karaoke di dua layar",
+      "search": "Memilih lagu dan penyanyi",
+      "sing": "Semua bernyanyi",
+      "features": "Nada, kecepatan, statistik, dan tema"
+    },
+    "get": "Gratis untuk Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=id",
+    "website": "Situs web:",
+    "independent": "Karaoke Night (untuk YouTube) adalah proyek independen. Aplikasi ini tidak dibuat atau didukung oleh YouTube maupun Google."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "tagline": "Transforme qualquer noite em noite de karaokê",
+  "song": {
+    "title": "Festa disco ao luar (karaokê)",
+    "lyrics": [
+      ["Sob ", "o ", "lu", "ar ", "da ", "dis", "co"],
+      ["Can", "ta", "mos ", "a", "té a ", "ma", "nhã"],
+      ["Pas", "sa ", "o ", "mi", "cro", "fo", "ne"],
+      ["Noi", "te ", "de ", "ka", "ra", "okê!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaokê em *duas telas*",
+    "controls": {
+      "name": "Controles do karaokê",
+      "text": "No notebook: todos escolhem músicas e cantores"
+    },
+    "player": {
+      "name": "O Player",
+      "text": "Na TV: a letra, bem grande, para todo mundo cantar"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Encontre *qualquer música de karaokê*",
+      "text": "Direto do YouTube"
+    },
+    "pick": {
+      "title": "Escolha *quem canta*",
+      "text": "Cada um ganha seu próprio bichinho de pixel"
+    },
+    "queue": {
+      "title": "Monte *a noite toda*",
+      "text": "As músicas tocam uma atrás da outra, sozinhas"
+    },
+    "typed": "disco"
+  },
+  "titleCard": {
+    "title": "Uma grande entrada *para cada cantor*"
+  },
+  "karaoke": {
+    "title": "E aí *todo mundo canta!*"
+  },
+  "key": {
+    "title": "Mude o *tom* ou a *velocidade*",
+    "text": "Deixe qualquer música no jeito do cantor"
+  },
+  "stats": {
+    "title": "Estatísticas divertidas *da noite*",
+    "text": "Quem mais cantou e as músicas a que todos voltam"
+  },
+  "themes": {
+    "title": "Cartões de abertura *para cada estação*"
+  },
+  "outro": {
+    "free": "Grátis para o Chrome",
+    "find": "Procure “Karaoke Night” na Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Conheça o Karaoke Night (para YouTube)",
+    "description": ["O Karaoke Night transforma o YouTube em uma máquina de karaokê para a sua sala. É uma extensão gratuita do Chrome para fazer karaokê em casa com amigos e família.", "O Karaoke Night divide o karaokê em duas telas. No seu notebook, os Controles do karaokê permitem buscar músicas, montar a fila e escolher quem vai cantar. Na tela grande (uma TV, projetor ou segundo monitor), o Player mostra cada música em tela cheia para todos cantarem junto e passa para a próxima sozinho.", "Cada cantor ganha seu próprio bichinho de pixel e uma grande entrada antes da música. Mude o tom ou a velocidade de uma música para combinar com o cantor e veja quem mais cantou nas estatísticas da noite."],
+    "chapters": {
+      "start": "Karaokê em duas telas",
+      "search": "Escolhendo músicas e cantores",
+      "sing": "Todo mundo canta",
+      "features": "Tom, velocidade, estatísticas e temas"
+    },
+    "get": "Grátis para o Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=pt-BR",
+    "website": "Site:",
+    "independent": "O Karaoke Night (para YouTube) é um projeto independente. Não é feito nem endossado pelo YouTube ou pelo Google."
+  }
+}

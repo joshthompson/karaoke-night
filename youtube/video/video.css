@@ -59,6 +59,11 @@ h1 em, .em { font-style: normal; color: #b98cff }
   position: absolute; left: 0; top: 0; color: #7ad7ff;
   clip-path: inset(-20% calc((1 - var(--sung, 0)) * 100%) -20% -20%);
 }
+/* Right to left (Arabic): words and wipes run from the right, and letters stay joined */
+.rtl, .rtl * { letter-spacing: 0 !important }
+.rtl h1, .rtl p, .rtl b, .rtl .pill, .rtl .find, .rtl .sticker { unicode-bidi: plaintext }
+.rtl .karaoke { direction: rtl; word-spacing: .12em }
+.rtl .karaoke .part .sung { left: 0; right: 0; clip-path: inset(-20% -20% -20% calc((1 - var(--sung, 0)) * 100%)) }
 .wipe { text-transform: none; letter-spacing: -.01em; font-family: inherit }
 .wipe .part .sung { color: #ffe066 }
 

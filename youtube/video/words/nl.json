@@ -1,0 +1,73 @@
+{
+  "tagline": "Maak van elke avond een karaokeavond",
+  "song": {
+    "title": "Maanlicht-discofeest (karaoke)",
+    "lyrics": [
+      ["On", "der ", "het ", "dis", "co-", "maan", "licht"],
+      ["We ", "zin", "gen ", "tot ", "de ", "och", "tend"],
+      ["Geef ", "de ", "mi", "cro", "foon ", "maar ", "door"],
+      ["Het ", "is ", "ka", "ra", "o", "ke!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke op *twee schermen*",
+    "controls": {
+      "name": "Karaokebediening",
+      "text": "Op de laptop: iedereen kiest nummers en wie er zingt"
+    },
+    "player": {
+      "name": "De Speler",
+      "text": "Op de tv: de tekst, groot, zodat iedereen kan meezingen"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Vind *elk karaokenummer*",
+      "text": "Rechtstreeks van YouTube"
+    },
+    "pick": {
+      "title": "Kies *wie er zingt*",
+      "text": "Iedereen krijgt een eigen pixeldier"
+    },
+    "queue": {
+      "title": "Zet *de hele avond* klaar",
+      "text": "De nummers spelen vanzelf na elkaar"
+    },
+    "typed": "disco"
+  },
+  "titleCard": {
+    "title": "Een groots intro *voor elke zanger*"
+  },
+  "karaoke": {
+    "title": "En dan *zingt iedereen!*"
+  },
+  "key": {
+    "title": "Verander de *toonsoort* of het *tempo*",
+    "text": "Pas elk nummer aan op de zanger"
+  },
+  "stats": {
+    "title": "Leuke statistieken *van de avond*",
+    "text": "Wie het meest zong en de nummers waar iedereen op terugkomt"
+  },
+  "themes": {
+    "title": "Titelkaarten voor *elk seizoen*"
+  },
+  "outro": {
+    "free": "Gratis voor Chrome",
+    "find": "Zoek “Karaoke Night” in de Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Maak kennis met Karaoke Night (voor YouTube)",
+    "description": ["Karaoke Night maakt van YouTube een karaokemachine voor in de woonkamer. Het is een gratis Chrome-extensie voor karaoke thuis met vrienden en familie.", "Karaoke Night verdeelt karaoke over twee schermen. Op je laptop kun je met Karaokebediening nummers zoeken, in de wachtrij zetten en kiezen wie er zingt. Op het grote scherm (een tv, beamer of tweede monitor) laat de Speler elk nummer schermvullend zien zodat iedereen kan meezingen, en gaat daarna vanzelf door naar het volgende.", "Elke zanger krijgt een eigen pixeldier en een groot intro voor het nummer. Pas de toonsoort of het tempo van een nummer aan op de zanger, en zie in de statistieken van de avond wie het meest zong."],
+    "chapters": {
+      "start": "Karaoke op twee schermen",
+      "search": "Nummers en zangers kiezen",
+      "sing": "Iedereen zingt",
+      "features": "Toonsoort, tempo, statistieken en thema’s"
+    },
+    "get": "Gratis voor Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=nl",
+    "website": "Website:",
+    "independent": "Karaoke Night (voor YouTube) is een onafhankelijk project. Het is niet gemaakt of goedgekeurd door YouTube of Google."
+  }
+}

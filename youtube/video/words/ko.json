@@ -1,0 +1,74 @@
+{
+  "tagline": "어떤 밤이든 노래방의 밤으로",
+  "singers": ["하늘", "보람", "나래"],
+  "song": {
+    "title": "문라이트 디스코 파티 (노래방 버전)",
+    "lyrics": [
+      ["디", "스", "코 ", "달", "빛 ", "아", "래서"],
+      ["아", "침", "까", "지 ", "노", "래", "해"],
+      ["마", "이", "크", "를 ", "돌", "려", "요"],
+      ["오", "늘", "은 ", "노", "래", "방!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "*두 화면*으로 즐기는 노래방",
+    "controls": {
+      "name": "노래방 컨트롤",
+      "text": "노트북에서: 모두 곡과 부를 사람을 골라요"
+    },
+    "player": {
+      "name": "플레이어",
+      "text": "TV에서: 큰 가사로 다 함께 따라 불러요"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "*어떤 노래방 곡*이든 검색",
+      "text": "YouTube에서 바로"
+    },
+    "pick": {
+      "title": "*누가 부를지* 정하기",
+      "text": "모두에게 나만의 픽셀 동물이 생겨요"
+    },
+    "queue": {
+      "title": "*밤새* 대기열에 올리기",
+      "text": "곡이 알아서 차례로 이어져요"
+    },
+    "typed": "디스코"
+  },
+  "titleCard": {
+    "title": "*모든 가수*를 위한 멋진 소개"
+  },
+  "karaoke": {
+    "title": "그리고 *다 함께 노래해요!*"
+  },
+  "key": {
+    "title": "*키*나 *속도* 바꾸기",
+    "text": "어떤 곡이든 부르는 사람에게 맞게"
+  },
+  "stats": {
+    "title": "그날 밤의 *재미있는 통계*",
+    "text": "가장 많이 부른 사람과 모두가 다시 찾는 곡"
+  },
+  "themes": {
+    "title": "*계절마다* 달라지는 소개 카드"
+  },
+  "outro": {
+    "free": "Chrome 무료",
+    "find": "Chrome 웹 스토어에서 “Karaoke Night” 검색"
+  },
+  "youtube": {
+    "title": "Karaoke Night (YouTube용)을 소개합니다",
+    "description": ["Karaoke Night는 YouTube를 거실 노래방 기계로 바꿔 줍니다. 친구, 가족과 집에서 노래방을 즐길 수 있는 무료 Chrome 확장 프로그램이에요.", "Karaoke Night는 노래방을 두 개의 화면으로 나눠 줍니다. 노트북에서는 노래방 컨트롤로 곡을 검색하고, 대기열에 올리고, 누가 부를지 정할 수 있어요. 큰 화면(TV, 프로젝터, 보조 모니터)에서는 플레이어가 곡을 전체 화면으로 보여 주어 모두 함께 따라 부르고, 끝나면 알아서 다음 곡으로 넘어갑니다.", "노래하는 사람마다 나만의 픽셀 동물이 생기고, 노래 전에 멋진 소개가 나와요. 부르는 사람에 맞게 곡의 키나 속도를 바꾸고, 그날 밤의 통계에서 누가 가장 많이 불렀는지 확인해 보세요."],
+    "chapters": {
+      "start": "두 화면으로 즐기는 노래방",
+      "search": "곡과 가수 고르기",
+      "sing": "다 함께 노래해요",
+      "features": "키, 속도, 통계, 테마"
+    },
+    "get": "Chrome 무료:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=ko",
+    "website": "웹사이트:",
+    "independent": "Karaoke Night (YouTube용)은 독립 프로젝트예요. YouTube나 Google이 만들었거나 보증한 것이 아니에요."
+  }
+}

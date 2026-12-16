@@ -1,0 +1,73 @@
+{
+  "tagline": "Her geceyi karaoke gecesine çevir",
+  "song": {
+    "title": "Ay Işığında Disko Partisi (Karaoke)",
+    "lyrics": [
+      ["Dis", "ko ", "ay ", "ı", "şı", "ğın", "da"],
+      ["Sa", "ba", "ha ", "ka", "dar ", "söy", "leriz"],
+      ["Mik", "ro", "fo", "nu ", "el", "den ", "ele"],
+      ["Ka", "ra", "o", "ke ", "ge", "cesi!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "*İki ekranda* karaoke",
+    "controls": {
+      "name": "Karaoke Kontrolleri",
+      "text": "Dizüstünde: herkes şarkıyı ve söyleyeni seçer"
+    },
+    "player": {
+      "name": "Oynatıcı",
+      "text": "TV’de: söz büyük, herkes birlikte söyler"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "*Her karaoke şarkısını* bul",
+      "text": "Doğrudan YouTube’dan"
+    },
+    "pick": {
+      "title": "*Kimin söyleyeceğini* seç",
+      "text": "Herkesin kendi piksel hayvanı var"
+    },
+    "queue": {
+      "title": "*Bütün geceyi* sıraya diz",
+      "text": "Şarkılar birbiri ardına kendiliğinden çalar"
+    },
+    "typed": "disko"
+  },
+  "titleCard": {
+    "title": "*Her şarkıcıya* görkemli bir giriş"
+  },
+  "karaoke": {
+    "title": "Sonra *herkes söylüyor!*"
+  },
+  "key": {
+    "title": "*Tonu* veya *hızı* değiştir",
+    "text": "Her şarkıyı şarkıcıya uydur"
+  },
+  "stats": {
+    "title": "Geceden *eğlenceli istatistikler*",
+    "text": "En çok kim söyledi, herkesin geri döndüğü şarkılar"
+  },
+  "themes": {
+    "title": "*Her mevsime* kart temaları"
+  },
+  "outro": {
+    "free": "Chrome için ücretsiz",
+    "find": "Chrome Web Mağazası’nda “Karaoke Night” ara"
+  },
+  "youtube": {
+    "title": "Karaoke Night (YouTube için) ile tanış",
+    "description": ["Karaoke Night, YouTube’u oturma odan için bir karaoke makinesine dönüştürür. Arkadaşların ve ailenle evde karaoke yapmak için ücretsiz bir Chrome uzantısıdır.", "Karaoke Night, karaokeyi iki ekrana böler. Dizüstü bilgisayarında Karaoke Kontrolleri ile şarkı arar, sıraya dizer ve kimin söyleyeceğini seçersin. Büyük ekranda (TV, projeksiyon ya da ikinci monitör) ise Oynatıcı her şarkıyı tam ekran gösterir, herkes hep birlikte söyler, sonra da kendiliğinden bir sonraki şarkıya geçer.", "Her şarkıcının kendi piksel hayvanı ve şarkısından önce görkemli bir girişi olur. Bir şarkının tonunu veya hızını şarkıcıya göre değiştir, gecenin istatistiklerinde en çok kimin söylediğini gör."],
+    "chapters": {
+      "start": "İki ekranda karaoke",
+      "search": "Şarkı ve şarkıcı seçimi",
+      "sing": "Herkes söylüyor",
+      "features": "Ton, hız, istatistikler ve temalar"
+    },
+    "get": "Chrome için ücretsiz:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=tr",
+    "website": "Web sitesi:",
+    "independent": "Karaoke Night (YouTube için) bağımsız bir projedir. YouTube veya Google tarafından yapılmamıştır ve onaylanmamıştır."
+  }
+}

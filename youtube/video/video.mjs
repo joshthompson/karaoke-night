@@ -14,6 +14,11 @@ import { THEMES } from './screens.mjs'
 const words = await (await fetch('/words.json')).json()
 const boxes = await (await fetch('/shots/boxes.json')).json()
 const stage = document.querySelector('#stage')
+// Right-to-left languages light their words up from the right (see .rtl in video.css), and
+// Turkish needs its own lang for its dotted and dotless i when upper-cased
+const language = new URLSearchParams(location.search).get('lang') ?? 'en'
+if (['ar', 'fa', 'he', 'ur'].includes(language)) document.body.classList.add('rtl')
+if (language === 'tr') document.documentElement.lang = 'tr'
 // The song, in this language's words, on the same tune
 const { CHORUS, HOOK, SEND_OFF } = sung(words.song.lyrics)
 

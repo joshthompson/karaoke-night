@@ -1,0 +1,73 @@
+{
+  "tagline": "Transformez n’importe quelle soirée en soirée karaoké",
+  "song": {
+    "title": "Fête disco au clair de lune (karaoké)",
+    "lyrics": [
+      ["Sous ", "la ", "lu", "ne ", "du ", "dis", "co"],
+      ["On ", "chan", "te ", "jus", "qu’au ", "ma", "tin"],
+      ["Pas", "sons ", "le ", "mi", "cro ", "à ", "tous"],
+      ["Soi", "rée ", "ka", "ra", "o", "ké !"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Le karaoké sur *deux écrans*",
+    "controls": {
+      "name": "Commandes karaoké",
+      "text": "Sur l’ordinateur : tous choisissent chansons et chanteurs"
+    },
+    "player": {
+      "name": "Le Lecteur",
+      "text": "Sur la télé : les paroles en grand, pour que tous chantent"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Trouvez *toute chanson karaoké*",
+      "text": "Directement sur YouTube"
+    },
+    "pick": {
+      "title": "Choisissez *qui chante*",
+      "text": "Chacun a son propre animal en pixels"
+    },
+    "queue": {
+      "title": "Programmez *toute la soirée*",
+      "text": "Les chansons s’enchaînent toutes seules"
+    },
+    "typed": "disco"
+  },
+  "titleCard": {
+    "title": "Une grande entrée *pour chaque chanteur*"
+  },
+  "karaoke": {
+    "title": "Et *tout le monde chante !*"
+  },
+  "key": {
+    "title": "Changez la *tonalité* ou la *vitesse*",
+    "text": "Adaptez chaque chanson à la voix"
+  },
+  "stats": {
+    "title": "Les stats amusantes *de la soirée*",
+    "text": "Qui a le plus chanté, et les chansons qu’on redemande"
+  },
+  "themes": {
+    "title": "Des cartes pour *chaque saison*"
+  },
+  "outro": {
+    "free": "Gratuit pour Chrome",
+    "find": "Cherchez « Karaoke Night » dans le Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Découvrez Karaoke Night (pour YouTube)",
+    "description": ["Karaoke Night transforme YouTube en machine à karaoké pour votre salon. C’est une extension Chrome gratuite pour faire du karaoké à la maison avec vos amis et votre famille.", "Karaoke Night répartit le karaoké sur deux écrans. Sur votre ordinateur portable, les Commandes karaoké vous permettent de chercher des chansons, de les mettre en file d’attente et de choisir qui chante. Sur le grand écran (téléviseur, vidéoprojecteur ou second moniteur), le Lecteur affiche chaque chanson en plein écran pour que tout le monde chante, puis passe tout seul à la suivante.", "Chaque chanteur a son propre animal en pixels et une grande entrée avant sa chanson. Changez la tonalité ou la vitesse d’une chanson selon le chanteur, et découvrez dans les stats de la soirée qui a le plus chanté."],
+    "chapters": {
+      "start": "Le karaoké sur deux écrans",
+      "search": "Choisir chansons et chanteurs",
+      "sing": "Tout le monde chante",
+      "features": "Tonalité, vitesse, stats et thèmes"
+    },
+    "get": "Gratuit pour Chrome :",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=fr",
+    "website": "Site web :",
+    "independent": "Karaoke Night (pour YouTube) est un projet indépendant. Il n'est ni conçu ni approuvé par YouTube ou Google."
+  }
+}

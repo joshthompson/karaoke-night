@@ -1,0 +1,73 @@
+{
+  "tagline": "Biến mọi buổi tối thành đêm karaoke",
+  "song": {
+    "title": "Tiệc Disco Dưới Ánh Trăng (Karaoke)",
+    "lyrics": [
+      ["Dưới ", "ánh ", "trăng ", "dis", "co ", "rực ", "rỡ"],
+      ["Ta ", "cùng ", "nhau ", "hát ", "đến ", "sáng ", "mai"],
+      ["Chuyền ", "mi", "cro ", "đi ", "nào ", "cả ", "nhà"],
+      ["Là ", "đêm ", "ka", "ra", "o", "ke!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke trên *hai màn hình*",
+    "controls": {
+      "name": "Điều khiển Karaoke",
+      "text": "Trên laptop: ai cũng chọn bài và người hát"
+    },
+    "player": {
+      "name": "Trình phát",
+      "text": "Trên TV: lời bài hát thật to cho mọi người cùng hát"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Tìm *mọi bài karaoke*",
+      "text": "Ngay từ YouTube"
+    },
+    "pick": {
+      "title": "Chọn *ai sẽ hát*",
+      "text": "Ai cũng có con vật pixel riêng"
+    },
+    "queue": {
+      "title": "Xếp hàng *cả buổi tối*",
+      "text": "Các bài tự động phát nối tiếp nhau"
+    },
+    "typed": "disco"
+  },
+  "titleCard": {
+    "title": "Giới thiệu hoành tráng *cho mỗi người hát*"
+  },
+  "karaoke": {
+    "title": "Rồi *mọi người cùng hát!*"
+  },
+  "key": {
+    "title": "Đổi *tông* hoặc *tốc độ*",
+    "text": "Chỉnh bài hát cho vừa giọng người hát"
+  },
+  "stats": {
+    "title": "Thống kê vui *của buổi tối*",
+    "text": "Ai hát nhiều nhất và những bài ai cũng muốn hát lại"
+  },
+  "themes": {
+    "title": "Thẻ tiêu đề cho *mọi mùa*"
+  },
+  "outro": {
+    "free": "Miễn phí cho Chrome",
+    "find": "Tìm “Karaoke Night” trên Cửa hàng Chrome trực tuyến"
+  },
+  "youtube": {
+    "title": "Giới thiệu Karaoke Night (cho YouTube)",
+    "description": ["Karaoke Night biến YouTube thành máy karaoke cho phòng khách nhà bạn. Đây là tiện ích mở rộng Chrome miễn phí để hát karaoke tại nhà cùng bạn bè và gia đình.", "Karaoke Night chia karaoke ra hai màn hình. Trên laptop, Điều khiển Karaoke giúp bạn tìm bài, xếp hàng chờ và chọn ai hát. Trên màn hình lớn (TV, máy chiếu hoặc màn hình thứ hai), Trình phát chiếu từng bài toàn màn hình để mọi người cùng hát theo, rồi tự chuyển sang bài kế tiếp.", "Mỗi người hát có một con vật pixel riêng và màn giới thiệu hoành tráng trước bài hát. Đổi tông hoặc tốc độ bài hát cho hợp với người hát, và xem ai hát nhiều nhất trong thống kê của buổi tối."],
+    "chapters": {
+      "start": "Karaoke trên hai màn hình",
+      "search": "Chọn bài hát và người hát",
+      "sing": "Mọi người cùng hát",
+      "features": "Tông, tốc độ, thống kê và chủ đề"
+    },
+    "get": "Miễn phí cho Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=vi",
+    "website": "Trang web:",
+    "independent": "Karaoke Night (cho YouTube) là một dự án độc lập. Dự án không do YouTube hay Google tạo ra và cũng không được họ xác nhận."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "tagline": "Zamień każdy wieczór w wieczór karaoke",
+  "song": {
+    "title": "Księżycowa impreza disco (karaoke)",
+    "lyrics": [
+      ["W ", "bla", "sku ", "dis", "co ", "księ", "życa"],
+      ["Bę", "dzie", "my ", "śpie", "wać ", "do ", "rana"],
+      ["Po", "daj ", "mi", "kro", "fon ", "da", "lej"],
+      ["Dziś ", "jest ", "ka", "ra", "o", "ke!"]
+    ]
+  },
+  "twoScreens": {
+    "title": "Karaoke na *dwóch ekranach*",
+    "controls": {
+      "name": "Sterowanie karaoke",
+      "text": "Na laptopie: wszyscy wybierają piosenki i kto śpiewa"
+    },
+    "player": {
+      "name": "Odtwarzacz",
+      "text": "Na telewizorze: duży tekst, żeby śpiewali wszyscy"
+    }
+  },
+  "search": {
+    "find": {
+      "title": "Znajdź *każdą piosenkę karaoke*",
+      "text": "Prosto z YouTube"
+    },
+    "pick": {
+      "title": "Wybierz, *kto śpiewa*",
+      "text": "Każdy ma własne pikselowe zwierzątko"
+    },
+    "queue": {
+      "title": "Ułóż *cały wieczór*",
+      "text": "Piosenki grają jedna po drugiej, same"
+    },
+    "typed": "disco"
+  },
+  "titleCard": {
+    "title": "Wielkie wejście *dla każdego*"
+  },
+  "karaoke": {
+    "title": "A potem *śpiewają wszyscy!*"
+  },
+  "key": {
+    "title": "Zmień *tonację* lub *tempo*",
+    "text": "Dopasuj każdą piosenkę do śpiewaka"
+  },
+  "stats": {
+    "title": "Zabawne statystyki *z wieczoru*",
+    "text": "Kto śpiewał najwięcej i piosenki, do których wszyscy wracają"
+  },
+  "themes": {
+    "title": "Karty tytułowe *na każdą porę roku*"
+  },
+  "outro": {
+    "free": "Za darmo w Chrome",
+    "find": "Wyszukaj „Karaoke Night” w Chrome Web Store"
+  },
+  "youtube": {
+    "title": "Poznaj Karaoke Night (dla YouTube)",
+    "description": ["Karaoke Night zamienia YouTube w maszynę do karaoke w twoim salonie. To darmowe rozszerzenie Chrome do karaoke w domu z przyjaciółmi i rodziną.", "Karaoke Night dzieli karaoke na dwa ekrany. Na laptopie w Sterowaniu karaoke wyszukujesz piosenki, układasz kolejkę i wybierasz, kto śpiewa. Na dużym ekranie (telewizor, projektor lub drugi monitor) Odtwarzacz pokazuje każdą piosenkę na pełnym ekranie, żeby wszyscy mogli śpiewać razem, a potem sam przechodzi do następnej.", "Każdy śpiewak dostaje własne pikselowe zwierzątko i wielkie wejście przed swoją piosenką. Zmieniaj tonację lub tempo piosenki, żeby pasowała do śpiewaka, a w statystykach wieczoru sprawdź, kto śpiewał najwięcej."],
+    "chapters": {
+      "start": "Karaoke na dwóch ekranach",
+      "search": "Wybieranie piosenek i śpiewaków",
+      "sing": "Śpiewają wszyscy",
+      "features": "Tonacja, tempo, statystyki i motywy"
+    },
+    "get": "Za darmo w Chrome:",
+    "store": "https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik?hl=pl",
+    "website": "Strona internetowa:",
+    "independent": "Karaoke Night (dla YouTube) to niezależny projekt. Nie jest tworzony ani popierany przez YouTube ani Google."
+  }
+}
