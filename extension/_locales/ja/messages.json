@@ -886,6 +886,10 @@
     "message": "ハロウィン",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "バレンタインデー",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "検索結果",
     "description": "Heading over search results"
@@ -1191,7 +1195,8 @@
     "message": "カードのテーマ"
   },
   "settingCardThemeInfo": {
-    "message": "曲の前に出るカードの見た目です。「自動」にすると、ハロウィンとクリスマスの時期は季節のテーマ、それ以外はクラシックな Karaoke Night のカードになります。自作のテーマを .zip ファイルで追加することもできます。"
+    "message": "曲の前に出るカードの見た目です。「自動」にすると、バレンタインデー、ハロウィン、クリスマス、年末年始の時期は季節のテーマ、それ以外はクラシックな Karaoke Night のカードになります。自作のテーマを .zip ファイルで追加することもできます。",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "自動（$THEME$）",
@@ -1694,6 +1699,10 @@
   "settingVoice": {
     "message": "声",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "カラオケ司会モードの「カード＋声」で、歌う人を紹介する声です。このパソコンに入っている声から選べます。「自動」にすると、言語に合ったいちばんよい声になります。「試す」で聞けます。",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "自動",
@@ -3206,8 +3215,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "ライト／ダーク",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "外観",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "自動",

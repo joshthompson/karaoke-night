@@ -946,6 +946,10 @@
     "message": "Хэллоуин",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "День святого Валентина",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "Результаты",
     "description": "Heading over search results"
@@ -1341,7 +1345,8 @@
     "message": "Оформление карточки"
   },
   "settingCardThemeInfo": {
-    "message": "Как выглядит карточка перед каждой песней. «Автоматически» — это тема сезона на Хэллоуин и Рождество и классическая карточка Karaoke Night в остальное время. Можно добавить свою тему в виде файла .zip."
+    "message": "Как выглядит карточка перед каждой песней. «Автоматически» — это тема сезона на День святого Валентина, Хэллоуин, Рождество и Новый год и классическая карточка Karaoke Night в остальное время. Можно добавить свою тему в виде файла .zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Автоматически ($THEME$)",
@@ -1844,6 +1849,10 @@
   "settingVoice": {
     "message": "Голос",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "Голос, который объявляет каждого певца в режиме ведущего караоке с настройкой «Карточка + голос». Это голоса этого компьютера: «Автоматически» выбирает лучший для вашего языка. Нажмите «Тест», чтобы послушать.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "Автоматически",
@@ -3674,8 +3683,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "Светлая или тёмная",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "Тема",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "Автоматически",

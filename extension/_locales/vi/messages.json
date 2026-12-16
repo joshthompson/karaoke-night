@@ -886,6 +886,10 @@
     "message": "Halloween",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "Lễ Tình nhân",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "Kết quả",
     "description": "Heading over search results"
@@ -1191,7 +1195,8 @@
     "message": "Giao diện thẻ"
   },
   "settingCardThemeInfo": {
-    "message": "Giao diện thẻ trước mỗi bài hát. Tự động dùng giao diện theo mùa vào dịp Halloween và Giáng sinh, và thẻ Karaoke Night cổ điển vào thời gian còn lại trong năm. Bạn có thể thêm giao diện của riêng mình dưới dạng tệp .zip."
+    "message": "Giao diện thẻ trước mỗi bài hát. Tự động dùng giao diện theo mùa vào dịp Lễ Tình nhân, Halloween, Giáng sinh và Năm mới, và thẻ Karaoke Night cổ điển vào thời gian còn lại trong năm. Bạn có thể thêm giao diện của riêng mình dưới dạng tệp .zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Tự động ($THEME$)",
@@ -1694,6 +1699,10 @@
   "settingVoice": {
     "message": "Giọng đọc",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "Giọng đọc giới thiệu từng người hát khi dùng Thẻ + giọng của Chế độ MC karaoke. Đây là các giọng có trên máy tính này: Tự động chọn giọng tốt nhất cho ngôn ngữ của bạn. Bấm Thử để nghe.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "Tự động",
@@ -3206,8 +3215,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "Sáng hoặc tối",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "Chủ đề",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "Tự động",

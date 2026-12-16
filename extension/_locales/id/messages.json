@@ -886,6 +886,10 @@
     "message": "Halloween",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "Hari Valentine",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "Hasil",
     "description": "Heading over search results"
@@ -1191,7 +1195,8 @@
     "message": "Tema kartu"
   },
   "settingCardThemeInfo": {
-    "message": "Tampilan kartu sebelum setiap lagu. Otomatis memakai tema musiman di sekitar Halloween dan Natal, dan kartu klasik Karaoke Night di luar itu. Kamu bisa menambahkan temamu sendiri sebagai file .zip."
+    "message": "Tampilan kartu sebelum setiap lagu. Otomatis memakai tema musiman pada Hari Valentine, di sekitar Halloween, Natal, dan Tahun Baru, dan kartu klasik Karaoke Night di luar itu. Kamu bisa menambahkan temamu sendiri sebagai file .zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Otomatis ($THEME$)",
@@ -1694,6 +1699,10 @@
   "settingVoice": {
     "message": "Suara",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "Suara yang mengumumkan setiap penyanyi saat memakai Kartu + suara di Mode Pembawa Acara Karaoke. Suaranya adalah yang ada di komputer ini: Otomatis memilih yang terbaik untuk bahasamu. Tekan Tes untuk mendengarnya.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "Otomatis",
@@ -3206,8 +3215,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "Terang atau gelap",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "Tema",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "Otomatis",

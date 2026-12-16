@@ -986,6 +986,10 @@
     "message": "الهالوين",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "عيد الحب",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "النتائج",
     "description": "Heading over search results"
@@ -1441,7 +1445,8 @@
     "message": "تصميم البطاقة"
   },
   "settingCardThemeInfo": {
-    "message": "شكل البطاقة قبل كل أغنية. «تلقائي» يعرض تصميم الموسم في الهالوين وعيد الميلاد، وبطاقة Karaoke Night الكلاسيكية في باقي السنة. يمكنك إضافة تصميمك الخاص كملف ‎.zip."
+    "message": "شكل البطاقة قبل كل أغنية. «تلقائي» يعرض تصميم الموسم في عيد الحب، وفي فترة الهالوين وعيد الميلاد ورأس السنة، وبطاقة Karaoke Night الكلاسيكية في باقي السنة. يمكنك إضافة تصميمك الخاص كملف ‎.zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "تلقائي ($THEME$)",
@@ -1944,6 +1949,10 @@
   "settingVoice": {
     "message": "الصوت",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "الصوت الذي يعلن اسم كل مغنٍّ مع «بطاقة + صوت» في وضع مقدّم الكاريوكي. الأصوات هي الموجودة على هذا الكمبيوتر: «تلقائي» يختار أفضلها للغتك. اضغط «تجربة» لتسمعه.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "تلقائي",
@@ -3986,8 +3995,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "فاتح أو داكن",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "المظهر",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "تلقائي",

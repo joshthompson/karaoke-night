@@ -886,6 +886,10 @@
     "message": "핼러윈",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "밸런타인데이",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "검색 결과",
     "description": "Heading over search results"
@@ -1191,7 +1195,8 @@
     "message": "카드 테마"
   },
   "settingCardThemeInfo": {
-    "message": "노래마다 앞에 나오는 카드의 모습이에요. 자동으로 하면 핼러윈과 크리스마스 무렵에는 계절 테마를, 나머지 기간에는 기본 Karaoke Night 카드를 보여 줘요. 직접 만든 테마를 .zip 파일로 추가할 수도 있어요."
+    "message": "노래마다 앞에 나오는 카드의 모습이에요. 자동으로 하면 밸런타인데이, 핼러윈, 크리스마스, 새해 무렵에는 계절 테마를, 나머지 기간에는 기본 Karaoke Night 카드를 보여 줘요. 직접 만든 테마를 .zip 파일로 추가할 수도 있어요.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "자동 ($THEME$)",
@@ -1694,6 +1699,10 @@
   "settingVoice": {
     "message": "음성",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "노래방 진행자 모드의 \"카드 + 음성\"에서 노래할 사람을 소개하는 목소리예요. 이 컴퓨터에 있는 음성을 써요. 자동으로 하면 언어에 가장 잘 맞는 음성을 골라요. 들어보기를 눌러 확인해 보세요.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "자동",
@@ -3206,8 +3215,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "라이트 또는 다크",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "테마",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "자동",

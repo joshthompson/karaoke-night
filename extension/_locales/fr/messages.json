@@ -926,6 +926,10 @@
     "message": "Halloween",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "Saint-Valentin",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "Résultats",
     "description": "Heading over search results"
@@ -1291,7 +1295,8 @@
     "message": "Style du titre"
   },
   "settingCardThemeInfo": {
-    "message": "L’apparence du titre avant chaque chanson. Automatique affiche le style de saison autour d’Halloween et de Noël, et le titre classique Karaoke Night le reste de l’année. Vous pouvez ajouter votre propre style sous forme de fichier .zip."
+    "message": "L’apparence du titre avant chaque chanson. Automatique affiche le style de saison à la Saint-Valentin, autour d’Halloween, de Noël et du Nouvel An, et le titre classique Karaoke Night le reste de l’année. Vous pouvez ajouter votre propre style sous forme de fichier .zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Automatique ($THEME$)",
@@ -1794,6 +1799,10 @@
   "settingVoice": {
     "message": "Voix",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "La voix qui annonce chaque chanteur avec « Titre + voix » du Mode animateur karaoké. Ce sont les voix de cet ordinateur : Automatique choisit la meilleure pour votre langue. Cliquez sur Tester pour l’entendre.",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "Automatique",
@@ -3518,8 +3527,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "Clair ou sombre",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "Thème",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "Automatique",

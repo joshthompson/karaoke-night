@@ -886,6 +886,10 @@
     "message": "萬聖節",
     "description": "Label on a playlist that only shows around Halloween"
   },
+  "seasonValentines": {
+    "message": "情人節",
+    "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
   "searchResults": {
     "message": "搜尋結果",
     "description": "Heading over search results"
@@ -1191,7 +1195,8 @@
     "message": "標題卡主題"
   },
   "settingCardThemeInfo": {
-    "message": "每首歌前顯示的標題卡樣式。「自動」會在萬聖節和聖誕節期間使用節日主題，其他時間使用經典的 Karaoke Night 標題卡。你也可以用 .zip 檔加入自己的主題。"
+    "message": "每首歌前顯示的標題卡樣式。「自動」會在情人節、萬聖節、聖誕節和新年期間使用節日主題，其他時間使用經典的 Karaoke Night 標題卡。你也可以用 .zip 檔加入自己的主題。",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "自動（$THEME$）",
@@ -1694,6 +1699,10 @@
   "settingVoice": {
     "message": "語音",
     "description": "Setting: which text-to-speech voice announces the singers"
+  },
+  "settingVoiceInfo": {
+    "message": "使用卡拉OK主持人模式的「標題卡 + 語音」時，介紹每位歌手的聲音。這些是這台電腦上的語音：「自動」會選出最適合你語言的語音。按「試聽」就能聽聽看。",
+    "description": "Tooltip of the (i) by settingVoice in the Kiosk's settings. Card + voice is introVoice; Automatic is voiceAutomatic; Test is voiceTest"
   },
   "voiceAutomatic": {
     "message": "自動",
@@ -3206,8 +3215,8 @@
     "description": "Button that leaves one screen mode, answering oneScreenLeaveTitle"
   },
   "settingTheme": {
-    "message": "淺色或深色",
-    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic"
+    "message": "外觀",
+    "description": "Setting, just under the language: Karaoke Controls in light or dark colours (themeLight, themeDark), or themeAutomatic. (Not the Card theme, settingCardTheme, which is how the title card looks)"
   },
   "themeAutomatic": {
     "message": "自動",
