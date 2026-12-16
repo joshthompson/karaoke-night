@@ -4,70 +4,241 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Karaoke Night (for YouTube)</title>
-    <meta name="description" content="Host karaoke at home with YouTube: line up songs and singers on one screen while everyone sings along on the big screen. A free Chrome extension." />
+    <meta name="description" content="Host karaoke at home with YouTube: line up songs and singers while everyone sings along on the big screen. Two screens, or just one. A free Chrome extension." />
     <meta property="og:title" content="Karaoke Night (for YouTube)" />
-    <meta property="og:description" content="Karaoke at home on two screens: one to run the night, one for everyone to sing along to." />
+    <meta property="og:description" content="Karaoke at home with YouTube: on two screens, or just the one. Everyone sings along on the big screen." />
     <meta property="og:image" content="https://joshthompson.github.io/karaoke-night/images/screenshot-1.png" />
     <link rel="icon" href="./images/icon-32.png" />
     <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./home.mjs"></script>
   </head>
   <body>
     <header class="hero">
-      <div class="hero-text">
-        <img class="logo pixel" src="./images/logo.png" alt="" />
-        <h1>Karaoke Night</h1>
-        <p class="for">for YouTube</p>
-        <p class="lead">Karaoke at home on two screens: one to run the night, one for everyone to sing along to.</p>
-        <a class="cta" href="https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik">Add to Chrome, it's free</a>
+      <div class="hero-lights" aria-hidden="true">
+        <span class="beam beam-1"></span>
+        <span class="beam beam-2"></span>
+        <span class="beam beam-3"></span>
       </div>
-      <img class="hero-art pixel" src="./images/room.png" alt="Pixel animals having karaoke night at home. A cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the sofa." />
+      <div class="hero-notes" aria-hidden="true"></div>
+      <div class="hero-text">
+        <button class="logo-button" type="button" title="Party!" aria-label="Karaoke Night logo: press for confetti">
+          <img class="logo pixel" src="./images/logo.png" alt="" />
+        </button>
+        <h1 class="bouncy" aria-label="Karaoke Night">Karaoke Night</h1>
+        <p class="for">for YouTube</p>
+        <p class="lead sing-along">Karaoke at home with YouTube, on two screens or just the one. Everyone sings along on the big screen!</p>
+        <div class="hero-actions">
+          <a class="cta" href="https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik">Add to Chrome, it's free</a>
+          <a class="cta-quiet" href="#one-screen">See what's new</a>
+        </div>
+      </div>
+      <div class="hero-art-wrap">
+        <img class="hero-art pixel" src="./images/room.png" alt="Pixel animals having karaoke night at home. A cat runs the Karaoke Controls on a laptop, a projector shows the song on the wall, a bear sings, and the rest sing along from the sofa." />
+      </div>
     </header>
 
     <main>
       <section class="section">
-        <h2>Two screens, one party</h2>
-        <p class="intro">Karaoke Night is a free Chrome extension that turns YouTube into a karaoke machine. Whoever's hosting picks the songs on their laptop, without everyone watching them search, while the songs play full screen on the TV or projector.</p>
+        <h2 class="reveal">Two screens, or just one</h2>
+        <p class="intro reveal">Karaoke Night is a free Chrome extension that turns YouTube into a karaoke machine. With two screens, whoever's hosting picks the songs on their laptop while the songs play full screen on the TV or projector. With one, it's all on the same screen.</p>
         <div class="screens">
-          <article class="card">
+          <article class="card reveal">
             <img class="pixel" src="./images/kiosk.png" alt="A laptop showing the Karaoke Controls: search, the queue and the controls" />
             <span class="tag">Screen 1 · Control</span>
             <h3>Karaoke Controls</h3>
             <p>On the host's laptop. Search for songs, line them up, choose who's singing, and play, pause or skip. A small preview shows what's on the big screen.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <img class="pixel" src="./images/display.png" alt="A TV showing a karaoke song with the words along the bottom" />
             <span class="tag tag-display">Screen 2 · Display</span>
             <h3>The Player</h3>
             <p>On the TV, projector or second monitor. It plays each song full screen with the words, shows who's up next, and moves on to the next song by itself.</p>
           </article>
         </div>
+
+        <div class="showcase" id="one-screen">
+          <div class="showcase-text reveal">
+            <span class="new-badge">New</span>
+            <h3>Single screen mode</h3>
+            <p>Just a TV, or a laptop everyone gathers round? The song fills the screen, and Karaoke Controls slide out beside it. The song shrinks to make room, so the words stay in view.</p>
+            <ul class="ticks">
+              <li>Guests walk up, find a song and pick themselves.</li>
+              <li>The panel tucks itself away once nobody's using it.</li>
+              <li>Skipping asks first, in case someone presses it walking past.</li>
+              <li>Keys too: <kbd>Space</kbd> play or pause, <kbd>N</kbd> skip, <kbd>/</kbd> search, <kbd>Q</kbd> the queue.</li>
+            </ul>
+          </div>
+          <div class="tv reveal" role="img" aria-label="Single screen mode: a karaoke song plays full screen. Someone opens the panel at the side, and the song shrinks to make room. They search for a song, pick Remi to sing it, and the screen says they're up next. Then the panel tucks itself away again.">
+            <div class="tv-screen" aria-hidden="true">
+              <div class="demo" data-step="0">
+                <div class="demo-song">
+                  <div class="demo-video">
+                    <div class="demo-sun"></div>
+                    <div class="demo-grid"></div>
+                    <div class="demo-lyrics">
+                      <p><span class="lyric" data-text="Under the disco moonlight">Under the disco moonlight</span></p>
+                      <p class="lyric-next">we sing until the morning</p>
+                    </div>
+                  </div>
+                  <div class="demo-up-next"><img class="pixel" data-seed="446" alt="" /> Up next: <b>Remi</b></div>
+                  <div class="demo-animals">
+                    <img class="pixel demo-animal" data-seed="172" alt="" />
+                  </div>
+                  <div class="demo-notice"><img class="pixel" data-seed="446" alt="" /> Added! You're up next</div>
+                  <div class="demo-bar">
+                    <span class="demo-button">❚❚</span>
+                    <span class="demo-button">▶❙</span>
+                    <span class="demo-button">⛶</span>
+                  </div>
+                </div>
+                <div class="demo-drawer">
+                  <div class="demo-tabs"><span class="on">Search</span><span>Queue</span><span>Playing</span></div>
+                  <div class="demo-search"><span class="demo-typed"></span><span class="demo-caret"></span></div>
+                  <div class="demo-results">
+                    <div class="demo-result demo-pick"><i class="thumb thumb-1"></i><span><b>Neon Rollerskates (Karaoke)</b><small>Sing Along Studio</small></span></div>
+                    <div class="demo-result"><i class="thumb thumb-2"></i><span><b>Bunny Hop Boogie (Karaoke)</b><small>Mic Drop Karaoke</small></span></div>
+                    <div class="demo-result"><i class="thumb thumb-3"></i><span><b>Velvet Sky Highway (Karaoke)</b><small>Sing Along Studio</small></span></div>
+                  </div>
+                  <div class="demo-who">
+                    <b>Who's singing?</b>
+                    <div class="demo-singers">
+                      <span class="demo-singer"><img class="pixel" data-seed="172" alt="" />Jamie</span>
+                      <span class="demo-singer demo-remi"><img class="pixel" data-seed="446" alt="" />Remi</span>
+                      <span class="demo-singer"><img class="pixel" data-seed="390" alt="" />Link</span>
+                    </div>
+                    <span class="demo-add">Add to queue</span>
+                  </div>
+                  <div class="demo-added">Added! You're up next</div>
+                </div>
+                <div class="demo-toggle">◧</div>
+                <div class="demo-cursor"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="section">
-        <h2>What it does</h2>
-        <div class="features">
-          <figure>
-            <img src="./images/controls.png" alt="Karaoke Controls, with search results, the queue and the player controls" loading="lazy" />
-            <figcaption><strong>Line up songs and singers.</strong> Search YouTube for karaoke versions, choose who's singing (duets and "Everyone" too) and drag the queue into order. <em>Mix up singers</em> makes sure everyone gets a turn.</figcaption>
-          </figure>
-          <figure>
-            <img src="./images/title-card.png" alt="The intro title card on the big screen, announcing the next song and singers" loading="lazy" />
-            <figcaption><strong>A big intro for every singer.</strong> Before each song, the big screen announces who's up, with a fanfare.</figcaption>
-          </figure>
-          <figure>
-            <img src="./images/key-and-speed.png" alt="The player controls, with speed and key settings" loading="lazy" />
-            <figcaption><strong>Change the key or speed.</strong> Make any song fit the singer, before it starts or while it plays.</figcaption>
-          </figure>
-          <figure>
-            <img src="./images/stats.png" alt="The Stats tab, with who sang most and songs through the night" loading="lazy" />
-            <figcaption><strong>Fun stats from the night.</strong> Who sang most, the busiest hour, the songs everyone keeps coming back to, and a few awards.</figcaption>
-          </figure>
+      <section class="section stage-section">
+        <div class="stage-text reveal">
+          <h2>Every singer gets an animal</h2>
+          <p class="intro">Everyone you add gets their own little pixel animal, dressed for the music they love. Turn on <strong>Animals on stage</strong>, and whoever's singing walks on, sways to the song, and cheers when it's done.</p>
+          <button class="meet" type="button">
+            <img class="pixel meet-animal" alt="" />
+            <span>Meet <span class="meet-name">another animal</span></span>
+          </button>
+        </div>
+        <div class="mini-stage reveal" role="img" aria-label="A little pixel stage: singers' animals walk on with microphones, sway to the music and cheer at the end of the song">
+          <img class="pixel mini-stage-bg" src="./images/empty-stage.png" alt="" />
+          <div class="mini-stage-animals" aria-hidden="true"></div>
         </div>
       </section>
 
       <section class="section">
-        <h2>Getting started</h2>
-        <ol class="steps">
+        <h2 class="reveal">New for your next night</h2>
+        <div class="goodies">
+          <article class="goodie reveal">
+            <div class="goodie-art requests-art" aria-hidden="true">
+              <div class="phone">
+                <div class="phone-qr"></div>
+                <div class="phone-scan"></div>
+              </div>
+              <div class="request-chip"><img class="pixel" data-seed="390" alt="" /><span>Link asked for <b>Bunny Hop Boogie</b></span></div>
+            </div>
+            <h3>Song requests from phones</h3>
+            <p>Guests scan a code on the big screen and add songs from their phones, to tonight's requests playlist on your YouTube account. Add them to the queue yourself, or let them go straight in.</p>
+          </article>
+
+          <article class="goodie reveal">
+            <div class="goodie-art host-art" aria-hidden="true">
+              <img class="pixel host-mic" src="./images/logo.png" alt="" />
+              <p class="bubble"><span class="bubble-text"></span></p>
+            </div>
+            <h3>A host who remembers</h3>
+            <p>Karaoke Host Mode announces every singer with a fanfare, and the voice remembers tonight: who's back for more, who went up a key, and who sang that one earlier.</p>
+          </article>
+
+          <article class="goodie reveal">
+            <div class="goodie-art awards-art" aria-hidden="true">
+              <canvas class="confetti-box"></canvas>
+              <div class="trophy">🏆</div>
+              <p class="award"><span class="award-name">Star of the night</span><span class="award-who"><img class="pixel" data-seed="446" alt="" /> Remi</span></p>
+            </div>
+            <h3>Awards at the end of the night</h3>
+            <p>Press <strong>End night</strong>, and the big screen hands out the awards: Star of the night, Best duo, Crowd pleaser, Encore! and more.</p>
+          </article>
+
+          <article class="goodie reveal">
+            <div class="goodie-art themes-art" aria-hidden="true">
+              <img src="./images/theme-christmas.jpg" alt="" class="on" data-name="Christmas" />
+              <img src="./images/theme-neon-sign.jpg" alt="" data-name="Neon Sign" loading="lazy" />
+              <img src="./images/theme-festival.jpg" alt="" data-name="Festival" loading="lazy" />
+              <img src="./images/theme-new-years-eve.jpg" alt="" data-name="New Year's Eve" loading="lazy" />
+              <img src="./images/theme-halloween.jpg" alt="" data-name="Halloween" loading="lazy" />
+              <img src="./images/theme-valentines.jpg" alt="" data-name="Valentine's Day" loading="lazy" />
+              <img src="./images/theme-blue-screen.jpg" alt="" data-name="Blue Screen" loading="lazy" />
+              <img src="./images/theme-stage.jpg" alt="" data-name="Stage" loading="lazy" />
+              <span class="theme-name">Christmas</span>
+            </div>
+            <h3>Card themes</h3>
+            <p>Dress up the card before each song: Christmas, Halloween, Valentine's and New Year's Eve come out by themselves at the right time of year. Or <a href="./themes.html">make your own</a>.</p>
+          </article>
+
+          <article class="goodie reveal">
+            <div class="goodie-art key-art" aria-hidden="true">
+              <div class="stepper"><span class="stepper-name">Key</span><span class="stepper-row"><i>−</i><b class="key-value">0</b><i class="plus">+</i></span></div>
+              <div class="stepper"><span class="stepper-name">Speed</span><span class="stepper-row"><i class="minus">−</i><b class="speed-value">1.00×</b><i>+</i></span></div>
+              <div class="pitch-notes"><span>♪</span><span>♫</span><span>♪</span></div>
+            </div>
+            <h3>Any song, any voice</h3>
+            <p>Too high? Drop the key. Too fast? Slow it down. Change it when you add a song, or while it plays, and use <strong>Delay</strong> when a video's words don't line up with its music.</p>
+          </article>
+
+          <article class="goodie reveal">
+            <div class="goodie-art languages-art" aria-hidden="true">
+              <span class="language-pill">Start karaoke</span>
+            </div>
+            <h3>In 21 languages</h3>
+            <p>From Arabic to Welsh, Karaoke Night speaks your language. Pick a language from the menu in the settings.</p>
+          </article>
+        </div>
+
+        <ul class="also reveal">
+          <li><strong>Playlists:</strong> your YouTube playlists are right there in search, to queue songs from.</li>
+          <li><strong>Add from anywhere:</strong> <em>Add to karaoke</em> is in every YouTube video's <strong>⋮</strong> menu.</li>
+          <li><strong>To the very end:</strong> songs play out, skipping only a silent ending.</li>
+          <li><strong>Mix up singers</strong> so everyone gets a turn, with duets and <em>Everyone</em> for the songs the whole room sings.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="reveal">A closer look</h2>
+        <div class="features">
+          <figure class="reveal">
+            <img src="./images/controls.png" alt="Karaoke Controls, with search results, the queue and the player controls" loading="lazy" />
+            <figcaption><strong>Line up songs and singers.</strong> Search YouTube for karaoke versions, choose who's singing (duets and "Everyone" too) and drag the queue into order.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="./images/title-card.png" alt="The intro title card on the big screen, announcing the next song and singers" loading="lazy" />
+            <figcaption><strong>A big intro for every singer.</strong> Before each song, the big screen announces who's up, with a fanfare.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="./images/key-and-speed.png" alt="The player controls, with speed and key settings" loading="lazy" />
+            <figcaption><strong>Everything at your fingertips.</strong> Play, pause, skip, the key, the speed and the volume, all from Karaoke Controls.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="./images/stats.png" alt="The Stats tab, with who sang most and songs through the night" loading="lazy" />
+            <figcaption><strong>Fun stats from the night.</strong> Who sang most, the busiest hour, the songs everyone keeps coming back to.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="start">
+        <h2 class="reveal">Getting started</h2>
+        <div class="setup-switch reveal" role="tablist" aria-label="How many screens">
+          <button type="button" role="tab" id="tab-two" aria-controls="steps-two" aria-selected="true">Two screens</button>
+          <button type="button" role="tab" id="tab-one" aria-controls="steps-one" aria-selected="false" tabindex="-1">Single screen</button>
+        </div>
+        <ol class="steps reveal" id="steps-two" role="tabpanel" aria-labelledby="tab-two">
           <li>
             <h3>Add it to Chrome</h3>
             <p>Install it free from the <a href="https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik">Chrome Web Store</a>, then pin it to Chrome's toolbar: click the puzzle piece, then the pin next to Karaoke Night.</p>
@@ -78,25 +249,43 @@
           </li>
           <li>
             <h3>Start karaoke</h3>
-            <p>Click the Karaoke Night icon in Chrome's toolbar and choose <strong>Start karaoke</strong>. In Karaoke Controls, press <strong>Open Player Window</strong>, drag its window onto the TV or projector and make it full screen. Click it once so the browser lets it play sound.</p>
+            <p>Click the Karaoke Night icon in Chrome's toolbar and choose <strong>Two screens</strong>. In Karaoke Controls, press <strong>Open Player Window</strong>, drag its window onto the TV or projector and make it full screen. Click it once so the browser lets it play sound.</p>
           </li>
           <li>
             <h3>Add songs and sing!</h3>
             <p>Add your singers, queue some songs and you're away. There's a step-by-step guide with pictures in the extension's popup, too.</p>
           </li>
         </ol>
+        <ol class="steps reveal" id="steps-one" role="tabpanel" aria-labelledby="tab-one" hidden>
+          <li>
+            <h3>Add it to Chrome</h3>
+            <p>Install it free from the <a href="https://chromewebstore.google.com/detail/aldjnjfppicbnnoekcadknceoafeaaik">Chrome Web Store</a>, then pin it to Chrome's toolbar: click the puzzle piece, then the pin next to Karaoke Night.</p>
+          </li>
+          <li>
+            <h3>One screen for everyone</h3>
+            <p>A laptop everyone can reach, or a computer plugged into the TV. Put it where guests can walk up to it, and plug in the speakers.</p>
+          </li>
+          <li>
+            <h3>Start karaoke</h3>
+            <p>Click the Karaoke Night icon in Chrome's toolbar and choose <strong>Single screen mode</strong>. Make it full screen, and click once so the browser lets it play sound.</p>
+          </li>
+          <li>
+            <h3>Walk up and sing!</h3>
+            <p>Move the mouse or touch the screen, then press the panel button in the corner. Find a song, pick who's singing, and it's in the queue.</p>
+          </li>
+        </ol>
       </section>
 
       <section class="section adverts">
-        <img class="pixel" src="./images/advert.png" alt="An advert on the big screen, with two pixel animals waiting for it to end" />
-        <div>
+        <img class="pixel reveal" src="./images/advert.png" alt="An advert on the big screen, with two pixel animals waiting for it to end" />
+        <div class="reveal">
           <h2>Adverts and YouTube Premium</h2>
           <p>Songs play from YouTube, so without YouTube Premium, YouTube may show adverts, usually as each song starts. Karaoke Night waits for an advert to finish before starting the song, but someone has to press <strong>Skip</strong> on the big screen. For a smooth night with no interruptions, we suggest <strong>YouTube Premium</strong>.</p>
         </div>
       </section>
 
       <section class="section">
-        <h2>Help</h2>
+        <h2 class="reveal">Help</h2>
         <dl class="faq">
           <dt>The key won't change, or there's no sound</dt>
           <dd>Click once anywhere on the Player. Browsers can hold back sound and audio effects until a page has been clicked.</dd>
@@ -106,6 +295,8 @@
           <dd>The video's been deleted or made private, or it's blocked where you are, or YouTube's player gave up on it. If two songs in a row won't play, the Player stops skipping and waits for you: it's probably YouTube itself (check the Player window, and that you're online), so press <strong>Next</strong> to try the next song.</dd>
           <dt>The Player got closed</dt>
           <dd>Press <strong>Open Player Window</strong> in Karaoke Controls again. It carries on with the queue.</dd>
+          <dt>How do I leave single screen mode?</dt>
+          <dd>Press <strong>Exit</strong> at the bottom of the panel. The screen becomes Karaoke Controls, and <strong>Open Player Window</strong> carries on with the song from where it got to.</dd>
           <dt>The preview shows something different from the big screen</dt>
           <dd>Give it a moment: it catches up by itself. Adverts can put it out for a few seconds.</dd>
           <dt>Does it collect my data?</dt>
@@ -115,9 +306,9 @@
       </section>
 
       <section class="section thanks">
-        <img class="pixel" src="./images/singing-animals.png" alt="" />
-        <h2>Having fun?</h2>
-        <p>Karaoke Night is free, and made for fun by Josh Thompson. If it made your night, you can buy me a coffee to say thanks!</p>
+        <img class="pixel reveal" src="./images/singing-animals.png" alt="" />
+        <h2 class="reveal">Having fun?</h2>
+        <p class="reveal">Karaoke Night is free, and made for fun by Josh Thompson. If it made your night, you can buy me a coffee to say thanks!</p>
         <a class="coffee" href="https://buymeacoffee.com/joshandalisa"><img src="./images/bmc-button.svg" alt="Buy me a coffee" width="171" height="48" /></a>
       </section>
     </main>
@@ -127,5 +318,6 @@
       <p>Karaoke Night (for YouTube) is an independent project. It isn't made or endorsed by YouTube or Google.</p>
       <p><a href="./privacy.html">Privacy policy</a></p>
     </footer>
+    <canvas class="confetti" aria-hidden="true"></canvas>
   </body>
 </html>

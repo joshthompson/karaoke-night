@@ -6,7 +6,8 @@ name: Pages
 # fixes for YouTube's changes the extension fetches once a day, and when
 # the Kiosk opens if they're an hour old (site/youtube.json, see
 # extension/scripts/remote-config.mjs). Runs when the page, that file or
-# the pictures it uses change, or by hand.
+# the pictures it uses change (and the pixel animals the home page
+# draws), or by hand.
 
 on:
   push:
@@ -15,6 +16,7 @@ on:
       - site/**
       - extension/assets/**
       - extension/icons/**
+      - extension/scripts/pixel-animals.mjs
       - store/**
       - tools/build-site.sh
       - .github/workflows/pages.yml
