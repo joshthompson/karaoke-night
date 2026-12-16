@@ -15,7 +15,7 @@ import { Voice } from './voice.mjs'
 import { History } from './history.mjs'
 import { HostMemory } from './host-memory.mjs'
 import { Stats } from './stats.mjs'
-import { localize, onLanguageChange, t } from './i18n.mjs'
+import { dir, localize, onLanguageChange, t } from './i18n.mjs'
 import { TabTitle } from './tab-title.mjs'
 import { VideoDelay } from './video-delay.mjs'
 import { clampLyrics, LyricsMemory } from './lyrics.mjs'
@@ -1106,9 +1106,12 @@ function applyLayout(container, state) {
   Utils.markAncestors(container, 'ytkn-around-player')
 
   // One screen: the song beside the drawer, when it's open (at the end of
-  // the line: on the right, or the left in a right-to-left language)
+  // the line: on the right, or the left in a right-to-left language). The
+  // drawer's direction is our language's, not YouTube's page's (which
+  // follows YouTube's language), and ytkn-rtl says which for the styles.
   const drawer = OneScreen.sharedWidth()
-  const rtl = getComputedStyle(root).direction === 'rtl'
+  const rtl = dir === 'rtl'
+  root.classList.toggle('ytkn-rtl', rtl)
   const rectKey = `${window.innerWidth},${window.innerHeight},${!!container},${drawer},${rtl}`
   if (rectKey !== lastRect) {
     lastRect = rectKey
@@ -1135,7 +1138,7 @@ function applyLayout(container, state) {
 function removeLayout() {
   if (!Player.containerElement && !Player.overlayElement) return
   const root = document.documentElement
-  root.classList.remove('ytkn-player-active', 'ytkn-player-stage', 'ytkn-one-screen', 'ytkn-one-awake', 'ytkn-one-bar-shown')
+  root.classList.remove('ytkn-player-active', 'ytkn-player-stage', 'ytkn-one-screen', 'ytkn-one-awake', 'ytkn-one-bar-shown', 'ytkn-rtl')
   Player.containerElement?.classList.remove('ytkn-player-container')
   Player.containerElement = null
   Utils.markAncestors(null, 'ytkn-around-player')

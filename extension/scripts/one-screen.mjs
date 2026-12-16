@@ -6,7 +6,7 @@ import { PlayerLink } from './player-link.mjs'
 import { Confirm } from './modal.mjs'
 import { Theme } from './theme.mjs'
 import { Utils } from './utils.mjs'
-import { t } from './i18n.mjs'
+import { localize, t } from './i18n.mjs'
 
 /**
  * One screen: a night with just the one screen (a TV, or a laptop on its
@@ -177,6 +177,8 @@ export const OneScreen = {
       noticesElement = Utils.stringToDOM('<div class="ytkn-one-notices" role="status" aria-live="polite"></div>')
       document.body.append(noticesElement)
     }
+    // (In our language's direction: it may have changed since)
+    localize(noticesElement)
     const notice = Utils.stringToDOM(`
       <button type="button" class="ytkn-one-notice" ${onClick ? '' : 'tabindex="-1"'}>
         ${picture ? `<img src="${Utils.safeText(picture)}" alt="" referrerpolicy="no-referrer" />` : ''}
@@ -224,7 +226,8 @@ export const OneScreen = {
    */
   bindHandle(handle) {
     const root = document.documentElement
-    const rtl = () => getComputedStyle(root).direction === 'rtl'
+    // (The drawer's direction, from our language: YouTube's page has its own)
+    const rtl = () => getComputedStyle(handle).direction === 'rtl'
     handle.addEventListener('pointerdown', event => {
       if (event.button !== 0) return
       event.preventDefault()

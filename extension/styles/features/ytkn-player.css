@@ -460,11 +460,11 @@ html.ytkn-player-stage .ytkn-player-overlay:not(.ytkn-awake) {
   --ytkn-side: 1;
 }
 
-:dir(rtl) .ytkn-stage-start {
+.ytkn-stage-start:dir(rtl) {
   --ytkn-side: 1;
 }
 
-:dir(rtl) .ytkn-stage-end {
+.ytkn-stage-end:dir(rtl) {
   --ytkn-side: -1;
 }
 
@@ -811,7 +811,8 @@ html.ytkn-drawer-open .ytkn-one-screen-overlay .ytkn-stage-end {
 /* The song makes room for the drawer (see --ytkn-drawer-shared in
    one-screen.mjs), sliding with it as it opens and closes, and keeping up
    while its handle's dragged (ytkn-drawer-resizing). At the start of the
-   line: on the left, or the right in a right-to-left language. */
+   line: on the left, or the right in a right-to-left language (ours, from
+   ytkn-rtl, see applyLayout in player.mjs: not YouTube's page's). */
 html.ytkn-one-screen.ytkn-player-active .ytkn-player-container,
 html.ytkn-one-screen .ytkn-player-overlay {
   left: 0 !important;
@@ -820,8 +821,8 @@ html.ytkn-one-screen .ytkn-player-overlay {
   transition: width var(--ytkn-drawer-time) var(--ytkn-drawer-ease), left var(--ytkn-drawer-time) var(--ytkn-drawer-ease) !important;
 }
 
-html.ytkn-one-screen:dir(rtl).ytkn-player-active .ytkn-player-container,
-html.ytkn-one-screen:dir(rtl) .ytkn-player-overlay {
+html.ytkn-one-screen.ytkn-rtl.ytkn-player-active .ytkn-player-container,
+html.ytkn-one-screen.ytkn-rtl .ytkn-player-overlay {
   left: var(--ytkn-drawer-shared, 0px) !important;
 }
 
@@ -840,8 +841,9 @@ html.ytkn-drawer-resizing.ytkn-one-screen .ytkn-player-overlay {
 
 /* Notices (OneScreen.notice): a song added, a song request. At the start of
    the top, under who's up next, clear of the requests code in the other
-   corner and of the lyrics further down, and beside the drawer when it's
-   open (--ytkn-drawer-shared). */
+   corner and of the lyrics further down. The drawer's at the other end, so
+   they never move for it: they're just no wider than the song beside it
+   (--ytkn-drawer-shared). */
 .ytkn-one-notices {
   position: fixed;
   inset-block-start: 9vh;
@@ -853,10 +855,6 @@ html.ytkn-drawer-resizing.ytkn-one-screen .ytkn-player-overlay {
   gap: 8px;
   max-width: min(520px, calc(100vw - var(--ytkn-drawer-shared, 0px) - 4vh));
   pointer-events: none;
-}
-
-html.ytkn-drawer-open .ytkn-one-notices:dir(rtl) {
-  inset-inline-start: calc(var(--ytkn-drawer-shared, 0px) + 2vh);
 }
 
 .ytkn-one-notice {

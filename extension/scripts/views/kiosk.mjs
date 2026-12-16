@@ -682,7 +682,7 @@ function buildDrawerToggle() {
     if (OneScreen.isOpen()) OneScreen.close()
     else OneScreen.open()
   })
-  document.body.append(drawerToggle)
+  document.body.append(localize(drawerToggle))
   updateDrawerToggle()
 }
 
