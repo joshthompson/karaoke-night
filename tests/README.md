@@ -34,6 +34,7 @@ npx playwright test --project=en-US youtube/pages.spec.mjs   # just some checks
 | A whole night: search and queue in Karaoke Controls, open the Player, the intro card holds YouTube's autoplay back, adverts are waited out, the song fills the screen with **nothing of YouTube's on top**, the preview follows, pause, speed, key, skip, and the queue moving on at the end of a song | `karaoke-night.spec.mjs` | `ytd-watch-flexy`, `#movie_player`, its `<video>`, `.ad-showing`, the `ytp-*` overlays |
 | A song YouTube can't play is shown as such on the Player and in Karaoke Controls, then skipped; after two in a row the Player waits for the host | `karaoke-night.spec.mjs` | YouTube's error in its player (`.ytp-error`) or in place of it (`ytd-watch-flexy[player-unavailable]`) |
 | Karaoke Controls keep their layout (Speed, Key and Delay side by side and clickable, the full-width rows) while YouTube's watch page plays behind them for the preview, through pause, play and moving to the next song | `kiosk-layout.spec.mjs` | YouTube's watch page and its styles, in the same document as Karaoke Controls |
+| Single screen mode's space and K pause the song and carry on, once for each press, whatever's focused | `one-screen.spec.mjs` | YouTube's own shortcuts on its watch page (it plays or pauses when space is let go) |
 | A song YouTube stumbles on ("Something went wrong") is tried again once, from where it got to, then skipped | `karaoke-night.spec.mjs` | `.ytp-error` |
 | A watch page whose title YouTube has moved: the video's read from its data instead (`watch-video.mjs`) | `pages.spec.mjs` | `ytInitialPlayerResponse` |
 | Live videos are recognised without reading YouTube's English ("LIVE") | `pages.spec.mjs` | Badges' classes, or a card with no length |
@@ -44,7 +45,7 @@ Every check uses the fixes in `site/youtube.json` as they are in the repo (see `
 
 The overlay check doesn't use a list of YouTube's class names: it looks for anything inside YouTube's player that draws on screen. So it catches new overlays YouTube adds that `ytkn-player.css` doesn't hide yet, and names them.
 
-The checks in `data.spec.mjs` and `pages.spec.mjs` run twice: as an American visitor in English (`en-US`) and as a German one (`de-DE`), because YouTube's text, layout and experiments differ by language and country. The whole night runs once, in English.
+The checks in `data.spec.mjs` and `pages.spec.mjs` run twice: as an American visitor in English (`en-US`) and as a German one (`de-DE`), because YouTube's text, layout and experiments differ by language and country. The whole night, and single screen mode's shortcuts, run once, in English.
 
 ## Reading the results
 

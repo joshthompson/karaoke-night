@@ -46,7 +46,7 @@ export default defineConfig({
       name: 'de-DE',
       use: { youtubeLocale: { hl: 'de', gl: 'DE', browser: 'de-DE' } },
       // The whole night once is enough; the reading of pages is what varies
-      testIgnore: /karaoke-night\.spec/,
+      testIgnore: /(karaoke-night|one-screen)\.spec/,
     },
     // Signed in, with Premium: how most nights are run. No adverts, a home
     // feed, and other experiments. Only with YTKN_COOKIES (see README.md).

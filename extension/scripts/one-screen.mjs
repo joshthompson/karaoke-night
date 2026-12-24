@@ -401,12 +401,16 @@ State.addChangeListener(state => {
   if (OneScreen.active()) setSizes()
 })
 
+/** The keys held down that were shortcuts here (their codes), whose release YouTube mustn't see either */
+const held = new Set()
+
 /**
  * The shortcuts, before YouTube's own see them (YouTube's watch page has its
  * own, and some are the same keys). Not while typing, or in a dialog.
  * @param {KeyboardEvent} event
  */
 function onKeyDown(event) {
+  held.delete(event.code)
   if (!OneScreen.active() || event.defaultPrevented) return
   const target = /** @type {Element | null} */ (event.target instanceof Element ? event.target : null)
   if (target?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return
@@ -418,6 +422,7 @@ function onKeyDown(event) {
   if (shortcut === 'close' && !OneScreen.isOpen()) return
   event.preventDefault()
   event.stopImmediatePropagation()
+  held.add(event.code)
   if (event.repeat) return
   if (shortcut === 'play') PlayerLink.send('toggle-play')
   if (shortcut === 'next') OneScreen.skip()
@@ -426,4 +431,17 @@ function onKeyDown(event) {
   if (shortcut === 'close') OneScreen.close()
 }
 
+/**
+ * A shortcut's key let go. YouTube plays or pauses when space is let go, not
+ * when it's pressed (holding it plays faster), even if it never saw it
+ * pressed: it would undo what the shortcut just did.
+ * @param {KeyboardEvent} event
+ */
+function onKeyUp(event) {
+  if (!held.delete(event.code)) return
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
+
 window.addEventListener('keydown', onKeyDown, true)
+window.addEventListener('keyup', onKeyUp, true)
