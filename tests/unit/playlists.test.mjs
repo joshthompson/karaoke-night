@@ -38,3 +38,16 @@ test('a removed one stays away', () => {
   assert.deepEqual(seasonal(new Date(2027, 1, 14), 'hi', { hiddenPlaylists: [VALENTINES_HINDI] }), [])
   assert.deepEqual(seasonal(new Date(2027, 1, 14), 'en', { hiddenPlaylists: [VALENTINES_HINDI] }), [{ id: VALENTINES, season: 'seasonValentines' }])
 })
+
+test('Pride month: two playlists, all June', () => {
+  const pride = [
+    { id: 'PL8D4Iby0Bmm8JKpuXNscifeVJxONw0zEW', season: 'seasonPride' },
+    { id: 'PLBXUDwJU8lxGdMhogpSoWovVUOk_FP4QI', season: 'seasonPride' },
+  ]
+  assert.deepEqual(seasonal(new Date(2027, 4, 31)), [])
+  assert.deepEqual(seasonal(new Date(2027, 5, 1)), pride)
+  assert.deepEqual(seasonal(new Date(2027, 5, 30)), pride)
+  assert.deepEqual(seasonal(new Date(2027, 6, 1)), [])
+  // Either can be removed on its own
+  assert.deepEqual(seasonal(new Date(2027, 5, 15), 'en', { hiddenPlaylists: [pride[0].id] }), [pride[1]])
+})

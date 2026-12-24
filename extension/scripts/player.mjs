@@ -133,14 +133,19 @@ export const Player = {
 
   togglePlay() {
     const video = Player.videoElement
-    if (Player.titleCardActive) return toggleIntro()
+    if (Player.titleCardActive) {
+      flashPlayState(!introClock.paused)
+      return toggleIntro()
+    }
     if (!video) return
     if (video.paused) {
       pausedOnPurpose = false
       video.play()
+      flashPlayState(false)
     } else {
       pausedOnPurpose = true
       video.pause()
+      flashPlayState(true)
     }
   },
 
@@ -1446,6 +1451,34 @@ const introClock = {
  */
 let introVoice = null
 
+/**
+ * Play or pause, just pressed (on the screen, a key, Karaoke Controls or a
+ * media key): a circle in the middle of the song or its card, with what
+ * it's done in it, growing as it fades away. YouTube's own is hidden on the
+ * Player (see ytkn-player.css).
+ * @param {boolean} paused
+ */
+function flashPlayState(paused) {
+  const overlay = Player.overlayElement
+  if (!overlay?.isConnected) return
+  overlay.querySelector('.ytkn-play-flash')?.remove()
+  const flash = Utils.stringToDOM(`<div class="ytkn-play-flash" aria-hidden="true">${Icon(paused ? 'pause' : 'play')}</div>`)
+  flash.addEventListener('animationend', () => flash.remove())
+  overlay.append(flash)
+}
+
+// Tapping the song itself plays or pauses it (YouTube does that): the
+// circle for it too, once it has
+document.addEventListener('click', event => {
+  const video = Player.videoElement
+  if (!video || Player.titleCardActive || !Player.overlayElement?.isConnected) return
+  if (!(event.target instanceof Element) || !event.target.closest('.html5-video-player')) return
+  const was = video.paused
+  setTimeout(() => {
+    if (Player.videoElement === video && video.paused !== was) flashPlayState(video.paused)
+  }, 100)
+}, true)
+
 /** Is the song paused, or during its intro, the intro */
 function isPaused() {
   return Player.titleCardActive ? introClock.paused : !!Player.videoElement?.paused
@@ -1500,6 +1533,8 @@ async function showTitleCard(item, state) {
   const titleCardElement = Utils.stringToDOM(`<div class="ytkn-card-frame"><div class="ytkn-card-box">${titleCardHtml(item, state)}</div></div>`)
   // (under the toolbar, which stays usable)
   Player.overlayElement.querySelector('.ytkn-stage-toolbar').before(titleCardElement)
+  // Tapping it pauses it, or carries on, as tapping the song does
+  titleCardElement.addEventListener('click', () => Player.togglePlay())
   showIntroToolbar(true)
   Jingle.play(state.volume ?? 1)
 

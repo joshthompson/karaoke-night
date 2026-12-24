@@ -766,6 +766,10 @@
     "message": "डार्क मोड में जाएँ",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "खोज साफ़ करें",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "खोजें या लिंक पेस्ट करें",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -909,6 +913,10 @@
   "seasonValentines": {
     "message": "वैलेंटाइन डे",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "प्राइड",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "नतीजे",
@@ -1245,8 +1253,8 @@
     "message": "कार्ड की थीम"
   },
   "settingCardThemeInfo": {
-    "message": "हर गाने से पहले कार्ड कैसा दिखे। अपने-आप वैलेंटाइन डे पर, और हैलोवीन, क्रिसमस और नए साल के आसपास मौसम की थीम दिखाता है, और बाकी साल क्लासिक Karaoke Night कार्ड। आप अपनी थीम .zip फ़ाइल के रूप में जोड़ सकते हैं।",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "हर गाने से पहले कार्ड कैसा दिखे। अपने-आप वैलेंटाइन डे पर, प्राइड मंथ में, और हैलोवीन, क्रिसमस और नए साल के आसपास मौसम की थीम दिखाता है, और बाकी साल क्लासिक Karaoke Night कार्ड। आप अपनी थीम .zip फ़ाइल के रूप में जोड़ सकते हैं।",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "अपने-आप ($THEME$)",
@@ -2290,6 +2298,14 @@
   "popupCoffeeButton": {
     "message": "मुझे कॉफ़ी पिलाएँ",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "हमें बताएँ कि आपको कैसा लगा!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Chrome वेब स्टोर पर हमें रेटिंग दें",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "वापस",

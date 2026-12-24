@@ -766,6 +766,10 @@
     "message": "Byt till mörkt läge",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "Rensa sökningen",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "Sök eller klistra in länk",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -909,6 +913,10 @@
   "seasonValentines": {
     "message": "Alla hjärtans dag",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "Pride",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "Resultat",
@@ -1245,8 +1253,8 @@
     "message": "Korttema"
   },
   "settingCardThemeInfo": {
-    "message": "Hur kortet före varje låt ser ut. Automatiskt visar säsongens tema på alla hjärtans dag, kring halloween, kring jul och vid nyår, och det klassiska Karaoke Night-kortet resten av året. Du kan lägga till ett eget tema som en .zip-fil.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "Hur kortet före varje låt ser ut. Automatiskt visar säsongens tema på alla hjärtans dag, under Pridemånaden, kring halloween, kring jul och vid nyår, och det klassiska Karaoke Night-kortet resten av året. Du kan lägga till ett eget tema som en .zip-fil.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Automatiskt ($THEME$)",
@@ -2290,6 +2298,14 @@
   "popupCoffeeButton": {
     "message": "Bjud mig på en kaffe",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "Berätta vad du tycker!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Betygsätt oss i Chrome Web Store",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "Tillbaka",

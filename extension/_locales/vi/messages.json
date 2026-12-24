@@ -746,6 +746,10 @@
     "message": "Chuyển sang chế độ tối",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "Xóa tìm kiếm",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "Tìm kiếm hoặc dán link",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -889,6 +893,10 @@
   "seasonValentines": {
     "message": "Lễ Tình nhân",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "Pride",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "Kết quả",
@@ -1195,8 +1203,8 @@
     "message": "Giao diện thẻ"
   },
   "settingCardThemeInfo": {
-    "message": "Giao diện thẻ trước mỗi bài hát. Tự động dùng giao diện theo mùa vào dịp Lễ Tình nhân, Halloween, Giáng sinh và Năm mới, và thẻ Karaoke Night cổ điển vào thời gian còn lại trong năm. Bạn có thể thêm giao diện của riêng mình dưới dạng tệp .zip.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "Giao diện thẻ trước mỗi bài hát. Tự động dùng giao diện theo mùa vào dịp Lễ Tình nhân, Tháng Pride, Halloween, Giáng sinh và Năm mới, và thẻ Karaoke Night cổ điển vào thời gian còn lại trong năm. Bạn có thể thêm giao diện của riêng mình dưới dạng tệp .zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Tự động ($THEME$)",
@@ -2144,6 +2152,14 @@
   "popupCoffeeButton": {
     "message": "Mời mình một ly cà phê",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "Cho bọn mình biết bạn nghĩ gì nhé!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Đánh giá trên Cửa hàng Chrome trực tuyến",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "Quay lại",

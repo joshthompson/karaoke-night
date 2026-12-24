@@ -909,3 +909,44 @@ html.ytkn-drawer-resizing.ytkn-one-screen .ytkn-player-overlay {
     animation: none;
   }
 }
+
+/* Play or pause, just pressed: a circle in the middle of the song or its
+   card, growing as it fades away (see flashPlayState in player.mjs) */
+.ytkn-play-flash {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: clamp(56px, 14cqmin, 128px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  pointer-events: none;
+  animation: ytkn-play-flash 0.6s ease-out both;
+
+  svg {
+    width: 50%;
+    height: 50%;
+    fill: currentColor;
+  }
+}
+
+@keyframes ytkn-play-flash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytkn-play-flash {
+    animation-name: ytkn-play-flash-calm;
+  }
+
+  @keyframes ytkn-play-flash-calm {
+    0%, 100% { opacity: 0; transform: translate(-50%, -50%); }
+    20%, 50% { opacity: 1; transform: translate(-50%, -50%); }
+  }
+}

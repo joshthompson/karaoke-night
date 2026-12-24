@@ -846,6 +846,10 @@
     "message": "التبديل إلى المظهر الداكن",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "مسح البحث",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "ابحث أو الصق رابطًا",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -989,6 +993,10 @@
   "seasonValentines": {
     "message": "عيد الحب",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "الفخر",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "النتائج",
@@ -1445,8 +1453,8 @@
     "message": "تصميم البطاقة"
   },
   "settingCardThemeInfo": {
-    "message": "شكل البطاقة قبل كل أغنية. «تلقائي» يعرض تصميم الموسم في عيد الحب، وفي فترة الهالوين وعيد الميلاد ورأس السنة، وبطاقة Karaoke Night الكلاسيكية في باقي السنة. يمكنك إضافة تصميمك الخاص كملف ‎.zip.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "شكل البطاقة قبل كل أغنية. «تلقائي» يعرض تصميم الموسم في عيد الحب، وفي شهر الفخر، وفي فترة الهالوين وعيد الميلاد ورأس السنة، وبطاقة Karaoke Night الكلاسيكية في باقي السنة. يمكنك إضافة تصميمك الخاص كملف ‎.zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "تلقائي ($THEME$)",
@@ -2874,6 +2882,14 @@
   "popupCoffeeButton": {
     "message": "اشترِ لي قهوة",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "أخبرنا برأيك!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "قيّمنا على سوق Chrome الإلكتروني",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "رجوع",

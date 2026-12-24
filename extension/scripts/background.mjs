@@ -19,6 +19,8 @@
  *    they're an hour old.
  * 5. Puts "DEV" on the toolbar icon in an unpacked build (see Config.DEV),
  *    so it can't be mistaken for the one from the Chrome Web Store.
+ * 6. Turns off the copy from the Chrome Web Store, in an unpacked build, so
+ *    the two never run on YouTube at once (see turnOffStoreCopy).
  *
  * Messages:
  * - { type: 'ytkn-speak', text, voiceName?, lang?, volume? } answers with how it
@@ -54,6 +56,24 @@ if (Config.DEV) {
   chrome.action.setBadgeBackgroundColor({ color: '#e8590c' })
   chrome.action.setBadgeTextColor({ color: '#ffffff' })
   chrome.runtime.onStartup.addListener(() => {})
+  turnOffStoreCopy()
+}
+
+/**
+ * With the store's copy installed too, both would put their Karaoke Controls
+ * and styles on YouTube's pages. The unpacked build always wins: it turns the
+ * store's copy off as it starts, and again if it's turned back on or
+ * installed. Turn it back on at chrome://extensions once the unpacked build
+ * is off or removed. Only the unpacked build can: the "management"
+ * permission is taken out of the store's zip (see tools/package.sh).
+ */
+function turnOffStoreCopy() {
+  if (!chrome.management) return
+  const turnOff = () => chrome.management.setEnabled(Config.STORE_ID, false).catch(() => {}) // (Not installed)
+  turnOff()
+  const ifStoreCopy = info => { if (info.id === Config.STORE_ID && info.enabled) turnOff() }
+  chrome.management.onEnabled.addListener(ifStoreCopy)
+  chrome.management.onInstalled.addListener(ifStoreCopy)
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

@@ -73,6 +73,9 @@ const SEASONAL = [
     id: 'PLPnYnrYl7-6y5eGJpb_8INJC2IBFZbpUp', season: 'seasonValentines', from: [2, 10], to: [2, 18],
     languages: { hi: 'PLiNOWmcC25BnhHEJ8Ejl1UBIvIqExs7DE' },
   },
+  // Pride month, all June
+  { id: 'PL8D4Iby0Bmm8JKpuXNscifeVJxONw0zEW', season: 'seasonPride', from: [6, 1], to: [6, 30] },
+  { id: 'PLBXUDwJU8lxGdMhogpSoWovVUOk_FP4QI', season: 'seasonPride', from: [6, 1], to: [6, 30] },
 ]
 
 /** How long a playlist's title and picture are kept before they're fetched again */

@@ -297,6 +297,11 @@ html.ytkn-kiosk-open::view-transition-new(*) {
     display: none;
   }
 
+  /* No room in the bottom row for About (it's in the popup too) */
+  .ytkn-kiosk-rail-btn[ytkn-action="about"] {
+    display: none;
+  }
+
   /* (Inside the rail, to outdo the rail's own logo rule further down) */
   .ytkn-kiosk-rail .ytkn-kiosk-logo {
     grid-column: 1;
@@ -622,11 +627,42 @@ html.ytkn-kiosk-open::view-transition-new(*) {
       color: var(--c-dim);
     }
 
+    /* (The box's own ×: ours is always there while something's typed, see
+       .ytkn-kiosk-search-clear) */
     &::-webkit-search-cancel-button {
-      filter: invert(var(--c-invert)) opacity(0.5);
-      cursor: pointer;
+      display: none;
     }
   }
+}
+
+/* Clears the search, at the end of the box, while there's something in it */
+.ytkn-kiosk-search-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-muted);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--c-hover);
+    color: var(--c-text);
+  }
+
+  .ytkn-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ytkn-kiosk-search-bar:has(input:placeholder-shown) .ytkn-kiosk-search-clear {
+  display: none;
 }
 
 .ytkn-kiosk-select.ytkn-kiosk-search-kind {

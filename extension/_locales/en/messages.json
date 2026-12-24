@@ -785,6 +785,10 @@
     "message": "Switch to dark mode",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "Clear search",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "Search or paste a link",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -928,6 +932,10 @@
   "seasonValentines": {
     "message": "Valentine's",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "Pride",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "Results",
@@ -1282,8 +1290,8 @@
     "description": "In the settings, under the heading Karaoke Host Mode (settingIntro): how the title card looks (its theme): Automatic (cardThemeAutomatic), Karaoke Night (a name, the same in every language), the seasonal and other themes that come with the extension, and the host's own."
   },
   "settingCardThemeInfo": {
-    "message": "How the card before each song looks. Automatic is the season's theme on Valentine's Day, around Halloween, around Christmas and at New Year, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "How the card before each song looks. Automatic is the season's theme on Valentine's Day, in Pride month, around Halloween, around Christmas and at New Year, and the classic Karaoke Night card the rest of the year. You can add your own theme as a .zip file.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Automatic ($THEME$)",
@@ -2329,7 +2337,7 @@
   },
   "popupAbout": {
     "message": "About",
-    "description": "Link"
+    "description": "Link in the popup, and the button in the Kiosk's side rail (and its tooltip, and the title of the dialog it opens). Keep it short."
   },
   "popupAboutText": {
     "message": "Karaoke Night (for YouTube) is an open source extension made by Josh Thompson.",
@@ -2346,6 +2354,14 @@
   "popupCoffeeButton": {
     "message": "Buy me a coffee",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "Let us know what you think!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Rate us on the Chrome Web Store",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "Back",

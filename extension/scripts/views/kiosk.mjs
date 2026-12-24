@@ -17,6 +17,7 @@ import { Theme } from '../theme.mjs'
 import { titleCardHtml } from '../title-card.mjs'
 import { CardThemes } from '../card-themes.mjs'
 import { SettingsModal } from './settings-modal.mjs'
+import { AboutModal } from './about-modal.mjs'
 import { AddPlaylistModal } from './add-playlist-modal.mjs'
 import { Playlists } from '../playlists.mjs'
 import { MAKING_STEPS, Requests } from '../requests.mjs'
@@ -226,6 +227,7 @@ function build() {
         <div class="ytkn-kiosk-actions">
           <button class="ytkn-kiosk-rail-btn" ytkn-action="settings" title="${t('kioskSettings')}">${Icon('settings')}<span>${t('kioskSettings')}</span></button>
           <button class="ytkn-kiosk-rail-btn" ytkn-action="help" title="${t('popupSetupTitle')}">${Icon('help')}<span>${t('kioskHelp')}</span></button>
+          <button class="ytkn-kiosk-rail-btn" ytkn-action="about" title="${t('popupAbout')}">${Icon('info')}<span>${t('popupAbout')}</span></button>
           ${drawer
             // One screen's drawer: just Exit, to Karaoke Controls (light or
             // dark's in the settings, and ending the night is there), then
@@ -244,6 +246,8 @@ function build() {
           <label class="ytkn-kiosk-search-bar">
             ${Icon('search')}
             <input type="search" name="query" placeholder="${t('kioskSearchPlaceholder')}" autocomplete="off" />
+            <!-- Only while there's something in the box (see the CSS) -->
+            <button type="button" class="ytkn-kiosk-search-clear" ytkn-search-clear title="${t('kioskSearchClear')}" aria-label="${t('kioskSearchClear')}">${Icon('close')}</button>
           </label>
           <div class="ytkn-kiosk-select ytkn-kiosk-search-kind">
             <select name="kind" aria-label="${t('kioskSearchKind')}" title="${t('kioskSearchKind')}">
@@ -735,6 +739,7 @@ function bindRail(element) {
   // The host's seen that YouTube's changed something: until the next sign
   element.querySelector('[ytkn-action=youtube-changed-dismiss]').addEventListener('click', () => YouTubeChanges.dismiss())
   element.querySelector('[ytkn-action=settings]')?.addEventListener('click', () => SettingsModal(() => renderResults()))
+  element.querySelector('[ytkn-action=about]').addEventListener('click', () => AboutModal())
   element.querySelector('[ytkn-action=theme]')?.addEventListener('click', async () => {
     const state = await State.load()
     State.update({ theme: resolvedTheme(state) === 'dark' ? 'light' : 'dark' })
@@ -852,7 +857,7 @@ function bindSearch(element) {
   })
   input.addEventListener('input', () => {
     clearTimeout(debounce)
-    // Emptied (or cleared with its ×): back to Home, straight away
+    // Emptied (or cleared with the ×): back to Home, straight away
     if (!input.value.trim()) {
       if (ui.query || ui.list || ui.playlist) goHome()
       return
@@ -860,6 +865,13 @@ function bindSearch(element) {
     // (Not while YouTube wants its check done: only when asked, with Enter)
     if (ui.checking || input.value.trim().length < TYPED_SEARCH.least) return
     debounce = setTimeout(() => runSearch(input.value), TYPED_SEARCH.after)
+  })
+  // Its ×: emptied, back to Home (as emptying it by hand does), ready to type again
+  form.querySelector('[ytkn-search-clear]').addEventListener('click', event => {
+    event.preventDefault()
+    input.value = ''
+    input.dispatchEvent(new Event('input'))
+    input.focus()
   })
   kind.addEventListener('change', () => {
     ui.kind = /** @type {YTKNSearchFor} */ (kind.value)

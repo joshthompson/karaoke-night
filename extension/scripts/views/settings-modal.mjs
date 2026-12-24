@@ -141,6 +141,10 @@ export async function SettingsModal(onPlaylistsChange) {
         <button type="button" class="ytkn-add-btn" ytkn-action="test-voice" title="${t('voiceTestTitle')}">${t('voiceTest')}</button>
       </div>
       ${SETTINGS.some(setting => setting.group === 'experiments') ? `${heading('settingsExperiments')}${switchRows('experiments')}` : ''}
+      <!-- To say thanks: a link out, apart from the settings and from Done -->
+      <div class="ytkn-settings-coffee">
+        <a class="ytkn-kiosk-text-btn" href="https://buymeacoffee.com/joshandalisa" target="_blank" rel="noopener">${Icon('coffee')}${t('popupCoffeeButton')}${Icon('open')}</a>
+      </div>
       <footer class="ytkn-add-actions">
         <span class="ytkn-add-spacer"></span>
         <button type="submit" class="ytkn-add-btn ytkn-add-btn-primary">${t('done')}</button>

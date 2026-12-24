@@ -746,6 +746,10 @@
     "message": "切換為深色模式",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "清除搜尋",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "搜尋或貼上連結",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -889,6 +893,10 @@
   "seasonValentines": {
     "message": "情人節",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "驕傲月",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "搜尋結果",
@@ -1195,8 +1203,8 @@
     "message": "標題卡主題"
   },
   "settingCardThemeInfo": {
-    "message": "每首歌前顯示的標題卡樣式。「自動」會在情人節、萬聖節、聖誕節和新年期間使用節日主題，其他時間使用經典的 Karaoke Night 標題卡。你也可以用 .zip 檔加入自己的主題。",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "每首歌前顯示的標題卡樣式。「自動」會在情人節、驕傲月、萬聖節、聖誕節和新年期間使用節日主題，其他時間使用經典的 Karaoke Night 標題卡。你也可以用 .zip 檔加入自己的主題。",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "自動（$THEME$）",
@@ -2144,6 +2152,14 @@
   "popupCoffeeButton": {
     "message": "請我喝杯咖啡",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "告訴我們你的想法！",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "到 Chrome 線上應用程式商店評分",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "返回",

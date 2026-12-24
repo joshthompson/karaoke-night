@@ -14,6 +14,7 @@
 import { test, expect } from '../support/fixtures.mjs'
 import { openYouTube, skipIfBlocked, blockedTextReason, attachEvidence } from '../support/youtube.mjs'
 import { captureYouTubeData, saveNewLayouts } from '../support/youtube-fixtures.mjs'
+import { extractInitialData } from '../../extension/scripts/youtube-data.mjs'
 
 /** A video that's been on YouTube since 2009 and isn't going anywhere */
 const STABLE_VIDEO = 'dQw4w9WgXcQ'
@@ -72,8 +73,7 @@ async function expectGoodVideos(videos, atLeast) {
 async function explainEmpty(world, path) {
   const html = await world.run(async (mod, path) => (await fetch(path, { credentials: 'include' })).text(), path)
   skipIfBlocked(blockedTextReason(html))
-  const initialData = html.match(/(?:var\s+ytInitialData|window\["ytInitialData"\])\s*=\s*(\{.*?\});<\/script>/s)?.[1]
-  await attachEvidence('ytInitialData.json', initialData ?? '(no ytInitialData in the page)')
+  await attachEvidence('ytInitialData.json', extractInitialData(html) ?? '(no ytInitialData where the extension looks for it: see page.html)')
   await attachEvidence('page.html', html)
 }
 

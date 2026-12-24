@@ -846,6 +846,10 @@
     "message": "Newid i'r modd tywyll",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "Clirio'r chwilio",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "Chwiliwch neu gludwch ddolen",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -989,6 +993,10 @@
   "seasonValentines": {
     "message": "Dydd San Ffolant",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "Balchder",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "Canlyniadau",
@@ -1445,8 +1453,8 @@
     "message": "Thema’r cerdyn"
   },
   "settingCardThemeInfo": {
-    "message": "Sut mae’r cerdyn cyn pob cân yn edrych. Mae Awtomatig yn dangos thema’r tymor ar Ddydd San Ffolant, adeg Calan Gaeaf, adeg y Nadolig ac adeg y Calan, a cherdyn clasurol Karaoke Night weddill y flwyddyn. Gallwch ychwanegu eich thema eich hun fel ffeil .zip.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "Sut mae’r cerdyn cyn pob cân yn edrych. Mae Awtomatig yn dangos thema’r tymor ar Ddydd San Ffolant, ym Mis Balchder, adeg Calan Gaeaf, adeg y Nadolig ac adeg y Calan, a cherdyn clasurol Karaoke Night weddill y flwyddyn. Gallwch ychwanegu eich thema eich hun fel ffeil .zip.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Awtomatig ($THEME$)",
@@ -2874,6 +2882,14 @@
   "popupCoffeeButton": {
     "message": "Prynu coffi i mi",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "Rhowch wybod i ni beth yw eich barn!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Rhowch sgôr i ni ar Chrome Web Store",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "Yn ôl",

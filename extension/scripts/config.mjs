@@ -5,6 +5,8 @@ export const Config = {
    * installs.
    */
   DEV: !('update_url' in chrome.runtime.getManifest()),
+  /** The extension's ID on the Chrome Web Store, which an unpacked build turns off (see turnOffStoreCopy in background.mjs) */
+  STORE_ID: 'aldjnjfppicbnnoekcadknceoafeaaik',
   /** How often the Kiosk and Player run (ordinary YouTube tabs don't: see youtube.mjs) */
   ON_INTERVAL: 100,
   /**

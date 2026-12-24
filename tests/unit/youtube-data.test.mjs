@@ -72,6 +72,41 @@ test('finds ytInitialData by its braces, whatever follows it', () => {
   assert.equal(extractJson('var x = {"broken": ', /var x = /), null)
 })
 
+/**
+ * The ways YouTube puts ytInitialData in its pages. Which one someone gets
+ * can differ from visitor to visitor, so all of them have to work.
+ * @type {Record<string, (json: string) => string>}
+ */
+const PAGES = {
+  'in a script': json => `<script nonce="n">var ytInitialData = ${json};</script>`,
+  'on window': json => `<script nonce="n">window["ytInitialData"] = ${json};</script>`,
+  // (Since December 2026. The script after it is YouTube's own, reading it.)
+  'in an element of its own': json => `<script id="yt-initial-data" type="application/json" nonce="n">${json}</script>`
+    + '<script nonce="n">var ytDataEl = document.getElementById(\'yt-initial-data\'); if (ytDataEl) {try {window[\'ytInitialData\'] = JSON.parse(ytDataEl.textContent);} catch (e) {}}</script>',
+}
+
+for (const [where, page] of Object.entries(PAGES)) {
+  test(`finds ytInitialData ${where}, for every layout of search results and playlists`, () => {
+    const kept = fixtures.filter(fixture => ['search', 'playlists', 'playlist'].includes(fixture.kind))
+    assert.ok(kept.length > 0)
+    for (const { file, data } of kept) {
+      const html = `<html><script>ytcfg.set({"a":1});</script>${page(JSON.stringify(data).replaceAll('<', '\\u003c'))}</html>`
+      assert.deepEqual(extractInitialData(html), data, file)
+    }
+  })
+}
+
+test('finds ytInitialData\'s own element however its attributes are written, and only that element', () => {
+  assert.deepEqual(extractInitialData('<script type="application/json" id=\'yt-initial-data\'>\n {"a":"}"}\n</script>'), { a: '}' })
+  assert.deepEqual(extractInitialData('<script id=yt-initial-data>{"a":1}</script>'), { a: 1 })
+  assert.equal(extractInitialData('<script id="yt-initial-data-2">{"a":1}</script>'), null)
+  assert.equal(extractInitialData('<script data-id="yt-initial-data">{"a":1}</script>'), null)
+  assert.equal(extractInitialData('<script id="yt-initial-data"></script>'), null)
+  // An empty or broken one of either doesn't stop the other being read
+  assert.deepEqual(extractInitialData('<script>var ytInitialData = null;</script><script id="yt-initial-data">{"a":1}</script>'), { a: 1 })
+  assert.deepEqual(extractInitialData('<script id="yt-initial-data"></script><script>var ytInitialData = {"a":1};</script>'), { a: 1 })
+})
+
 test('reads lengths and YouTube\'s text', () => {
   assert.equal(durationSeconds('3:05'), 185)
   assert.equal(durationSeconds('1:02:03'), 3723)

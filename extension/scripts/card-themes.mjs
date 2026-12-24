@@ -27,7 +27,7 @@ export const AUTOMATIC = 'auto'
 /** The classic card's ID */
 export const CLASSIC = 'karaoke-night'
 /** The themes in extension/themes/, in the order they're listed */
-const BUILT_IN = ['christmas', 'new-years-eve', 'halloween', 'valentines', 'blue-screen', 'stage', 'festival']
+const BUILT_IN = ['christmas', 'new-years-eve', 'halloween', 'valentines', 'pride', 'blue-screen', 'stage', 'festival']
 
 /** Messages a card can show with <ytkn-text key="...">, besides its own words */
 const MESSAGES = ['titleCardPresenting', 'titleCardPerformedBy', 'lastSongOfNight', 'titleCardSingerLabel', 'titleCardSongLabel', 'titleCardVolume']

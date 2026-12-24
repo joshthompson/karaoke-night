@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "pride",
+  "name": "Pride",
+  "names": {
+    "ar": "الفخر", "cy": "Balchder", "de": "Pride", "es": "Orgullo", "fr": "Fiertés",
+    "hi": "प्राइड", "id": "Pride", "it": "Pride", "ja": "プライド", "ko": "프라이드",
+    "nl": "Pride", "pl": "Pride", "pt_BR": "Orgulho", "pt_PT": "Orgulho", "ru": "Прайд",
+    "sv": "Pride", "th": "ไพรด์", "tr": "Onur", "vi": "Tự hào", "zh_TW": "驕傲"
+  },
+  "season": { "from": "06-01", "to": "06-30" },
+  "card": "card.html",
+  "style": "theme.css",
+  "fonts": [
+    { "family": "Pixelify Sans", "file": "assets/fonts/pixelify-sans.woff2", "weight": "400 700" }
+  ],
+  "cover": {
+    "layers": [
+      { "image": "assets/scene.png" },
+      { "image": "assets/flag-rainbow-still.png", "x": 144, "y": 172, "width": 96, "height": 84 },
+      { "image": "assets/flag-trans-still.png", "x": 1040, "y": 220, "width": 96, "height": 84, "flip": true },
+      { "image": "assets/crowd-left.png", "y": 544, "height": 176 },
+      { "image": "assets/crowd-right.png", "y": 544, "height": 176 },
+      { "rect": [216, 112, 848, 360], "radius": 20, "fill": "#e40303" },
+      { "rect": [226, 122, 828, 340], "radius": 16, "fill": "#ff8c00" },
+      { "rect": [236, 132, 808, 320], "radius": 13, "fill": "#ffed00" },
+      { "rect": [246, 142, 788, 300], "radius": 10, "fill": "#008026" },
+      { "rect": [256, 152, 768, 280], "radius": 8, "fill": "#004dff" },
+      { "rect": [266, 162, 748, 260], "radius": 6, "fill": "#750787" },
+      { "rect": [276, 172, 728, 240], "radius": 4, "fill": "#2b1846" },
+      { "text": "brand", "x": 640, "y": 240, "maxWidth": 640, "size": 80, "font": "Pixelify Sans", "weight": "700", "fill": "#ffe08a", "outline": "#231433", "outlineWidth": 7 },
+      { "text": "line", "x": 640, "y": 340, "maxWidth": 680, "size": 96, "font": "Pixelify Sans", "weight": "700", "fill": "#ffffff", "outline": "#231433", "outlineWidth": 8, "uppercase": true }
+    ]
+  }
+}

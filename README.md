@@ -71,7 +71,7 @@ A TV on its own, or a laptop everyone gathers round: click the extension's icon 
 - **Stats**: this session and all time, with charts.
 - **Now playing** (right): a muted preview of the big screen, play and pause (or tap the preview), restart, skip, the song's speed and key, the volume, and settings for the intro card (and how it looks: its **Card theme**) and the up next bar.
 
-The **Card theme** is Automatic to start with: Valentine's Day's card on 14 February, Halloween's through October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January, and the classic Karaoke Night card the rest of the year. Any of them can be picked all year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
+The **Card theme** is Automatic to start with: Valentine's Day's card on 14 February, Pride's through June, Halloween's through October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January, and the classic Karaoke Night card the rest of the year. Any of them can be picked all year. There's also Blue Screen, Stage and Festival, and you can add your own as a .zip file: see [Make a card theme](https://joshthompson.github.io/karaoke-night/themes.html), which has a prompt for an AI agent to help.
 
 On a smaller window Karaoke Controls pack into two columns, and in a narrow one the panels become tabs along the bottom.
 

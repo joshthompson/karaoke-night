@@ -91,14 +91,28 @@ export function extractJson(html, marker) {
 }
 
 /**
- * A page's ytInitialData
+ * Where YouTube puts ytInitialData in its pages: in a script, or (tried out
+ * on some visitors since December 2026) as JSON in an element of its own,
+ * <script id="yt-initial-data" type="application/json">
+ */
+const INITIAL_DATA = [
+  /(?:var\s+ytInitialData|window\["ytInitialData"\])\s*=\s*/,
+  /<script\b[^>]*\sid=(["']?)yt-initial-data\1(?:\s[^>]*)?>\s*/,
+]
+
+/**
+ * A page's ytInitialData, wherever in the page it is (see INITIAL_DATA)
  * @param {string} html
  * @returns {any}
  */
 export function extractInitialData(html) {
   // Matched by its braces (see extractJson), not by what YouTube happens to
   // put after it in the script, which it can change
-  return extractJson(html, /(?:var\s+ytInitialData|window\["ytInitialData"\])\s*=\s*/)
+  for (const marker of INITIAL_DATA) {
+    const data = extractJson(html, marker)
+    if (data) return data
+  }
+  return null
 }
 
 /**

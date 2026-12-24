@@ -746,6 +746,10 @@
     "message": "ダークモードに切り替える",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "検索をクリア",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "検索またはリンクを貼り付け",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -889,6 +893,10 @@
   "seasonValentines": {
     "message": "バレンタインデー",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "プライド",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "検索結果",
@@ -1195,8 +1203,8 @@
     "message": "カードのテーマ"
   },
   "settingCardThemeInfo": {
-    "message": "曲の前に出るカードの見た目です。「自動」にすると、バレンタインデー、ハロウィン、クリスマス、年末年始の時期は季節のテーマ、それ以外はクラシックな Karaoke Night のカードになります。自作のテーマを .zip ファイルで追加することもできます。",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "曲の前に出るカードの見た目です。「自動」にすると、バレンタインデー、プライド月間、ハロウィン、クリスマス、年末年始の時期は季節のテーマ、それ以外はクラシックな Karaoke Night のカードになります。自作のテーマを .zip ファイルで追加することもできます。",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "自動（$THEME$）",
@@ -2144,6 +2152,14 @@
   "popupCoffeeButton": {
     "message": "コーヒーをごちそうする",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "感想を聞かせてね！",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Chrome ウェブストアで評価する",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "戻る",

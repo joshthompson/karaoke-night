@@ -93,6 +93,9 @@
 /* The sign: a valentine, rose red with a pink edge, in white lace */
 .val-sign {
   top: calc(24 * var(--u));
+  /* (Its red and lace stay behind its words, not behind the scene, even
+     when it isn't animated) */
+  isolation: isolate;
   left: calc(68 * var(--u));
   width: calc(184 * var(--u));
   box-sizing: border-box;

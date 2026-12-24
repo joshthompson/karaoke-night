@@ -22,13 +22,16 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R extension/. "$stage"
 
-# The store's copy is named without "[DEV] ", and must be
+# The store's copy is named without "[DEV] ", and must be. Nor does it ask
+# for "management": only the unpacked build needs it, to turn the store's
+# copy off while it runs (see turnOffStoreCopy in background.mjs)
 node -e '
   const fs = require("fs")
   const path = process.argv[1]
   const manifest = JSON.parse(fs.readFileSync(path, "utf8"))
   manifest.name = manifest.name.replace(/^\[DEV\] /, "")
   if (/DEV/.test(manifest.name)) throw new Error(`The manifest is still named "${manifest.name}"`)
+  manifest.permissions = manifest.permissions.filter(permission => permission !== "management")
   fs.writeFileSync(path, JSON.stringify(manifest, null, 2) + "\n")
 ' "$stage/manifest.json"
 

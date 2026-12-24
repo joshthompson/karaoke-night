@@ -1944,6 +1944,35 @@ body {
   animation: wiggle 0.5s ease-in-out;
 }
 
+/* Buy me a coffee, always in the top corner as the page scrolls */
+.coffee-float {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffdd00;
+  color: #140a26;
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.8);
+  transition: translate 0.2s, box-shadow 0.2s;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    translate: 0 -2px;
+    box-shadow: 0 12px 24px -10px rgb(0 0 0 / 0.9);
+    animation: wiggle 0.5s ease-in-out;
+  }
+}
+
 /* Confetti over the whole page (the logo's) */
 canvas.confetti {
   position: fixed;

@@ -9,6 +9,7 @@ async function init() {
   render()
   renderLanguages()
   document.querySelector('.language-icon').innerHTML = Icon('language')
+  document.querySelector('.review-icon').innerHTML = Icon('star')
   const languageSelect = document.querySelector('[ytkn-action=language]')
   languageSelect.addEventListener('change', () => setLanguage(languageSelect.value))
   // Everything here again, in the new language

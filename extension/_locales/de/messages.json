@@ -766,6 +766,10 @@
     "message": "Zum dunklen Modus wechseln",
     "description": "Tooltip"
   },
+  "kioskSearchClear": {
+    "message": "Suche leeren",
+    "description": "Tooltip (and name for screen readers) of the × at the end of the search box, shown while something's typed in it: empties it, back to what's shown before searching"
+  },
   "kioskSearchPlaceholder": {
     "message": "Suchen oder Link einfügen",
     "description": "Placeholder of the search box: search for songs, or paste a link to a YouTube video. It shares the box with a dropdown, so keep it short (about 25 characters at most)."
@@ -909,6 +913,10 @@
   "seasonValentines": {
     "message": "Valentinstag",
     "description": "Label on a playlist that only shows around Valentine's Day (10 to 18 February)"
+  },
+  "seasonPride": {
+    "message": "Pride",
+    "description": "Label on a playlist that only shows in June, Pride month (LGBTQ+ Pride)"
   },
   "searchResults": {
     "message": "Ergebnisse",
@@ -1245,8 +1253,8 @@
     "message": "Karten-Design"
   },
   "settingCardThemeInfo": {
-    "message": "So sieht die Karte vor jedem Song aus. Automatisch zeigt am Valentinstag, um Halloween, um Weihnachten und an Silvester und Neujahr das Design der Saison und den Rest des Jahres die klassische Karaoke-Night-Karte. Du kannst auch ein eigenes Design als .zip-Datei hinzufügen.",
-    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
+    "message": "So sieht die Karte vor jedem Song aus. Automatisch zeigt am Valentinstag, im Pride-Monat, um Halloween, um Weihnachten und an Silvester und Neujahr das Design der Saison und den Rest des Jahres die klassische Karaoke-Night-Karte. Du kannst auch ein eigenes Design als .zip-Datei hinzufügen.",
+    "description": "Tooltip of the (i) by settingCardTheme in the Kiosk's settings. The card is the title card shown before each song. Valentine's Day's theme is on 14 February, Pride's through June (Pride month, LGBTQ+ Pride), Halloween's in October, Christmas's from 1 to 26 December, New Year's Eve's on 31 December and 1 January."
   },
   "cardThemeAutomatic": {
     "message": "Automatisch ($THEME$)",
@@ -2290,6 +2298,14 @@
   "popupCoffeeButton": {
     "message": "Spendier mir einen Kaffee",
     "description": "Image description of the donation button"
+  },
+  "aboutFeedback": {
+    "message": "Sag uns, was du denkst!",
+    "description": "About, in the popup and the Kiosk: above aboutReview"
+  },
+  "aboutReview": {
+    "message": "Bewerte uns im Chrome Web Store",
+    "description": "About, in the popup and the Kiosk: button that opens the extension's reviews on the Chrome Web Store"
   },
   "popupBack": {
     "message": "Zurück",
