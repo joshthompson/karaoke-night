@@ -998,6 +998,26 @@ Playlists.onInfo(() => {
 })
 
 /**
+ * Draws the search panel, keeping the pictures already there: a new one,
+ * even of the same picture, can be blank for a frame before it's painted, so
+ * they'd all flicker each time it's drawn again
+ * @param {HTMLElement} container
+ * @param {string} html
+ */
+function drawResults(container, html) {
+  /** @type {Map<string, HTMLImageElement[]>} Those that have loaded, by their HTML (one may be there twice) */
+  const loaded = new Map()
+  for (const image of container.querySelectorAll('img')) {
+    if (image.complete && image.naturalWidth) loaded.set(image.outerHTML, [...(loaded.get(image.outerHTML) ?? []), image])
+  }
+  container.innerHTML = html
+  for (const image of container.querySelectorAll('img')) {
+    const same = loaded.get(image.outerHTML)?.shift()
+    if (same) image.replaceWith(same)
+  }
+}
+
+/**
  * The search panel: search results; or Home, its lists sharing the room; or
  * one of those lists, open in full; or a playlist
  */
@@ -1009,26 +1029,26 @@ async function renderResults() {
     const playlist = ui.playlist
     const state = await State.load()
     if (ui.playlist !== playlist) return
-    container.innerHTML = playlistHtml(playlist, state)
+    drawResults(container, playlistHtml(playlist, state))
     return maybeLoadMore(container)
   }
   if (ui.query) {
     if (ui.loading) {
-      container.innerHTML = `<div class="ytkn-kiosk-empty">${t('searching')}</div>`
+      drawResults(container, `<div class="ytkn-kiosk-empty">${t('searching')}</div>`)
       return
     }
     if (ui.playlistResults) {
       const state = await State.load()
       // (unless the search, or what's open, changed meanwhile)
       if (!ui.playlistResults || ui.playlist) return
-      container.innerHTML = `<h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>${foundPlaylistsHtml(ui.playlistResults, state)}`
+      drawResults(container, `<h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>${foundPlaylistsHtml(ui.playlistResults, state)}`)
       return
     }
-    container.innerHTML = `
+    drawResults(container, `
       <h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>
       ${resultsHtml()}
       ${moreButton(!ui.error && !!ui.more)}
-    `
+    `)
     return maybeLoadMore(container)
   }
 
@@ -1043,22 +1063,22 @@ async function renderResults() {
     .filter(video => video && !seen.has(video.id) && seen.add(video.id))
 
   if (list === null) {
-    container.innerHTML = homeHtml(state)
+    drawResults(container, homeHtml(state))
     return fitHome(container)
   }
   if (list === 'requests') {
-    container.innerHTML = crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons(state) }) + requestRowsHtml(state)
+    drawResults(container, crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons(state) }) + requestRowsHtml(state))
     fitRequestsHeading(container)
   } else if (list === 'again') {
-    container.innerHTML = crumbsHtml(LIST_NAMES.again()) + (
+    drawResults(container, crumbsHtml(LIST_NAMES.again()) + (
       recentSongs.map((video, i) => resultRow(video, i, 'again')).join('') ||
       `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
-    )
+    ))
   } else if (list === 'playlists') {
     const add = `<button class="ytkn-kiosk-text-btn" ytkn-results-action="add-playlist">${Icon('add')} ${t('playlistAdd')}</button>`
-    container.innerHTML = crumbsHtml(LIST_NAMES.playlists(), { end: add }) + playlistRowsHtml(state)
+    drawResults(container, crumbsHtml(LIST_NAMES.playlists(), { end: add }) + playlistRowsHtml(state))
   } else {
-    container.innerHTML = crumbsHtml(LIST_NAMES.popular()) + resultsHtml() + moreButton(!ui.loading && !ui.error && !!ui.more)
+    drawResults(container, crumbsHtml(LIST_NAMES.popular()) + resultsHtml() + moreButton(!ui.loading && !ui.error && !!ui.more))
   }
   maybeLoadMore(container)
 }
