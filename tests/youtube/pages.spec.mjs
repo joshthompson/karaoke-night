@@ -306,6 +306,9 @@ test.describe('Moving between YouTube pages', () => {
  */
 test.describe('YouTube Music', () => {
   const MUSIC = 'https://music.youtube.com'
+  // Not the songs its search box suggests, in the header: they're the same
+  // element, but have no ⋮, and the extension leaves the header alone
+  const RESULT_ROWS = 'ytmusic-responsive-list-item-renderer:not(ytmusic-nav-bar *)'
 
   test('the Karaoke button in YouTube Music\'s header', async ({ karaoke }) => {
     const page = karaoke.page
@@ -320,12 +323,12 @@ test.describe('YouTube Music', () => {
     const page = karaoke.page
     await openYouTube(page, `${MUSIC}/search?q=abba`)
     await karaoke.recordYouTubeVersion()
-    await page.locator('ytmusic-responsive-list-item-renderer a[href*="watch?v="]').first().waitFor({ state: 'attached', timeout: 20000 })
+    await page.locator(`${RESULT_ROWS} a[href*="watch?v="]`).first().waitFor({ state: 'attached', timeout: 20000 })
     await page.waitForTimeout(1500)
     const world = await karaoke.world()
-    const result = await world.run(async mod => {
+    const result = await world.run(async (mod, resultRows) => {
       const { VideoCards } = await mod('video-cards.mjs')
-      const rows = [...document.querySelectorAll('ytmusic-responsive-list-item-renderer')]
+      const rows = [...document.querySelectorAll(resultRows)]
         .filter(row => row.querySelector('a[href*="watch?v="]'))
         .slice(0, 8)
       const read = []
@@ -341,7 +344,7 @@ test.describe('YouTube Music', () => {
         }
       }
       return { read, marked }
-    })
+    }, RESULT_ROWS)
     const problems = result.read.filter(row => row.html)
     if (problems.length) await attachEvidence('music-rows-not-read.json', problems)
     expect(result.read.length, 'songs found').toBeGreaterThanOrEqual(4)
@@ -352,6 +355,8 @@ test.describe('YouTube Music', () => {
     expect(videos.filter(video => video.channel).length, 'songs with their artist').toBeGreaterThanOrEqual(Math.ceil(videos.length * 0.6))
 
     expect(result.marked, 'a song with a ⋮ button').toBe(true)
+    // YouTube Music gives a row's ⋮ no width until the mouse is over the row
+    await page.locator(RESULT_ROWS).filter({ has: page.locator('[data-ytkn-test-menu]') }).hover()
     const menu = await openMenu(page, world, page.locator('[data-ytkn-test-menu]'))
     test.info().annotations.push({ type: 'menu', description: `YouTube Music search: ${menu.kind}` })
     expect(menu.label).toBe(await karaoke.message('menuStartSession'))
