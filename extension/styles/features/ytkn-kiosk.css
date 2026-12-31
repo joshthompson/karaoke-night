@@ -988,6 +988,113 @@ html.ytkn-kiosk-open::view-transition-new(*) {
   }
 }
 
+/* The requests playlist's link, to copy (requestsLinkHtml in kiosk.mjs):
+   a quiet field over the requests, Copy link at its end */
+.ytkn-kiosk-link {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  margin: 8px;
+  padding-inline-start: 12px;
+  border-radius: 8px;
+  background: var(--c-raised);
+
+  &:has(input:focus) {
+    outline: 1px solid #3ea6ff;
+  }
+
+  /* Under a few words (no requests yet), it's in the middle, as they are */
+  .ytkn-kiosk-empty + & {
+    width: min(100% - 32px, 300px);
+    margin: 0 auto 8px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--c-muted);
+    font: inherit;
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+
+  .ytkn-kiosk-text-btn {
+    flex-shrink: 0;
+    height: 100%;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--c-text) !important;
+    font-size: 12px !important;
+
+    &:hover {
+      background: var(--c-hover);
+    }
+  }
+}
+
+.ytkn-kiosk-section .ytkn-kiosk-empty:has(+ .ytkn-kiosk-link) {
+  padding-bottom: 12px;
+}
+
+/* How many requests are waiting, Auto accept and refresh, in the requests
+   heading: on a line of their own under it when it's too narrow for them (see
+   fitRequestsHeading in kiosk.mjs, which measures it, so nothing in it may
+   shrink or wrap but the name in an open list's path) */
+.ytkn-kiosk-request-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(.ytkn-kiosk-heading, .ytkn-kiosk-crumbs-path):has(> .ytkn-kiosk-request-options) {
+  white-space: nowrap;
+
+  > :not(.ytkn-kiosk-crumb-current) {
+    flex-shrink: 0;
+  }
+
+  &.ytkn-kiosk-tight {
+    flex-wrap: wrap;
+    row-gap: 4px;
+
+    > .ytkn-kiosk-request-options {
+      order: 1;
+      flex-basis: 100%;
+      min-width: 0;
+
+      /* (A long name for Auto accept is cut short, if even this is too narrow) */
+      > :not(.ytkn-kiosk-auto-accept) {
+        flex-shrink: 0;
+      }
+
+      > .ytkn-kiosk-auto-accept {
+        min-width: 0;
+      }
+
+      .ytkn-kiosk-auto-accept-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Refresh, at the end of the line */
+      > .ytkn-kiosk-icon-btn {
+        margin-inline-start: auto;
+      }
+    }
+  }
+}
+
+/* (The path starts a little before what's under it) */
+.ytkn-kiosk-crumbs-path.ytkn-kiosk-tight > .ytkn-kiosk-request-options {
+  box-sizing: border-box;
+  padding-inline-start: 8px;
+}
+
 /* Auto accept's switch, in the requests heading: its name and a small
    switch, in one pill */
 .ytkn-kiosk-auto-accept {

@@ -665,6 +665,15 @@
   "requestsAutoOnText": {
     "message": "ゲストが追加した曲はそのままキューに入ります。歌う人はキューで選べます。"
   },
+  "requestsLink": {
+    "message": "リクエスト用プレイリストのリンク"
+  },
+  "requestsLinkCopy": {
+    "message": "リンクをコピー"
+  },
+  "requestsLinkCopied": {
+    "message": "コピーしました"
+  },
   "requestsMakeText": {
     "message": "今夜のリクエスト用プレイリストを YouTube アカウントに作成します。ゲストはプレーヤーのコードを読み取って曲を追加できます。",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

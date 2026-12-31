@@ -685,6 +685,15 @@
   "requestsAutoOnText": {
     "message": "Låtar som gästerna lägger till hamnar direkt i kön. Välj där vem som sjunger dem."
   },
+  "requestsLink": {
+    "message": "Länk till spellistan med önskningar"
+  },
+  "requestsLinkCopy": {
+    "message": "Kopiera länk"
+  },
+  "requestsLinkCopied": {
+    "message": "Kopierad"
+  },
   "requestsMakeText": {
     "message": "Skapa kvällens spellista med önskningar på ditt YouTube-konto. Sedan skannar gästerna koden på Spelaren för att lägga till låtar.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

@@ -685,6 +685,15 @@
   "requestsAutoOnText": {
     "message": "Songs, die Gäste hinzufügen, kommen direkt in die Warteschlange. Dort kannst du wählen, wer sie singt."
   },
+  "requestsLink": {
+    "message": "Link zur Wunsch-Playlist"
+  },
+  "requestsLinkCopy": {
+    "message": "Link kopieren"
+  },
+  "requestsLinkCopied": {
+    "message": "Kopiert"
+  },
   "requestsMakeText": {
     "message": "Lege die Wunsch-Playlist für heute Abend in deinem YouTube-Konto an. Dann scannen Gäste den Code auf dem Player und fügen Songs hinzu.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

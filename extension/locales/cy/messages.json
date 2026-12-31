@@ -765,6 +765,15 @@
   "requestsAutoOnText": {
     "message": "Mae caneuon mae gwesteion yn eu hychwanegu yn mynd yn syth i’r ciw. Dewiswch yno pwy sy’n eu canu."
   },
+  "requestsLink": {
+    "message": "Dolen y rhestr chwarae ceisiadau"
+  },
+  "requestsLinkCopy": {
+    "message": "Copïo'r ddolen"
+  },
+  "requestsLinkCopied": {
+    "message": "Wedi'i chopïo"
+  },
   "requestsMakeText": {
     "message": "Crëwch restr chwarae ceisiadau heno ar eich cyfrif YouTube. Wedyn mae gwesteion yn sganio'r cod ar y Chwaraeydd i ychwanegu caneuon ati.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

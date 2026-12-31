@@ -765,6 +765,15 @@
   "requestsAutoOnText": {
     "message": "الأغاني التي يضيفها الضيوف تدخل قائمة الانتظار مباشرة. اختر من يغنيها من هناك."
   },
+  "requestsLink": {
+    "message": "رابط قائمة الطلبات"
+  },
+  "requestsLinkCopy": {
+    "message": "نسخ الرابط"
+  },
+  "requestsLinkCopied": {
+    "message": "تم النسخ"
+  },
   "requestsMakeText": {
     "message": "أنشئ قائمة طلبات الليلة في حسابك على YouTube. بعدها يمسح الضيوف الرمز على المشغّل ليضيفوا إليها الأغاني.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

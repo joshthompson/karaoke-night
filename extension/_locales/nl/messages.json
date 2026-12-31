@@ -685,6 +685,15 @@
   "requestsAutoOnText": {
     "message": "Nummers die gasten toevoegen, gaan meteen de wachtrij in. Kies daar wie ze zingt."
   },
+  "requestsLink": {
+    "message": "Link naar de playlist met verzoekjes"
+  },
+  "requestsLinkCopy": {
+    "message": "Link kopiëren"
+  },
+  "requestsLinkCopied": {
+    "message": "Gekopieerd"
+  },
   "requestsMakeText": {
     "message": "Maak de playlist met verzoekjes voor vanavond op je YouTube-account. Daarna scannen gasten de code op de Speler om er nummers aan toe te voegen.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

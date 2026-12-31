@@ -705,6 +705,15 @@
   "requestsAutoOnText": {
     "message": "As músicas que os convidados adicionam vão diretamente para a fila. Escolha lá quem as canta."
   },
+  "requestsLink": {
+    "message": "Ligação da playlist de pedidos"
+  },
+  "requestsLinkCopy": {
+    "message": "Copiar ligação"
+  },
+  "requestsLinkCopied": {
+    "message": "Copiado"
+  },
   "requestsMakeText": {
     "message": "Crie a playlist de pedidos desta noite na sua conta do YouTube. Depois os convidados leem o código no Reprodutor para lhe adicionar músicas.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

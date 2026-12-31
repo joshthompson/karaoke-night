@@ -705,6 +705,15 @@
   "requestsAutoOnText": {
     "message": "I brani aggiunti dagli ospiti vanno direttamente in coda. Scegli lì chi li canta."
   },
+  "requestsLink": {
+    "message": "Link della playlist delle richieste"
+  },
+  "requestsLinkCopy": {
+    "message": "Copia link"
+  },
+  "requestsLinkCopied": {
+    "message": "Copiato"
+  },
   "requestsMakeText": {
     "message": "Crea la playlist delle richieste di stasera sul tuo account YouTube. Poi gli ospiti scansionano il codice sul Player per aggiungerci canzoni.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

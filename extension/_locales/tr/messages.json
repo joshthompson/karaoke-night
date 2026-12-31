@@ -685,6 +685,15 @@
   "requestsAutoOnText": {
     "message": "Konukların eklediği şarkılar doğrudan sıraya girer. Kimin söyleyeceğini orada seç."
   },
+  "requestsLink": {
+    "message": "İstek listesinin linki"
+  },
+  "requestsLinkCopy": {
+    "message": "Linki kopyala"
+  },
+  "requestsLinkCopied": {
+    "message": "Kopyalandı"
+  },
   "requestsMakeText": {
     "message": "Bu gecenin istek listesini YouTube hesabınızda oluşturun. Ardından konuklar Oynatıcıdaki kodu tarayıp listeye şarkı ekler.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

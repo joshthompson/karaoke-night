@@ -665,6 +665,15 @@
   "requestsAutoOnText": {
     "message": "손님이 추가한 노래는 바로 대기열에 들어가요. 부를 사람은 대기열에서 고르세요."
   },
+  "requestsLink": {
+    "message": "신청곡 재생목록 링크"
+  },
+  "requestsLinkCopy": {
+    "message": "링크 복사"
+  },
+  "requestsLinkCopied": {
+    "message": "복사됨"
+  },
   "requestsMakeText": {
     "message": "오늘 밤 신청곡 재생목록을 내 YouTube 계정에 만드세요. 그러면 손님이 플레이어의 코드를 스캔해 노래를 추가할 수 있어요.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

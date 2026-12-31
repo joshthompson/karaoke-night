@@ -665,6 +665,15 @@
   "requestsAutoOnText": {
     "message": "Lagu yang ditambahkan tamu langsung masuk antrean. Pilih siapa yang menyanyikannya di sana."
   },
+  "requestsLink": {
+    "message": "Tautan playlist permintaan"
+  },
+  "requestsLinkCopy": {
+    "message": "Salin tautan"
+  },
+  "requestsLinkCopied": {
+    "message": "Tersalin"
+  },
   "requestsMakeText": {
     "message": "Buat playlist permintaan malam ini di akun YouTube kamu. Setelah itu tamu memindai kode di Player untuk menambahkan lagu.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

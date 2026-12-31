@@ -725,6 +725,15 @@
   "requestsAutoOnText": {
     "message": "Песни, которые добавляют гости, сразу попадают в очередь. Там можно выбрать, кто их споёт."
   },
+  "requestsLink": {
+    "message": "Ссылка на плейлист с заявками"
+  },
+  "requestsLinkCopy": {
+    "message": "Копировать ссылку"
+  },
+  "requestsLinkCopied": {
+    "message": "Скопировано"
+  },
   "requestsMakeText": {
     "message": "Создайте плейлист с заявками на этот вечер в своём аккаунте YouTube. Потом гости сканируют код на Плеере и добавляют в него песни.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

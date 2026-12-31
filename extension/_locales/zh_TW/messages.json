@@ -665,6 +665,15 @@
   "requestsAutoOnText": {
     "message": "賓客加入的歌曲會直接進入佇列，可在佇列中選擇由誰來唱。"
   },
+  "requestsLink": {
+    "message": "點歌播放清單的連結"
+  },
+  "requestsLinkCopy": {
+    "message": "複製連結"
+  },
+  "requestsLinkCopied": {
+    "message": "已複製"
+  },
   "requestsMakeText": {
     "message": "在你的 YouTube 帳戶建立今晚的點歌播放清單。之後賓客掃描播放器上的條碼，就能加入歌曲。",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

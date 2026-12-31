@@ -685,6 +685,15 @@
   "requestsAutoOnText": {
     "message": "मेहमान जो गाने जोड़ते हैं, वे सीधे कतार में चले जाते हैं। वहीं चुनें कि उन्हें कौन गाएगा।"
   },
+  "requestsLink": {
+    "message": "फ़रमाइशों की प्लेलिस्ट का लिंक"
+  },
+  "requestsLinkCopy": {
+    "message": "लिंक कॉपी करें"
+  },
+  "requestsLinkCopied": {
+    "message": "कॉपी हो गया"
+  },
   "requestsMakeText": {
     "message": "आज रात की फ़रमाइशों की प्लेलिस्ट अपने YouTube खाते पर बनाएँ। फिर मेहमान प्लेयर पर कोड स्कैन करके उसमें गाने जोड़ते हैं।",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

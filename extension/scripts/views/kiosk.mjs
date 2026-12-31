@@ -895,6 +895,8 @@ function bindSearch(element) {
   results.addEventListener('click', event => {
     const button = event.target.closest('[ytkn-results-action]')
     if (button) return resultsAction(button.getAttribute('ytkn-results-action'), button.getAttribute('ytkn-id'), results)
+    // The requests link: all of it's selected, to copy or drag
+    if (event.target.matches('.ytkn-kiosk-link input')) return event.target.select()
     const row = event.target.closest('[ytkn-result]')
     if (!row) return
     const source = row.getAttribute('ytkn-source')
@@ -1046,6 +1048,7 @@ async function renderResults() {
   }
   if (list === 'requests') {
     container.innerHTML = crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons(state) }) + requestRowsHtml(state)
+    fitRequestsHeading(container)
   } else if (list === 'again') {
     container.innerHTML = crumbsHtml(LIST_NAMES.again()) + (
       recentSongs.map((video, i) => resultRow(video, i, 'again')).join('') ||
@@ -1109,6 +1112,8 @@ function sectionHtml(list, rows, more, buttons = '') {
  * @param {HTMLElement} container
  */
 function fitHome(container) {
+  // (First, as it changes how much room there is for rows)
+  fitRequestsHeading(container)
   const home = container.querySelector('.ytkn-kiosk-home')
   if (!home) return
   const sections = [...home.querySelectorAll('.ytkn-kiosk-section')].map(section => {
@@ -1149,6 +1154,28 @@ function fitHome(container) {
     const more = section.querySelector('.ytkn-kiosk-see-more')
     if (more) more.hidden = shown >= rows.length && !section.hasAttribute('ytkn-more')
   }
+}
+
+/**
+ * The requests heading, on Home or in the path of the open list: when it
+ * doesn't all fit on one line, its buttons (requestsButtons) go on a line of
+ * their own under it. Measured, as it depends on the language.
+ * @param {HTMLElement} container
+ */
+function fitRequestsHeading(container) {
+  const heading = container.querySelector('.ytkn-kiosk-request-options')?.parentElement
+  if (!heading) return
+  heading.classList.remove('ytkn-kiosk-tight')
+  // With room for More, whether or not it's needed: that depends on the rows
+  // there's room for, and so on this
+  const more = /** @type {HTMLElement | null} */ (heading.querySelector('.ytkn-kiosk-see-more'))
+  const moreHidden = more?.hidden
+  if (more) more.hidden = false
+  // (In the path, the name's cut short before anything overflows)
+  const name = heading.querySelector('.ytkn-kiosk-crumb-current')
+  const tight = heading.scrollWidth > heading.clientWidth || !!name && name.scrollWidth > name.clientWidth
+  if (more) more.hidden = !!moreHidden
+  heading.classList.toggle('ytkn-kiosk-tight', tight)
 }
 
 /**
@@ -1351,6 +1378,7 @@ async function resultsAction(action, id, container) {
   }
   if (action === 'refresh-requests') return loadRequests({ asked: true })
   if (action === 'make-requests') return Requests.make()
+  if (action === 'copy-requests-link') return copyRequestsLink(container)
   // (Turned on, those waiting are queued: see the state listener)
   if (action === 'toggle-auto-accept') return State.update({ requestsAutoAccept: !(await State.load()).requestsAutoAccept })
   if (action === 'dismiss-request' && id) return answerRequests([id])
@@ -1736,15 +1764,71 @@ function requestsButtons(state) {
     : ''
   const auto = !!state.requestsAutoAccept
   return `
-    ${count}
-    <button type="button" class="ytkn-kiosk-auto-accept" role="switch" aria-checked="${auto}" ytkn-results-action="toggle-auto-accept"
-      title="${t('settingRequestsAutoAcceptInfo')}">
-      <span class="ytkn-kiosk-auto-accept-label">${t('settingRequestsAutoAccept')}</span>
-      <span class="ytkn-kiosk-auto-accept-switch"></span>
-    </button>
-    <button class="ytkn-kiosk-icon-btn ${requests.loading ? 'ytkn-kiosk-refreshing' : ''}" ytkn-results-action="refresh-requests"
-      title="${t('requestsRefresh')}" aria-label="${t('requestsRefresh')}" ${requests.loading ? 'disabled' : ''}>${Icon('restart')}</button>
+    <span class="ytkn-kiosk-request-options">
+      ${count}
+      <button type="button" class="ytkn-kiosk-auto-accept" role="switch" aria-checked="${auto}" ytkn-results-action="toggle-auto-accept"
+        title="${t('settingRequestsAutoAcceptInfo')}">
+        <span class="ytkn-kiosk-auto-accept-label">${t('settingRequestsAutoAccept')}</span>
+        <span class="ytkn-kiosk-auto-accept-switch"></span>
+      </button>
+      <button class="ytkn-kiosk-icon-btn ${requests.loading ? 'ytkn-kiosk-refreshing' : ''}" ytkn-results-action="refresh-requests"
+        title="${t('requestsRefresh')}" aria-label="${t('requestsRefresh')}" ${requests.loading ? 'disabled' : ''}>${Icon('restart')}</button>
+    </span>
   `
+}
+
+/** How long the requests link's button says it's been copied (ms) */
+const LINK_COPIED_FOR = 2000
+/** The timer while it says so. null otherwise */
+let linkCopiedTimer = null
+
+/**
+ * The requests playlist's invite link (the one in the Player's QR code), to
+ * see, and to copy and send to guests who can't scan the code
+ * @param {YTKNState} state
+ */
+function requestsLinkHtml(state) {
+  if (!state.requestsLink) return ''
+  return `
+    <div class="ytkn-kiosk-link">
+      <input type="text" readonly dir="ltr" value="${Utils.safeText(state.requestsLink)}" aria-label="${t('requestsLink')}" />
+      <button type="button" class="ytkn-kiosk-text-btn" ytkn-results-action="copy-requests-link" aria-live="polite">${copyLinkLabel()}</button>
+    </div>
+  `
+}
+
+/** What the requests link's button says: Copy link, or for a moment after, Copied */
+function copyLinkLabel() {
+  return linkCopiedTimer ? t('requestsLinkCopied') : t('requestsLinkCopy')
+}
+
+/**
+ * Copies the requests link. If the browser won't, it's left selected, to
+ * copy by hand.
+ * @param {HTMLElement} container
+ */
+async function copyRequestsLink(container) {
+  const input = /** @type {HTMLInputElement | null} */ (container.querySelector('.ytkn-kiosk-link input'))
+  if (!input) return
+  try {
+    await navigator.clipboard.writeText(input.value)
+  } catch (error) {
+    console.log('YTKN Requests: couldn\'t copy the link', error)
+    input.focus()
+    return input.select()
+  }
+  // (Only the button's words, found again each time, as the list may have
+  // been drawn again since: drawing it here would take the button's focus)
+  const label = () => {
+    const button = Kiosk.element?.querySelector('[ytkn-results-action=copy-requests-link]')
+    if (button) button.textContent = copyLinkLabel()
+  }
+  clearTimeout(linkCopiedTimer)
+  linkCopiedTimer = setTimeout(() => {
+    linkCopiedTimer = null
+    label()
+  }, LINK_COPIED_FOR)
+  label()
 }
 
 /**
@@ -1765,13 +1849,12 @@ function makingHtml() {
 }
 
 /**
- * The requests waiting, or why there aren't any. With no playlist for
- * tonight, the button that makes one: it's only ever made when the host
+ * The requests waiting, and the playlist's link. With no playlist
+ * for tonight, the button that makes one: it's only ever made when the host
  * asks (see Requests.make), after saying why it isn't there, if it went.
  * @param {YTKNState} state
  */
 function requestRowsHtml(state) {
-  const empty = text => `<div class="ytkn-kiosk-empty">${text}</div>`
   const making = Requests.status()
   if (making === 'making') return makingHtml()
   if (!state.requestsPlaylist) {
@@ -1788,6 +1871,17 @@ function requestRowsHtml(state) {
       </div>
     `
   }
+  // Over the songs waiting, or under the words that say there are none
+  const link = requestsLinkHtml(state)
+  return requests.videos?.length && requests.problem !== 'checking' ? link + waitingHtml(state) : waitingHtml(state) + link
+}
+
+/**
+ * The requests waiting, or why there aren't any
+ * @param {YTKNState} state
+ */
+function waitingHtml(state) {
+  const empty = text => `<div class="ytkn-kiosk-empty">${text}</div>`
   if (requests.problem === 'checking') return empty(t('youtubeCheckTitle'))
   if (requests.problem === 'failed' && !requests.videos?.length) return empty(t('requestsFailed'))
   if (!requests.videos) return empty(t('loading'))

@@ -705,6 +705,15 @@
   "requestsAutoOnText": {
     "message": "Les chansons ajoutées par les invités vont directement dans la file d'attente. Choisissez-y qui les chante."
   },
+  "requestsLink": {
+    "message": "Lien de la playlist des demandes"
+  },
+  "requestsLinkCopy": {
+    "message": "Copier le lien"
+  },
+  "requestsLinkCopied": {
+    "message": "Copié"
+  },
   "requestsMakeText": {
     "message": "Créez la playlist des demandes de ce soir sur votre compte YouTube. Les invités scannent ensuite le code sur le Lecteur pour y ajouter des chansons.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

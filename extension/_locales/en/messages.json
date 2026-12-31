@@ -703,6 +703,18 @@
     "message": "Songs guests add go straight into the queue. Pick who sings them there.",
     "description": "Under requestsAutoOn: what Auto accept does. The queue is the list of songs to come; the host can pick who sings each there later"
   },
+  "requestsLink": {
+    "message": "Requests playlist link",
+    "description": "Read out by screen readers: the name of the text field under requests that shows the link to tonight's requests playlist, for guests to add songs with"
+  },
+  "requestsLinkCopy": {
+    "message": "Copy link",
+    "description": "Button at the end of the requestsLink field: copies the link, to send to guests. Keep it short."
+  },
+  "requestsLinkCopied": {
+    "message": "Copied",
+    "description": "What the requestsLinkCopy button says for a moment once the link's been copied. Keep it short."
+  },
   "requestsMakeText": {
     "message": "Make tonight's requests playlist on your YouTube account. Guests then scan the code on the Player to add songs to it.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

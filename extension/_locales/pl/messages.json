@@ -725,6 +725,15 @@
   "requestsAutoOnText": {
     "message": "Piosenki dodane przez gości trafiają prosto do kolejki. Tam wybierzesz, kto je zaśpiewa."
   },
+  "requestsLink": {
+    "message": "Link do playlisty z prośbami"
+  },
+  "requestsLinkCopy": {
+    "message": "Kopiuj link"
+  },
+  "requestsLinkCopied": {
+    "message": "Skopiowano"
+  },
   "requestsMakeText": {
     "message": "Utwórz dzisiejszą playlistę z prośbami na swoim koncie YouTube. Potem goście skanują kod na Odtwarzaczu, żeby dodawać do niej piosenki.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

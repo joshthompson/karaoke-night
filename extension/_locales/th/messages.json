@@ -665,6 +665,15 @@
   "requestsAutoOnText": {
     "message": "เพลงที่แขกเพิ่มจะเข้าคิวทันที เลือกคนร้องได้ที่คิว"
   },
+  "requestsLink": {
+    "message": "ลิงก์เพลย์ลิสต์เพลงที่ขอ"
+  },
+  "requestsLinkCopy": {
+    "message": "คัดลอกลิงก์"
+  },
+  "requestsLinkCopied": {
+    "message": "คัดลอกแล้ว"
+  },
   "requestsMakeText": {
     "message": "สร้างเพลย์ลิสต์เพลงที่ขอของคืนนี้ในบัญชี YouTube ของคุณ แล้วแขกจะสแกนโค้ดบนเพลเยอร์เพื่อเพิ่มเพลง",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"

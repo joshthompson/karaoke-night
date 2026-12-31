@@ -665,6 +665,15 @@
   "requestsAutoOnText": {
     "message": "Bài hát khách thêm sẽ vào thẳng hàng đợi. Chọn người hát ở đó."
   },
+  "requestsLink": {
+    "message": "Link danh sách phát yêu cầu"
+  },
+  "requestsLinkCopy": {
+    "message": "Sao chép link"
+  },
+  "requestsLinkCopied": {
+    "message": "Đã sao chép"
+  },
   "requestsMakeText": {
     "message": "Tạo danh sách phát yêu cầu của đêm nay trong tài khoản YouTube của bạn. Sau đó khách quét mã trên Trình phát để thêm bài.",
     "description": "Under requests when song requests are on but there's no playlist for tonight yet, above the requestsMake button"
