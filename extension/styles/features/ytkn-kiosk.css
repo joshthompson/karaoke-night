@@ -3353,6 +3353,8 @@ html.ytkn-drawer-open .ytkn-kiosk.ytkn-kiosk-drawer {
   padding: 0;
   border: none;
   border-radius: 24px;
+  /* (No focus ring over the song, as the bar's: only in the drawer) */
+  outline: none;
   background: rgb(0 0 0 / 0.6);
   color: #fff;
   backdrop-filter: blur(8px);
@@ -3373,11 +3375,6 @@ html.ytkn-drawer-open .ytkn-kiosk.ytkn-kiosk-drawer {
 
   &:active {
     scale: 0.94;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--c-accent);
-    outline-offset: 2px;
   }
 
   .ytkn-icon {
@@ -3408,6 +3405,11 @@ html.ytkn-drawer-open .ytkn-one-toggle {
   background: transparent;
   backdrop-filter: none;
   color: var(--c-muted);
+
+  &:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
 
   &:hover {
     background: var(--c-raised);

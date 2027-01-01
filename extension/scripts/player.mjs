@@ -20,7 +20,7 @@ import { TabTitle } from './tab-title.mjs'
 import { VideoDelay } from './video-delay.mjs'
 import { clampLyrics, LyricsMemory } from './lyrics.mjs'
 import { Levels } from './levels.mjs'
-import { bindTips } from './info-tip.mjs'
+import { bindTips, setTip } from './info-tip.mjs'
 import { drawUpNext, upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
 import { NightAwards } from './night-awards.mjs'
@@ -1628,7 +1628,8 @@ function showIntroToolbar(intro) {
   const overlay = Player.overlayElement
   if (!overlay) return
   overlay.classList.toggle('ytkn-stage-intro', intro)
-  overlay.querySelector('[ytkn-action=next]')?.setAttribute('title', intro ? t('skipIntro') : t('nextSong'))
+  const next = overlay.querySelector('[ytkn-action=next]')
+  if (next) setTip(next, intro ? t('skipIntro') : t('nextSong'))
 }
 
 /**

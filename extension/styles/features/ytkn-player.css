@@ -630,6 +630,8 @@ html:not(.ytkn-drawer-open) .ytkn-player-overlay:not(.ytkn-awake, .ytkn-one-bar-
   height: 48px;
   border: none;
   border-radius: 50%;
+  /* (No focus ring: it'd stay over the song after a press) */
+  outline: none;
   background: rgb(0 0 0 / 0.6);
   color: var(--ytkn-white);
   cursor: pointer;

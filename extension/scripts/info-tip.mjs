@@ -13,6 +13,9 @@ import { Utils } from './utils.mjs'
  * - InfoButton(): an (i) that explains a setting. Its tooltip shows straight
  *   away, and opens when it's tapped too.
  *
+ * A tooltip goes as what it's for fades away (the Player's buttons, once the
+ * mouse is still), and is back if the mouse moves on it again.
+ *
  * Down the side of the Kiosk (the rail) they open beside it, to the right
  * (to the left, right to left, where the rail's on the right); anywhere
  * else above, or below if there's no room. (The Kiosk's stats have tooltips
@@ -48,12 +51,14 @@ export function bindTips(root) {
   let waiting
   /** @type {ReturnType<typeof setInterval> | undefined} */
   let watching
+  /** @type {Element | null} What's faded away with the pointer still on it */
+  let faded = null
 
   /** @param {Element} target */
   const show = target => {
     clearTimeout(waiting)
     const text = textOf(target)
-    if (!text) return hide()
+    if (!text || !isSeen(target)) return hide()
     showing = target
     tip.textContent = text
     tip.setAttribute('ytkn-theme', root.getAttribute('ytkn-theme') ?? 'dark')
@@ -65,15 +70,24 @@ export function bindTips(root) {
     tip.style.top = '0px'
     tip.classList.add('ytkn-info-tip-on')
     place(tip, target)
-    // Gone from under the pointer (the Kiosk redraws often)
+    // Gone from under the pointer (the Kiosk redraws often), or faded away
     clearInterval(watching)
-    watching = setInterval(() => { if (!showing?.isConnected) hide() }, 250)
+    watching = setInterval(() => {
+      if (!showing?.isConnected) hide()
+      else if (!isSeen(showing)) fade()
+    }, 250)
   }
   const hide = () => {
     clearTimeout(waiting)
     clearInterval(watching)
     showing = null
+    faded = null
     tip.classList.remove('ytkn-info-tip-on')
+  }
+  const fade = () => {
+    const target = showing
+    hide()
+    faded = target
   }
 
   root.addEventListener('pointerover', event => {
@@ -87,6 +101,17 @@ export function bindTips(root) {
   root.addEventListener('pointerout', event => {
     const target = targetOf(event.target)
     if (target && targetOf(event.relatedTarget) !== target) hide()
+  })
+  // It goes with its button, as that starts to fade
+  root.addEventListener('transitionrun', event => {
+    if (showing && event.propertyName === 'opacity' && event.target instanceof Element &&
+      event.target.contains(showing) && isFadingOut(event.target)) fade()
+  })
+  root.addEventListener('pointermove', event => {
+    if (!faded || targetOf(event.target) !== faded) return
+    const target = faded
+    faded = null
+    waiting = setTimeout(() => show(target), TITLE_DELAY)
   })
   root.addEventListener('focusin', event => {
     const target = targetOf(event.target)
@@ -138,6 +163,24 @@ export function setTip(element, text) {
  */
 function targetOf(target) {
   return target instanceof Element ? target.closest('[ytkn-info], [title], [ytkn-title]') : null
+}
+
+/**
+ * @param {Element} target
+ * @returns {boolean} Can it be seen: not hidden or faded away, nor anything it's in
+ */
+function isSeen(target) {
+  return target.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+}
+
+/**
+ * @param {Element} element
+ * @returns {boolean} Has it started to fade away to nothing
+ */
+function isFadingOut(element) {
+  return element.getAnimations().some(animation => animation instanceof CSSTransition &&
+    animation.transitionProperty === 'opacity' &&
+    /** @type {KeyframeEffect} */ (animation.effect).getKeyframes().at(-1)?.opacity === '0')
 }
 
 /**

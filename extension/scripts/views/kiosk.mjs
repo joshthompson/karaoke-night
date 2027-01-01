@@ -690,6 +690,7 @@ function buildDrawerToggle() {
     else OneScreen.open()
   })
   document.body.append(localize(drawerToggle))
+  bindTips(drawerToggle)
   updateDrawerToggle()
 }
 
@@ -700,7 +701,7 @@ function updateDrawerToggle() {
   const label = open ? t('oneScreenHide') : t('openKaraokeControls')
   drawerToggle.setAttribute('aria-expanded', String(open))
   drawerToggle.setAttribute('aria-label', label)
-  drawerToggle.title = label
+  setTip(drawerToggle, label)
 }
 
 /**

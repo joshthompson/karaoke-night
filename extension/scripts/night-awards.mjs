@@ -9,6 +9,7 @@ import { Icon } from './svg.mjs'
 import { Utils } from './utils.mjs'
 import { Voice } from './voice.mjs'
 import { formatDuration, formatList, localize, t, tn } from './i18n.mjs'
+import { bindTips } from './info-tip.mjs'
 
 /**
  * The end of the night, on the Player: a little awards show for tonight's
@@ -153,6 +154,7 @@ export const NightAwards = {
       </div>
     `))
     document.body.append(element)
+    bindTips(element)
 
     let index = -1
     let step = 0
