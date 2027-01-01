@@ -21,7 +21,7 @@ import { VideoDelay } from './video-delay.mjs'
 import { clampLyrics, LyricsMemory } from './lyrics.mjs'
 import { Levels } from './levels.mjs'
 import { bindTips } from './info-tip.mjs'
-import { upNextHtml } from './up-next.mjs'
+import { drawUpNext, upNextHtml } from './up-next.mjs'
 import { PlayerErrors } from './player-errors.mjs'
 import { NightAwards } from './night-awards.mjs'
 import { StageAnimals } from './stage-animals.mjs'
@@ -1170,7 +1170,7 @@ function createOverlay() {
           <span class="ytkn-stage-spinner"></span>
           <span class="ytkn-stage-loading-label">${t('playerNextUp')}</span>
           <span class="ytkn-stage-loading-title"></span>
-          <span class="ytkn-stage-loading-singer"><img alt="" /><span></span></span>
+          <span class="ytkn-stage-loading-singer"><img alt="" referrerpolicy="no-referrer" /><span></span></span>
         </div>
       </div>
       <div class="ytkn-stage-loading ytkn-stage-error ytkn-hidden">
@@ -1273,8 +1273,7 @@ function updateOverlay(queue, state, onSong) {
   const banner = Player.overlayElement.querySelector('.ytkn-up-next')
   const video = Player.videoElement
   const remaining = video && Player.item ? songLeft() : undefined
-  const html = upNextHtml(queue, state, remaining)
-  if (banner.innerHTML !== html) banner.innerHTML = html
+  drawUpNext(banner, upNextHtml(queue, state, remaining))
 }
 
 /**
@@ -1306,8 +1305,12 @@ function updateStage(queue, state, onSong) {
   // mqdefault, not the hqdefault YouTube preloads (see the Kiosk's preview)
   loading.querySelector('.ytkn-stage-loading-bg').src = Utils.videoImage(current.video.id, 'mqdefault')
   loading.querySelector('.ytkn-stage-loading-title').textContent = current.video.title
-  loading.querySelector('.ytkn-stage-loading-singer img').src = Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
-  loading.querySelector('.ytkn-stage-loading-singer span').textContent = Singers.label(current.name)
+  // (A request nobody's been picked for: the guest who asked for it)
+  const requester = Singers.requester(current)
+  const face = loading.querySelector('.ytkn-stage-loading-singer img')
+  face.classList.toggle('ytkn-stage-loading-guest', !!requester)
+  face.src = requester?.picture ?? Singers.avatarURL(Singers.split(name)[0] ?? name, state.avatars ?? {}, roster)
+  loading.querySelector('.ytkn-stage-loading-singer span').textContent = Singers.songLabel(current)
 }
 
 /**

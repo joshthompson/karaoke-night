@@ -47,7 +47,7 @@
  * An item from the queue
  * @typedef {Object} YTKNQueueItem
  * @property {string} id - Unique ID for this item
- * @property {string} name - Name of singer, or '' when nobody's been picked (shown as Somebody)
+ * @property {string} name - Name of singer, or '' when nobody's been picked (shown as the guest who requested it, or Somebody: see Singers.songLabel)
  * @property {boolean=} last - The host's marked it as the last song of the night: while nothing's queued after it, its intro says so, and the night ends with the awards once it's sung (see Queue.isLastSong)
  * @property {boolean=} request - Came from song requests (see requests.mjs): the host announces it as a request while nobody's been picked to sing it
  * @property {number} speed - Playback speed

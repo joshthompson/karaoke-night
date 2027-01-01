@@ -357,7 +357,7 @@ const number = (element, name, fallback, most) => {
  * - <ytkn-song-lines width="15" at="0.6" for="2.6">: the title as karaoke
  *   lines (.ytkn-line), each sung in turn (.ytkn-sung colours in over it,
  *   from at seconds, taking for seconds in all, a .ytkn-ball bouncing along)
- * - <ytkn-singers>: who's singing
+ * - <ytkn-singers>: who's singing (see Singers.songLabel)
  * - <ytkn-text key="...">: words in the language in use: the theme's own
  *   strings, or one of MESSAGES, or intro (Presenting, or for the last
  *   song, Last song of the night)
@@ -463,7 +463,7 @@ function render(theme, item, state) {
   })
   each('ytkn-text', element => element.replaceWith(doc.createTextNode(words(element.getAttribute('key') ?? ''))))
   each('ytkn-song', element => element.replaceWith(doc.createTextNode(item.video.title)))
-  each('ytkn-singers', element => element.replaceWith(doc.createTextNode(Singers.label(item.name))))
+  each('ytkn-singers', element => element.replaceWith(doc.createTextNode(Singers.songLabel(item))))
 
   const card = doc.createElement('div')
   card.className = 'ytkn-title-card ytkn-theme-card'

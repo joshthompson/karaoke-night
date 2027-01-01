@@ -32,7 +32,7 @@ import { KioskStats } from './kiosk-stats.mjs'
 import { Stats } from '../stats.mjs'
 import { NightAwards } from '../night-awards.mjs'
 import { celebrate } from './kiosk-logo.mjs'
-import { upNextHtml } from '../up-next.mjs'
+import { drawUpNext, upNextHtml } from '../up-next.mjs'
 import { StorageMethod } from '../storage.mjs'
 import { OneScreen } from '../one-screen.mjs'
 import { formatAgo, formatNumber, lang, localize, onLanguageChange, t, tn } from '../i18n.mjs'
@@ -998,26 +998,6 @@ Playlists.onInfo(() => {
 })
 
 /**
- * Draws the search panel, keeping the pictures already there: a new one,
- * even of the same picture, can be blank for a frame before it's painted, so
- * they'd all flicker each time it's drawn again
- * @param {HTMLElement} container
- * @param {string} html
- */
-function drawResults(container, html) {
-  /** @type {Map<string, HTMLImageElement[]>} Those that have loaded, by their HTML (one may be there twice) */
-  const loaded = new Map()
-  for (const image of container.querySelectorAll('img')) {
-    if (image.complete && image.naturalWidth) loaded.set(image.outerHTML, [...(loaded.get(image.outerHTML) ?? []), image])
-  }
-  container.innerHTML = html
-  for (const image of container.querySelectorAll('img')) {
-    const same = loaded.get(image.outerHTML)?.shift()
-    if (same) image.replaceWith(same)
-  }
-}
-
-/**
  * The search panel: search results; or Home, its lists sharing the room; or
  * one of those lists, open in full; or a playlist
  */
@@ -1029,22 +1009,22 @@ async function renderResults() {
     const playlist = ui.playlist
     const state = await State.load()
     if (ui.playlist !== playlist) return
-    drawResults(container, playlistHtml(playlist, state))
+    Utils.redraw(container, playlistHtml(playlist, state))
     return maybeLoadMore(container)
   }
   if (ui.query) {
     if (ui.loading) {
-      drawResults(container, `<div class="ytkn-kiosk-empty">${t('searching')}</div>`)
+      Utils.redraw(container, `<div class="ytkn-kiosk-empty">${t('searching')}</div>`)
       return
     }
     if (ui.playlistResults) {
       const state = await State.load()
       // (unless the search, or what's open, changed meanwhile)
       if (!ui.playlistResults || ui.playlist) return
-      drawResults(container, `<h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>${foundPlaylistsHtml(ui.playlistResults, state)}`)
+      Utils.redraw(container, `<h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>${foundPlaylistsHtml(ui.playlistResults, state)}`)
       return
     }
-    drawResults(container, `
+    Utils.redraw(container, `
       <h3 class="ytkn-kiosk-heading">${t('searchResults')}</h3>
       ${resultsHtml()}
       ${moreButton(!ui.error && !!ui.more)}
@@ -1063,22 +1043,22 @@ async function renderResults() {
     .filter(video => video && !seen.has(video.id) && seen.add(video.id))
 
   if (list === null) {
-    drawResults(container, homeHtml(state))
+    Utils.redraw(container, homeHtml(state))
     return fitHome(container)
   }
   if (list === 'requests') {
-    drawResults(container, crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons(state) }) + requestRowsHtml(state))
+    Utils.redraw(container, crumbsHtml(LIST_NAMES.requests(), { end: requestsButtons(state) }) + requestRowsHtml(state))
     fitRequestsHeading(container)
   } else if (list === 'again') {
-    drawResults(container, crumbsHtml(LIST_NAMES.again()) + (
+    Utils.redraw(container, crumbsHtml(LIST_NAMES.again()) + (
       recentSongs.map((video, i) => resultRow(video, i, 'again')).join('') ||
       `<div class="ytkn-kiosk-empty">${t('noSongsFound')}</div>`
     ))
   } else if (list === 'playlists') {
     const add = `<button class="ytkn-kiosk-text-btn" ytkn-results-action="add-playlist">${Icon('add')} ${t('playlistAdd')}</button>`
-    drawResults(container, crumbsHtml(LIST_NAMES.playlists(), { end: add }) + playlistRowsHtml(state))
+    Utils.redraw(container, crumbsHtml(LIST_NAMES.playlists(), { end: add }) + playlistRowsHtml(state))
   } else {
-    drawResults(container, crumbsHtml(LIST_NAMES.popular()) + resultsHtml() + moreButton(!ui.loading && !ui.error && !!ui.more))
+    Utils.redraw(container, crumbsHtml(LIST_NAMES.popular()) + resultsHtml() + moreButton(!ui.loading && !ui.error && !!ui.more))
   }
   maybeLoadMore(container)
 }
@@ -2252,7 +2232,7 @@ async function renderHistory(list, force) {
         ${thumb(entry.item.video)}
         <span class="ytkn-kiosk-row-text">
           <span class="ytkn-kiosk-row-title">${Utils.safeText(entry.item.video.title)}</span>
-          <span class="ytkn-kiosk-row-sub">${Icon('person')} ${Utils.safeText(Singers.label(entry.item.name))} ${requestIcon(entry.item)} · ${Utils.timeAgoString(entry.when)}</span>
+          <span class="ytkn-kiosk-row-sub">${Icon('person')} ${Utils.safeText(Singers.songLabel(entry.item))} ${requestIcon(entry.item)} · ${Utils.timeAgoString(entry.when)}</span>
         </span>
         <span class="ytkn-kiosk-row-actions ytkn-kiosk-row-actions-visible">
           <button class="ytkn-kiosk-icon-btn" ytkn-list-action="requeue" ytkn-index="${i}" title="${t('historyQueueAgain')}">${Icon('add')}</button>
@@ -2644,7 +2624,7 @@ function queueRow(item, index, counts, isFirst, upNextCount = 0) {
         <span class="ytkn-kiosk-row-title">${Utils.safeText(item.video.title)}</span>
         <span class="ytkn-kiosk-row-sub">
           ${Icon('person')}
-          <span class="ytkn-kiosk-singer">${Utils.safeText(Singers.label(item.name))}</span>
+          <span class="ytkn-kiosk-singer">${Utils.safeText(Singers.songLabel(item))}</span>
           ${requestIcon(item)}
           ${last ? `<span class="ytkn-kiosk-last-badge">${Icon('flag')} ${t('queueLastSong')}</span>` : ''}
           ${count > 1 ? `· ${tn('inQueueCount', count)}` : ''}
@@ -3249,17 +3229,17 @@ async function updateLive(now = false) {
     const full = upNextHtml(queue, state, remaining, 3)
     const width = upNextElement.clientWidth
     if (upNextFit?.full !== full || upNextFit.width !== width) {
-      banner.innerHTML = full
+      drawUpNext(banner, full)
       const cut = [...banner.querySelectorAll('.ytkn-up-next-name')].some(name => name.scrollWidth > name.clientWidth + 1)
       upNextFit = { full, width, html: cut ? upNextHtml(queue, state, remaining, 2) : full }
     }
-    if (banner.innerHTML !== upNextFit.html) banner.innerHTML = upNextFit.html
+    drawUpNext(banner, upNextFit.html)
   }
 
   // Now playing
   element.querySelector('.ytkn-kiosk-now-title').textContent = current ? current.video.title : t('nothingQueued')
   const singerHtml = current
-    ? `${Icon('person')} ${Utils.safeText(Singers.label(current.name))}`
+    ? `${Icon('person')} ${Utils.safeText(Singers.songLabel(current))}`
     : ''
   const singerElement = element.querySelector('.ytkn-kiosk-now-singer')
   if (singerElement.getAttribute('ytkn-html') !== singerHtml) {

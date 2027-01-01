@@ -31,7 +31,7 @@ function karaokeNightHtml(item) {
         <div class="ytkn-title-card-title">Karaoke Night</div>
         <div class="ytkn-title-card-presenting">― ${item.last ? t('lastSongOfNight') : t('titleCardPresenting')} ―</div>
         <div class="ytkn-title-card-song">${Utils.safeText(item.video.title)}</div>
-        <div class="ytkn-title-card-name"><small>${t('titleCardPerformedBy')}</small> ${Utils.safeText(Singers.label(item.name))}</div>
+        <div class="ytkn-title-card-name"><small>${t('titleCardPerformedBy')}</small> ${Utils.safeText(Singers.songLabel(item))}</div>
       </div>
     </div>
   `

@@ -26,8 +26,14 @@ export function upNextHtml(queue, state, remaining, shown = SHOWN) {
   const more = queue.items.length - 1 - upNext.length
   const roster = [Singers.EVERYONE, ...(state.singers ?? []).filter(name => !Singers.isEveryone(name))]
   const avatars = state.avatars ?? {}
-  // Everyone's avatar is a crowd; a duet shows both singers' animals; nobody, a mystery animal
-  const faces = name => {
+  // Everyone's avatar is a crowd; a duet shows both singers' animals; nobody,
+  // the YouTube picture of the guest who asked for the song, or a mystery animal
+  const faces = item => {
+    const requester = Singers.requester(item)
+    if (requester) {
+      return `<span class="ytkn-up-next-faces"><img class="ytkn-up-next-guest" src="${Utils.safeText(requester.picture)}" alt="" referrerpolicy="no-referrer" /></span>`
+    }
+    const name = item.name ?? ''
     const names = Singers.isEveryone(name) ? [name] : Singers.split(name).slice(0, 2)
     if (!names.length) names.push('')
     return `<span class="ytkn-up-next-faces">${names.map(singer =>
@@ -38,9 +44,25 @@ export function upNextHtml(queue, state, remaining, shown = SHOWN) {
     ? `<span class="ytkn-up-next-empty">${Queue.isLastSong(queue, queue.items[0]) ? t('lastSongOfNight') : t('nothingQueuedYet')}</span>`
     : upNext.map((item, i) => `
         <span class="ytkn-up-next-item">
-          ${faces(item.name ?? '')}
-          <span class="ytkn-up-next-name">${Utils.safeText(Singers.label(item.name))}</span>
+          ${faces(item)}
+          <span class="ytkn-up-next-name">${Utils.safeText(Singers.songLabel(item))}</span>
           <span class="ytkn-up-next-time">${i === 0 && waits[1] < 60 ? t('upNextNext') : Utils.minutesString(waits[i + 1])}</span>
         </span>
       `).join('') + (more > 0 ? `<span class="ytkn-up-next-more">${tn('moreCount', more)}</span>` : ''))
+}
+
+/** @type {WeakMap<Element, string>} What each pill was last drawn with */
+const drawn = new WeakMap()
+
+/**
+ * Draws the pill, only when it's changed, so guests' pictures don't flicker.
+ * (Compared with what it was drawn with: its innerHTML never reads back the
+ * same.)
+ * @param {HTMLElement} banner
+ * @param {string} html From upNextHtml
+ */
+export function drawUpNext(banner, html) {
+  if (drawn.get(banner) === html) return
+  drawn.set(banner, html)
+  Utils.redraw(banner, html)
 }

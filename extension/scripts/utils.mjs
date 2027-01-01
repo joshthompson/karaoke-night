@@ -112,6 +112,26 @@ export const Utils = {
   },
 
   /**
+   * Draws an element's contents, keeping the pictures already there: a new
+   * one, even of the same picture, can be blank for a frame before it's
+   * painted, so they'd all flicker each time it's drawn again
+   * @param {HTMLElement} container
+   * @param {string} html
+   */
+  redraw(container, html) {
+    /** @type {Map<string, HTMLImageElement[]>} Those that have loaded, by their HTML (one may be there twice) */
+    const loaded = new Map()
+    for (const image of container.querySelectorAll('img')) {
+      if (image.complete && image.naturalWidth) loaded.set(image.outerHTML, [...(loaded.get(image.outerHTML) ?? []), image])
+    }
+    container.innerHTML = html
+    for (const image of container.querySelectorAll('img')) {
+      const same = loaded.get(image.outerHTML)?.shift()
+      if (same) image.replaceWith(same)
+    }
+  },
+
+  /**
    * @param {string} text
    * @return {string} 
    */

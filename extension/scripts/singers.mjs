@@ -20,7 +20,9 @@ import { t } from './i18n.mjs'
  *
  * A song with nobody picked to sing it has '' for its singer, shown as
  * "Somebody", with a mystery animal: not Everyone, as nobody's said the
- * whole room's singing it.
+ * whole room's singing it. If a guest asked for the song with song requests,
+ * their YouTube name and picture are shown in place of those, as far as
+ * they're known (see songLabel and requester).
  */
 export const Singers = {
   EVERYONE: 'Everyone',
@@ -35,6 +37,27 @@ export const Singers = {
     const names = Singers.split(nameString)
     if (!names.length) return t('somebody')
     return names.map(name => Singers.isEveryone(name) ? t('everyone') : name).join(Config.SINGER_LIST_SPLIT)
+  },
+
+  /**
+   * The guest who asked for a song with song requests, while nobody's been
+   * picked to sing it (see withRequesters in requests.mjs)
+   * @param {YTKNQueueItem} item
+   * @returns {YTKNRequester | null}
+   */
+  requester(item) {
+    if (!item.request || Singers.split(item.name).length) return null
+    return item.video.requester ?? null
+  },
+
+  /**
+   * Who a song's shown as being sung by: its singers, or with nobody picked,
+   * the guest who asked for it, or if their name isn't known, "Somebody"
+   * @param {YTKNQueueItem} item
+   * @returns {string}
+   */
+  songLabel(item) {
+    return Singers.requester(item)?.name || Singers.label(item.name)
   },
 
   /**
