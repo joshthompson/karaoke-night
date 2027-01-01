@@ -3,6 +3,7 @@ import { ViewMode } from './view-mode.mjs'
 import { State } from './state.mjs'
 import { Queue } from './queue.mjs'
 import { PlayerLink } from './player-link.mjs'
+import { Requests } from './requests.mjs'
 import { Confirm } from './modal.mjs'
 import { Theme } from './theme.mjs'
 import { Utils } from './utils.mjs'
@@ -301,6 +302,7 @@ export const OneScreen = {
    * got to when a Player opens (see startSong in player.mjs).
    */
   async leave() {
+    await Requests.beforeLeaving()
     const status = PlayerLink.live()
     // The song stops here at once, so it isn't heard twice
     document.querySelectorAll('video').forEach(video => video.pause())

@@ -24,6 +24,11 @@
  * @property {string} gl
  */
 
+/**
+ * What YouTube gives to send back with the next call, so it sees the last one's change
+ * @typedef {{ jar: { encryptedTokenJarContents: string, expirationSeconds?: string }, until: number }} YTKNConsistency
+ */
+
 export const YouTubeApi = {
   /**
    * A call to the API
@@ -92,12 +97,26 @@ export const YouTubeApi = {
     })
     return cachedConfig
   },
+
+  /** @returns {YTKNConsistency | null} The last consistency token, for another page to carry on with (see carryOn) */
+  consistency() {
+    return consistency
+  },
+
+  /**
+   * Carries on from another page's changes: sends back its consistency token,
+   * unless this one's been given one of its own since
+   * @param {YTKNConsistency | null} from
+   */
+  carryOn(from) {
+    consistency ??= from
+  },
 }
 
 /** @type {Promise<YTKNInnertube> | null} */
 let cachedConfig = null
 
-/** @type {{ jar: { encryptedTokenJarContents: string, expirationSeconds?: string }, until: number } | null} The last consistency token YouTube gave, sent back until it runs out */
+/** @type {YTKNConsistency | null} The last consistency token YouTube gave, sent back until it runs out */
 let consistency = null
 
 /** @returns {Promise<YTKNInnertube>} */

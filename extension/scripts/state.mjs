@@ -44,6 +44,7 @@ export const State = {
     requests: true,
     requestsLink: '',
     requestsPlaylist: '',
+    requestsMaking: null,
     requestsToDelete: [],
     requestsCodeOnSong: true,
     requestsCodeSize: 1,

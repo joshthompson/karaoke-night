@@ -20,6 +20,7 @@
  * @property {boolean} requests - Guests request songs by adding them to a collaborative YouTube playlist, made for the night on the host's account (see requests.mjs)
  * @property {string} requestsLink - Tonight's requests playlist's invite link, once it's made: the Player's QR code
  * @property {string} requestsPlaylist - Tonight's requests playlist's ID, once it's made
+ * @property {YTKNRequestsMaking | null} requestsMaking - Tonight's requests playlist while it's being made, or null
  * @property {boolean} requestsCodeOnSong - With song requests on, their QR code stays on the Player, small in its top corner, while songs play (not just between them)
  * @property {number} requestsCodeSize - How big song requests' QR code is on the Player, against its usual size: 0.5 (small) to 2 (large), 1 for medium
  * @property {boolean} requestsAutoAccept - With song requests on, each song guests request goes straight into the queue, with nobody singing it yet (see acceptRequests in kiosk.mjs)
@@ -34,6 +35,18 @@
  * @property {boolean} endWithAwards - How the session was last ended: with tonight's awards on the Player, or just ended (see endNight in player.mjs)
  * @property {'two' | 'one'} screens - How karaoke was last started: Karaoke Controls and the Player on two screens, or one screen with Karaoke Controls in a drawer beside the song (see one-screen.mjs). Starting from the popup, or opening Karaoke Controls with none open, does the same again
  * @property {number} drawerWidth - How wide one screen's drawer was made with the handle on its edge (px), or 0 for the usual width (see drawerWidth in one-screen.mjs)
+ */
+
+/**
+ * Tonight's requests playlist, partway through being made, for the next page
+ * to carry on from if this one's left (see makePlaylist in requests.mjs)
+ * @typedef {Object} YTKNRequestsMaking
+ * @property {number} startedAt - When it was asked for
+ * @property {number} step - Which of MAKING_STEPS it's on
+ * @property {string=} id - The playlist's ID, once YouTube's made it
+ * @property {string=} link - Its invite link, once it's known
+ * @property {{ panelId: string, params: string } | null=} panel - Its Collaborate panel, which has the invite link
+ * @property {import('./youtube-api.mjs').YTKNConsistency | null=} consistency - So the next page's calls to YouTube can see the playlist (see YouTubeApi.carryOn)
  */
 
 /**

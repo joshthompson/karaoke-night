@@ -21,6 +21,9 @@ import { parseCollaborators, pictureKey } from './youtube-data.mjs'
  * Requests (see make): never on its own, not even after a new session, or
  * when it's gone from YouTube. It's deleted when the night ends, when a new
  * session starts, or when requests are turned off (see ended and sync).
+ * Making it takes a few calls to YouTube, one after another. How far it's
+ * got is kept in the state (requestsMaking), so if the page is left partway
+ * (switching to one screen and back loads it again), the next one carries on.
  * Like the night's playlist (see
  * night-playlist.mjs), this uses YouTube's internal API, as YouTube's own
  * "New playlist" and Collaborate do, so it can break whenever YouTube
@@ -68,10 +71,23 @@ const PANEL_RETRY_AFTER = 2000
  */
 export const MAKING_STEPS = ['requestsStepForm', 'requestsStepCreate', 'requestsStepInvite', 'requestsStepCover']
 
-/** @type {'making' | 'signedOut' | 'failed' | 'gone' | null} How making tonight's playlist is going, in this tab: being made, couldn't be (signed out, or it failed), or the last one's gone from YouTube. null otherwise */
+/** A playlist left partway this long ago isn't carried on with, but deleted (ms) */
+const CARRY_ON_FOR = 10 * 60 * 1000
+
+/** Held by the page that's making the playlist (see makeNow) */
+const MAKING_LOCK = 'ytkn-requests-making'
+
+/** At most how long leaving the page waits for YouTube to say which playlist it's made (ms) */
+const LEAVE_AFTER = 8000
+
+/** @type {'signedOut' | 'failed' | 'gone' | null} Why there's no playlist, in this tab: it couldn't be made (signed out, or it failed), or the last one's gone from YouTube. null otherwise */
 let status = null
-/** Which of MAKING_STEPS it's on, while making */
-let step = 0
+/** @type {Promise<void> | null} The playlist being created on YouTube, until which it is has been kept */
+let creating = null
+/** Is this page about to go: whatever's stopped by that hasn't failed */
+let leaving = false
+globalThis.addEventListener?.('pagehide', () => { leaving = true })
+globalThis.addEventListener?.('pageshow', () => { leaving = false })
 /** @type {Set<() => void>} */
 const statusListeners = new Set()
 /** Made and deleted one at a time, so two at once can't make two playlists */
@@ -86,14 +102,19 @@ export const Requests = {
     return !!state.requests && !!state.requestsLink && !!state.requestsPlaylist
   },
 
-  /** @returns {'making' | 'signedOut' | 'failed' | 'gone' | null} How making tonight's playlist is going */
+  /** @returns {'signedOut' | 'failed' | 'gone' | null} Why there's no playlist, if something went wrong */
   status() {
     return status
   },
 
-  /** @returns {number} Which of MAKING_STEPS it's on, while making */
-  step() {
-    return step
+  /**
+   * @param {YTKNState} state
+   * @returns {number | null} Which of MAKING_STEPS tonight's playlist is on, while it's being made
+   */
+  making(state) {
+    const job = state.requestsMaking
+    if (!job || !state.on || !state.requests || state.requestsPlaylist) return null
+    return Date.now() - job.startedAt < CARRY_ON_FOR ? job.step : null
   },
 
   /**
@@ -107,18 +128,21 @@ export const Requests = {
 
   /**
    * The changes to the state that end tonight's playlist: it's forgotten,
-   * and deleted from YouTube the next time a Kiosk can (see sync). For
+   * and deleted from YouTube the next time a Kiosk can (see sync). So is
+   * one that's still being made. For
    * ending the night, and starting a new session. (The popup, which can't
    * import this, does the same when it ends the night.)
    * @param {YTKNState} state
    * @returns {Partial<YTKNState>}
    */
   ended(state) {
-    if (!state.requestsPlaylist) return {}
+    if (!state.requestsPlaylist && !state.requestsMaking) return {}
+    const done = [state.requestsPlaylist, state.requestsMaking?.id].filter(Boolean)
     return {
       requestsPlaylist: '',
       requestsLink: '',
-      requestsToDelete: [...new Set([...(state.requestsToDelete ?? []), state.requestsPlaylist])],
+      requestsMaking: null,
+      requestsToDelete: [...new Set([...(state.requestsToDelete ?? []), ...done])],
     }
   },
 
@@ -141,11 +165,38 @@ export const Requests = {
    * @returns {Promise<void>}
    */
   make() {
-    syncing = syncing.then(makeNow).catch(error => {
+    syncing = syncing.then(() => makeNow(true)).catch(error => {
       console.log('YTKN Requests', error)
       setStatus('failed')
     })
     return syncing
+  },
+
+  /**
+   * Carries on making tonight's playlist, if the page that was making it was
+   * left partway (or waits for the one that still is). When Karaoke Controls
+   * open, on a page that's just loaded, or that's stayed after all (one
+   * screen with no song on goes back to two without loading again).
+   * @returns {Promise<void>}
+   */
+  carryOn() {
+    leaving = false
+    syncing = syncing.then(() => makeNow(false)).catch(error => console.log('YTKN Requests', error))
+    return syncing
+  },
+
+  /**
+   * Before this page is left for another of ours: if YouTube's being asked to
+   * make the playlist right now, its answer first (a second or so), as it
+   * says which playlist it is. The next page does the rest.
+   * @returns {Promise<void>}
+   */
+  async beforeLeaving() {
+    leaving = true
+    if (!creating) return
+    let timer
+    await Promise.race([creating.catch(() => {}), new Promise(resolve => { timer = setTimeout(resolve, LEAVE_AFTER) })])
+    clearTimeout(timer)
   },
 
   /**
@@ -279,7 +330,7 @@ async function loadAnswered() {
 }
 
 /**
- * @param {'making' | 'signedOut' | 'failed' | null} next
+ * @param {'signedOut' | 'failed' | 'gone' | null} next
  */
 function setStatus(next) {
   if (status === next) return
@@ -287,18 +338,10 @@ function setStatus(next) {
   statusListeners.forEach(listener => listener())
 }
 
-/**
- * @param {number} next Which of MAKING_STEPS it's on now
- */
-function setStep(next) {
-  step = next
-  statusListeners.forEach(listener => listener())
-}
-
 async function syncNow() {
   let state = await State.load()
   // Turned off, or the night's over: tonight's playlist's done with
-  if (state.requestsPlaylist && (!state.requests || !state.on)) {
+  if ((state.requestsPlaylist || state.requestsMaking) && (!state.requests || !state.on)) {
     await State.update(Requests.ended(state))
     state = await State.load()
   }
@@ -315,59 +358,149 @@ async function syncNow() {
   }
 }
 
-async function makeNow() {
-  const state = await State.load()
-  if (!state.on || !state.requests || state.requestsPlaylist) return setStatus(null)
-  if (!(await YouTubeApi.signedIn())) return setStatus('signedOut')
-  step = 0
-  setStatus('making')
-  const made = await makePlaylist()
-  // (Unless requests were turned off, or the night ended, while it was made)
-  const now = await State.load()
-  if (!now.on || !now.requests || now.requestsPlaylist) {
-    await State.update({ requestsToDelete: [...(now.requestsToDelete ?? []), made.id] })
-    setStatus(null)
-    return syncNow()
+/**
+ * Makes tonight's playlist, or carries on with the one that was being made
+ * when its page was left
+ * @param {boolean} asked The host's asked for one. Otherwise it only carries on
+ */
+async function makeNow(asked) {
+  const before = await State.load()
+  if (!asked && !before.requestsMaking) return
+  if (!before.on || !before.requests || before.requestsPlaylist) return setStatus(null)
+  if (!(await YouTubeApi.signedIn())) {
+    await State.update(dropped(before))
+    return setStatus('signedOut')
   }
-  await State.update({ requestsPlaylist: made.id, requestsLink: made.link })
   setStatus(null)
+  // One page at a time. A page that's left or closed lets go of the lock,
+  // so the next carries on from what that one saved.
+  await navigator.locks.request(MAKING_LOCK, async () => {
+    const state = await storedState()
+    if (!state.on || !state.requests || state.requestsPlaylist) return
+    let job = Requests.making(state) === null ? null : state.requestsMaking
+    if (!job) {
+      // (Left too long ago to carry on with)
+      if (state.requestsMaking) await State.update(dropped(state))
+      if (!asked) return syncNow()
+      job = { startedAt: Date.now(), step: 0 }
+      await State.update({ requestsMaking: job })
+    }
+    try {
+      await makePlaylist(job)
+    } catch (error) {
+      // (The next page carries on, so what's been made is left alone)
+      if (leaving || error instanceof PageLeft) return
+      // (Not left on the account, half made)
+      if (job.id) await deletePlaylist(job.id)
+      const now = await storedState()
+      if (now.requestsMaking?.startedAt === job.startedAt) await State.update({ requestsMaking: null })
+      if (error instanceof NotWanted) return
+      console.log('YTKN Requests', error)
+      setStatus('failed')
+    }
+  })
+}
+
+/** Requests were turned off, or the night ended, while the playlist was being made */
+class NotWanted extends Error {}
+
+/** The page is being left: the next one carries on */
+class PageLeft extends Error {}
+
+/** @returns {Promise<YTKNState>} The state as stored right now: another page may have only just changed it */
+async function storedState() {
+  return { ...State.Default, ...JSON.parse(await State.read() ?? '{}') }
 }
 
 /**
- * Makes tonight's playlist, open for guests to add to
- * @returns {Promise<{ id: string, link: string }>} Its ID, and its invite link
+ * The changes to the state that give up on a playlist that was being made
+ * @param {YTKNState} state
+ * @returns {Partial<YTKNState>}
  */
-async function makePlaylist() {
-  setStep(0)
-  const params = await collaborationParams()
-  setStep(1)
-  const title = `Karaoke Night Requests - ${formatDate(new Date())}`
-  const made = await YouTubeApi.call('playlist/create', { title, privacyStatus: 'UNLISTED', params })
-  const id = made?.playlistId
-  if (!id) throw new Error('No playlist made')
-  try {
-    // Making it asks to open its Collaborate panel, whose content (with the
-    // invite link) is fetched on its own, as YouTube's page does
-    setStep(2)
-    const answer = JSON.stringify(made)
-    const panel = JSON.stringify(await collaboratePanel(made) ?? {})
-    const link = inviteLinkIn(answer) ?? inviteLinkIn(panel)
+function dropped(state) {
+  const id = state.requestsMaking?.id
+  return {
+    requestsMaking: null,
+    ...(id && { requestsToDelete: [...new Set([...(state.requestsToDelete ?? []), id])] }),
+  }
+}
+
+/**
+ * Makes tonight's playlist, open for guests to add to, from wherever the job
+ * has got to. What each step finds is kept in the state as it goes (see
+ * YTKNRequestsMaking), for the next page to carry on from.
+ * @param {YTKNRequestsMaking} job
+ */
+async function makePlaylist(job) {
+  /** Keeps how far it's got, unless it's not wanted any more */
+  const reached = async changes => {
+    Object.assign(job, changes)
+    const now = await storedState()
+    if (!now.on || !now.requests || now.requestsPlaylist || now.requestsMaking?.startedAt !== job.startedAt) throw new NotWanted()
+    await State.update({ requestsMaking: { ...job } })
+  }
+  /** (Nothing new's started on a page that's being left) */
+  const stillHere = () => {
+    if (leaving) throw new PageLeft()
+  }
+
+  if (job.id) YouTubeApi.carryOn(job.consistency ?? null)
+  else {
+    // The one part that can't be carried on from: without YouTube's answer
+    // there's no knowing which playlist it made (see beforeLeaving)
+    creating = create(job, reached)
+    try {
+      await creating
+    } finally {
+      creating = null
+    }
+  }
+  stillHere()
+
+  if (!job.link) {
+    const panel = JSON.stringify(job.panel ? await collaboratePanel(job.panel) : {})
+    const link = inviteLinkIn(panel)
     if (!link) {
       // (What YouTube sent instead, to see where the link's gone)
-      console.log('YTKN Requests: no invite link. Made:', made, 'Collaborate panel:', JSON.parse(panel))
+      console.log('YTKN Requests: no invite link. Collaborate panel:', JSON.parse(panel))
       throw new Error('No invite link for it')
     }
-    console.log(`YTKN Requests: made "${title}"`)
-    // Its cover, in the card theme. (It's fine without: upload never throws,
-    // and it keeps YouTube's own if it can't be put on)
-    setStep(3)
-    await PlaylistCover.upload(id, { theme: (await State.load()).cardTheme, kind: 'requests' })
-    return { id, link }
-  } catch (error) {
-    // (Not left on the account, half made)
-    await deletePlaylist(id)
-    throw error
+    await reached({ step: 3, link })
+    stillHere()
   }
+
+  // Its cover, in the card theme. (It's fine without: upload never throws,
+  // and it keeps YouTube's own if it can't be put on)
+  await PlaylistCover.upload(job.id, { theme: (await State.load()).cardTheme, kind: 'requests' })
+  // (Stopped by leaving, perhaps: the next page puts it on)
+  stillHere()
+  await reached({})
+  await State.update({ requestsPlaylist: job.id, requestsLink: job.link, requestsMaking: null })
+}
+
+/**
+ * Makes the playlist itself
+ * @param {YTKNRequestsMaking} job
+ * @param {(changes: Partial<YTKNRequestsMaking>) => Promise<void>} reached
+ */
+async function create(job, reached) {
+  await reached({ step: 0 })
+  const params = await collaborationParams()
+  await reached({ step: 1 })
+  const title = `Karaoke Night Requests - ${formatDate(new Date())}`
+  const made = await YouTubeApi.call('playlist/create', { title, privacyStatus: 'UNLISTED', params })
+  if (!made?.playlistId) throw new Error('No playlist made')
+  console.log(`YTKN Requests: made "${title}"`)
+  // Making it asks to open its Collaborate panel, whose content (with the
+  // invite link) is fetched on its own, as YouTube's page does
+  const link = inviteLinkIn(JSON.stringify(made))
+  await reached({
+    id: made.playlistId,
+    step: link ? 3 : 2,
+    ...(link && { link }),
+    panel: panelToOpen(made),
+    consistency: YouTubeApi.consistency(),
+  })
 }
 
 /**
@@ -384,27 +517,34 @@ async function collaborationParams() {
 }
 
 /**
- * The content of the Collaborate panel that making a playlist with
- * Collaborate on asks to open (showEngagementPanelEndpoint, tagged
- * PAplaylist_collaborate), fetched as YouTube's page fetches a panel's:
- * get_panel, with its tag and params
+ * The Collaborate panel that making a playlist with Collaborate on asks to
+ * open (showEngagementPanelEndpoint, tagged PAplaylist_collaborate)
  * @param {any} made What playlist/create answered
- * @returns {Promise<any | null>} null if it didn't ask to open one
+ * @returns {{ panelId: string, params: string } | null} null if it didn't ask to open one
  */
-async function collaboratePanel(made) {
+function panelToOpen(made) {
   const open = (made?.actions ?? [])
     .map(action => action.showEngagementPanelEndpoint)
     .find(endpoint => /collaborat/i.test(endpoint?.identifier?.tag ?? endpoint?.panelIdentifier ?? ''))
   const panelId = open?.panelIdentifier ?? open?.identifier?.tag
   const params = open?.globalConfiguration?.params
-  if (!panelId || !params) return null
+  return panelId && params ? { panelId, params } : null
+}
+
+/**
+ * The content of the Collaborate panel, fetched as YouTube's page fetches a
+ * panel's: get_panel, with its tag and params
+ * @param {{ panelId: string, params: string }} panel
+ * @returns {Promise<any>}
+ */
+async function collaboratePanel(panel) {
   try {
-    return await YouTubeApi.call('get_panel', { panelId, params })
+    return await YouTubeApi.call('get_panel', panel)
   } catch (error) {
     // Not there yet, perhaps (just made): once more, in a moment
     if (!/: 404$/.test(error?.message ?? '')) throw error
     await new Promise(resolve => setTimeout(resolve, PANEL_RETRY_AFTER))
-    return YouTubeApi.call('get_panel', { panelId, params })
+    return YouTubeApi.call('get_panel', panel)
   }
 }
 

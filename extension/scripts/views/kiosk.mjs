@@ -441,6 +441,8 @@ function build() {
       loadRequests({ asked: true })
       Requests.sync()
     }
+    // (Tonight's playlist being made, here or on another page)
+    else if (state.requestsMaking?.step !== old.requestsMaking?.step) renderRequests()
     else if (state.requestsAutoAccept !== old.requestsAutoAccept) {
       // Auto accept turned on: what's waiting goes into the queue too
       if (state.requestsAutoAccept) acceptRequests(requests.videos ?? [])
@@ -459,6 +461,7 @@ function build() {
   // (Not while the session's asleep: see sleep.mjs)
   listeners.requestsCheck = setInterval(async () => (await State.load()).asleep || loadRequests(), REQUESTS_EVERY)
   Requests.sync()
+  Requests.carryOn()
   loadRequests()
   listeners.youtubeChanges = YouTubeChanges.onChange(renderYouTubeChanges)
   renderYouTubeChanges()
@@ -1834,9 +1837,10 @@ async function copyRequestsLink(container) {
 /**
  * Tonight's playlist being made: a thin bar of its steps, filled up to the
  * one it's on, and that step's name
+ * @param {number} step Which of MAKING_STEPS
  */
-function makingHtml() {
-  const now = Math.min(Requests.step(), MAKING_STEPS.length - 1)
+function makingHtml(step) {
+  const now = Math.min(step, MAKING_STEPS.length - 1)
   const segments = MAKING_STEPS.map((_, i) => `<span class="${i < now ? 'ytkn-done' : i === now ? 'ytkn-now' : ''}"></span>`).join('')
   return `
     <div class="ytkn-kiosk-empty ytkn-kiosk-making">
@@ -1855,12 +1859,13 @@ function makingHtml() {
  * @param {YTKNState} state
  */
 function requestRowsHtml(state) {
-  const making = Requests.status()
-  if (making === 'making') return makingHtml()
+  const step = Requests.making(state)
+  if (step !== null) return makingHtml(step)
   if (!state.requestsPlaylist) {
-    const why = making === 'signedOut' ? t('requestsSignedOut')
-      : making === 'failed' ? t('requestsNotMade')
-      : making === 'gone' ? t('requestsGone')
+    const problem = Requests.status()
+    const why = problem === 'signedOut' ? t('requestsSignedOut')
+      : problem === 'failed' ? t('requestsNotMade')
+      : problem === 'gone' ? t('requestsGone')
       : t('requestsMakeText')
     return `
       <div class="ytkn-kiosk-empty">
@@ -2739,6 +2744,7 @@ function showLevels({ itemId, bars }) {
  */
 async function useOneScreen() {
   if (PlayerLink.live()) return
+  await Requests.beforeLeaving()
   await State.update({ screens: 'one' })
   // (view-flag.js makes it one screen, from the address, as it loads)
   history.replaceState(history.state, '', `/#${Config.ONE_SCREEN_HASH}`)

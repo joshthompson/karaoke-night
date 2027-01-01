@@ -87,9 +87,8 @@ async function render() {
     // Tonight's song requests playlist is deleted the next time a Kiosk
     // can (as Requests.ended, which needs YouTube's pages to do it)
     const now = await State.load()
-    const requests = now.requestsPlaylist
-      ? { requestsPlaylist: '', requestsLink: '', requestsToDelete: [...new Set([...(now.requestsToDelete ?? []), now.requestsPlaylist])] }
-      : {}
+    const done = [now.requestsPlaylist, now.requestsMaking?.id].filter(Boolean)
+    const requests = { requestsPlaylist: '', requestsLink: '', requestsMaking: null, requestsToDelete: [...new Set([...(now.requestsToDelete ?? []), ...done])] }
     State.update({ on: false, endWithAwards: true, ...requests })
   })
 }
